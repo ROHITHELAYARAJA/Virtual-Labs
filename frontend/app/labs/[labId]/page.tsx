@@ -1,9 +1,12 @@
 "use client";
 
+import { TrackedYouTube } from "@/components/resources/tracked-youtube";
+
 import React, { useState, use } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LABS_DATA, VideoTimestamp } from "@/data/labs";
+import { LABS_DATA, type VideoTimestamp } from "@/data/labs";
+import { withVideoStart } from "@/lib/video-coverage";
 import { EXPERIMENTS_DATA } from "@/data/experiments";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
@@ -15,7 +18,7 @@ import { DSARoadmap } from "@/components/vlab/dsa-roadmap";
 import { LAB_ROADMAPS_DATA } from "@/data/all-labs-roadmap-data";
 import { VideoTimeline, TamilVideoTimeline } from "@/components/vlab/tamil-video-timeline";
 import { QuizEngine } from "@/components/quiz/quiz-engine";
-import { QUIZZES_DATA, Quiz, getQuizForExperiment } from "@/data/quizzes";
+import { QUIZZES_DATA, getQuizForExperiment } from "@/data/quizzes";
 import { MaterialReaderDialog } from "@/components/resources/material-reader-dialog";
 import { ResourceItem } from "@/data/resources";
 import { LAB_MANUALS_DATA, INSTITUTION_VISION_MISSION } from "@/data/lab-manuals-data";
@@ -26,7 +29,6 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
-  FlaskConical,
   PlayCircle,
   CheckCircle2,
   Users,
@@ -38,26 +40,19 @@ import {
   Trophy,
   Award,
   HelpCircle,
-  FileQuestion,
   ChevronRight,
   Code2,
   BrainCircuit,
-  Database,
-  Network,
-  Video,
   ExternalLink,
   ListTree,
   Sparkles,
   Calendar,
-  Clock,
   CheckSquare,
   Terminal,
   Cpu,
   Layers,
-  Flame,
   ShieldCheck,
   Star,
-  MessageSquare,
 } from "lucide-react";
 
 interface LabDetailPageProps {
@@ -66,7 +61,8 @@ interface LabDetailPageProps {
 
 export default function LabDetailPage({ params }: LabDetailPageProps) {
   const { labId } = use(params);
-  const lab = LABS_DATA.find((l) => l.id === labId) || LABS_DATA[0];
+  const lab = LABS_DATA.find((item) => item.id === labId);
+  if (!lab) notFound();
   const manual = LAB_MANUALS_DATA[lab.id];
 
   const [activeTab, setActiveTab] = useState<LabTab>(() => 
@@ -400,8 +396,14 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                   {lab.name}
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
-                  {lab.department} • <span className="text-[#ea580c] dark:text-[#f97316] font-semibold">{lab.semester}</span>
+                  {lab.department} · <span className="font-semibold">{lab.semester}</span>
                 </p>
+                <Link
+                  href={lab.id === "computer-networks" ? "/resources/networking-notes" : `/resources/lab-notes/${lab.id}`}
+                  className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium hover:border-primary focus-visible:outline focus-visible:outline-2"
+                >
+                  <BookOpen className="size-4" aria-hidden="true" /> Quick notes and PDF
+                </Link>
               </div>
 
               {lab.id === "c-programming" && (
@@ -1018,7 +1020,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                         >
                           <span>🇬🇧 English Tutorial</span>
                           <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-none ${videoLanguageTab === "english" ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"}`}>
-                            {lab.englishVideo?.timestamps?.length ? `${lab.englishVideo.timestamps.length} Chapters` : (lab.englishVideo?.duration || "Full Course")}
+                            {lab.englishVideo?.timestamps?.length ? `${lab.englishVideo.timestamps.length} Chapters` : (lab.englishVideo?.duration || "Video")}
                           </Badge>
                         </button>
                         {lab.tamilVideo && (
@@ -1033,7 +1035,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                           >
                             <span>🇮🇳 தமிழ் Tutorial (Tamil)</span>
                             <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-none ${videoLanguageTab === "tamil" ? "bg-white/20 text-white" : "bg-orange-500/10 text-orange-600 dark:text-orange-400"}`}>
-                              {lab.tamilVideo.timestamps?.length ? `${lab.tamilVideo.timestamps.length} Chapters` : (lab.tamilVideo.duration || "Full Course")}
+                              {lab.tamilVideo.timestamps?.length ? `${lab.tamilVideo.timestamps.length} Chapters` : (lab.tamilVideo.duration || "Video")}
                             </Badge>
                           </button>
                         )}
@@ -1049,21 +1051,12 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                         ? lab.englishVideo.timestamps[activeEnglishTimestampIdx]
                         : null;
                       const baseEnglishUrl = selectedEnglishVideoUrl || lab.englishVideo?.url || lab.videoUrl;
-                      const iframeEnglishSrc = englishVideoTime > 0
-                        ? `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}start=${englishVideoTime}&autoplay=1`
-                        : `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                      const iframeEnglishSrc = withVideoStart(baseEnglishUrl, englishVideoTime);
 
                       return (
                         <div className="space-y-4">
-                          <div className="aspect-video w-full rounded-none bg-black/90 border border-[#0284c7]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
-                            <iframe
-                              key={`english-overview-${baseEnglishUrl}-${englishVideoTime}`}
-                              src={iframeEnglishSrc}
-                              title={`${lab.name} English Video Tutorial`}
-                              className="w-full h-full rounded-none border-0"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                            />
+                          <div className="w-full min-w-0 overflow-hidden rounded-md border border-border">
+                            <TrackedYouTube url={iframeEnglishSrc} title={`${lab.name} English Video Tutorial`} />
                           </div>
 
                           <div className="p-4 bg-sky-500/5 rounded-none border border-[#0284c7]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1078,11 +1071,11 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                   </Badge>
                                 )}
                                 <span className="text-xs text-muted-foreground font-mono">
-                                  • {activeEnglishItem?.time || lab.englishVideo?.duration || "Full Course Video"}
+                                  • {activeEnglishItem?.time || lab.englishVideo?.duration || "Video"}
                                 </span>
                               </div>
                               <h4 className="text-sm font-bold text-foreground">
-                                {activeEnglishItem?.title || lab.englishVideo?.title || `${lab.name} — English Full Lecture & Practical Demonstration`}
+                                {activeEnglishItem?.title || lab.englishVideo?.title || `${lab.name} — English video`}
                               </h4>
                               <p className="text-xs text-muted-foreground line-clamp-2">
                                 {activeEnglishItem?.description || lab.englishVideo?.description || lab.description}
@@ -1122,28 +1115,19 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                         ? lab.tamilVideo.timestamps[activeTamilTimestampIdx]
                         : null;
                       const baseTamilUrl = selectedTamilVideoUrl || lab.tamilVideo.url;
-                      const iframeTamilSrc = tamilVideoTime > 0
-                        ? `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}start=${tamilVideoTime}&autoplay=1`
-                        : `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                      const iframeTamilSrc = withVideoStart(baseTamilUrl, tamilVideoTime);
 
                       return (
                         <div className="space-y-4">
-                          <div className="aspect-video w-full rounded-none bg-black/90 border border-[#ea580c]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
-                            <iframe
-                              key={`tamil-overview-${baseTamilUrl}-${tamilVideoTime}`}
-                              src={iframeTamilSrc}
-                              title={lab.tamilVideo.title}
-                              className="w-full h-full rounded-none border-0"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                            />
+                          <div className="w-full min-w-0 overflow-hidden rounded-md border border-border">
+                            <TrackedYouTube url={iframeTamilSrc} title={lab.tamilVideo.title} />
                           </div>
 
                           <div className="p-4 bg-orange-500/5 rounded-none border border-[#ea580c]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
                                 <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#ea580c] dark:text-[#f97316] bg-orange-500/10 border-[#ea580c]/30 rounded-none">
-                                  {activeTamilItem?.category || "தமிழ் Full Course Tutorial"}
+                                  {activeTamilItem?.category || "தமிழ் Tutorial"}
                                 </Badge>
                                 {lab.tamilVideo.channel && (
                                   <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
@@ -1151,7 +1135,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                   </Badge>
                                 )}
                                 <span className="text-xs text-muted-foreground font-mono">
-                                  • {activeTamilItem?.time || lab.tamilVideo.duration || "Full Course"}
+                                  • {activeTamilItem?.time || lab.tamilVideo.duration || "Video"}
                                 </span>
                               </div>
                               <h4 className="text-sm font-bold text-foreground">
@@ -1253,21 +1237,12 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                           ? lab.englishVideo.timestamps[activeEnglishTimestampIdx]
                           : null;
                         const baseEnglishUrl = selectedEnglishVideoUrl || lab.englishVideo?.url || lab.videoUrl;
-                        const iframeEnglishSrc = englishVideoTime > 0
-                          ? `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}start=${englishVideoTime}&autoplay=1`
-                          : `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                        const iframeEnglishSrc = withVideoStart(baseEnglishUrl, englishVideoTime);
 
                         return (
                           <div className="space-y-6">
-                            <div className="aspect-video w-full rounded-none bg-black/90 border border-[#0284c7]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
-                              <iframe
-                                key={`english-tab-${baseEnglishUrl}-${englishVideoTime}`}
-                                src={iframeEnglishSrc}
-                                title={`${lab.name} English Video Suite`}
-                                className="w-full h-full rounded-none border-0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                              />
+                            <div className="w-full min-w-0 overflow-hidden rounded-md border border-border">
+                              <TrackedYouTube url={iframeEnglishSrc} title={`${lab.name} English Video Suite`} />
                             </div>
 
                             <div className="p-5 bg-sky-500/5 rounded-none border border-[#0284c7]/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -1282,7 +1257,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                     </Badge>
                                   )}
                                   <span className="text-xs text-muted-foreground font-mono">
-                                    • {activeEnglishItem?.time || lab.englishVideo?.duration || "Full Course"}
+                                    • {activeEnglishItem?.time || lab.englishVideo?.duration || "Video"}
                                   </span>
                                 </div>
                                 <h3 className="text-base font-bold text-foreground font-heading">
@@ -1329,28 +1304,19 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                           ? lab.tamilVideo.timestamps[activeTamilTimestampIdx]
                           : null;
                         const baseTamilUrl = selectedTamilVideoUrl || lab.tamilVideo.url;
-                        const iframeTamilSrc = tamilVideoTime > 0
-                          ? `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}start=${tamilVideoTime}&autoplay=1`
-                          : `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                        const iframeTamilSrc = withVideoStart(baseTamilUrl, tamilVideoTime);
 
                         return (
                           <div className="space-y-6">
-                            <div className="aspect-video w-full rounded-none bg-black/90 border border-[#ea580c]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
-                              <iframe
-                                key={`tamil-tab-${baseTamilUrl}-${tamilVideoTime}`}
-                                src={iframeTamilSrc}
-                                title={lab.tamilVideo.title}
-                                className="w-full h-full rounded-none border-0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                              />
+                            <div className="w-full min-w-0 overflow-hidden rounded-md border border-border">
+                              <TrackedYouTube url={iframeTamilSrc} title={lab.tamilVideo.title} />
                             </div>
 
                             <div className="p-5 bg-orange-500/5 rounded-none border border-[#ea580c]/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                               <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
                                   <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#ea580c] dark:text-[#f97316] bg-orange-500/10 border-[#ea580c]/30 rounded-none">
-                                    {activeTamilItem?.category || "தமிழ் Full Course Tutorial"}
+                                    {activeTamilItem?.category || "தமிழ் Tutorial"}
                                   </Badge>
                                   {lab.tamilVideo.channel && (
                                     <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
@@ -1358,7 +1324,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                     </Badge>
                                   )}
                                   <span className="text-xs text-muted-foreground font-mono">
-                                    • {activeTamilItem?.time || lab.tamilVideo.duration || "Full Course"}
+                                    • {activeTamilItem?.time || lab.tamilVideo.duration || "Video"}
                                   </span>
                                 </div>
                                 <h3 className="text-base font-bold text-foreground font-heading">
@@ -2632,7 +2598,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
 
                         {feedbackSent ? (
                           <div className="py-6 text-center space-y-2 text-emerald-600 dark:text-emerald-400">
-                            <CheckCircle2 className="h-10 w-10 mx-auto animate-bounce" />
+                            <CheckCircle2 className="h-10 w-10 mx-auto" />
                             <p className="font-bold text-sm">Thank you for your feedback!</p>
                             <p className="text-xs text-muted-foreground">— The Virtual Labs Team</p>
                           </div>

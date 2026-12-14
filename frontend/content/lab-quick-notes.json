@@ -1,0 +1,79 @@
+{
+  "data-science-analytics": {
+    "title": "Business Analytics",
+    "concept": "Start by asking what decision the analysis should support. Descriptive work explains what happened, whereas prediction estimates what may happen on unseen cases. Keep any test data out of model fitting and feature selection.",
+    "practice": "Choose a small sales dataset. Summarize totals by category, then compare a baseline forecast with a simple regression on a held-out period. Record the error measure and one plausible reason the forecast misses.",
+    "source": "scikit-learn: model evaluation",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+  },
+  "ai-machine-learning": {
+    "title": "Deep Learning",
+    "concept": "A neural network learns weights by reducing a loss on training examples. Nonlinear activations let stacked layers represent patterns that a single linear transform cannot fit. Low training loss alone does not show that the network generalizes.",
+    "practice": "Train a small network on a toy XOR dataset. Compare a linear model with a nonlinear hidden layer, record predictions for the four input pairs, and explain why a straight line cannot separate the two classes.",
+    "source": "PyTorch: neural networks",
+    "url": "https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html"
+  },
+  "operating-systems": {
+    "title": "Operating Systems",
+    "concept": "A scheduler chooses which ready process runs next. Waiting time is time spent ready but not running; turnaround includes the whole interval from arrival to completion. A short average waiting time does not necessarily mean every process was treated fairly.",
+    "practice": "Use the same three processes to draw timelines for first-come first-served and round robin. Calculate finish times, turnaround and waiting times. Repeat round robin with another time slice and note which process responds first.",
+    "source": "Operating Systems: Three Easy Pieces",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+  },
+  "oops-java": {
+    "title": "Object-Oriented Programming in Java",
+    "concept": "Encapsulation keeps an object's invariants behind a small public interface. A subtype should honour the behaviour promised by its interface. Prefer composition when one object merely needs to use another, rather than representing a subtype.",
+    "practice": "Model two ways to calculate an order total using the same interface. Pass each implementation to the same checkout routine, then test an ordinary order and an invalid input without changing the checkout routine.",
+    "source": "Dev.java: learning Java",
+    "url": "https://dev.java/learn/"
+  },
+  "data-structures": {
+    "title": "Data Structures",
+    "concept": "Pick a structure based on the operations you need most often. A stack removes the newest item; a queue removes the oldest. A search tree's running time depends on its height, so insertion order can change its performance.",
+    "practice": "Trace the same input sequence through a stack and a queue, showing the structure after each operation. Then insert a sorted sequence into a binary search tree and compare its height with a less ordered insertion sequence.",
+    "source": "Open Data Structures",
+    "url": "https://opendatastructures.org/"
+  },
+  "dbms-lab": {
+    "title": "Database Management Systems",
+    "concept": "A key identifies a row; a foreign key restricts which values can reference another table. Joins combine matching records, and repeated matches can expand the output. Transactions let several related changes succeed or fail together.",
+    "practice": "Create a tiny course and enrolment dataset in the sandbox. Compare an inner join to a left join when a course has no enrolments. Predict the row count before running either query and explain any difference.",
+    "source": "PostgreSQL: SQL tutorial",
+    "url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+  },
+  "c-programming": {
+    "title": "Programming in C",
+    "concept": "An array index must stay within the object it addresses. When an array is passed to many C functions it is treated as a pointer, so its length generally needs to be passed separately. Check input and return values before using their results.",
+    "practice": "Write an array maximum function that receives both a pointer and a length. Decide explicitly what to return for an empty input. Test one element, repeated values and all-negative values.",
+    "source": "GNU C Language Manual",
+    "url": "https://www.gnu.org/software/c-intro-and-ref/manual/html_node/"
+  },
+  "python-programming": {
+    "title": "Python Programming",
+    "concept": "Lists keep an ordered sequence, dictionaries associate keys with values, and sets represent membership without duplicates. A function is easier to test when its output depends on explicit inputs rather than shared mutable state.",
+    "practice": "Write a function that returns a dictionary of word counts from a short string. Test an empty string, repeated words, and words with different capitalisation. State how your function handles punctuation.",
+    "source": "Python: data structures",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html"
+  },
+  "artificial-intelligence": {
+    "title": "Artificial Intelligence",
+    "concept": "Search starts from a state and expands allowed actions until a goal or stopping condition is reached. The frontier determines the next state to explore. Breadth-first search finds a path with the fewest steps when each step has equal cost.",
+    "practice": "Trace breadth-first and depth-first search through a small maze with the same neighbour order. Record the visited order and the first path found. Explain why their first results can differ.",
+    "source": "Berkeley CS 188: introduction to search",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/"
+  },
+  "big-data-analytics": {
+    "title": "Big Data Analytics",
+    "concept": "Distributed processing divides work across workers. A map step can produce intermediate key-value pairs, and reducers combine values by key. The grouping step moves data between workers, so uneven keys can create a bottleneck.",
+    "practice": "Perform word count on two small partitions. Write each partition's intermediate counts, group the values by word, then sum them. Compare the result to a single-machine count.",
+    "source": "Apache Hadoop: MapReduce tutorial",
+    "url": "https://hadoop.apache.org/docs/current/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html"
+  },
+  "cloud-service-management": {
+    "title": "Cloud Service Management",
+    "concept": "Cloud operations combine permissions, reliability and cost decisions. Least privilege gives each role only the actions it needs. Monitoring should distinguish healthy variation from a symptom that calls for an operational response.",
+    "practice": "On paper or in the simulator, map roles for a small class website. Identify one metric, a meaningful threshold, and a response. Compare a fixed-capacity estimate with an autoscaling estimate using the same assumed traffic.",
+    "source": "AWS Well-Architected Labs",
+    "url": "https://github.com/awslabs/aws-well-architected-labs"
+  }
+}

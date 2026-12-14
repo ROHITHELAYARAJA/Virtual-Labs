@@ -4,10 +4,9 @@ import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
-import { LABS_DATA, Lab } from "@/data/labs";
+import { LABS_DATA } from "@/data/labs";
 import { LabCatalogueCard } from "@/components/vlab/lab-catalogue-card";
-import { ConstellationBackground } from "@/components/vlab/constellation-background";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -17,30 +16,24 @@ import {
   FlaskConical,
   Bell,
   Calendar,
-  Sparkles,
-  ExternalLink,
   ChevronRight,
   ChevronDown,
   ChevronUp,
   BookOpen,
   GraduationCap,
-  Award,
   Layers,
   Code2,
   BrainCircuit,
   Database,
-  Cloud,
-  CheckCircle2,
   Info,
   ShieldCheck,
-  ArrowRight,
-  Cpu
+  Cpu,
 } from "lucide-react";
 
 type SemesterFilter = "all" | "sem1" | "sem2" | "sem3" | "sem4" | "sem5";
 
 export default function LabsCataloguePage() {
-  const { user, studentProfile } = useAuth();
+  const { studentProfile } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSemester, setSelectedSemester] = useState<SemesterFilter>("all");
   const [isDisciplineBooksOpen, setIsDisciplineBooksOpen] = useState(false);
@@ -99,8 +92,7 @@ export default function LabsCataloguePage() {
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
           {/* Top Discipline Constellation Banner */}
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#002b49] via-[#003e6b] to-[#00223a] text-white p-6 sm:p-8 rounded-none border border-[#004b80] shadow-md space-y-4">
-            <ConstellationBackground />
+          <div className="relative overflow-hidden bg-[#002b49] text-white p-6 sm:p-8 rounded-none border border-[#004b80] shadow-md space-y-4">
 
             <div className="relative z-10 space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-200 font-sans">
@@ -128,10 +120,10 @@ export default function LabsCataloguePage() {
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pt-1">
                 <div>
                   <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-sans">
-                    Department of Artificial Intelligence &amp; Data Science
+                    AI &amp; Data Science Labs
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-2xl leading-relaxed">
-                    National Virtual Laboratories in Artificial Intelligence, Machine Learning, Deep Learning, Big Data Analytics, Cloud Computing, Database Systems, and Data Structures.
+                    Find a lab by semester or search for a course.
                   </p>
                 </div>
 

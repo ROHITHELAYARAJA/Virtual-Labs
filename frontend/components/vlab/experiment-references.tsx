@@ -10,13 +10,11 @@ export interface ReferenceItem {
 
 interface ExperimentReferencesProps {
   references?: ReferenceItem;
-  defaultTopic?: string;
   defaultVideoUrl?: string;
 }
 
 export function ExperimentReferences({
   references,
-  defaultTopic = "Artificial Intelligence & Data Science",
   defaultVideoUrl,
 }: ExperimentReferencesProps) {
   const defaultTextBooks = references?.textBooks || [
@@ -26,23 +24,10 @@ export function ExperimentReferences({
     "Abraham Silberschatz, Peter B. Galvin, and Greg Gagne. Operating System Concepts, 10th Edition. Wiley.",
   ];
 
-  const defaultVideos = references?.videoLectures || [
-    {
-      presenter: "Prof. Naveen Garg",
-      title: "Lecture: Data Structures, Algorithms & Computational Complexity",
-      url: defaultVideoUrl || "https://www.youtube.com/results?search_query=Data+Structures+Algorithms+IIT+Delhi",
-    },
-    {
-      presenter: "Department Faculty / Virtual Labs",
-      title: "Interactive Experiment Simulation & Code Step Walkthrough",
-      url: defaultVideoUrl || "https://www.youtube.com/results?search_query=virtual+labs+artificial+intelligence+data+science",
-    },
-    {
-      presenter: "Prof. John Jose",
-      title: "Pipeline Hazards and Dynamic Scheduling in Modern Architecture",
-      url: "https://www.youtube.com/results?search_query=Pipeline+Hazards+Computer+Architecture",
-    },
-  ];
+  const defaultVideos = references?.videoLectures ?? (defaultVideoUrl ? [
+    { title: "Supplemental video", url: defaultVideoUrl },
+  ] : []);
+  const videoLectures = [...new Map(defaultVideos.map(video => [video.url, video])).values()];
 
   return (
     <div className="space-y-8 max-w-4xl text-sm leading-relaxed">
@@ -69,10 +54,11 @@ export function ExperimentReferences({
           Video Lectures
         </h3>
 
+        {!videoLectures.length && <p>No supplemental video is listed for this experiment.</p>}
         <ol className="list-decimal list-outside pl-5 space-y-3 text-foreground/90 font-sans" start={defaultTextBooks.length + 1}>
-          {defaultVideos.map((vid, idx) => (
+          {videoLectures.map((vid, idx) => (
             <li key={idx} className="pl-1 leading-relaxed">
-              <span className="font-semibold text-foreground">{vid.presenter}: </span>
+              <span className="font-semibold text-foreground">{"presenter" in vid && vid.presenter ? `${vid.presenter}: ` : ""}</span>
               <span>&ldquo;{vid.title}&rdquo;. </span>
               <a
                 href={vid.url}
@@ -80,7 +66,7 @@ export function ExperimentReferences({
                 rel="noopener noreferrer"
                 className="text-[#0284c7] hover:underline font-mono text-xs inline-flex items-center gap-1 ml-1"
               >
-                <span>{vid.url}</span>
+                <span>Open video</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
             </li>

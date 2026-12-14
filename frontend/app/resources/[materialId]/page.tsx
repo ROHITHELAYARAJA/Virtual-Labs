@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
-import { RESOURCES_DATA, ResourceItem, getResourceId, getYouTubeEmbedUrl } from "@/data/resources";
+import { TrackedYouTube } from "@/components/resources/tracked-youtube";
+import { RESOURCES_DATA, ResourceItem, getResourceId } from "@/data/resources";
 import {
   MaterialContent,
   getMaterialForResource,
@@ -13,23 +13,17 @@ import {
 } from "@/data/material-contents";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Copy,
   Check,
   ExternalLink,
-  GraduationCap,
-  Clock,
   ChevronRight,
   ArrowLeft,
   Printer,
   Play,
-  RefreshCw,
-  Globe,
-  ShieldCheck,
-  Layers,
-  Video
+  Video,
 } from "lucide-react";
 
 interface MaterialPageProps {
@@ -41,7 +35,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
   const directMaterial = MATERIAL_CONTENTS[materialId];
 
-  const initialResource: ResourceItem =
+  const initialResource: ResourceItem | null =
     RESOURCES_DATA.find(
       (r) => getResourceId(r) === materialId || r.id === materialId
     ) ||
@@ -58,9 +52,10 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
           description: directMaterial.subtitle || directMaterial.overview.slice(0, 150),
           tags: directMaterial.tags || [directMaterial.category || "Study Material"],
         }
-      : RESOURCES_DATA.find((r) => r.type === "Lab Material") || RESOURCES_DATA[0]);
+      : null);
 
   const [resource, setResource] = useState<ResourceItem | null>(initialResource);
+  const [isResolving, setIsResolving] = useState(!initialResource);
   const [activeCodeLang, setActiveCodeLang] = useState<string>("java");
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedAll, setCopiedAll] = useState(false);
@@ -113,9 +108,8 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
       }
     }
 
-    if (found) {
-      setResource(found);
-    }
+    setResource(found ?? null);
+    setIsResolving(false);
   }, [materialId]);
 
   const material: MaterialContent =
@@ -125,7 +119,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
   useEffect(() => {
     if (materialId) {
       const savedNotes = localStorage.getItem(`vlab_page_notes_${materialId}`);
-      if (savedNotes) setStudentNotes(savedNotes);
+      setStudentNotes(savedNotes ?? "");
     }
   }, [materialId]);
 
@@ -154,8 +148,10 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
         <Navbar />
         <div className="flex-1 flex items-center justify-center p-12">
           <div className="text-center space-y-3">
-            <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto" />
-            <p className="text-muted-foreground text-sm font-medium">Loading academic material...</p>
+            {isResolving ? <p>Loading material…</p> : <>
+              <h1 className="text-xl font-semibold">Material not found</h1>
+              <Link href="/resources" className="underline">Browse the resource library</Link>
+            </>}
           </div>
         </div>
         <Footer />
@@ -266,14 +262,8 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
             </div>
 
             {/* Responsive 16:9 Video Player */}
-            <div className="relative w-full aspect-video bg-black">
-              <iframe
-                src={getYouTubeEmbedUrl(resource.fileUrl)}
-                title={resource.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+            <div className="w-full min-w-0">
+              <TrackedYouTube url={resource.fileUrl} title={resource.title} />
             </div>
 
             {/* Video Footer Info */}

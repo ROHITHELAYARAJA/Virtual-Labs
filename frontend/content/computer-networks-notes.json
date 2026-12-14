@@ -1,0 +1,16 @@
+{
+  "title": "Computer Networks: A Quick Lab Reference",
+  "summary": "Follow a request from a browser to a server, and know what to observe in the lab.",
+  "sections": [
+    { "title": "1. Resolve a name", "text": "A browser needs an IP address before it can contact a named server. DNS can return an IPv4 address (an A record) or an IPv6 address (an AAAA record). Try comparing the answers for example.com. More than one answer can be normal." },
+    { "title": "2. Send traffic to the next hop", "text": "For IPv4 Ethernet traffic, ARP maps a nearby IP address to a link-layer address. If your destination is on another network, your machine resolves the default gateway, not the distant server. The IP destination still names the remote host." },
+    { "title": "3. Choose a transport", "text": "TCP offers applications a reliable, ordered stream of bytes. UDP sends separate datagrams and does not itself promise delivery or ordering. Compare which transport an exercise uses and explain why the application might choose it." },
+    { "title": "4. Record observations", "text": "For each experiment, record the input, expected result, and actual result. In an instructor-provided trace, pick one request and its response. Note the protocols and addresses you can see, then explain what changed and what stayed the same." }
+  ],
+  "sources": [
+    { "title": "DNS concepts (RFC 1034)", "url": "https://www.rfc-editor.org/rfc/rfc1034.html" },
+    { "title": "ARP (RFC 826)", "url": "https://www.rfc-editor.org/rfc/rfc826.html" },
+    { "title": "TCP (RFC 9293)", "url": "https://www.rfc-editor.org/rfc/rfc9293.html" },
+    { "title": "UDP (RFC 768)", "url": "https://www.rfc-editor.org/rfc/rfc768.html" }
+  ]
+}

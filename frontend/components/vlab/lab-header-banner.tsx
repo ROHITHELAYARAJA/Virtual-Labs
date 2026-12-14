@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Star, Bug, MessageSquareHeart, Home, Users, Mail, CheckCircle2 } from "lucide-react";
+import { Star, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
@@ -54,9 +54,8 @@ export function LabHeaderBanner({
 
   return (
     <div className="w-full bg-background border-b border-border/60 font-sans">
-      {/* Official Top Bar matching Screenshots 112447, 112538 */}
       <div className="w-full bg-white dark:bg-card border-b border-border/40">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 min-h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
           {/* Left Brand: Hamburger + MoE Virtual Labs Logo */}
           <div className="flex items-center gap-3">
             <Link
@@ -80,8 +79,7 @@ export function LabHeaderBanner({
           </div>
 
           {/* Right Tools: Star Rating, Rate Me, Report a Bug, Top Links */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Interactive Star Rating matching Screenshots 112447 & 112538 */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             <div className="flex items-center gap-0.5" title="Rate this lab / experiment">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -106,7 +104,6 @@ export function LabHeaderBanner({
               ))}
             </div>
 
-            {/* Action Buttons: Rate Me & Report a Bug (Screenshot 112538) */}
             <div className="flex items-center gap-2">
               <Button
                 size="sm"
@@ -125,7 +122,6 @@ export function LabHeaderBanner({
               </Button>
             </div>
 
-            {/* Top nav links (Screenshot 112447: HOME, PARTNERS, CONTACT) */}
             <div className="hidden lg:flex items-center gap-4 pl-3 border-l border-border text-xs font-bold text-[#0284c7] dark:text-[#38bdf8]">
               <Link href="/" className="hover:underline transition-colors uppercase">
                 HOME
@@ -141,10 +137,8 @@ export function LabHeaderBanner({
         </div>
       </div>
 
-      {/* Prominent Bright Orange Horizontal Line matching Screenshots 112447, 112538 */}
       <div className="h-1 bg-[#ea580c] w-full" />
 
-      {/* Breadcrumb Hierarchy matching Screenshot 112447 & 112538 */}
       <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center gap-2 text-sm sm:text-base font-medium text-[#0284c7] dark:text-[#38bdf8]">
         <Link href="/labs" className="hover:underline">
           {discipline}

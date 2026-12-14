@@ -34,7 +34,7 @@
   - [3. Backend Setup (Spring Boot 3.3)](#3-backend-setup-spring-boot-33)
 - [Authentication & Data Flow](#-authentication--data-flow)
 - [REST API Reference & Swagger UI](#-rest-api-reference--swagger-ui)
-- [Pre-Configured Credentials](#-pre-configured-credentials)
+- [Administrator setup](#administrator-setup)
 - [Institutional Alignment & Compliance](#-institutional-alignment--compliance)
 - [Contributing & License](#-contributing--license)
 
@@ -374,7 +374,6 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_bLMZgS-WWCJjzmB6IaAWUQ_NFqlSbkX
 NEXT_PUBLIC_API_URL=http://localhost:8080/api/v1
 ```
 
-*(Note: The platform is pre-configured with secure fallback credentials so that it runs immediately out-of-the-box.)*
 
 ---
 
@@ -484,23 +483,12 @@ The Spring Boot backend exposes a comprehensive set of RESTful endpoints. When t
 
 ---
 
-## 🔑 Pre-Configured Credentials
+## Administrator setup
 
-For evaluation, continuous testing, and demonstrations, the following accounts are pre-seeded in the database:
-
-### Standard Application Roles
-| Role | Email | Password | Scope & Capabilities |
-|---|---|---|---|
-| **Department Admin** | `admin@vsb.ac.in` | `admin123` | Full lab management, circulars, syllabus editing |
-| **Faculty Mentor** | `faculty@vsb.ac.in` | `faculty123` | Student review, score monitoring, viva feedback |
-| **Student** | `student@vsb.ac.in` | `student123` | Experiment simulations, quizzes, certificates, notes |
-
-### Multi-Tenant Super Admin Console (`/admin`)
-| Console | Admin Email | Password | Capabilities |
-|---|---|---|---|
-| **Tenant Admin Portal** | `anishanth404@gmail.com` | `bjp93admk63` | Multi-college switcher, student roster export, material/manual CRUD |
-
-*(Google OAuth Sign-In with any Google account is also supported and automatically provisions a student profile on the fly).*
+- Create an individually assigned account in your Supabase Auth project. Never commit passwords or use shared test passwords in production.
+- A trusted project administrator must grant `vlab_role: "admin"` in that account's **app_metadata**. User-editable metadata does not grant administrator access.
+- Before deploying, verify that database policies independently restrict student information and admin writes to authorized roles and colleges. The app sign-in gate is not a substitute for database authorization.
+- Rotate any previously published or reused credentials. Removing them from this README does not remove them from repository history.
 
 ---
 

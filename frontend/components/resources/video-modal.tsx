@@ -1,18 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import { TrackedYouTube } from "@/components/resources/tracked-youtube";
+
+import React from "react";
 import Link from "next/link";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ResourceItem } from "@/data/resources";
-import { Video, Clock, Globe, FlaskConical, ExternalLink, Play, Sparkles } from "lucide-react";
+import { Video, Clock, FlaskConical, Sparkles } from "lucide-react";
 
 interface VideoModalProps {
   isOpen: boolean;
@@ -22,25 +23,6 @@ interface VideoModalProps {
 
 export function VideoModal({ isOpen, onClose, resource }: VideoModalProps) {
   if (!resource) return null;
-
-  const getEmbedUrl = (url: string) => {
-    if (!url) return "";
-    if (url.includes("youtube.com/watch?v=")) {
-      const videoId = url.split("v=")[1]?.split("&")[0];
-      return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
-    }
-    if (url.includes("youtu.be/")) {
-      const videoId = url.split("youtu.be/")[1]?.split("?")[0];
-      return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
-    }
-    if (url.includes("youtube.com/playlist?list=")) {
-      const listId = url.split("list=")[1]?.split("&")[0];
-      return `https://www.youtube-nocookie.com/embed/videoseries?list=${listId}&rel=0`;
-    }
-    return url;
-  };
-
-  const embedUrl = getEmbedUrl(resource.fileUrl);
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -73,14 +55,8 @@ export function VideoModal({ isOpen, onClose, resource }: VideoModalProps) {
         </div>
 
         {/* Video Player */}
-        <div className="relative w-full aspect-video bg-black flex-1">
-          <iframe
-            src={embedUrl}
-            title={resource.title}
-            className="w-full h-full border-0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
+        <div className="w-full min-w-0 overflow-hidden rounded-md border border-border">
+          <TrackedYouTube url={resource.fileUrl} title={resource.title} />
         </div>
 
         {/* Footer info & direct simulator launcher */}

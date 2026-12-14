@@ -1,3 +1,6 @@
+import audit from "./video-audit.json";
+import { getYouTubeId } from "../lib/video-coverage";
+
 export interface LabResourceLink {
   title: string;
   source: "GeeksforGeeks" | "W3Schools" | "Official Docs" | "TutorialsPoint";
@@ -105,7 +108,7 @@ export const DISCIPLINES_DATA: Discipline[] = [
   },
 ];
 
-export const LABS_DATA: Lab[] = [
+const UNFILTERED_LABS: Lab[] = [
   {
     id: "data-science-analytics",
     code: "AD8482",
@@ -273,27 +276,9 @@ export const LABS_DATA: Lab[] = [
     },
     tamilVideo: {
       url: "https://www.youtube-nocookie.com/embed/yiIpBNBl4bc",
-      title: "Computer Networks Full Course in Tamil",
-      description: "Complete Tamil tutorial covering OSI layers, TCP/IP, IP addressing, routing algorithms, socket programming, and Wireshark analysis.",
-      duration: "8h 30m (15 Chapters)",
-      channel: "Tamil Networks Track",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "OSI 7-Layer Model & Architecture", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc", category: "Network Models" },
-        { time: "24:30", seconds: 1470, title: "Physical Layer & Transmission Media", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=1470s", category: "Network Models" },
-        { time: "52:15", seconds: 3135, title: "Data Link Layer Framing & Bit Stuffing", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=3135s", category: "Data Link Layer" },
-        { time: "1:22:40", seconds: 4960, title: "CRC Error Detection & Hamming Code", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=4960s", category: "Data Link Layer" },
-        { time: "1:54:10", seconds: 6850, title: "Flow Control: Stop-and-Wait & Sliding Window", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=6850s", category: "Data Link Layer" },
-        { time: "2:28:35", seconds: 8915, title: "IPv4 Addressing & Subnet Masks (CIDR)", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=8915s", category: "Network Layer" },
-        { time: "3:04:20", seconds: 11060, title: "ARP & RARP Protocol Simulation", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=11060s", category: "Network Layer" },
-        { time: "3:38:50", seconds: 13130, title: "Distance Vector Routing (Bellman-Ford)", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=13130s", category: "Routing Protocols" },
-        { time: "4:12:15", seconds: 15135, title: "Link State Routing (Dijkstra Algorithm)", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=15135s", category: "Routing Protocols" },
-        { time: "4:48:40", seconds: 17320, title: "Transport Layer: TCP vs UDP Protocols", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=17320s", category: "Transport Layer" },
-        { time: "5:22:10", seconds: 19330, title: "TCP 3-Way Handshake & Flow Control", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=19330s", category: "Transport Layer" },
-        { time: "5:56:30", seconds: 21390, title: "Socket Programming: TCP Client-Server", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=21390s", category: "Socket Programming" },
-        { time: "6:28:15", seconds: 23295, title: "UDP Socket Programming & DNS Resolution", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=23295s", category: "Socket Programming" },
-        { time: "7:02:40", seconds: 25360, title: "Application Protocols: HTTP, DNS & DHCP", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=25360s", category: "Application Layer" },
-        { time: "7:36:00", seconds: 27360, title: "Packet Sniffing with Wireshark & tcpdump", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=27360s", category: "Network Analysis" }
-      ]
+      title: "Introduction to Networking (Tamil, Episode 1)",
+      description: "A Tamil introduction to computer networking.",
+      channel: "code io - Tamil",
     },
     playlists: [
       {
@@ -306,13 +291,13 @@ export const LABS_DATA: Lab[] = [
         description: "OSI model, TCP/IP architecture, socket programming, flow control, and routing protocols."
       },
       {
-        title: "Computer Networks Tutorial Course (Tamil)",
+        title: "Introduction to Networking (Tamil, Episode 1)",
         url: "https://www.youtube.com/watch?v=yiIpBNBl4bc",
         embedUrl: "https://www.youtube-nocookie.com/embed/yiIpBNBl4bc",
         language: "Tamil",
-        channel: "Tamil Networks Track",
-        videoCount: "15 Chapters",
-        description: "OSI 7 layers, IP subnets, routing algorithms, and socket communication in Tamil."
+        channel: "code io - Tamil",
+        videoCount: "1 video",
+        description: "A Tamil introduction to computer networking."
       }
     ],
     semester: "Semester 4",
@@ -750,30 +735,9 @@ export const LABS_DATA: Lab[] = [
     },
     tamilVideo: {
       url: "https://www.youtube-nocookie.com/embed/YZVF4ehkn24",
-      title: "Data Structures and Algorithms Complete Tutorial in Tamil",
-      description: "Complete DSA lecture series in Tamil covering linear arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms.",
-      duration: "9h 30m (18 Chapters)",
-      channel: "Tamil Tech Tutorial",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "DSA Overview & Big-O Asymptotic Notations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24", category: "Foundations" },
-        { time: "18:30", seconds: 1110, title: "Static vs Dynamic Arrays & Memory Allocations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=1110s", category: "Foundations" },
-        { time: "42:15", seconds: 2535, title: "Singly Linked List: Insertion, Deletion & Traversal", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=2535s", category: "Linked Lists" },
-        { time: "1:12:40", seconds: 4360, title: "Doubly & Circular Linked Lists Implementation", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=4360s", category: "Linked Lists" },
-        { time: "1:45:20", seconds: 6320, title: "Stack ADT: Array & Linked Representations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=6320s", category: "Linear ADTs" },
-        { time: "2:10:50", seconds: 7850, title: "Infix to Postfix Conversion & Expression Evaluation", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=7850s", category: "Linear ADTs" },
-        { time: "2:38:15", seconds: 9495, title: "Queue ADT, Circular Queue & Priority Queue", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=9495s", category: "Linear ADTs" },
-        { time: "3:12:30", seconds: 11550, title: "Binary Tree Representation & Recursive Traversals", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=11550s", category: "Trees & BST" },
-        { time: "3:48:45", seconds: 13725, title: "Binary Search Tree (BST) Operations & Searching", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=13725s", category: "Trees & BST" },
-        { time: "4:22:10", seconds: 15730, title: "Self-Balancing AVL Trees (LL, RR, LR, RL Rotations)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=15730s", category: "Balanced Trees" },
-        { time: "4:58:30", seconds: 17910, title: "Binary Heap & Priority Queue Operations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=17910s", category: "Balanced Trees" },
-        { time: "5:35:00", seconds: 20100, title: "Graph Representations (Matrix & Adjacency List)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=20100s", category: "Graph Algorithms" },
-        { time: "6:05:40", seconds: 21940, title: "Breadth-First Search (BFS) & Depth-First Search (DFS)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=21940s", category: "Graph Algorithms" },
-        { time: "6:42:15", seconds: 24135, title: "Dijkstra's Single-Source Shortest Path", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=24135s", category: "Graph Algorithms" },
-        { time: "7:18:50", seconds: 26330, title: "Minimum Spanning Trees (Prim's & Kruskal's)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=26330s", category: "Graph Algorithms" },
-        { time: "7:55:20", seconds: 28520, title: "Quick Sort, Merge Sort & Heap Sort", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=28520s", category: "Sorting & Hashing" },
-        { time: "8:30:10", seconds: 30610, title: "Hash Tables, Collision Resolution & Chaining", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=30610s", category: "Sorting & Hashing" },
-        { time: "9:02:40", seconds: 32560, title: "DSA Interview Problem Solving & Complexity Review", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=32560s", category: "Summary" }
-      ]
+      title: "Data Structures Roadmap (Tamil, Episode 1)",
+      description: "An introduction to the Data Structures series in Tamil.",
+      channel: "code io - Tamil",
     },
     playlists: [
       {
@@ -786,13 +750,13 @@ export const LABS_DATA: Lab[] = [
         description: "World-class Java DSA tutorial: recursion, trees, graphs, dynamic programming, and sorting."
       },
       {
-        title: "Data Structures & Algorithms in Tamil",
+        title: "Data Structures Roadmap (Tamil, Episode 1)",
         url: "https://www.youtube.com/watch?v=YZVF4ehkn24",
         embedUrl: "https://www.youtube-nocookie.com/embed/YZVF4ehkn24",
         language: "Tamil",
-        channel: "Tamil Tech Tutorial",
-        videoCount: "Full Course",
-        description: "Comprehensive DSA course in Tamil explaining dynamic memory, linked lists, trees, and graphs."
+        channel: "code io - Tamil",
+        videoCount: "1 video",
+        description: "An introduction to the Data Structures series in Tamil."
       }
     ],
     semester: "Semester 3",
@@ -864,27 +828,9 @@ export const LABS_DATA: Lab[] = [
     },
     tamilVideo: {
       url: "https://www.youtube-nocookie.com/embed/wsYx5qOP_bI",
-      title: "Database Management Systems Full Course in Tamil",
-      description: "Complete Tamil DBMS tutorial covering SQL DDL/DML, joins, subqueries, relational normal forms, and PL/SQL programming.",
-      duration: "8h 15m (15 Chapters)",
-      channel: "Tamil Tech Tutorial",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "DBMS Architecture & Relational Concepts", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI", category: "Database Foundations" },
-        { time: "22:15", seconds: 1335, title: "Entity-Relationship (ER) Modeling & Diagrams", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=1335s", category: "Database Foundations" },
-        { time: "50:40", seconds: 3040, title: "SQL DDL: CREATE, ALTER, DROP & Primary Keys", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=3040s", category: "SQL & Integrity" },
-        { time: "1:20:10", seconds: 4810, title: "SQL DML: INSERT, UPDATE, DELETE Constraints", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=4810s", category: "SQL & Integrity" },
-        { time: "1:55:30", seconds: 6930, title: "Complex SELECT Queries, GROUP BY & HAVING", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=6930s", category: "Queries & Joins" },
-        { time: "2:32:45", seconds: 9165, title: "SQL Joins (INNER, LEFT, RIGHT, FULL OUTER)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=9165s", category: "Queries & Joins" },
-        { time: "3:08:20", seconds: 11300, title: "Correlated Subqueries & Nested Queries", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=11300s", category: "Queries & Joins" },
-        { time: "3:45:50", seconds: 13550, title: "Normalization (1NF, 2NF, 3NF & BCNF)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=13550s", category: "Normalization" },
-        { time: "4:18:15", seconds: 15495, title: "Views, Materialized Views & B-Tree Indexes", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=15495s", category: "Views & Indexes" },
-        { time: "4:52:40", seconds: 17560, title: "PL/SQL Block Structure & Control Flow", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=17560s", category: "PL/SQL Programming" },
-        { time: "5:28:10", seconds: 19690, title: "Explicit & Parameterized Cursors with Loops", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=19690s", category: "PL/SQL Programming" },
-        { time: "6:02:35", seconds: 21755, title: "Stored Procedures, Functions & Packages", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=21755s", category: "Procedures & Triggers" },
-        { time: "6:38:50", seconds: 23930, title: "Database Triggers (BEFORE, AFTER, INSTEAD OF)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=23930s", category: "Procedures & Triggers" },
-        { time: "7:12:15", seconds: 25935, title: "ACID Transactions (COMMIT, ROLLBACK, SAVEPOINT)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=25935s", category: "Transactions" },
-        { time: "7:45:00", seconds: 27900, title: "Concurrency Control & Lock-Based Protocols", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=27900s", category: "Transactions" }
-      ]
+      title: "MySQL Introduction and Setup (Tamil, Episode 1)",
+      description: "The first episode of SQL Mastery introduces MySQL and installation.",
+      channel: "code io - Tamil",
     },
     playlists: [
       {
@@ -897,13 +843,13 @@ export const LABS_DATA: Lab[] = [
         description: "Relational algebra, normalization (1NF to BCNF), indexing, transactions, and concurrency."
       },
       {
-        title: "DBMS & SQL Complete Course (Tamil)",
+        title: "MySQL Introduction and Setup (Tamil, Episode 1)",
         url: "https://www.youtube.com/watch?v=wsYx5qOP_bI",
         embedUrl: "https://www.youtube-nocookie.com/embed/wsYx5qOP_bI",
         language: "Tamil",
-        channel: "Tamil Tech Tutorial",
-        videoCount: "Full Course",
-        description: "Relational modeling, SQL queries, joins, and PL/SQL stored procedures in Tamil."
+        channel: "code io - Tamil",
+        videoCount: "1 video",
+        description: "The first episode of SQL Mastery introduces MySQL and installation."
       }
     ],
     semester: "Semester 3",
@@ -973,26 +919,9 @@ export const LABS_DATA: Lab[] = [
     },
     tamilVideo: {
       url: "https://www.youtube-nocookie.com/embed/Zi_n_mE3pEM",
-      title: "C Programming Complete Tutorial in Tamil",
-      description: "Complete C programming masterclass in Tamil aligned with autonomous curriculum covering data types, control flow, functions, pointers, arrays, memory management, and file streams.",
-      duration: "7h 45m (15 Chapters)",
-      channel: "Tamil C Series",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Week 1: Introduction to C & GCC Compilation Pipeline", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM", category: "Week 1 Basics" },
-        { time: "16:30", seconds: 990, title: "Week 1: Data Types, Variables & Formatted printf/scanf", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=990s", category: "Week 1 Basics" },
-        { time: "38:45", seconds: 2325, title: "Week 2: Operators, Precedence & Expression Evaluation", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=2325s", category: "Week 2 Operators" },
-        { time: "1:05:20", seconds: 3920, title: "Week 2: Conditionals (if-else, Nested if, switch-case)", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=3920s", category: "Week 2 Control" },
-        { time: "1:34:10", seconds: 5650, title: "Week 3: Loops (for, while, do-while) & Pattern Printing", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=5650s", category: "Week 3 Loops" },
-        { time: "2:08:30", seconds: 7710, title: "Week 5: 1D Arrays: Searching, Insertion & Deletion", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=7710s", category: "Week 5 Arrays" },
-        { time: "2:38:15", seconds: 9495, title: "Week 5: 2D Arrays & Matrix Mathematics (Add, Multiply)", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=9495s", category: "Week 5 Arrays" },
-        { time: "3:42:20", seconds: 13340, title: "Week 4: Functions & Call by Value vs Reference", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=13340s", category: "Week 4 Functions" },
-        { time: "4:14:50", seconds: 15290, title: "Week 4: Recursion & Euclidean Greatest Common Divisor", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=15290s", category: "Week 4 Recursion" },
-        { time: "4:48:30", seconds: 17310, title: "Week 5: *(a+i) Pointer Arithmetic & Dereferencing", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=17310s", category: "Week 5 Pointers" },
-        { time: "5:24:15", seconds: 19455, title: "Week 6: Dynamic Memory Allocation (malloc, calloc, free)", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=19455s", category: "Week 6 Memory" },
-        { time: "6:01:40", seconds: 21700, title: "Week 7: Structures, Unions & Array of Structs", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=21700s", category: "Week 7 Structs" },
-        { time: "6:36:20", seconds: 23780, title: "Week 6: File Handling: fopen, fprintf, fscanf, fclose", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=23780s", category: "Week 6 Files" },
-        { time: "7:10:00", seconds: 25800, title: "Week 8: Comprehensive Review & Best Practices", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=25800s", category: "Week 8 Review" }
-      ]
+      title: "C Programming for Beginners (Tamil, Episode 1)",
+      description: "The first episode in the Tamil C programming series.",
+      channel: "code io - Tamil",
     },
     playlists: [
       {
@@ -1005,13 +934,13 @@ export const LABS_DATA: Lab[] = [
         description: "Variables, operators, recursion, *(a+i) pointers, dynamic memory, structs, and file streams."
       },
       {
-        title: "C Programming Language Full Course (Tamil)",
+        title: "C Programming for Beginners (Tamil, Episode 1)",
         url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM",
         embedUrl: "https://www.youtube-nocookie.com/embed/Zi_n_mE3pEM",
         language: "Tamil",
-        channel: "Tamil C Series",
-        videoCount: "Full Course",
-        description: "Comprehensive C language fundamentals, pointers, malloc/free, and algorithms in Tamil."
+        channel: "code io - Tamil",
+        videoCount: "1 video",
+        description: "The first episode in the Tamil C programming series."
       }
     ],
     semester: "Semester 1",
@@ -1469,3 +1398,33 @@ export const LABS_DATA: Lab[] = [
     ]
   }
 ];
+
+/** Metadata checked against the uploader's YouTube page; playback remains device-dependent. */
+const tamilReplacements: Record<string, LabTamilVideo> = {
+  "data-science-analytics": { url: "https://www.youtube-nocookie.com/embed/NYHntUJGfrQ", title: "NumPy for data science (Tamil)", description: "A NumPy tutorial. See lab notes for business analytics exercises." },
+  "ai-machine-learning": { url: "https://www.youtube-nocookie.com/embed/qrZC6zs93HI", title: "Introduction to deep learning (Tamil)", description: "An introduction to neural networks, not a full lab walkthrough." },
+  "operating-systems": { url: "https://www.youtube-nocookie.com/embed/Z3pEs_XkMug", title: "Process scheduling (Tamil)", description: "A topic tutorial. See lab notes for memory and storage experiments." },
+  "python-programming": { url: "https://www.youtube-nocookie.com/embed/dHzYLjfr-uY", title: "Python for beginners (Tamil)", channel: "code io - Tamil", description: "Python syntax, control flow, collections, functions and classes." },
+  "big-data-analytics": { url: "https://www.youtube-nocookie.com/embed/CkjWTe6F-3A", title: "Introduction to Hadoop and Spark (Tamil)", description: "An introduction to the tools used in the big data lab." },
+};
+const englishReplacements: Record<string, LabEnglishVideo> = {
+  "operating-systems": { url: "https://www.youtube-nocookie.com/embed/yK1uBHPdp30", title: "Operating Systems Course for Beginners", channel: "freeCodeCamp.org", description: "An overview of core operating systems topics." },
+};
+const videoAudit: Record<string, { status: string }> = audit;
+function isNotKnownBroken(url: string) {
+  const id = getYouTubeId(url);
+  return id !== null && videoAudit[id]?.status !== "unavailable";
+}
+function filterChapters<T extends LabEnglishVideo | LabTamilVideo>(video: T | undefined) {
+  return video && { ...video, timestamps: video.timestamps?.filter(ch => isNotKnownBroken(ch.embedUrl ?? ch.url)) };
+}
+export const LABS_DATA: Lab[] = UNFILTERED_LABS.map(lab => {
+  const englishVideo = filterChapters(englishReplacements[lab.id] ?? lab.englishVideo);
+  return {
+    ...lab,
+    videoUrl: englishReplacements[lab.id]?.url ?? lab.videoUrl,
+    englishVideo,
+    tamilVideo: filterChapters(tamilReplacements[lab.id] ?? lab.tamilVideo),
+    videoParts: lab.videoParts?.filter(part => isNotKnownBroken(part.url)),
+  };
+});

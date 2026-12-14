@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
   },
+  async redirects() {
+    return [{ source: "/experiments/bubble-sort", destination: "/experiments/dsa-exp-14-sorting-algorithms-bubble-sort-merge-sort-and-quick-sort", permanent: true }];
+  },
   async headers() {
     return [
       {

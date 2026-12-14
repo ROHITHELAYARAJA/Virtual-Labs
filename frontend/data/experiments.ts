@@ -1,9 +1,10 @@
 import { DATA_SCIENCE_EXPERIMENTS } from "./experiments-data/data-science-experiments";
 import { NETWORKS_EXPERIMENTS } from "./experiments-data/networks-experiments";
-import { ML_EXPERIMENTS } from "./experiments-data/ml-experiments";
 import { OS_EXPERIMENTS } from "./experiments-data/os-experiments";
 import { OOPS_JAVA_EXPERIMENTS } from "./experiments-data/oops-java-experiments";
 import { DSA_EXPERIMENTS } from "./experiments-data/dsa-experiments";
+import videoAudit from "./video-audit.json";
+import { getYouTubeId } from "../lib/video-coverage";
 import { DBMS_EXPERIMENTS } from "./experiments-data/dbms-experiments";
 import { C_PROGRAMMING_EXPERIMENTS } from "./experiments-data/c-programming-experiments";
 import { PYTHON_PROGRAMMING_EXPERIMENTS } from "./experiments-data/python-programming-experiments";
@@ -54,7 +55,7 @@ export interface ExperimentSection {
     javaCode: string;
     description: string;
   };
-  leetcodeProblems: LeetCodeProblem[];
+  leetcodeProblems?: LeetCodeProblem[];
   expectedOutput: string;
   targetAudience: {
     ug: string[];
@@ -240,12 +241,71 @@ export const ML_PREREQUISITES_DATA: MLPrerequisiteTopic[] = [
 
 export const EXPERIMENTS_DATA: Experiment[] = [
   ...DATA_SCIENCE_EXPERIMENTS,
+  {
+    id: "linear-regression",
+    labId: "data-science-analytics",
+    title: "Linear Regression & Gradient Descent",
+    slug: "linear-regression",
+    difficulty: "Beginner",
+    category: "Data Science",
+    estimatedMinutes: 20,
+    rating: 0,
+    ratingsCount: 0,
+    simulator: "custom",
+    quizId: "",
+    sections: {
+      introduction: "Fit a straight line to paired observations by iteratively reducing prediction error.",
+      objective: "Use NumPy to train and interpret a simple linear regression model.",
+      videoUrl: "",
+      videoTitle: "",
+      prerequisites: ["NumPy arrays", "Mean and slope"],
+      theory: {
+        overview: "The prediction is w × x + b. Mean squared error averages the squared differences between predictions and observations. Gradient descent adjusts w and b in the direction that reduces this error.",
+        keyConcepts: [
+          { title: "Residual", desc: "The prediction minus the observed value." },
+          { title: "Learning rate", desc: "The size of each update. A rate that is too large can increase the error." },
+        ],
+        complexities: [],
+        realWorldApplications: ["Estimating demand from historical prices"],
+      },
+      procedure: ["Create arrays for input and target values.", "Compute predictions and residuals.", "Update the slope and intercept with the gradients of mean squared error.", "Compare the final fit and try a different learning rate."],
+      sampleCode: {
+        language: "python",
+        code: `import numpy as np
+
+x = np.array([0., 1., 2., 3.])
+y = np.array([1., 3., 5., 7.])
+w, b, rate = 0., 0., 0.08
+for _ in range(500):
+    error = w * x + b - y
+    w -= rate * 2 * np.mean(error * x)
+    b -= rate * 2 * np.mean(error)
+print(f"Slope: {w:.2f}; intercept: {b:.2f}")`,
+      },
+      expectedOutput: "Slope: 2.00; intercept: 1.00",
+      targetAudience: { ug: ["Data science students"], pg: [] },
+    },
+  },
   ...NETWORKS_EXPERIMENTS,
   ...DL_EXPERIMENTS,
   ...OS_EXPERIMENTS,
   ...OOPS_JAVA_EXPERIMENTS,
   ...DSA_EXPERIMENTS,
-  ...DBMS_EXPERIMENTS,
+  ...DBMS_EXPERIMENTS.map((experiment, i) => {
+    const id = getYouTubeId(experiment.sections.videoUrl);
+    const status = (videoAudit as Record<string, { status: string }>)[id ?? ""]?.status;
+    if (status !== "unavailable") return experiment;
+    const overview = i < 3 || i === 14;
+    return {
+      ...experiment,
+      sections: {
+        ...experiment.sections,
+        videoUrl: overview ? "https://www.youtube-nocookie.com/embed/ztHopE5Wnpc" : "https://www.youtube-nocookie.com/embed/5OdVJbNCSso",
+        videoTitle: overview ? "Database design course (supplemental)" : "MySQL course (supplemental)",
+        videoChannel: overview ? "freeCodeCamp.org" : "Bro Code",
+      },
+    };
+  }),
   ...C_PROGRAMMING_EXPERIMENTS,
   ...PYTHON_PROGRAMMING_EXPERIMENTS,
   ...BDA_EXPERIMENTS,

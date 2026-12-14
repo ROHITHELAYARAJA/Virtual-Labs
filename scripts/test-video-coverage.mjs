@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { getYouTubeId, mergeWatched, playedRange, withVideoStart } from '../frontend/lib/video-coverage.ts';
+
+assert.equal(getYouTubeId('https://youtu.be/YZVF4ehkn24?t=30'), 'YZVF4ehkn24');
+assert.equal(getYouTubeId('https://www.youtube-nocookie.com/embed/k6HOBjkUkE4'), 'k6HOBjkUkE4');
+assert.equal(getYouTubeId('https://example.org/youtube.com/embed/k6HOBjkUkE4'), null);
+assert.equal(getYouTubeId('javascript:void(0)'), null);
+assert.deepEqual(mergeWatched([[0, 2], [4, 5]], [1, 4]), [[0, 5]]);
+assert.deepEqual(mergeWatched([[0, 2]], [10, 12]), [[0, 2], [10, 12]]);
+assert.equal(playedRange(2, 65, 0.5, 1, 100), null);
+assert.equal(playedRange(65, 2, 0.5, 1, 100), null);
+assert.equal(playedRange(2, 5, 3, 1, 100), null);
+assert.deepEqual(playedRange(2, 2.5, 0.5, 1, 100), [2, 2.5]);
+assert.deepEqual(playedRange(99.8, 100.01, 0.5, 1, 100), [99.8, 100]);
+const video = 'https://www.youtube-nocookie.com/embed/YZVF4ehkn24?rel=0';
+assert.equal(withVideoStart(video, 0), video);
+assert.equal(withVideoStart(video, 25.9), video + '&start=25');
+assert.equal(withVideoStart(video + '&start=10', 25), video + '&start=25');
+assert.equal(withVideoStart('https://example.org/video', 25), 'https://example.org/video');
+console.log('15 video coverage and URL checks passed.');

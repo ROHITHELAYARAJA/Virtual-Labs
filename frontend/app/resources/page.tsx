@@ -4,7 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
-import { RESOURCES_DATA, ResourceItem, getResourceId, getYouTubeEmbedUrl } from "@/data/resources";
+import { TrackedYouTube } from "@/components/resources/tracked-youtube";
+import { RESOURCES_DATA, ResourceItem, getResourceId } from "@/data/resources";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,6 @@ import {
   Layers,
   ArrowRight,
   ExternalLink,
-  Sparkles
 } from "lucide-react";
 
 export default function ResourcesPage() {
@@ -414,15 +414,9 @@ export default function ResourcesPage() {
                 </div>
 
                 {/* Video Player */}
-                <div className="relative w-full aspect-video bg-black">
+                <div className="w-full min-w-0">
                   {selectedVideo.fileUrl && (
-                    <iframe
-                      src={getYouTubeEmbedUrl(selectedVideo.fileUrl)}
-                      title={selectedVideo.title}
-                      className="w-full h-full border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                    />
+                    <TrackedYouTube url={selectedVideo.fileUrl} title={selectedVideo.title} />
                   )}
                 </div>
 

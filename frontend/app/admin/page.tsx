@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
-import { COLLEGES_REGISTRY, CollegeData, getCollegeBySlug } from "@/data/colleges";
+import { COLLEGES_REGISTRY, getCollegeBySlug } from "@/data/colleges";
 import {
   getStudentsByCollege,
   getCollegeMaterials,
@@ -24,15 +24,12 @@ import {
   CollegeLabManual,
   CollegeCustomLab,
   CollegeVideoTutorial,
-  updateStudentProgressInCloud,
 } from "@/lib/supabase-multitenant";
-import { StudentProfile } from "@/lib/supabase";
+import { supabase, type StudentProfile } from "@/lib/supabase";
 import {
   evaluateStudentProgress,
   generateGmailReminderUrl,
   generateReminderClipboardText,
-  LabRequirement,
-  SEMESTER_LAB_REQUIREMENTS,
 } from "@/lib/student-lab-progress";
 import { StudentAnalyticsModal } from "@/components/admin/student-analytics-modal";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,17 +51,13 @@ import {
   Mail,
   Key,
   Users,
-  Award,
   CheckCircle2,
   XCircle,
   Clock,
   Search,
   Download,
-  Filter,
   Eye,
   LogOut,
-  GraduationCap,
-  FileSpreadsheet,
   RefreshCw,
   ChevronRight,
   ChevronLeft,
@@ -75,35 +68,27 @@ import {
   Plus,
   Trash2,
   ExternalLink,
-  Edit,
-  Building,
   Play,
   Pencil,
   Upload,
-  FileUp,
-  FileCode,
-  Paperclip,
   Send,
   AlertCircle,
   Copy,
-  Check
+  Check,
 } from "lucide-react";
 
-const ADMIN_EMAIL = "anishanth404@gmail.com";
-const ADMIN_PASSWORD = "bjp93admk63";
-const ADMIN_STORAGE_KEY = "vlab_admin_session_auth";
 
 function AdminPageContent() {
   const searchParams = useSearchParams();
-  const initialCollege = searchParams.get("college") || "vsb";
 
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);
+  const [adminUserId, setAdminUserId] = useState<string | null>(null);
+  const isAdminAuthenticated = Boolean(adminUserId);
   const [emailInput, setEmailInput] = useState<string>("");
   const [passwordInput, setPasswordInput] = useState<string>("");
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  const [activeCollegeSlug, setActiveCollegeSlug] = useState<string>(initialCollege);
+  const activeCollegeSlug = getCollegeBySlug(searchParams.get("college") || "vsb")?.slug ?? "vsb";
   const activeCollege = useMemo(() => getCollegeBySlug(activeCollegeSlug) || COLLEGES_REGISTRY[0], [activeCollegeSlug]);
 
   const [students, setStudents] = useState<StudentProfile[]>([]);
@@ -147,17 +132,36 @@ function AdminPageContent() {
   const [isAnalyticsModalOpen, setIsAnalyticsModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
-    try {
-      const savedAuth = localStorage.getItem(ADMIN_STORAGE_KEY);
-      if (savedAuth === "true") {
-        setIsAdminAuthenticated(true);
+    let active = true;
+    let request = 0;
+    const verify = async () => {
+      const current = ++request;
+      const { data, error } = await supabase.auth.getUser();
+      if (active && request === current) {
+        setAdminUserId(!error && data.user?.app_metadata?.vlab_role === "admin" ? data.user.id : null);
       }
-    } catch {}
+    };
+    let timer: number | undefined;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      window.clearTimeout(timer);
+      if (event === "SIGNED_OUT") {
+        request++;
+        setAdminUserId(null);
+        return;
+      }
+      timer = window.setTimeout(() => void verify(), 0);
+    });
+    void verify();
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
-    loadAllTenantData(activeCollegeSlug);
-  }, [activeCollegeSlug]);
+    if (isAdminAuthenticated) void loadAllTenantData(activeCollegeSlug);
+  }, [isAdminAuthenticated, activeCollegeSlug]);
 
   const [selectedCohortTab, setSelectedCohortTab] = useState<"all" | "II AIDS" | "III AIDS" | "IV AIDS">("all");
   const [selectedProgressFilter, setSelectedProgressFilter] = useState<"all" | "pending" | "completed">("all");
@@ -202,32 +206,36 @@ function AdminPageContent() {
     }
   };
 
-  const handleAdminLogin = (e: React.FormEvent) => {
+  const handleAdminLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setLoginError(null);
-
-    setTimeout(() => {
-      const cleanEmail = emailInput.trim().toLowerCase();
-      const cleanPass = passwordInput.trim();
-
-      if (cleanEmail === ADMIN_EMAIL && cleanPass === ADMIN_PASSWORD) {
-        setIsAdminAuthenticated(true);
-        try {
-          localStorage.setItem(ADMIN_STORAGE_KEY, "true");
-        } catch {}
-      } else {
-        setLoginError("Invalid Administrator credentials. Please verify your email and password.");
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: emailInput.trim().toLowerCase(),
+        password: passwordInput,
+      });
+      if (error || !data.user) {
+        setLoginError("Sign-in failed. Check your administrator email and password.");
+        return;
       }
+      if (data.user.app_metadata?.vlab_role !== "admin") {
+        await supabase.auth.signOut({ scope: "local" });
+        setLoginError("This account has not been granted Virtual Lab administrator access.");
+        return;
+      }
+      setAdminUserId(data.user.id);
+    } catch {
+      setLoginError("Could not reach the sign-in service. Please try again.");
+    } finally {
+      setPasswordInput("");
       setIsSubmitting(false);
-    }, 300);
+    }
   };
 
-  const handleLogout = () => {
-    setIsAdminAuthenticated(false);
-    try {
-      localStorage.removeItem(ADMIN_STORAGE_KEY);
-    } catch {}
+  const handleLogout = async () => {
+    setAdminUserId(null);
+    await supabase.auth.signOut({ scope: "local" });
   };
 
   const cohortStats = useMemo(() => {
@@ -593,10 +601,10 @@ V.S.B. Engineering College`;
         <Navbar />
         <main className="flex-1 flex items-center justify-center p-4 sm:p-6 pt-24 sm:pt-28 pb-12">
           <Card className="w-full max-w-md border-border/80 shadow-2xl bg-card/90 backdrop-blur-xl rounded-2xl overflow-hidden">
-            <div className="h-2.5 w-full bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600" />
+            <div className="h-2.5 w-full bg-slate-800" />
 
             <CardHeader className="text-center space-y-2 pt-8 pb-4">
-              <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-600 to-red-600 flex items-center justify-center text-white shadow-lg shadow-rose-600/20">
+              <div className="mx-auto w-14 h-14 rounded-2xl bg-slate-800 flex items-center justify-center text-white shadow-lg shadow-slate-900/15">
                 <ShieldCheck className="h-7 w-7" />
               </div>
               <Badge variant="outline" className="mx-auto text-[10px] uppercase font-mono bg-primary/10 text-primary border-primary/20">
@@ -637,7 +645,7 @@ V.S.B. Engineering College`;
                 <div className="space-y-1.5">
                   <Label className="text-xs font-semibold flex items-center gap-1.5">
                     <Key className="h-3.5 w-3.5 text-primary" />
-                    <span>Master Access Key</span>
+                    <span>Administrator password</span>
                   </Label>
                   <Input
                     type="password"
@@ -652,30 +660,12 @@ V.S.B. Engineering College`;
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-11 bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-bold rounded-xl shadow-lg shadow-rose-600/20 text-xs cursor-pointer"
+                  className="w-full h-11 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl shadow-lg shadow-slate-900/15 text-xs cursor-pointer"
                 >
                   <Lock className="h-3.5 w-3.5 mr-2" />
-                  <span>{isSubmitting ? "Authenticating Master Key..." : "Unlock Management Panel"}</span>
+                  <span>{isSubmitting ? "Signing in…" : "Sign in"}</span>
                 </Button>
 
-                <div className="pt-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setEmailInput(ADMIN_EMAIL);
-                      setPasswordInput(ADMIN_PASSWORD);
-                      setIsAdminAuthenticated(true);
-                      try {
-                        localStorage.setItem(ADMIN_STORAGE_KEY, "true");
-                      } catch {}
-                    }}
-                    className="w-full h-9 text-xs border-dashed border-rose-500/40 text-rose-600 hover:text-rose-700 hover:bg-rose-500/10 rounded-xl font-semibold gap-1.5 cursor-pointer"
-                  >
-                    <Key className="h-3.5 w-3.5 text-rose-500" />
-                    <span>Instant Admin Access (Auto-fill &amp; Login)</span>
-                  </Button>
-                </div>
               </form>
             </CardContent>
           </Card>
@@ -695,7 +685,7 @@ V.S.B. Engineering College`;
           {/* Top Admin Header Bar with College Switcher */}
           <div className="p-6 rounded-2xl bg-card border border-border shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-rose-600 to-red-600 text-white flex items-center justify-center font-bold text-lg shadow-md shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-slate-800 text-white flex items-center justify-center font-bold text-lg shadow-md shrink-0">
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
@@ -1200,7 +1190,7 @@ V.S.B. Engineering College`;
                       {cohortStats.ii}
                     </Badge>
                     {cohortStats.iiIncomplete > 0 && (
-                      <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" title={`${cohortStats.iiIncomplete} students with pending Semester III labs`} />
+                      <span className="w-2 h-2 rounded-full bg-rose-500" title={`${cohortStats.iiIncomplete} students with pending Semester III labs`} />
                     )}
                   </button>
 
@@ -1218,7 +1208,7 @@ V.S.B. Engineering College`;
                       {cohortStats.iii}
                     </Badge>
                     {cohortStats.iiiIncomplete > 0 && (
-                      <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" title={`${cohortStats.iiiIncomplete} students with pending Semester V labs`} />
+                      <span className="w-2 h-2 rounded-full bg-blue-500" title={`${cohortStats.iiiIncomplete} students with pending Semester V labs`} />
                     )}
                   </button>
 
@@ -1253,7 +1243,7 @@ V.S.B. Engineering College`;
               </div>
 
               {/* Incomplete Reminder Action Banner */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-transparent border border-amber-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <AlertCircle className="h-4 w-4 text-amber-600 shrink-0" />
@@ -1281,7 +1271,7 @@ V.S.B. Engineering College`;
                   <Button
                     size="sm"
                     onClick={handleBulkGmailReminder}
-                    className="h-8 text-xs font-bold gap-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white shadow-sm cursor-pointer"
+                    className="h-8 text-xs font-bold gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white shadow-sm cursor-pointer"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>Send Bulk Gmail Reminders</span>
@@ -1399,7 +1389,7 @@ V.S.B. Engineering College`;
                               {/* 1. Student Name & Email */}
                               <td className="p-3 pl-4">
                                 <div className="flex items-center gap-2.5">
-                                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary/20 to-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 border border-primary/20 group-hover:scale-105 transition-transform">
+                                  <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 border border-primary/20">
                                     {s.name.charAt(0)}
                                   </div>
                                   <div>
@@ -1563,7 +1553,7 @@ V.S.B. Engineering College`;
                                     <Button
                                       size="sm"
                                       onClick={() => window.open(gmailUrl, "_blank")}
-                                      className="h-7 text-[11px] font-bold gap-1 px-2.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white rounded-lg shadow-2xs cursor-pointer"
+                                      className="h-7 text-[11px] font-bold gap-1 px-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg shadow-2xs cursor-pointer"
                                       title={`Send official ${evalData.semester} lab reminder via Gmail to ${s.email}`}
                                     >
                                       <Send className="h-3 w-3" />

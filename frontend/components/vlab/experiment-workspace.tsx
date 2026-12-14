@@ -1,5 +1,7 @@
 "use client";
 
+import { TrackedYouTube } from "@/components/resources/tracked-youtube";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { Experiment, EXPERIMENTS_DATA } from "@/data/experiments";
@@ -27,7 +29,7 @@ import { ExperimentAssessmentView } from "@/components/vlab/experiment-assessmen
 import { ExperimentContributors } from "@/components/vlab/experiment-contributors";
 import { ExperimentReferences } from "@/components/vlab/experiment-references";
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,28 +41,19 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Video,
   PlayCircle,
   Code2,
-  Trophy,
   ChevronLeft,
   ChevronRight,
   Clock,
   CheckCircle2,
-  Cpu,
   Terminal,
-  ExternalLink,
-  MessageSquareHeart,
   Send,
   BookOpen,
   Trash2,
   Plus,
   RotateCcw,
   StepForward,
-  Zap,
-  Settings2,
-  Sliders,
-  Star,
 } from "lucide-react";
 
 export const LABS_WITH_CODE_EDITOR = new Set([
@@ -155,22 +148,6 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
         markExperimentComplete(experiment.id);
       }
     }, 600);
-  };
-
-  const [expVideoLang, setExpVideoLang] = useState<"english" | "tamil">("english");
-  const [expTamilVideoTime, setExpTamilVideoTime] = useState<number>(0);
-  const [activeExpTamilTimestampIdx, setActiveExpTamilTimestampIdx] = useState<number | null>(null);
-  const [expEnglishVideoTime, setExpEnglishVideoTime] = useState<number>(0);
-  const [activeExpEnglishTimestampIdx, setActiveExpEnglishTimestampIdx] = useState<number | null>(null);
-
-  const handleSelectExpTamilTimestamp = (seconds: number, idx: number) => {
-    setExpTamilVideoTime(seconds);
-    setActiveExpTamilTimestampIdx(idx);
-  };
-
-  const handleSelectExpEnglishTimestamp = (seconds: number, idx: number) => {
-    setExpEnglishVideoTime(seconds);
-    setActiveExpEnglishTimestampIdx(idx);
   };
 
   const lab = LABS_DATA.find((l) => l.id === experiment.labId);
@@ -348,14 +325,8 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                     <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 mb-3 font-heading">
                       Video Concept Walkthrough
                     </h3>
-                    <div className="aspect-video w-full max-w-2xl rounded-none bg-slate-950 border border-border overflow-hidden shadow-sm">
-                      <iframe
-                        src={experiment.sections.videoUrl}
-                        title={experiment.title}
-                        className="w-full h-full border-0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                      />
+                    <div className="w-full min-w-0 overflow-hidden rounded-md border border-border">
+                      <TrackedYouTube url={experiment.sections.videoUrl} title={experiment.sections.videoTitle || experiment.title} />
                     </div>
                   </div>
                 )}
@@ -1294,7 +1265,6 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 </h2>
 
                 <ExperimentReferences
-                  defaultTopic={experiment.title}
                   defaultVideoUrl={experiment.sections.videoUrl}
                   references={
                     experiment.labId === "artificial-intelligence"
