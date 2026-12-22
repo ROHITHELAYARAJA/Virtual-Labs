@@ -127,44 +127,44 @@ export function Navbar() {
 
   return (
     <>
-      {/* ========================================================================= */}
-      {/* ========================================================================= */}
-      {/* AUTHENTIC MoE GOVERNMENT VIRTUAL LABS NAVBAR (Screenshot 112326)         */}
-      {/* Top white banner + Official dark navy navigation bar                       */}
-      {/* ========================================================================= */}
-      <header className="fixed top-0 inset-x-0 z-50 w-full border-b border-border/80 shadow-xs">
-        {/* Top White Strip: Logo + Search & Contact */}
-        <div className="w-full bg-white dark:bg-zinc-950 border-b border-slate-200 dark:border-zinc-800">
-          <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            {/* Left: Official V.S.B. Engineering College Logo & Department */}
-            <Link href="/" className="flex items-center gap-3 group select-none py-1">
+      {/* Institutional Header: Warm Stone / Card Masthead + V.S.B. Deep Crimson Navigation Strip */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 w-full transition-shadow duration-200 ${
+          isScrolled ? "shadow-sm" : ""
+        }`}
+      >
+        {/* Top Institutional Bar */}
+        <div className="w-full bg-card border-b border-border">
+          <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            {/* Left: Official V.S.B. Engineering College Circular Seal & Department */}
+            <Link href="/" className="flex items-center gap-3 group select-none py-1 min-w-0">
               <img
-                src="/vsb-logo.png"
-                alt="VSB Engineering College"
-                className="h-12 sm:h-14 md:h-16 w-auto max-h-[64px] object-contain"
+                src="/vsb-seal.png"
+                alt="V.S.B. Engineering College Seal"
+                className="w-10 h-10 rounded-full object-contain border border-border/60 bg-white p-0.5 shrink-0"
               />
-              <div className="flex flex-col">
-                <span className="font-extrabold text-sm sm:text-base md:text-lg text-slate-900 dark:text-white tracking-tight leading-tight">
-                  V.S.B. ENGINEERING COLLEGE
+              <div className="flex flex-col min-w-0">
+                <span className="font-heading font-bold text-sm sm:text-base md:text-[17px] text-foreground tracking-tight leading-snug truncate">
+                  V.S.B. Engineering College
                 </span>
-                <span className="text-[11px] sm:text-xs md:text-sm font-semibold text-[#0284c7] dark:text-[#38bdf8] tracking-tight leading-tight">
-                  Department of Artificial Intelligence and Data Science
+                <span className="text-[11px] sm:text-xs font-medium text-primary tracking-tight leading-tight truncate">
+                  Department of Artificial Intelligence &amp; Data Science
                 </span>
               </div>
             </Link>
 
-            {/* Right: Search Bar & Contact Links */}
-            <div className="flex items-center gap-3">
+            {/* Right: Search Trigger & Theme Toggle */}
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden sm:flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-400 hover:border-primary transition-all cursor-pointer rounded-md"
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-secondary/70 border border-border text-xs text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors cursor-pointer rounded-md"
               >
-                <Search className="h-3.5 w-3.5 text-slate-500" />
-                <span className="text-[11px] font-sans">Search labs, topics...</span>
-                <span className="text-[10px] font-mono px-1 py-0.2 bg-white dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 rounded-sm ml-2">
+                <Search className="h-3.5 w-3.5 text-muted-foreground" />
+                <span className="text-xs font-sans">Search labs, topics...</span>
+                <kbd className="text-[10px] font-mono px-1.5 py-0.5 bg-card border border-border rounded text-muted-foreground ml-2">
                   Ctrl+K
-                </span>
+                </kbd>
               </button>
 
               <ModeToggle />
@@ -172,28 +172,29 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Bottom Dark Navy Navigation Bar matching Screenshot 112326 */}
-        <div className="w-full bg-[#002b49] text-white">
+        {/* Navigation Strip: Deep V.S.B. Crimson (Light) / Warm Charcoal (Dark) */}
+        <div className="w-full bg-[#7F1D1D] text-white dark:bg-[#1C1917] dark:border-b dark:border-border">
           <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
             <nav
+              aria-label="Primary Navigation"
               onMouseLeave={() => setHoveredHref(null)}
-              className="hidden md:flex items-center justify-between h-12 sm:h-14 select-none text-sm"
+              className="hidden md:flex items-center justify-between h-11 sm:h-12 select-none text-sm"
             >
-              {/* Left Side: Home Button */}
+              {/* Left Side: Home Link */}
               <div className="flex items-center gap-1">
                 <Link
                   href="/"
-                  className={`px-4 sm:px-5 py-2 transition-colors uppercase tracking-wider text-xs sm:text-sm font-bold ${
+                  className={`px-3.5 py-1.5 rounded-md transition-colors tracking-wide text-xs sm:text-[13px] ${
                     pathname === "/"
-                      ? "text-white font-bold bg-[#ea580c] shadow-xs"
-                      : "text-slate-200 hover:text-white hover:bg-white/10"
+                      ? "bg-white/15 text-white font-semibold"
+                      : "text-white/80 hover:text-white hover:bg-white/10 font-medium"
                   }`}
                 >
-                  HOME
+                  Home
                 </Link>
               </div>
 
-              {/* Right Side: Virtual Lab Features & Student Profile */}
+              {/* Right Side: Virtual Lab Navigation & Student Account */}
               <div className="flex items-center gap-1">
                 {NAV_ITEMS.map((item) => {
                   const active = isItemActive(item.href);
@@ -205,10 +206,10 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       onMouseEnter={() => setHoveredHref(item.href)}
-                      className={`px-3 sm:px-3.5 py-1.5 transition-colors tracking-wide select-none text-xs sm:text-sm ${
+                      className={`px-3.5 py-1.5 rounded-md transition-colors tracking-wide select-none text-xs sm:text-[13px] ${
                         isHighlighted
-                          ? "text-white font-bold bg-[#0284c7]"
-                          : "text-slate-300 hover:text-white hover:bg-white/10 font-medium"
+                          ? "bg-white/15 text-white font-semibold"
+                          : "text-white/80 hover:text-white hover:bg-white/10 font-medium"
                       }`}
                     >
                       {item.name}
@@ -216,55 +217,59 @@ export function Navbar() {
                   );
                 })}
 
-                {/* Student Profile Badge */}
+                {/* Student Profile Badge or Sign In */}
                 {mounted && activeStudentName ? (
-                  <div className="flex items-center gap-1.5 pl-2">
-                    <div className="flex items-center gap-1 px-2 py-0.5 bg-white/10 border border-white/20 text-xs font-bold text-white shadow-2xs whitespace-nowrap">
-                      <div className="w-3.5 h-3.5 bg-[#0284c7] text-white flex items-center justify-center text-[9px] font-bold">
+                  <div className="flex items-center gap-1.5 pl-2.5 ml-1 border-l border-white/15">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-xs text-white whitespace-nowrap">
+                      <div className="w-4 h-4 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px] font-semibold">
                         {activeStudentName[0]?.toUpperCase() || "S"}
                       </div>
-                      <span className="font-semibold max-w-[80px] truncate text-[11px]">
+                      <span className="font-medium max-w-[96px] truncate text-xs">
                         {activeStudentName}
                       </span>
                     </div>
 
                     <Link
                       href="/dashboard"
-                      className="hidden xl:flex items-center gap-1 px-2 py-0.5 text-xs font-bold bg-[#ea580c] hover:bg-[#c2410c] text-white transition-all whitespace-nowrap"
+                      className="hidden xl:flex items-center gap-1 px-3 py-1 rounded-md text-xs font-semibold bg-white text-[#7F1D1D] hover:bg-white/90 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90 transition-colors whitespace-nowrap"
                     >
                       <span>Dashboard</span>
                     </Link>
                   </div>
                 ) : (
-                  <Link
-                    href="/auth/login"
-                    className="flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[#0284c7] hover:bg-[#0369a1] text-white shadow-xs transition-all whitespace-nowrap ml-1"
-                  >
-                    <LogIn className="h-3 w-3" />
-                    <span>Sign In</span>
-                  </Link>
+                  <div className="pl-2.5 ml-1 border-l border-white/15">
+                    <Link
+                      href="/auth/login"
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-white text-[#7F1D1D] hover:bg-white/90 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90 transition-colors whitespace-nowrap"
+                    >
+                      <LogIn className="h-3.5 w-3.5" />
+                      <span>Sign In</span>
+                    </Link>
+                  </div>
                 )}
               </div>
             </nav>
 
-            {/* Mobile View */}
+            {/* Mobile Bar */}
             <div className="md:hidden w-full h-10 flex items-center justify-between">
-              <span className="text-xs font-bold tracking-wider text-slate-200 uppercase">
+              <span className="text-xs font-semibold tracking-wide text-white/90">
                 Department Virtual Labs
               </span>
 
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  aria-label="Search labs and topics"
                   onClick={() => setSearchOpen(true)}
-                  className="p-1 text-slate-200 hover:text-white"
+                  className="p-1.5 rounded-md text-white/85 hover:text-white hover:bg-white/10 transition-colors"
                 >
-                  <Search className="h-3.5 w-3.5" />
+                  <Search className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
+                  aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="p-1 text-slate-200 hover:text-white"
+                  className="p-1.5 rounded-md text-white/85 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
                 </button>
@@ -275,24 +280,54 @@ export function Navbar() {
 
         {/* Mobile Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full inset-x-0 z-50 p-4 border-b border-border bg-background/98 backdrop-blur-2xl shadow-xl space-y-1">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-md text-xs font-semibold text-foreground hover:bg-muted"
-              >
-                {item.name}
-              </Link>
-            ))}
+          <div className="md:hidden absolute top-full inset-x-0 z-50 p-4 border-b border-border bg-card shadow-lg space-y-1">
             <Link
-              href="/dashboard"
+              href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-md text-xs font-semibold text-foreground hover:bg-muted"
+              className={`block px-3 py-2 rounded-md text-xs font-semibold transition-colors ${
+                pathname === "/"
+                  ? "bg-accent text-accent-foreground"
+                  : "text-foreground hover:bg-muted"
+              }`}
             >
-              Student Dashboard
+              Home
             </Link>
+            {NAV_ITEMS.map((item) => {
+              const active = isItemActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-3 py-2 rounded-md text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-accent text-accent-foreground"
+                      : "text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+            <div className="pt-1.5 mt-1.5 border-t border-border">
+              {mounted && activeStudentName ? (
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-md text-xs font-semibold text-primary hover:bg-accent"
+                >
+                  Student Dashboard ({activeStudentName})
+                </Link>
+              ) : (
+                <Link
+                  href="/auth/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block px-3 py-2 rounded-md text-xs font-semibold text-primary hover:bg-accent"
+                >
+                  Sign In
+                </Link>
+              )}
+            </div>
           </div>
         )}
       </header>

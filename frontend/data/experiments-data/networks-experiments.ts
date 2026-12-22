@@ -27,9 +27,7 @@ export const NETWORKS_EXPERIMENTS: Experiment[] = [
           { title: "TTL Route Tracing", desc: "Routers decrement TTL by 1; when TTL hits 0, the router drops the packet and transmits ICMP Type 11 (Time to Live exceeded) back to sender." },
           { title: "Socket Inodes", desc: "netstat correlates open ports and IP bindings with OS process identifiers (PIDs)." }
         ],
-        complexities: [
-          { operation: "ICMP Round Trip Time (RTT)", best: "O(1)", avg: "O(hops)", worst: "O(timeout)", space: "O(1)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Enterprise network connectivity troubleshooting",
           "DDoS flood traffic pattern inspection",
@@ -98,9 +96,7 @@ listening on any, link-type LINUX_SLL (Linux cooked v1), capture size 262144 byt
           { title: "HTTP Request Framing", desc: "Header fields terminated by carriage return line feed (\\r\\n) and body separator (\\r\\n\\r\\n)." },
           { title: "Stream Buffering", desc: "Looping recv(4096) until empty bytes to assemble full web payload." }
         ],
-        complexities: [
-          { operation: "HTTP GET Download", best: "O(1 RTT + bytes)", avg: "O(RTT + bytes)", worst: "O(timeout)", space: "O(webpage_size)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Web crawlers and search engine indexing spiders",
           "Automated API health check monitoring services",
@@ -181,9 +177,7 @@ Expires: Mon, 09 Sep 2026 14:45:00 GMT
           { title: "accept() Socket Descriptor", desc: "Creates dedicated bidirectional communication channel for each client connection." },
           { title: "Broadcast Dispatcher", desc: "Relays incoming client messages to all other active connected socket descriptors in real time." }
         ],
-        complexities: [
-          { operation: "Message Broadcast", best: "O(1)", avg: "O(active_clients)", worst: "O(active_clients)", space: "O(clients)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Instant messaging systems (Slack, Discord, WhatsApp Web)",
           "Real-time multiplayer game lobby synchronization",
@@ -263,9 +257,7 @@ print("[*] Multi-threaded TCP Chat Server active on port 8080.")`
           { title: "DNS Record Types", desc: "A (IPv4 address), AAAA (IPv6 address), CNAME (Canonical name alias), MX (Mail server)." },
           { title: "DNS Cache Lookup", desc: "Instant hash table lookup returning mapped IP or NXDOMAIN error if unlisted." }
         ],
-        complexities: [
-          { operation: "DNS Hash Table Lookup", best: "O(1)", avg: "O(1)", worst: "O(n)", space: "O(records)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Global Internet domain address resolution",
           "Internal corporate intranet service discovery",
@@ -334,9 +326,7 @@ print(f"[DNS RESOLUTION] Query: '{query_domain}' -> Resolved IP: {ip_result}")`
           { title: "Display Filters", desc: "Filter expressions like 'tcp.port == 80 && ip.src == 192.168.1.1' to isolate target flows." },
           { title: "Follow TCP Stream", desc: "Reconstructs continuous application-layer payload conversations from individual TCP segment packets." }
         ],
-        complexities: [
-          { operation: "Packet Filter Parsing", best: "O(1)", avg: "O(packets)", worst: "O(packets)", space: "O(pcap_buffer)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Network security intrusion and malware communication analysis",
           "Diagnosing dropped packets and TCP retransmission bottlenecks",
@@ -392,9 +382,7 @@ tshark -i any -c 5 -Y "tcp.flags.syn == 1" -T fields \\
           { title: "ARP Reply Unicast", desc: "Target host responds directly with its physical 48-bit MAC address." },
           { title: "ARP Cache Table", desc: "Stores IP-to-MAC bindings with dynamic expiration TTL to minimize broadcast flooding." }
         ],
-        complexities: [
-          { operation: "ARP Cache Lookup", best: "O(1)", avg: "O(1)", worst: "O(n)", space: "O(entries)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Local LAN packet delivery from IP layer to Ethernet hardware frames",
           "Default gateway MAC resolution in home/enterprise routers",
@@ -471,9 +459,7 @@ arp.resolve("192.168.1.2")  # Second query hits cache`
           { title: "Additive Increase (AIMD)", desc: "Increases cwnd by 1 MSS per RTT during Congestion Avoidance phase." },
           { title: "Multiplicative Decrease", desc: "Halves ssthresh = cwnd / 2 upon packet loss event and resets or adjusts cwnd." }
         ],
-        complexities: [
-          { operation: "Window Update per ACK", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(1)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Internet video streaming bit-rate adaptation (YouTube, Netflix)",
           "Data center low-latency TCP (DCTCP) congestion management",
@@ -545,10 +531,7 @@ Cwnd after loss event: 1.00 MSS | New ssthresh: 4.25 MSS`,
           { title: "Jitter", desc: "Statistical variance in packet arrival latency intervals." },
           { title: "Packet Loss Ratio", desc: "Percentage of transmitted datagrams dropped due to buffer overflow." }
         ],
-        complexities: [
-          { operation: "UDP Packet Stream", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(1)" },
-          { operation: "TCP Flow State", best: "O(1)", avg: "O(window)", worst: "O(window)", space: "O(window)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "VoIP telephony and Zoom video call streaming via UDP",
           "Database backup replication and financial wire transactions via TCP",
@@ -617,10 +600,7 @@ benchmark_udp()`
           { title: "Count to Infinity Problem", desc: "Distance Vector vulnerability resolved using Split Horizon and Poison Reverse." },
           { title: "Dijkstra Link State", desc: "Greedily grows shortest path tree using priority queue in O(E log V) time." }
         ],
-        complexities: [
-          { operation: "Distance Vector Iteration", best: "O(V)", avg: "O(V * E)", worst: "O(V * E)", space: "O(V^2)" },
-          { operation: "Dijkstra Link State", best: "O(E log V)", avg: "O(E log V)", worst: "O(E log V)", space: "O(V + E)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "BGP (Border Gateway Protocol) routing across global Internet Service Providers",
           "OSPF (Open Shortest Path First) enterprise backbone routing",
@@ -705,9 +685,7 @@ Router D: ['A: 3', 'B: 1', 'C: 3', 'D: 0']`,
           { title: "Generator Polynomial G(x)", desc: "Standard polynomial divisor (e.g. CRC-32 = 0x04C11DB7)." },
           { title: "Frame Check Sequence (FCS)", desc: "Trailing remainder bits verifying frame integrity." }
         ],
-        complexities: [
-          { operation: "CRC Bitwise Calculation", best: "O(n)", avg: "O(n)", worst: "O(n)", space: "O(1)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Ethernet II Frame Check Sequence (FCS) verification",
           "SATA hard drive and USB data packet integrity validation",

@@ -183,7 +183,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               </Link>
             </Button>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
-            <span className="text-[#0284c7] font-semibold truncate hidden sm:inline">{resource.subject}</span>
+            <span className="text-primary font-semibold truncate hidden sm:inline">{resource.subject}</span>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50 hidden sm:inline" />
             <span className="text-foreground font-semibold truncate max-w-xs">{resource.title}</span>
           </div>
@@ -217,7 +217,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
             <div className="flex flex-wrap items-center gap-2">
               {material.simulatorUrl && (
-                <Button size="sm" className="h-9 text-xs sm:text-sm font-bold rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white gap-2 shadow-xs" asChild>
+                <Button size="sm" className="h-9 text-xs sm:text-sm font-bold rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shadow-xs" asChild>
                   <Link href={material.simulatorUrl}>
                     <Play className="h-4 w-4" />
                     <span>Launch {material.simulatorName || "Virtual Lab Simulator"}</span>
@@ -310,57 +310,57 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                 )}
                 <a
                   href="#overview"
-                  className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                  className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                 >
                   <span>1. Overview &amp; Alignment</span>
                 </a>
                   <a
                     href="#outcomes"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>2. Learning Outcomes</span>
                   </a>
                   <a
                     href="#theory"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>3. Theory &amp; Concepts</span>
                   </a>
                   {material.algorithmSteps && material.algorithmSteps.length > 0 && (
                     <a
                       href="#algorithm"
-                      className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                      className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                     >
                       <span>4. Step-by-Step Algorithm</span>
                     </a>
                   )}
                   <a
                     href="#complexity"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>5. Big-O Complexity</span>
                   </a>
                   <a
                     href="#code-lab"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>6. Multi-Language Code</span>
                   </a>
                   <a
                     href="#viva-bank"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>7. Viva Voce Q&amp;A Bank</span>
                   </a>
                   <a
                     href="#applications"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>8. Industry Applications</span>
                   </a>
                   <a
                     href="#scratchpad"
-                    className="flex items-center p-2 rounded-xl text-foreground hover:text-[#ea580c] hover:bg-orange-500/10 transition-all font-semibold"
+                    className="flex items-center p-2 rounded-lg text-foreground hover:text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>9. My Study Scratchpad</span>
                   </a>
@@ -369,9 +369,9 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               {/* Quick Virtual Lab Launcher */}
               {material.simulatorUrl && (
-                <Card className="border border-[#0284c7]/30 bg-card rounded-2xl p-4 space-y-3 shadow-xs">
+                <Card className="border border-primary/30 bg-card rounded-lg p-4 space-y-3 shadow-xs">
                   <div className="space-y-1">
-                    <span className="text-[10px] font-mono uppercase font-bold text-[#0284c7] tracking-wider">
+                    <span className="text-[10px] font-mono uppercase font-bold text-primary tracking-wider">
                       Interactive Lab Studio
                     </span>
                     <h4 className="text-sm font-bold text-foreground">
@@ -381,7 +381,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       Simulate real-time node operations, step through pointers, and run testcases.
                     </p>
                   </div>
-                  <Button size="sm" className="w-full h-8 text-xs font-bold rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white gap-1.5 shadow-xs" asChild>
+                  <Button size="sm" className="w-full h-8 text-xs font-bold rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 shadow-xs" asChild>
                     <Link href={material.simulatorUrl}>
                       <Play className="h-3.5 w-3.5" />
                       <span>Open Live Simulator</span>
@@ -396,7 +396,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               {/* 1. OVERVIEW & SYLLABUS */}
               <section id="overview" className="space-y-4">
                 <div className="p-6 rounded-2xl bg-card border border-border space-y-3 shadow-xs">
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                  <h3 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     1. Topic Overview &amp; Curriculum Scope
                   </h3>
                   <p className="text-foreground font-normal text-sm sm:text-base leading-relaxed">
@@ -409,7 +409,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               <section id="outcomes" className="space-y-4">
                 <Card className="border border-border bg-card rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="p-6 pb-3">
-                    <CardTitle className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                    <CardTitle className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                       2. Core Learning Outcomes
                     </CardTitle>
                   </CardHeader>
@@ -420,7 +420,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                           key={i}
                           className="flex items-start gap-3 p-3.5 rounded-xl bg-muted/30 border border-border"
                         >
-                          <span className="h-2 w-2 rounded-full bg-[#0284c7] mt-2 shrink-0" />
+                          <span className="h-2 w-2 rounded-full bg-primary mt-2 shrink-0" />
                           <span className="text-foreground font-medium text-xs sm:text-sm">{obj}</span>
                         </div>
                       ))}
@@ -431,7 +431,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               {/* 3. DETAILED THEORY & CONCEPTS */}
               <section id="theory" className="space-y-6">
-                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                   3. Theoretical Foundations &amp; Conceptual Mechanics
                 </h2>
 
@@ -448,7 +448,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                         <div className="bg-muted/40 rounded-xl p-4 border border-border space-y-2">
                           {concept.points.map((pt, pIdx) => (
                             <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
-                              <span className="text-[#0284c7] font-bold font-mono shrink-0">•</span>
+                              <span className="text-primary font-bold font-mono shrink-0">•</span>
                               <span className="leading-relaxed">{pt}</span>
                             </div>
                           ))}
@@ -462,7 +462,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               {/* 4. ALGORITHM STEP-BY-STEP */}
               {material.algorithmSteps && material.algorithmSteps.length > 0 && (
                 <section id="algorithm" className="space-y-4">
-                  <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                  <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     4. Step-by-Step Algorithm Execution
                   </h2>
 
@@ -472,7 +472,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                         key={alg.step}
                         className="flex items-start gap-4 p-5 rounded-2xl bg-card border border-border shadow-xs"
                       >
-                        <div className="h-8 w-8 rounded-xl bg-sky-500/10 text-[#0284c7] font-bold font-mono text-sm flex items-center justify-center shrink-0 border border-[#0284c7]/20">
+                        <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary font-bold font-mono text-sm flex items-center justify-center shrink-0 border border-primary/20">
                           0{alg.step}
                         </div>
                         <div className="space-y-1 flex-1">
@@ -491,7 +491,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               {/* 5. COMPLEXITY PROFILE */}
               <section id="complexity" className="space-y-4">
-                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                   5. Asymptotic Complexity Profile (Big-O)
                 </h2>
 
@@ -499,7 +499,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-mono">
                     <div className="p-4 bg-muted/30 rounded-xl border border-border space-y-1 shadow-2xs">
                       <span className="text-muted-foreground block text-xs font-sans">Time Complexity Profile:</span>
-                      <span className="font-bold text-[#0284c7] text-sm sm:text-base">{material.complexityAnalysis.timeComplexity}</span>
+                      <span className="font-bold text-primary text-sm sm:text-base">{material.complexityAnalysis.timeComplexity}</span>
                     </div>
                     <div className="p-4 bg-muted/30 rounded-xl border border-border space-y-1 shadow-2xs">
                       <span className="text-muted-foreground block text-xs font-sans">Space Complexity Profile:</span>
@@ -517,7 +517,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               {/* 6. MULTI-LANGUAGE CODE LAB */}
               <section id="code-lab" className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                  <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     6. Multi-Language Source Code Lab
                   </h2>
 
@@ -530,7 +530,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                         variant={currentLang === lang ? "default" : "ghost"}
                         onClick={() => setActiveCodeLang(lang)}
                         className={`text-xs font-bold rounded-lg h-7 px-3 uppercase ${
-                          currentLang === lang ? "bg-[#0284c7] text-white shadow-xs" : "text-muted-foreground"
+                          currentLang === lang ? "bg-primary text-primary-foreground shadow-xs" : "text-muted-foreground"
                         }`}
                       >
                         {lang}
@@ -575,7 +575,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               {/* 7. VIVA VOCE & INTERVIEW Q&A */}
               <section id="viva-bank" className="space-y-4">
-                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                   7. University Examination &amp; Technical Viva Bank
                 </h2>
 
@@ -585,18 +585,18 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                     return (
                       <Card
                         key={qIdx}
-                        className="border border-border bg-card rounded-xl transition-all cursor-pointer hover:border-[#0284c7]/50 overflow-hidden shadow-xs"
+                        className="border border-border bg-card rounded-lg transition-all cursor-pointer hover:border-primary/50 overflow-hidden shadow-xs"
                         onClick={() => setExpandedVivaIdx(isExpanded ? null : qIdx)}
                       >
                         <CardHeader className="p-5 flex flex-row items-start justify-between gap-4">
                           <div className="space-y-1 flex-1">
-                            <span className="text-xs font-mono text-[#0284c7] font-bold">Question 0{qIdx + 1}</span>
+                            <span className="text-xs font-mono text-primary font-bold">Question 0{qIdx + 1}</span>
                             <CardTitle className="text-sm sm:text-base font-bold text-foreground font-heading leading-snug">
                               {viva.question}
                             </CardTitle>
                           </div>
                           <Button variant="ghost" size="sm" className="h-7 w-7 p-0 rounded-full shrink-0">
-                            <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90 text-[#0284c7]" : ""}`} />
+                            <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90 text-primary" : ""}`} />
                           </Button>
                         </CardHeader>
                         {isExpanded && (
@@ -617,7 +617,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               {/* 8. REAL-WORLD APPLICATIONS */}
               <section id="applications" className="space-y-4">
-                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                   8. Real-World Engineering Applications
                 </h2>
 
@@ -627,7 +627,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       key={aIdx}
                       className="p-4 rounded-xl bg-card border border-border text-xs sm:text-sm text-foreground font-medium flex items-start gap-3 shadow-2xs"
                     >
-                      <span className="h-2 w-2 rounded-full bg-[#0284c7] mt-1.5 shrink-0" />
+                      <span className="h-2 w-2 rounded-full bg-primary mt-1.5 shrink-0" />
                       <span>{app}</span>
                     </div>
                   ))}
@@ -636,7 +636,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               {/* 9. STUDENT STUDY SCRATCHPAD */}
               <section id="scratchpad" className="space-y-4">
-                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-[#0284c7]/40 underline-offset-4 font-heading">
+                <h2 className="text-lg sm:text-xl font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                   9. My Personal Study Scratchpad
                 </h2>
 
@@ -671,7 +671,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       <Button
                         size="sm"
                         onClick={handleSaveNotes}
-                        className="h-8 text-xs font-bold rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white"
+                        className="h-8 text-xs font-bold rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground"
                       >
                         Save Notes
                       </Button>
@@ -681,9 +681,9 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               </section>
 
               {/* BOTTOM CALLOUT: SIMULATOR & RELATED */}
-              <div className="p-6 sm:p-8 rounded-2xl bg-card border border-[#0284c7]/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+              <div className="p-6 sm:p-8 rounded-lg bg-card border border-primary/30 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
                 <div className="space-y-2 text-center sm:text-left">
-                  <span className="text-xs font-mono uppercase font-bold text-[#0284c7] tracking-wider">
+                  <span className="text-xs font-mono uppercase font-bold text-primary tracking-wider">
                     Hands-On Interactive Practice
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold text-foreground font-heading">
@@ -696,7 +696,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
                 <div className="flex items-center gap-3 shrink-0">
                   {material.simulatorUrl && (
-                    <Button size="lg" className="h-10 px-5 font-bold rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white gap-2 shadow-xs" asChild>
+                    <Button size="lg" className="h-10 px-5 font-bold rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shadow-xs" asChild>
                       <Link href={material.simulatorUrl}>
                         <Play className="h-4 w-4" />
                         <span>Open Virtual Lab</span>

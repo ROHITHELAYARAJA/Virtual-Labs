@@ -49,10 +49,10 @@ export function ExperimentNavigationSidebar({
               type="button"
               onClick={() => onTabChange(tab.id)}
               className={cn(
-                "w-full text-left py-2 px-2 text-base transition-all flex items-center justify-between cursor-pointer",
+                "w-full text-left py-2 px-3 text-base rounded-lg transition-colors flex items-center justify-between cursor-pointer",
                 isActive
-                  ? "text-[#ea580c] dark:text-[#f97316] font-bold"
-                  : "text-[#0284c7] dark:text-[#38bdf8] font-normal hover:text-[#ea580c] hover:underline"
+                  ? "text-primary bg-primary/10 font-bold"
+                  : "text-muted-foreground font-normal hover:text-primary hover:bg-accent"
               )}
             >
               <span>{tab.label}</span>

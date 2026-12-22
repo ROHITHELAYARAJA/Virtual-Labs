@@ -34,8 +34,12 @@ export const NETWORKS_ROADMAP_CATEGORIES: DSACategory[] = [
     │                          │                        │                        │
     ├─ Ping (ICMP, TTL=3) ──────────────────────────────────────────────────────►│ (Echo Reply)
     │◄── ICMP Echo Reply (RTT calculated) ───────────────────────────────────────┤`,
-        complexities: [
-          { operation: "ICMP Round Trip Time (RTT)", best: "O(1)", avg: "O(hops)", worst: "O(timeout)", space: "O(1)" }
+        complexities: [],
+        tools: [
+          { tool: "tcpdump / Wireshark", purpose: "Packet & PDU capture and header inspection", notes: "OSI Layers 2–4 | ICMP, TCP, UDP" },
+          { tool: "netstat / ss", purpose: "Inspect active listening sockets and port bindings", notes: "OSI Layer 4 | TCP/UDP ports" },
+          { tool: "ifconfig / ip", purpose: "Configure and inspect NIC IP, MAC, netmask, and MTU", notes: "OSI Layers 2–3 | Ethernet, IPv4/IPv6" },
+          { tool: "traceroute / ping / nslookup", purpose: "TTL route discovery, RTT measurement, and DNS queries", notes: "OSI Layers 3 & 7 | ICMP, DNS (UDP/53)" }
         ],
         codeSnippets: [
           {
@@ -93,8 +97,10 @@ sudo tcpdump -i eth0 -nn -c 10 icmp or port 80`
     ├──── "GET / HTTP/1.1\\r\\nHost: example.com\\r\\n\\r\\n" ────►│
     │◄─── "HTTP/1.1 200 OK\\r\\nContent-Type: text/html..." ─┤
     ├──── FIN ──────────────────────────────────────────►│ [CLOSING]`,
-        complexities: [
-          { operation: "TCP Connection Handshake", best: "O(1 RTT)", avg: "O(1 RTT)", worst: "O(timeout)", space: "O(buffer)" }
+        complexities: [],
+        tools: [
+          { tool: "Python socket (SOCK_STREAM)", purpose: "Raw TCP stream connection and HTTP/1.1 request framing", notes: "OSI Layers 4 & 7 | TCP/HTTP (Port 80)" },
+          { tool: "curl / telnet / nc", purpose: "Manual HTTP header verification and raw TCP testing", notes: "OSI Layer 7 | HTTP/1.1 (Port 80/443)" }
         ],
         codeSnippets: [
           {
@@ -169,8 +175,11 @@ print("\\n--- Body Length ---:", len(body_data), "bytes")`
 └─────────────┬──────────────┴─────────────▲─────────────┘
               │ Broadcast Event Dispatcher │
               └────────────────────────────┘`,
-        complexities: [
-          { operation: "Message Echo / Relay", best: "O(1)", avg: "O(active_clients)", worst: "O(active_clients)", space: "O(clients)" }
+        complexities: [],
+        tools: [
+          { tool: "Python socket (TCP Server)", purpose: "Bind, listen, and accept concurrent client connections", notes: "OSI Layer 4 | TCP (Port 8080)" },
+          { tool: "Python threading", purpose: "Per-client worker threads for real-time chat broadcasting", notes: "Concurrent socket I/O multiplexing" },
+          { tool: "netcat (nc) / telnet", purpose: "CLI test clients for echo and multi-user chat verification", notes: "OSI Layer 4 | TCP loopback (127.0.0.1:8080)" }
         ],
         codeSnippets: [
           {
@@ -209,7 +218,11 @@ server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 server.bind((HOST, PORT))
 server.listen(5)
-print(f"[*] Multi-threaded Chat Server listening on {HOST}:{PORT}")`
+print(f"[*] Multi-threaded Chat Server listening on {HOST}:{PORT}")
+
+while True:
+    conn, addr = server.accept()
+    threading.Thread(target=handle_client, args=(conn, addr), daemon=True).start()`
           }
         ],
         practiceProblems: [
@@ -247,8 +260,10 @@ print(f"[*] Multi-threaded Chat Server listening on {HOST}:{PORT}")`
     │◄─ recvfrom("A: 142.250.190.46") ──────────────────┤
     ▼                                                   ▼
   Host resolves IP in 1-RTT                           Zero Session State Retained`,
-        complexities: [
-          { operation: "DNS UDP Lookup", best: "O(1)", avg: "O(1) Hash Map", worst: "O(n) Table Scan", space: "O(records)" }
+        complexities: [],
+        tools: [
+          { tool: "Python socket (SOCK_DGRAM)", purpose: "Connectionless UDP datagram DNS server and client", notes: "OSI Layers 4 & 7 | UDP/DNS (Port 53 / 5353)" },
+          { tool: "dig / nslookup", purpose: "Verify A, AAAA, CNAME, and MX DNS resource records", notes: "OSI Layer 7 | DNS over UDP/53" }
         ],
         codeSnippets: [
           {
@@ -320,8 +335,10 @@ def run_dns_server():
 │ Transmission Control Protocol: Src Port: 54321, Dst: 80│
 │   Flags: 0x002 (SYN) [Window Size: 64240, MSS: 1460]   │
 └────────────────────────────────────────────────────────┘`,
-        complexities: [
-          { operation: "Packet Capture & Filter", best: "O(1)", avg: "O(packet_rate)", worst: "O(packet_rate)", space: "O(buffer)" }
+        complexities: [],
+        tools: [
+          { tool: "Wireshark / tshark", purpose: "Live Ethernet frame capture, display filtering, and protocol dissection", notes: "OSI Layers 2–7 | Ethernet, IPv4, TCP, HTTP, DNS" },
+          { tool: "Python Raw Socket (AF_PACKET)", purpose: "Programmatic Layer 2/3 frame unpacking with struct", notes: "OSI Layers 2–3 | EtherType 0x0800 (IPv4)" }
         ],
         codeSnippets: [
           {
@@ -338,9 +355,9 @@ def sniff_packets():
     for _ in range(5):
         raw_data, _ = sniffer.recvfrom(65535)
         dest_mac, src_mac, proto = struct.unpack('! 6s 6s H', raw_data[:14])
-        print(f"Ethernet Frame -> Proto: {socket.htons(proto):#04x}")
+        print(f"Ethernet Frame -> Proto: {proto:#06x}")
         # Parse IPv4 Packet if proto == 0x0800
-        if socket.htons(proto) == 0x0800:
+        if proto == 0x0800:
             ip_header = raw_data[14:34]
             iph = struct.unpack('!BBHHHBBH4s4s', ip_header)
             src_ip = socket.inet_ntoa(iph[8])
@@ -383,8 +400,10 @@ def sniff_packets():
     │◄─ ARP Reply (I am .20, MAC=00:1A) ─┼───── Unicast directly to A ──────┤
     ▼                                                                       ▼
   Host A caches (.20 -> 00:1A)                                Host B caches (.10 -> MAC_A)`,
-        complexities: [
-          { operation: "ARP Cache Lookup", best: "O(1)", avg: "O(1)", worst: "O(n)", space: "O(entries)" }
+        complexities: [],
+        tools: [
+          { tool: "ARP / RARP Protocol Simulator", purpose: "IPv4-to-MAC broadcast resolution and ARP cache table lookup", notes: "OSI Layers 2–3 | EtherType 0x0806, Broadcast FF:FF:FF:FF:FF:FF" },
+          { tool: "arp / ip neigh", purpose: "Inspect and flush kernel ARP neighbor cache entries", notes: "OSI Layer 2/3 | Linux & Windows CLI" }
         ],
         codeSnippets: [
           {
@@ -457,8 +476,10 @@ arp.resolve_ip("192.168.1.2")  # Cache hit`
             2 │   _--""   (AIMD)  │     \\
             1 └──┴────────────────┴──────┴────────► RTTs (Time)
                  Slow Start (Exponential)`,
-        complexities: [
-          { operation: "Window Update per ACK", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(1)" }
+        complexities: [],
+        tools: [
+          { tool: "NS-2 / NS-3 (Network Simulator)", purpose: "Discrete-event simulation of TCP Tahoe/Reno congestion control", notes: "OSI Layer 4 | TCP cwnd, ssthresh, AIMD" },
+          { tool: "NAM / Tracegraph / Python", purpose: "Plot cwnd sawtooth progression and packet drop events", notes: "OSI Layer 4 | RTT & MSS telemetry" }
         ],
         codeSnippets: [
           {
@@ -486,7 +507,8 @@ arp.resolve_ip("192.168.1.2")  # Cache hit`
         self.history.append(self.cwnd)
 
 sim = TCPCongestionSimulator(ssthresh=8)
-for _ in range(15): sim.on_ack()
+for _ in range(15):
+    sim.on_ack()
 print("Cwnd before loss:", round(sim.cwnd, 2))
 sim.on_loss()
 print("Cwnd after packet loss event:", sim.cwnd, "New ssthresh:", sim.ssthresh)`
@@ -530,9 +552,10 @@ print("Cwnd after packet loss event:", sim.cwnd, "New ssthresh:", sim.ssthresh)`
 │ Latency Variance    │ Higher (Jitter)  │ Low & Uniform │
 │ Best Suited For     │ HTTP, SSH, Files │ Video, Voice  │
 └─────────────────────┴──────────────────┴───────────────┘`,
-        complexities: [
-          { operation: "UDP Packet Transmission", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(1)" },
-          { operation: "TCP Flow Tracking", best: "O(1)", avg: "O(window_size)", worst: "O(window_size)", space: "O(window)" }
+        complexities: [],
+        tools: [
+          { tool: "NS-2 / NS-3", purpose: "Compare TCP vs UDP throughput, latency, jitter, and packet delivery ratio", notes: "OSI Layer 4 | TCP & UDP flows" },
+          { tool: "iperf3 / Python socket", purpose: "Measure active bandwidth saturation and datagram loss", notes: "OSI Layer 4 | Default Port 5201 / UDP 9999" }
         ],
         codeSnippets: [
           {
@@ -555,6 +578,7 @@ def benchmark_udp_throughput(host="127.0.0.1", port=9999, duration=1.0):
             break
 
     elapsed = time.time() - start_time
+    sock.close()
     mbps = (bytes_sent * 8) / (elapsed * 1_000_000)
     print(f"UDP Throughput: {mbps:.2f} Mbps ({bytes_sent / 1024 / 1024:.2f} MB transmitted in {elapsed:.2f}s)")
 
@@ -596,9 +620,10 @@ benchmark_udp_throughput()`
       Bellman-Ford Equation:
       D_A(D) = min { c(A, B) + D_B(D), c(A, C) + D_C(D) }
              = min { 2 + 1, 7 + 3 } = 3 (Path: A -> B -> D)`,
-        complexities: [
-          { operation: "Distance Vector Update", best: "O(V)", avg: "O(V * E)", worst: "O(V * E)", space: "O(V^2)" },
-          { operation: "Dijkstra Link State (Min-Heap)", best: "O(E log V)", avg: "O(E log V)", worst: "O(E log V)", space: "O(V + E)" }
+        complexities: [],
+        tools: [
+          { tool: "NS-2 / NS-3 / Cisco Packet Tracer", purpose: "Simulate RIP (Distance Vector) and OSPF (Link State) routing convergence", notes: "OSI Layer 3 | RIP (UDP/520), OSPF (IP Proto 89)" },
+          { tool: "Python Routing Simulator", purpose: "Compute shortest-path routing tables via Bellman-Ford and Dijkstra", notes: "OSI Layer 3 | Network Layer forwarding tables" }
         ],
         codeSnippets: [
           {
@@ -676,8 +701,10 @@ distance_vector_routing(graph, 4)`
             ──────
              000100
                 ... -> Remainder (CRC checksum) = 011`,
-        complexities: [
-          { operation: "CRC Calculation (Bitwise XOR)", best: "O(n)", avg: "O(n)", worst: "O(n)", space: "O(1)" }
+        complexities: [],
+        tools: [
+          { tool: "CRC / Hamming Code Simulator", purpose: "Modulo-2 polynomial division and Frame Check Sequence (FCS) verification", notes: "OSI Layer 2 | Data Link Layer (CRC-CCITT, CRC-32)" },
+          { tool: "Python Bitwise Verifier", purpose: "Encode datawords, inject bit errors, and validate zero remainder", notes: "OSI Layer 2 | Error detection & correction" }
         ],
         codeSnippets: [
           {

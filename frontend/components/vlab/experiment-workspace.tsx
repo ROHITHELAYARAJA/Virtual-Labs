@@ -16,7 +16,6 @@ import { RecursionVisualizerPanel } from "@/components/visualizer/recursion/recu
 import { LeetCodePracticeCard } from "@/components/vlab/leetcode-practice-card";
 import { SqlCompiler } from "@/components/vlab/sql-compiler";
 import { MultiLangCodeViewer } from "@/components/visualizer/code/multi-lang-code-viewer";
-import { VideoTimeline, TamilVideoTimeline } from "@/components/vlab/tamil-video-timeline";
 import { PolicyIterationVisualizer } from "@/components/visualizer/ai/policy-iteration-visualizer";
 
 import { LabHeaderBanner } from "@/components/vlab/lab-header-banner";
@@ -28,7 +27,7 @@ import { ExperimentAssessmentView } from "@/components/vlab/experiment-assessmen
 import { ExperimentContributors } from "@/components/vlab/experiment-contributors";
 import { ExperimentReferences } from "@/components/vlab/experiment-references";
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
@@ -40,28 +39,22 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Video,
   PlayCircle,
   Code2,
-  Trophy,
   ChevronLeft,
   ChevronRight,
   Clock,
   CheckCircle2,
-  Cpu,
   Terminal,
-  ExternalLink,
-  MessageSquareHeart,
   Send,
   BookOpen,
   Trash2,
   Plus,
   RotateCcw,
   StepForward,
-  Zap,
   Settings2,
-  Sliders,
-  Star,
+  Copy,
+  Check,
 } from "lucide-react";
 
 export const LABS_WITH_CODE_EDITOR = new Set([
@@ -70,6 +63,15 @@ export const LABS_WITH_CODE_EDITOR = new Set([
   "oops-java",
   "data-structures",
   "dbms-lab",
+]);
+
+const ALGORITHMIC_LABS = new Set([
+  "data-structures",
+  "c-programming",
+  "python-programming",
+  "oops-java",
+  "artificial-intelligence",
+  "ai-machine-learning",
 ]);
 
 interface PipelineInstruction {
@@ -102,6 +104,8 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
   const isPolicyIteration =
     experiment.labId === "artificial-intelligence" &&
     (experiment.slug.includes("policy") || experiment.title.toLowerCase().includes("policy"));
+  const isAlgorithmicLab = ALGORITHMIC_LABS.has(experiment.labId);
+
   const [activeTab, setActiveTab] = useState<ExperimentTab>("aim");
   const [userRating, setUserRating] = useState<number>(5);
   const [feedbackComment, setFeedbackComment] = useState<string>("");
@@ -109,14 +113,23 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [simOutput, setSimOutput] = useState<string | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
+  const [copiedSampleCode, setCopiedSampleCode] = useState<boolean>(false);
 
-  const [pipelineInstructions, setPipelineInstructions] = useState<PipelineInstruction[]>(DEFAULT_PIPELINE_INSTRUCTIONS);
+  const [pipelineInstructions, setPipelineInstructions] = useState<PipelineInstruction[]>(
+    DEFAULT_PIPELINE_INSTRUCTIONS
+  );
   const [currOp, setCurrOp] = useState<string>("ADD");
   const [currRd, setCurrRd] = useState<string>("R1");
   const [currRs1, setCurrRs1] = useState<string>("R2");
   const [currRs2, setCurrRs2] = useState<string>("R3");
   const [dataForwarding, setDataForwarding] = useState<boolean>(true);
-  const [latencies, setLatencies] = useState<{ IF: number; ID: number; EX: number; MEM: number; WB: number }>({
+  const [latencies, setLatencies] = useState<{
+    IF: number;
+    ID: number;
+    EX: number;
+    MEM: number;
+    WB: number;
+  }>({
     IF: 1,
     ID: 1,
     EX: 2,
@@ -165,20 +178,10 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
     }, 600);
   };
 
-  const [expVideoLang, setExpVideoLang] = useState<"english" | "tamil">("english");
-  const [expTamilVideoTime, setExpTamilVideoTime] = useState<number>(0);
-  const [activeExpTamilTimestampIdx, setActiveExpTamilTimestampIdx] = useState<number | null>(null);
-  const [expEnglishVideoTime, setExpEnglishVideoTime] = useState<number>(0);
-  const [activeExpEnglishTimestampIdx, setActiveExpEnglishTimestampIdx] = useState<number | null>(null);
-
-  const handleSelectExpTamilTimestamp = (seconds: number, idx: number) => {
-    setExpTamilVideoTime(seconds);
-    setActiveExpTamilTimestampIdx(idx);
-  };
-
-  const handleSelectExpEnglishTimestamp = (seconds: number, idx: number) => {
-    setExpEnglishVideoTime(seconds);
-    setActiveExpEnglishTimestampIdx(idx);
+  const handleCopySampleCode = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopiedSampleCode(true);
+    setTimeout(() => setCopiedSampleCode(false), 1800);
   };
 
   const lab = LABS_DATA.find((l) => l.id === experiment.labId);
@@ -201,7 +204,6 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
   const handleFeedbackSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!feedbackComment.trim()) {
-      alert("Please provide a short comment with your rating.");
       return;
     }
     saveFeedback(experiment.id, userRating, feedbackComment);
@@ -219,7 +221,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
   return (
     <div className="w-full space-y-6">
-      {/* Top Discipline Breadcrumbs & Rating Header Banner matching Screenshots 112538 - 112841 */}
+      {/* Top Discipline Breadcrumbs & Rating Header Banner */}
       <LabHeaderBanner
         discipline={lab?.department || "Artificial Intelligence & Data Science"}
         labName={lab?.name || "Virtual Laboratory"}
@@ -230,24 +232,27 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
       <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Sub-Header with Experiment Title and Prev/Next Navigation */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-2 border-b border-border/60">
-          <div className="space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-black text-[#0284c7] dark:text-[#38bdf8] font-heading tracking-tight">
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground font-heading tracking-tight">
               {experiment.title}
             </h1>
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              <Badge variant="outline" className="text-[10px] font-mono text-primary bg-primary/10 border-primary/20 rounded-none">
+              <Badge
+                variant="outline"
+                className="text-[11px] font-mono text-primary bg-primary/10 border-primary/25 rounded-md"
+              >
                 {experiment.category}
               </Badge>
               <span>•</span>
-              <span className="flex items-center gap-1">
+              <span className="flex items-center gap-1 tabular-nums">
                 <Clock className="h-3 w-3" /> {experiment.estimatedMinutes || 60} mins
               </span>
               <span>•</span>
-              <Badge variant="outline" className="text-[10px] font-medium rounded-none">
+              <Badge variant="outline" className="text-[11px] font-medium rounded-md">
                 {experiment.difficulty}
               </Badge>
               {isCompleted && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-none border border-emerald-500/20">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                   <CheckCircle2 className="h-3 w-3" /> Completed
                 </span>
               )}
@@ -256,14 +261,14 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
           <div className="flex items-center gap-2 shrink-0">
             {prevExp && (
-              <Button asChild variant="outline" size="sm" className="h-8 text-xs gap-1 rounded-none">
+              <Button asChild variant="outline" size="sm" className="h-8 text-xs gap-1 rounded-lg">
                 <Link href={`/experiments/${prevExp.slug}`}>
                   <ChevronLeft className="h-3.5 w-3.5" /> Prev Experiment
                 </Link>
               </Button>
             )}
             {nextExp && (
-              <Button asChild variant="outline" size="sm" className="h-8 text-xs gap-1 rounded-none">
+              <Button asChild variant="outline" size="sm" className="h-8 text-xs gap-1 rounded-lg">
                 <Link href={`/experiments/${nextExp.slug}`}>
                   Next Experiment <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
@@ -280,29 +285,33 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
           {/* Right Main Content Area */}
           <div className="flex-1 w-full min-w-0 space-y-6">
             {/* ============================================================== */}
-            {/* 1. AIM (Screenshot 112538)                                     */}
+            {/* 1. AIM                                                         */}
             {/* ============================================================== */}
             {activeTab === "aim" && (
-              <div className="space-y-8 max-w-4xl text-sm leading-relaxed">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+              <div className="space-y-7 max-w-4xl text-sm leading-relaxed">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
                 <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Estimated Time
                   </h3>
-                  <p className="text-foreground/90 font-sans">1 hour ({experiment.estimatedMinutes || 60} minutes)</p>
+                  <p className="text-foreground/90 font-sans tabular-nums">
+                    1 hour ({experiment.estimatedMinutes || 60} minutes)
+                  </p>
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Learning Objective of the Experiment
                   </h3>
-                  <div className="text-foreground/90 font-sans leading-relaxed space-y-2">
+                  <div className="text-foreground/90 font-sans leading-relaxed space-y-2 max-w-prose">
                     <p>
                       {experiment.sections.objective ||
-                        `To analyze, visualize, and simulate the core mechanisms of ${experiment.title}, verifying step-by-step memory transitions, asymptotic time complexities, and state invariants.`}
+                        (isAlgorithmicLab
+                          ? `To analyze, visualize, and simulate the core mechanisms of ${experiment.title}, verifying step-by-step memory transitions, asymptotic time complexities, and state invariants.`
+                          : `To analyze, configure, and simulate the core mechanisms of ${experiment.title}, verifying operational states, system invariants, and practical execution outputs.`)}
                     </p>
                     {isPolicyIteration ? (
                       <div className="space-y-3 pt-1">
@@ -318,14 +327,18 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                           </li>
                         </ul>
                         <p className="text-xs text-muted-foreground pt-1 italic font-sans">
-                          The experiment is tailored for learners interested in reinforcement learning and decision theory, providing an engaging and educational exploration of policy iteration in a controlled, yet dynamic environment.
+                          The experiment is tailored for learners interested in reinforcement learning and decision theory, providing an engaging exploration of policy iteration in a controlled environment.
                         </p>
                       </div>
                     ) : (
                       <ul className="list-disc pl-6 space-y-1.5 text-foreground/90 font-sans pt-1">
-                        <li>Understand operational pipeline latency, dynamic states, and memory boundaries.</li>
-                        <li>Simulate instruction flow, hazard detection, and operand bypassing mechanisms.</li>
-                        <li>Inspect asymptotic bounds across best, average, and worst-case execution paths.</li>
+                        <li>Understand operational flow, dynamic states, and boundary conditions.</li>
+                        <li>Simulate step-by-step transitions, inputs, and verification outputs.</li>
+                        {isAlgorithmicLab ? (
+                          <li>Inspect asymptotic bounds across best, average, and worst-case execution paths.</li>
+                        ) : (
+                          <li>Verify system configuration, protocol invariants, and practical laboratory benchmarks.</li>
+                        )}
                       </ul>
                     )}
                   </div>
@@ -333,10 +346,10 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                 {experiment.sections.introduction && (
                   <div className="space-y-2">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                       Experiment Overview
                     </h3>
-                    <p className="text-foreground/90 font-sans leading-relaxed">
+                    <p className="text-foreground/90 font-sans leading-relaxed max-w-prose">
                       {experiment.sections.introduction}
                     </p>
                   </div>
@@ -344,10 +357,10 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                 {experiment.sections.prerequisites && experiment.sections.prerequisites.length > 0 && (
                   <div className="space-y-2">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                       Prerequisites
                     </h3>
-                    <ul className="list-disc list-outside pl-5 space-y-1.5 text-foreground/90 font-sans">
+                    <ul className="list-disc list-outside pl-5 space-y-1.5 text-foreground/90 font-sans max-w-prose">
                       {experiment.sections.prerequisites.map((req, rIdx) => (
                         <li key={rIdx}>{req}</li>
                       ))}
@@ -358,10 +371,10 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {/* Video Preview Card */}
                 {experiment.sections.videoUrl && (
                   <div className="pt-4 border-t border-border/60">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 mb-3 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 mb-3 font-heading">
                       Video Concept Walkthrough
                     </h3>
-                    <div className="aspect-video w-full max-w-2xl rounded-none bg-slate-950 border border-border overflow-hidden shadow-sm">
+                    <div className="aspect-video w-full max-w-2xl rounded-lg bg-stone-950 border border-border overflow-hidden shadow-xs">
                       <iframe
                         src={experiment.sections.videoUrl}
                         title={experiment.title}
@@ -374,8 +387,14 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 )}
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground font-mono">Pedagogical Step 1 of 9</span>
-                  <Button onClick={() => setActiveTab("theory")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <span className="text-xs text-muted-foreground font-mono tabular-nums">
+                    Pedagogical Step 1 of 9
+                  </span>
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("theory")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Theory <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -383,92 +402,128 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 2. THEORY (Screenshot 112558)                                  */}
+            {/* 2. THEORY                                                      */}
             {/* ============================================================== */}
             {activeTab === "theory" && (
-              <div className="space-y-8 max-w-4xl text-sm leading-relaxed">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+              <div className="space-y-7 max-w-4xl text-sm leading-relaxed">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
                 <div className="space-y-3">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                    {experiment.title}
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
+                    Theoretical Foundation
                   </h3>
-                  <p className="text-foreground/90 font-sans leading-relaxed">
+                  <p className="text-foreground/90 font-sans leading-relaxed max-w-prose">
                     {experiment.sections.theory.overview}
                   </p>
                 </div>
 
                 {/* Key Concepts List */}
-                {experiment.sections.theory.keyConcepts && experiment.sections.theory.keyConcepts.length > 0 && (
-                  <div className="space-y-3">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                      Key Concepts &amp; Invariants
-                    </h3>
-                    <div className="space-y-3 pl-1">
-                      {experiment.sections.theory.keyConcepts.map((concept, cIdx) => (
-                        <div key={cIdx} className="p-3.5 rounded-none border border-border bg-muted/20 space-y-1">
-                          <h4 className="font-bold text-xs uppercase tracking-wider text-[#0284c7]">
-                            {cIdx + 1}. {concept.title}
-                          </h4>
-                          <p className="text-xs text-foreground/80 leading-relaxed font-sans">{concept.desc}</p>
-                        </div>
-                      ))}
+                {experiment.sections.theory.keyConcepts &&
+                  experiment.sections.theory.keyConcepts.length > 0 && (
+                    <div className="space-y-3">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
+                        Key Concepts &amp; Invariants
+                      </h3>
+                      <div className="space-y-3">
+                        {experiment.sections.theory.keyConcepts.map((concept, cIdx) => (
+                          <div
+                            key={cIdx}
+                            className="p-4 rounded-lg border border-border bg-muted/20 space-y-1.5"
+                          >
+                            <h4 className="font-bold text-xs uppercase tracking-wider text-primary font-mono">
+                              {cIdx + 1}. {concept.title}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-foreground/85 leading-relaxed font-sans">
+                              {concept.desc}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {/* Complexity Table */}
-                {experiment.sections.theory.complexities && experiment.sections.theory.complexities.length > 0 && (
-                  <div className="space-y-3">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                      Asymptotic Runtime &amp; Space Complexity
-                    </h3>
-                    <div className="overflow-x-auto rounded-none border border-border shadow-2xs">
-                      <table className="w-full text-left text-xs border-collapse">
-                        <thead className="bg-muted/60 border-b border-border font-bold text-foreground">
-                          <tr>
-                            <th className="py-2.5 px-4">Operation / Case</th>
-                            <th className="py-2.5 px-4 text-emerald-600">Best Case</th>
-                            <th className="py-2.5 px-4 text-amber-600">Average Case</th>
-                            <th className="py-2.5 px-4 text-rose-600">Worst Case</th>
-                            <th className="py-2.5 px-4 text-teal-600">Space Complexity</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-border/60 bg-card font-mono">
-                          {experiment.sections.theory.complexities.map((comp, idx) => (
-                            <tr key={idx} className="hover:bg-muted/30 transition-colors">
-                              <td className="py-2.5 px-4 font-sans font-medium text-foreground">{comp.operation}</td>
-                              <td className="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">{comp.best}</td>
-                              <td className="py-2.5 px-4 font-bold text-amber-600 dark:text-amber-400">{comp.avg}</td>
-                              <td className="py-2.5 px-4 font-bold text-rose-600 dark:text-rose-400">{comp.worst}</td>
-                              <td className="py-2.5 px-4 text-teal-600 dark:text-teal-400">{comp.space}</td>
+                {/* Complexity Table — Strictly Gated to ALGORITHMIC_LABS with valid complexities */}
+                {ALGORITHMIC_LABS.has(experiment.labId) &&
+                  experiment.sections.theory.complexities &&
+                  experiment.sections.theory.complexities.length > 0 && (
+                    <div className="space-y-3">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
+                        Asymptotic Runtime &amp; Space Complexity
+                      </h3>
+                      <div className="overflow-x-auto rounded-lg border border-border shadow-2xs">
+                        <table className="w-full text-left text-xs border-collapse tabular-nums">
+                          <thead className="bg-muted/60 border-b border-border font-bold text-foreground">
+                            <tr>
+                              <th className="py-2.5 px-4">Operation / Case</th>
+                              <th className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400">
+                                Best Case
+                              </th>
+                              <th className="py-2.5 px-4 text-amber-600 dark:text-amber-400">
+                                Average Case
+                              </th>
+                              <th className="py-2.5 px-4 text-rose-600 dark:text-rose-400">
+                                Worst Case
+                              </th>
+                              <th className="py-2.5 px-4 text-primary">Space Complexity</th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody className="divide-y divide-border/60 bg-card font-mono">
+                            {experiment.sections.theory.complexities.map((comp, idx) => (
+                              <tr key={idx} className="hover:bg-muted/30 transition-colors">
+                                <td className="py-2.5 px-4 font-sans font-medium text-foreground">
+                                  {comp.operation}
+                                </td>
+                                <td className="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">
+                                  {comp.best}
+                                </td>
+                                <td className="py-2.5 px-4 font-bold text-amber-600 dark:text-amber-400">
+                                  {comp.avg}
+                                </td>
+                                <td className="py-2.5 px-4 font-bold text-rose-600 dark:text-rose-400">
+                                  {comp.worst}
+                                </td>
+                                <td className="py-2.5 px-4 font-bold text-primary">
+                                  {comp.space}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {/* Critical Conditions & Invariants */}
                 <div className="space-y-3">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Critical Conditions &amp; Invariants
                   </h3>
-                  <ul className="list-disc list-outside pl-5 space-y-1.5 text-foreground/90 font-sans">
+                  <ul className="list-disc list-outside pl-5 space-y-1.5 text-foreground/90 font-sans max-w-prose">
                     {isPolicyIteration ? (
                       <>
-                        <li>Convergence threshold: Policy evaluation repeats until max state difference Δ &lt; θ (typically 1e-4).</li>
-                        <li>Policy stability: Policy improvement verifies if old action equals new greedy action for every state.</li>
-                        <li>Discount factor condition: 0 ≤ γ ≤ 1 (γ &lt; 1 guarantees geometric convergence in infinite-horizon MDPs).</li>
+                        <li>
+                          Convergence threshold: Policy evaluation repeats until max state difference Δ &lt; θ (typically 1e-4).
+                        </li>
+                        <li>
+                          Policy stability: Policy improvement verifies if old action equals new greedy action for every state.
+                        </li>
+                        <li>
+                          Discount factor condition: 0 ≤ γ ≤ 1 (γ &lt; 1 guarantees geometric convergence in infinite-horizon MDPs).
+                        </li>
                       </>
                     ) : (
                       <>
-                        <li>Boundary validation on empty, single-element, and maximum buffer sizes.</li>
-                        <li>Pointer and memory integrity preservation across all transformation steps.</li>
-                        <li>Hazard mitigation ensuring deterministic state propagation without race conditions.</li>
+                        <li>
+                          Boundary validation on empty, single-element, and maximum capacity inputs.
+                        </li>
+                        <li>
+                          State and data integrity preservation across all execution steps.
+                        </li>
+                        <li>
+                          Deterministic state propagation and repeatable verification across edge cases.
+                        </li>
                       </>
                     )}
                   </ul>
@@ -477,60 +532,76 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {/* Official Algorithm Pseudocode for Policy Iteration */}
                 {isPolicyIteration && (
                   <div className="space-y-3 pt-3 border-t border-border/60">
-                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                    <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                       Policy Iteration Algorithm (Sutton &amp; Barto, 2019)
                     </h3>
-                    <div className="p-4 bg-slate-950 text-slate-100 font-mono text-xs rounded-none border border-slate-800 space-y-3 overflow-x-auto">
-                      <div className="text-emerald-400 font-bold border-b border-slate-800 pb-2">
+                    <div className="p-4 sm:p-5 bg-stone-950 text-stone-100 font-mono text-[13px] rounded-lg border border-stone-800 space-y-3 overflow-x-auto">
+                      <div className="text-emerald-400 font-bold border-b border-stone-800 pb-2">
                         Algorithm: Policy Iteration (using iterative policy evaluation) for estimating π ≈ π*
                       </div>
-                      <div className="space-y-1 text-slate-300 leading-relaxed">
-                        <p className="text-sky-400 font-semibold">1. Initialization:</p>
-                        <p className="pl-4">V(s) ∈ ℝ and π(s) ∈ A(s) arbitrarily for all s ∈ S; V(terminal) = 0</p>
-                        <p className="text-sky-400 font-semibold pt-1">2. Policy Evaluation:</p>
+                      <div className="space-y-1 text-stone-200 leading-relaxed">
+                        <p className="text-amber-300 font-semibold">1. Initialization:</p>
+                        <p className="pl-4">
+                          V(s) ∈ ℝ and π(s) ∈ A(s) arbitrarily for all s ∈ S; V(terminal) = 0
+                        </p>
+                        <p className="text-amber-300 font-semibold pt-1">2. Policy Evaluation:</p>
                         <p className="pl-4">Loop:</p>
                         <p className="pl-8">Δ ← 0</p>
                         <p className="pl-8">Loop for each s ∈ S:</p>
                         <p className="pl-12">v ← V(s)</p>
                         <p className="pl-12">V(s) ← ∑_s&apos;,r p(s&apos;, r | s, π(s)) [r + γ V(s&apos;)]</p>
                         <p className="pl-12">Δ ← max(Δ, |v - V(s)|)</p>
-                        <p className="pl-4">until Δ &lt; θ (a small positive number determining estimation accuracy)</p>
-                        <p className="text-sky-400 font-semibold pt-1">3. Policy Improvement:</p>
+                        <p className="pl-4">
+                          until Δ &lt; θ (a small positive number determining estimation accuracy)
+                        </p>
+                        <p className="text-amber-300 font-semibold pt-1">3. Policy Improvement:</p>
                         <p className="pl-4">policy-stable ← true</p>
                         <p className="pl-4">Loop for each s ∈ S:</p>
                         <p className="pl-8">old-action ← π(s)</p>
                         <p className="pl-8">π(s) ← argmax_a ∑_s&apos;,r p(s&apos;, r | s, a) [r + γ V(s&apos;)]</p>
                         <p className="pl-8">If old-action ≠ π(s), then policy-stable ← false</p>
-                        <p className="pl-4">If policy-stable, then stop and return V ≈ V* and π ≈ π*; else go to 2</p>
+                        <p className="pl-4">
+                          If policy-stable, then stop and return V ≈ V* and π ≈ π*; else go to 2
+                        </p>
                       </div>
                     </div>
 
                     {/* Code-Snippet Text Formulation Block */}
-                    <div className="p-4 bg-muted/20 border border-border space-y-2 text-xs font-sans">
-                      <h4 className="font-bold text-foreground text-xs font-mono uppercase tracking-wider text-[#0284c7]">
-                        Code-Snippet: Formal Specification
+                    <div className="p-4 rounded-lg bg-muted/20 border border-border space-y-2 text-xs font-sans">
+                      <h4 className="font-bold text-primary text-xs font-mono uppercase tracking-wider">
+                        Formal Specification Summary
                       </h4>
-                      <p className="text-xs text-foreground/90 font-mono bg-background p-2 border border-border/50">
+                      <p className="text-xs text-foreground/90 font-mono bg-background p-2.5 rounded-md border border-border/60">
                         1. Initialization: V(s) ∈ ℝ and π(s) ∈ A(s) arbitrarily for all s ∈ S
                       </p>
-                      <p className="text-xs text-foreground/90 font-mono bg-background p-2 border border-border/50">
+                      <p className="text-xs text-foreground/90 font-mono bg-background p-2.5 rounded-md border border-border/60">
                         2. Policy Evaluation: Repeat until Δ &lt; θ: V(s) ← ∑ p(s&apos;,r|s,π(s)) [r + γV(s&apos;)]
                       </p>
-                      <p className="text-xs text-foreground/90 font-mono bg-background p-2 border border-border/50">
+                      <p className="text-xs text-foreground/90 font-mono bg-background p-2.5 rounded-md border border-border/60">
                         3. Policy Improvement: π(s) ← argmax_a ∑ p(s&apos;,r|s,a) [r + γV(s&apos;)]; if policy-stable stop and return V and π
                       </p>
                       <p className="text-[11px] text-muted-foreground italic pt-1">
-                        Policy iteration algorithm [source: Sutton &amp; Barto (publicly available), 2019]
+                        Source: Sutton &amp; Barto, Reinforcement Learning: An Introduction (2nd ed.)
                       </p>
                     </div>
                   </div>
                 )}
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("aim")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("aim")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> Aim
                   </Button>
-                  <Button onClick={() => setActiveTab("pretest")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("pretest")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Pretest <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -538,11 +609,11 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 3. PRETEST (Screenshot 112615)                                 */}
+            {/* 3. PRETEST                                                     */}
             {/* ============================================================== */}
             {activeTab === "pretest" && (
               <div className="space-y-6">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
@@ -553,10 +624,20 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 />
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("theory")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("theory")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> Theory
                   </Button>
-                  <Button onClick={() => setActiveTab("procedure")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("procedure")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Procedure <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -564,67 +645,70 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 4. PROCEDURE (Screenshot 112635)                               */}
+            {/* 4. PROCEDURE                                                   */}
             {/* ============================================================== */}
             {activeTab === "procedure" && (
-              <div className="space-y-8 max-w-4xl text-sm leading-relaxed">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+              <div className="space-y-7 max-w-4xl text-sm leading-relaxed">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
                 <div className="space-y-3">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-[#0284c7]" />
-                    Simulation Instructions
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading flex items-center gap-2">
+                    <BookOpen className="h-4 w-4 text-primary" />
+                    <span>Simulation Instructions</span>
                   </h3>
-                  <p className="text-foreground/90 font-sans">
+                  <p className="text-foreground/90 font-sans max-w-prose">
                     Follow the sequential steps below to configure inputs, observe dynamic transitions, and analyze outputs in the simulation workspace:
                   </p>
                 </div>
 
-                <div className="space-y-3 pl-1">
+                <div className="space-y-3">
                   {experiment.sections.procedure && experiment.sections.procedure.length > 0 ? (
                     experiment.sections.procedure.map((step, sIdx) => (
-                      <div key={sIdx} className="p-4 rounded-none bg-card border border-border shadow-2xs space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="flex items-center justify-center h-5 w-5 rounded-none bg-[#0284c7]/10 text-[#0284c7] text-xs font-mono font-bold shrink-0">
+                      <div
+                        key={sIdx}
+                        className="p-4 rounded-lg bg-card border border-border shadow-2xs space-y-1.5"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-primary/10 text-primary text-xs font-mono font-bold shrink-0">
                             {sIdx + 1}
                           </span>
                           <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
                             Step {sIdx + 1}
                           </h4>
                         </div>
-                        <p className="text-xs text-foreground/80 pl-7 leading-relaxed font-sans">
+                        <p className="text-xs sm:text-sm text-foreground/85 pl-8 leading-relaxed font-sans">
                           {step}
                         </p>
                       </div>
                     ))
                   ) : (
                     <>
-                      <div className="p-4 rounded-none bg-card border border-border shadow-2xs space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="flex items-center justify-center h-5 w-5 rounded-none bg-[#0284c7]/10 text-[#0284c7] text-xs font-mono font-bold shrink-0">
+                      <div className="p-4 rounded-lg bg-card border border-border shadow-2xs space-y-1.5">
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-primary/10 text-primary text-xs font-mono font-bold shrink-0">
                             1
                           </span>
                           <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
                             Step 1: Configure Parameters
                           </h4>
                         </div>
-                        <p className="text-xs text-foreground/80 pl-7 leading-relaxed font-sans">
+                        <p className="text-xs sm:text-sm text-foreground/85 pl-8 leading-relaxed font-sans">
                           Select target operations, destination parameters, and source configurations.
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-none bg-card border border-border shadow-2xs space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="flex items-center justify-center h-5 w-5 rounded-none bg-[#0284c7]/10 text-[#0284c7] text-xs font-mono font-bold shrink-0">
+                      <div className="p-4 rounded-lg bg-card border border-border shadow-2xs space-y-1.5">
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-primary/10 text-primary text-xs font-mono font-bold shrink-0">
                             2
                           </span>
                           <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
                             Step 2: Step Through Transitions
                           </h4>
                         </div>
-                        <p className="text-xs text-foreground/80 pl-7 leading-relaxed font-sans">
+                        <p className="text-xs sm:text-sm text-foreground/85 pl-8 leading-relaxed font-sans">
                           Advance simulation steps and inspect state transitions and data flows.
                         </p>
                       </div>
@@ -635,20 +719,51 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {/* Sample Code Preview */}
                 {experiment.sections.sampleCode?.code && (
                   <div className="space-y-2 pt-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-mono">
-                      Reference Code Implementation ({experiment.sections.sampleCode.language.toUpperCase()})
-                    </h4>
-                    <pre className="p-4 rounded-none bg-slate-950 text-slate-100 text-xs font-mono overflow-x-auto border border-slate-800 leading-relaxed max-h-72">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-mono">
+                        Reference Code Implementation ({experiment.sections.sampleCode.language.toUpperCase()})
+                      </h4>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => handleCopySampleCode(experiment.sections.sampleCode!.code)}
+                        className="h-7 px-2.5 text-xs font-medium rounded-md gap-1.5 cursor-pointer"
+                      >
+                        {copiedSampleCode ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                            <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Copy Code</span>
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                    <pre className="p-4 sm:p-5 rounded-lg bg-stone-950 text-stone-100 text-[13px] leading-6 font-mono overflow-x-auto border border-stone-800 max-h-80">
                       <code>{experiment.sections.sampleCode.code}</code>
                     </pre>
                   </div>
                 )}
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("pretest")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("pretest")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> Pretest
                   </Button>
-                  <Button onClick={() => setActiveTab("simulation")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("simulation")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Enter Simulation <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -656,13 +771,13 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 5. SIMULATION (Screenshot 112701 & 104625)                     */}
+            {/* 5. SIMULATION                                                  */}
             {/* ============================================================== */}
             {activeTab === "simulation" && (
               <div className="space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/60">
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                    <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                       {experiment.title}
                     </h2>
                     <p className="text-xs text-muted-foreground mt-1">
@@ -673,13 +788,15 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   </div>
                   <Badge
                     variant="outline"
-                    className={`font-mono text-xs rounded-none self-start sm:self-auto ${
+                    className={`font-mono text-xs rounded-md self-start sm:self-auto ${
                       LABS_WITH_CODE_EDITOR.has(experiment.labId)
                         ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
-                        : "bg-sky-500/10 text-[#0284c7] border-sky-500/30"
+                        : "bg-accent text-accent-foreground border-border"
                     }`}
                   >
-                    {LABS_WITH_CODE_EDITOR.has(experiment.labId) ? "CODE EDITOR ACTIVE" : "SIMULATION SANDBOX"}
+                    {LABS_WITH_CODE_EDITOR.has(experiment.labId)
+                      ? "CODE EDITOR ACTIVE"
+                      : "SIMULATION SANDBOX"}
                   </Badge>
                 </div>
 
@@ -688,35 +805,43 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <div className="space-y-6">
                     <PolicyIterationVisualizer />
 
-                    {/* Official Simulation Interface Guide in Pure Text Format */}
-                    <Card className="border border-border rounded-none bg-muted/20">
+                    {/* Official Simulation Interface Guide */}
+                    <Card className="border border-border rounded-lg bg-muted/20 overflow-hidden">
                       <CardHeader className="py-2.5 px-4 bg-muted/40 border-b border-border/60">
                         <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-foreground flex items-center gap-2">
-                          <BookOpen className="h-4 w-4 text-[#0284c7]" />
+                          <BookOpen className="h-4 w-4 text-primary" />
                           <span>Policy Iteration Demo &amp; Layout Guide</span>
                         </h4>
                       </CardHeader>
                       <CardContent className="p-4 space-y-3 text-xs leading-relaxed text-foreground/90 font-sans">
-                        <div className="p-2.5 bg-background border border-border/60 text-xs font-mono text-center">
-                          <strong>Calculation of value function of a state appears dynamically during execution</strong>
+                        <div className="p-2.5 rounded-md bg-background border border-border/60 text-xs font-mono text-center">
+                          <strong>
+                            Calculation of value function of a state appears dynamically during execution
+                          </strong>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-                          <div className="p-3 bg-background border border-border space-y-1.5">
-                            <h5 className="font-bold text-xs text-[#0284c7]">Policy Representation (Left Grid)</h5>
+                          <div className="p-3 rounded-md bg-background border border-border space-y-1.5">
+                            <h5 className="font-bold text-xs text-primary">
+                              Policy Representation (Left Grid)
+                            </h5>
                             <p className="text-[11px] text-muted-foreground leading-relaxed">
                               Displays the directional arrows indicating the current learned policy (←, ↑, →, ↓) with state values. Target Goal state is colored green (+1.000), Trap / Penalty state is red (-1.000), and Obstacles are black.
                             </p>
                           </div>
-                          <div className="p-3 bg-background border border-border space-y-1.5">
-                            <h5 className="font-bold text-xs text-[#0284c7]">Calculation of State Values (Center Grid)</h5>
+                          <div className="p-3 rounded-md bg-background border border-border space-y-1.5">
+                            <h5 className="font-bold text-xs text-primary">
+                              Calculation of State Values (Center Grid)
+                            </h5>
                             <p className="text-[11px] text-muted-foreground leading-relaxed">
                               Displays the iterative state values V(s) calculated via Bellman expectation equation. Values update at each sub-iteration step until maximum state difference Δ drops below θ.
                             </p>
                           </div>
-                          <div className="p-3 bg-background border border-border space-y-1.5">
-                            <h5 className="font-bold text-xs text-[#0284c7]">Observations Panel (Right)</h5>
+                          <div className="p-3 rounded-md bg-background border border-border space-y-1.5">
+                            <h5 className="font-bold text-xs text-primary">
+                              Observations Panel (Right)
+                            </h5>
                             <p className="text-[11px] text-muted-foreground leading-relaxed">
-                              Tracks Iterations count, Sub-Iterations, Discount Factor (default 0.9), Step Reward (default 0.0), Grid Size (3x3 default), and interactive execution speed slider (Min.Speed to Max.Speed).
+                              Tracks Iterations count, Sub-Iterations, Discount Factor (default 0.9), Step Reward (default 0.0), Grid Size (3x3 default), and interactive execution speed slider.
                             </p>
                           </div>
                         </div>
@@ -727,540 +852,597 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <>
                     {/* OPTIONAL PIPELINE INSTRUCTION STUDIO (ONLY FOR PIPELINE SIMULATOR) */}
                     {experiment.simulator === "pipeline" && (
-                      <Card className="border-border bg-card shadow-xs rounded-none">
-                      <CardHeader className="py-3 border-b border-border/60 text-center bg-muted/20">
-                        <h3 className="text-base font-bold text-foreground font-sans">
-                          Build Instruction
-                        </h3>
-                      </CardHeader>
-                      <CardContent className="p-4 sm:p-6 space-y-6">
-                        {/* Top Row: Instruction Dropdowns & Add Button */}
-                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
-                      <div className="space-y-1">
-                        <label className="text-xs font-semibold text-foreground">Instruction</label>
-                        <select
-                          value={currOp}
-                          onChange={(e) => setCurrOp(e.target.value)}
-                          className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-none focus:outline-hidden focus:border-[#0284c7]"
-                        >
-                          {["ADD", "SUB", "MUL", "DIV", "AND", "OR", "LOAD", "STORE", "BEQ", "BNE"].map((op) => (
-                            <option key={op} value={op}>{op}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="space-y-1">
-                        <label className="text-xs font-semibold text-foreground">Destination (rd)</label>
-                        <select
-                          value={currRd}
-                          onChange={(e) => setCurrRd(e.target.value)}
-                          className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-none focus:outline-hidden focus:border-[#0284c7]"
-                        >
-                          {["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"].map((r) => (
-                            <option key={r} value={r}>{r}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="space-y-1">
-                        <label className="text-xs font-semibold text-foreground">Source 1 (rs1)</label>
-                        <select
-                          value={currRs1}
-                          onChange={(e) => setCurrRs1(e.target.value)}
-                          className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-none focus:outline-hidden focus:border-[#0284c7]"
-                        >
-                          {["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"].map((r) => (
-                            <option key={r} value={r}>{r}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="space-y-1">
-                        <label className="text-xs font-semibold text-foreground">Source 2 (rs2)</label>
-                        <select
-                          value={currRs2}
-                          onChange={(e) => setCurrRs2(e.target.value)}
-                          className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-none focus:outline-hidden focus:border-[#0284c7]"
-                        >
-                          {["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"].map((r) => (
-                            <option key={r} value={r}>{r}</option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div className="col-span-2 sm:col-span-1">
-                        <Button
-                          type="button"
-                          onClick={handleAddPipelineInstruction}
-                          className="w-full h-9 bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1 rounded-none shadow-xs"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                          <span>Add Instruction</span>
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Middle 2 Columns: Sequence List vs Latencies Table */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-border/60">
-                      {/* Left Column: Instruction Sequence & Data Forwarding */}
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans">
-                            Instruction Sequence ({pipelineInstructions.length})
-                          </h4>
-                          <label className="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-foreground">
-                            <input
-                              type="checkbox"
-                              checked={dataForwarding}
-                              onChange={(e) => setDataForwarding(e.target.checked)}
-                              className="accent-[#0284c7] rounded-none cursor-pointer"
-                            />
-                            <span>⇄ Data Forwarding</span>
-                          </label>
-                        </div>
-
-                        <div className="border border-border rounded-none bg-muted/20 p-2 space-y-1.5 min-h-[120px] max-h-48 overflow-y-auto">
-                          {pipelineInstructions.map((inst, idx) => (
-                            <div
-                              key={inst.id}
-                              className="flex items-center justify-between px-3 py-1.5 bg-card border border-border text-xs font-mono rounded-none shadow-2xs"
-                            >
-                              <span className="font-bold text-foreground">
-                                {idx + 1}. {inst.op} {inst.rd}, {inst.rs1}, {inst.rs2}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => handleRemovePipelineInstruction(inst.id)}
-                                className="text-muted-foreground hover:text-rose-600 transition-colors cursor-pointer"
-                                title="Delete Instruction"
+                      <Card className="border-border bg-card shadow-xs rounded-lg overflow-hidden">
+                        <CardHeader className="py-3 border-b border-border/60 text-center bg-muted/20">
+                          <h3 className="text-base font-bold text-foreground font-heading">
+                            Build Instruction Sequence
+                          </h3>
+                        </CardHeader>
+                        <CardContent className="p-4 sm:p-6 space-y-6">
+                          {/* Top Row: Instruction Dropdowns & Add Button */}
+                          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
+                            <div className="space-y-1">
+                              <label
+                                htmlFor="pipeline-op"
+                                className="text-xs font-semibold text-foreground"
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
+                                Instruction
+                              </label>
+                              <select
+                                id="pipeline-op"
+                                value={currOp}
+                                onChange={(e) => setCurrOp(e.target.value)}
+                                className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                {[
+                                  "ADD",
+                                  "SUB",
+                                  "MUL",
+                                  "DIV",
+                                  "AND",
+                                  "OR",
+                                  "LOAD",
+                                  "STORE",
+                                  "BEQ",
+                                  "BNE",
+                                ].map((op) => (
+                                  <option key={op} value={op}>
+                                    {op}
+                                  </option>
+                                ))}
+                              </select>
                             </div>
-                          ))}
-                          {pipelineInstructions.length === 0 && (
-                            <div className="p-4 text-center text-xs text-muted-foreground">
-                              No instructions added. Use the controls above to add instructions.
-                            </div>
-                          )}
-                        </div>
-                      </div>
 
-                      {/* Right Column: Instruction Latencies Inputs */}
-                      <div className="space-y-3">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans inline-flex items-center gap-1.5">
-                          <Settings2 className="h-3.5 w-3.5 text-[#0284c7]" />
-                          <span>Instruction Latencies (Cycles)</span>
-                        </h4>
-                        <div className="border border-border rounded-none bg-muted/20 p-3">
-                          <div className="grid grid-cols-5 gap-2 text-center text-xs">
                             <div className="space-y-1">
-                              <span className="font-bold text-foreground">IF</span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={5}
-                                value={latencies.IF}
-                                onChange={(e) => setLatencies({ ...latencies, IF: parseInt(e.target.value) || 1 })}
-                                className="w-full text-center h-8 bg-background border border-border rounded-none text-xs font-mono"
-                              />
+                              <label
+                                htmlFor="pipeline-rd"
+                                className="text-xs font-semibold text-foreground"
+                              >
+                                Destination (rd)
+                              </label>
+                              <select
+                                id="pipeline-rd"
+                                value={currRd}
+                                onChange={(e) => setCurrRd(e.target.value)}
+                                className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                {["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"].map((r) => (
+                                  <option key={r} value={r}>
+                                    {r}
+                                  </option>
+                                ))}
+                              </select>
                             </div>
+
                             <div className="space-y-1">
-                              <span className="font-bold text-foreground">ID</span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={5}
-                                value={latencies.ID}
-                                onChange={(e) => setLatencies({ ...latencies, ID: parseInt(e.target.value) || 1 })}
-                                className="w-full text-center h-8 bg-background border border-border rounded-none text-xs font-mono"
-                              />
+                              <label
+                                htmlFor="pipeline-rs1"
+                                className="text-xs font-semibold text-foreground"
+                              >
+                                Source 1 (rs1)
+                              </label>
+                              <select
+                                id="pipeline-rs1"
+                                value={currRs1}
+                                onChange={(e) => setCurrRs1(e.target.value)}
+                                className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                {["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"].map((r) => (
+                                  <option key={r} value={r}>
+                                    {r}
+                                  </option>
+                                ))}
+                              </select>
                             </div>
+
                             <div className="space-y-1">
-                              <span className="font-bold text-foreground">EX</span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={5}
-                                value={latencies.EX}
-                                onChange={(e) => setLatencies({ ...latencies, EX: parseInt(e.target.value) || 1 })}
-                                className="w-full text-center h-8 bg-background border border-border rounded-none text-xs font-mono"
-                              />
+                              <label
+                                htmlFor="pipeline-rs2"
+                                className="text-xs font-semibold text-foreground"
+                              >
+                                Source 2 (rs2)
+                              </label>
+                              <select
+                                id="pipeline-rs2"
+                                value={currRs2}
+                                onChange={(e) => setCurrRs2(e.target.value)}
+                                className="w-full h-9 px-2.5 text-xs bg-background border border-border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
+                                {["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"].map((r) => (
+                                  <option key={r} value={r}>
+                                    {r}
+                                  </option>
+                                ))}
+                              </select>
                             </div>
-                            <div className="space-y-1">
-                              <span className="font-bold text-foreground">MEM</span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={5}
-                                value={latencies.MEM}
-                                onChange={(e) => setLatencies({ ...latencies, MEM: parseInt(e.target.value) || 1 })}
-                                className="w-full text-center h-8 bg-background border border-border rounded-none text-xs font-mono"
-                              />
-                            </div>
-                            <div className="space-y-1">
-                              <span className="font-bold text-foreground">WB</span>
-                              <input
-                                type="number"
-                                min={1}
-                                max={5}
-                                value={latencies.WB}
-                                onChange={(e) => setLatencies({ ...latencies, WB: parseInt(e.target.value) || 1 })}
-                                className="w-full text-center h-8 bg-background border border-border rounded-none text-xs font-mono"
-                              />
+
+                            <div className="col-span-2 sm:col-span-1">
+                              <Button
+                                type="button"
+                                onClick={handleAddPipelineInstruction}
+                                className="w-full h-9 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1 rounded-md shadow-xs cursor-pointer"
+                              >
+                                <Plus className="h-3.5 w-3.5" />
+                                <span>Add Instruction</span>
+                              </Button>
                             </div>
                           </div>
-                          <p className="text-[11px] text-muted-foreground mt-2">
-                            Pipelined stage delays for ALU execution and memory operations.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
 
-                    {/* Bottom Action Controls */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/60">
-                      <div className="flex items-center gap-2">
-                        <Button
-                          type="button"
-                          onClick={handleRunPipeline}
-                          disabled={isPipelineRunning || pipelineInstructions.length === 0}
-                          className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 h-8 px-4 rounded-none shadow-xs"
-                        >
-                          <PlayCircle className="h-3.5 w-3.5" />
-                          <span>{isPipelineRunning ? "Simulating..." : "Simulate Pipeline Execution"}</span>
-                        </Button>
+                          {/* Middle 2 Columns: Sequence List vs Latencies Table */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-3 border-t border-border/60">
+                            {/* Left Column: Instruction Sequence & Data Forwarding */}
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans tabular-nums">
+                                  Instruction Sequence ({pipelineInstructions.length})
+                                </h4>
+                                <label className="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-foreground">
+                                  <input
+                                    type="checkbox"
+                                    checked={dataForwarding}
+                                    onChange={(e) => setDataForwarding(e.target.checked)}
+                                    className="accent-primary rounded-sm cursor-pointer"
+                                  />
+                                  <span>⇄ Data Forwarding</span>
+                                </label>
+                              </div>
 
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={handleStepPipeline}
-                          disabled={isPipelineRunning}
-                          className="text-xs font-semibold gap-1.5 h-8 px-3 rounded-none"
-                        >
-                          <StepForward className="h-3.5 w-3.5" />
-                          <span>Step Clock Cycle</span>
-                        </Button>
+                              <div className="border border-border rounded-lg bg-muted/20 p-2.5 space-y-1.5 min-h-[120px] max-h-48 overflow-y-auto">
+                                {pipelineInstructions.map((inst, idx) => (
+                                  <div
+                                    key={inst.id}
+                                    className="flex items-center justify-between px-3 py-1.5 bg-card border border-border text-xs font-mono rounded-md shadow-2xs"
+                                  >
+                                    <span className="font-bold text-foreground">
+                                      {idx + 1}. {inst.op} {inst.rd}, {inst.rs1}, {inst.rs2}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRemovePipelineInstruction(inst.id)}
+                                      className="text-muted-foreground hover:text-rose-600 transition-colors cursor-pointer p-1 rounded-sm"
+                                      aria-label={`Delete instruction ${idx + 1}`}
+                                    >
+                                      <Trash2 className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                ))}
+                                {pipelineInstructions.length === 0 && (
+                                  <div className="p-4 text-center text-xs text-muted-foreground">
+                                    No instructions added. Use the controls above to add instructions.
+                                  </div>
+                                )}
+                              </div>
+                            </div>
 
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={handleResetPipeline}
-                          className="text-xs font-semibold gap-1.5 h-8 px-3 rounded-none"
-                        >
-                          <RotateCcw className="h-3.5 w-3.5" />
-                          <span>Reset</span>
-                        </Button>
-                      </div>
+                            {/* Right Column: Instruction Latencies Inputs */}
+                            <div className="space-y-3">
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans inline-flex items-center gap-1.5">
+                                <Settings2 className="h-3.5 w-3.5 text-primary" />
+                                <span>Instruction Latencies (Cycles)</span>
+                              </h4>
+                              <div className="border border-border rounded-lg bg-muted/20 p-3">
+                                <div className="grid grid-cols-5 gap-2 text-center text-xs">
+                                  {(["IF", "ID", "EX", "MEM", "WB"] as const).map((stage) => (
+                                    <div key={stage} className="space-y-1">
+                                      <label
+                                        htmlFor={`latency-${stage}`}
+                                        className="font-bold text-foreground block"
+                                      >
+                                        {stage}
+                                      </label>
+                                      <input
+                                        id={`latency-${stage}`}
+                                        type="number"
+                                        min={1}
+                                        max={5}
+                                        value={latencies[stage]}
+                                        onChange={(e) =>
+                                          setLatencies({
+                                            ...latencies,
+                                            [stage]: parseInt(e.target.value, 10) || 1,
+                                          })
+                                        }
+                                        className="w-full text-center h-8 bg-background border border-border rounded-md text-xs font-mono tabular-nums"
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                                <p className="text-[11px] text-muted-foreground mt-2">
+                                  Pipelined stage delays for ALU execution and memory operations.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
 
-                      <Badge variant="outline" className="text-xs font-mono rounded-none">
-                        Clock Cycle: CC{pipelineClockCycle}
-                      </Badge>
-                    </div>
+                          {/* Bottom Action Controls */}
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border/60">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Button
+                                type="button"
+                                onClick={handleRunPipeline}
+                                disabled={isPipelineRunning || pipelineInstructions.length === 0}
+                                className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 h-8 px-4 rounded-md shadow-xs cursor-pointer"
+                              >
+                                <PlayCircle className="h-3.5 w-3.5" />
+                                <span>
+                                  {isPipelineRunning
+                                    ? "Simulating..."
+                                    : "Simulate Pipeline Execution"}
+                                </span>
+                              </Button>
 
-                    {/* Pipeline Space-Time Timing Diagram */}
-                    {pipelineClockCycle > 0 && (
-                      <div className="space-y-2 pt-2 border-t border-border/60 overflow-x-auto">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-mono">
-                          Pipeline Space-Time Diagram (Clock Cycles vs Stages)
-                        </h4>
-                        <table className="w-full text-center text-xs border-collapse font-mono border border-border">
-                          <thead>
-                            <tr className="bg-muted/60 border-b border-border text-foreground font-bold">
-                              <th className="py-2 px-3 text-left">Instruction</th>
-                              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => (
-                                <th
-                                  key={c}
-                                  className={`py-2 px-2.5 ${pipelineClockCycle === c ? "bg-[#0284c7] text-white" : ""}`}
-                                >
-                                  CC{c}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-border/60 bg-card">
-                            {pipelineInstructions.map((inst, iIdx) => {
-                              const stages = ["IF", "ID", "EX", "MEM", "WB"];
-                              const startCycle = iIdx + 1;
-                              return (
-                                <tr key={inst.id} className="hover:bg-muted/20">
-                                  <td className="py-2 px-3 text-left font-semibold text-foreground whitespace-nowrap">
-                                    I{iIdx + 1}: {inst.op} {inst.rd}
-                                  </td>
-                                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => {
-                                    const stageIdx = c - startCycle;
-                                    const stage = stageIdx >= 0 && stageIdx < stages.length ? stages[stageIdx] : null;
-                                    const isReached = c <= pipelineClockCycle;
-                                    return (
-                                      <td key={c} className="py-2 px-2 font-bold">
-                                        {stage && isReached ? (
-                                          <span
-                                            className={`px-1.5 py-0.5 text-[10px] rounded-none ${
-                                              stage === "IF"
-                                                ? "bg-sky-500/20 text-[#0284c7]"
-                                                : stage === "ID"
-                                                ? "bg-indigo-500/20 text-indigo-600 dark:text-indigo-400"
-                                                : stage === "EX"
-                                                ? "bg-amber-500/20 text-amber-600 dark:text-amber-400"
-                                                : stage === "MEM"
-                                                ? "bg-purple-500/20 text-purple-600 dark:text-purple-400"
-                                                : "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400"
-                                            }`}
-                                          >
-                                            {stage}
-                                          </span>
-                                        ) : (
-                                          <span className="text-muted-foreground/30">-</span>
-                                        )}
-                                      </td>
-                                    );
-                                  })}
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={handleStepPipeline}
+                                disabled={isPipelineRunning}
+                                className="text-xs font-semibold gap-1.5 h-8 px-3 rounded-md cursor-pointer"
+                              >
+                                <StepForward className="h-3.5 w-3.5" />
+                                <span>Step Clock Cycle</span>
+                              </Button>
+
+                              <Button
+                                type="button"
+                                variant="outline"
+                                onClick={handleResetPipeline}
+                                className="text-xs font-semibold gap-1.5 h-8 px-3 rounded-md cursor-pointer"
+                              >
+                                <RotateCcw className="h-3.5 w-3.5" />
+                                <span>Reset</span>
+                              </Button>
+                            </div>
+
+                            <Badge
+                              variant="outline"
+                              className="text-xs font-mono tabular-nums rounded-md"
+                            >
+                              Clock Cycle: CC{pipelineClockCycle}
+                            </Badge>
+                          </div>
+
+                          {/* Pipeline Space-Time Timing Diagram */}
+                          {pipelineClockCycle > 0 && (
+                            <div className="space-y-2 pt-2 border-t border-border/60 overflow-x-auto">
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-mono">
+                                Pipeline Space-Time Diagram (Clock Cycles vs Stages)
+                              </h4>
+                              <div className="rounded-lg border border-border overflow-hidden">
+                                <table className="w-full text-center text-xs border-collapse font-mono tabular-nums">
+                                  <thead>
+                                    <tr className="bg-muted/60 border-b border-border text-foreground font-bold">
+                                      <th className="py-2 px-3 text-left">Instruction</th>
+                                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => (
+                                        <th
+                                          key={c}
+                                          className={`py-2 px-2.5 ${
+                                            pipelineClockCycle === c
+                                              ? "bg-primary text-primary-foreground"
+                                              : ""
+                                          }`}
+                                        >
+                                          CC{c}
+                                        </th>
+                                      ))}
+                                    </tr>
+                                  </thead>
+                                  <tbody className="divide-y divide-border/60 bg-card">
+                                    {pipelineInstructions.map((inst, iIdx) => {
+                                      const stages = ["IF", "ID", "EX", "MEM", "WB"];
+                                      const startCycle = iIdx + 1;
+                                      return (
+                                        <tr key={inst.id} className="hover:bg-muted/20">
+                                          <td className="py-2 px-3 text-left font-semibold text-foreground whitespace-nowrap">
+                                            I{iIdx + 1}: {inst.op} {inst.rd}
+                                          </td>
+                                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((c) => {
+                                            const stageIdx = c - startCycle;
+                                            const stage =
+                                              stageIdx >= 0 && stageIdx < stages.length
+                                                ? stages[stageIdx]
+                                                : null;
+                                            const isReached = c <= pipelineClockCycle;
+                                            return (
+                                              <td key={c} className="py-2 px-2 font-bold">
+                                                {stage && isReached ? (
+                                                  <span
+                                                    className={`px-1.5 py-0.5 text-[10px] rounded-sm ${
+                                                      stage === "IF"
+                                                        ? "bg-primary/15 text-primary"
+                                                        : stage === "ID"
+                                                        ? "bg-accent text-accent-foreground"
+                                                        : stage === "EX"
+                                                        ? "bg-amber-500/20 text-amber-700 dark:text-amber-400"
+                                                        : stage === "MEM"
+                                                        ? "bg-rose-500/15 text-rose-700 dark:text-rose-400"
+                                                        : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
+                                                    }`}
+                                                  >
+                                                    {stage}
+                                                  </span>
+                                                ) : (
+                                                  <span className="text-muted-foreground/30">
+                                                    —
+                                                  </span>
+                                                )}
+                                              </td>
+                                            );
+                                          })}
+                                        </tr>
+                                      );
+                                    })}
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          )}
+                        </CardContent>
+                      </Card>
                     )}
-                  </CardContent>
-                </Card>
-              )}
 
-                {/* Specific Visualizer Engine or Interactive Workbench */}
-                <div className="w-full">
-                  {LABS_WITH_CODE_EDITOR.has(experiment.labId) ? (
-                    /* ========================================================== */
-                    /* LABS WITH CODE EDITOR (C, Python, Java OOP, DSA, DBMS)      */
-                    /* ========================================================== */
-                    <div className="space-y-6">
-                      {experiment.labId === "dbms-lab" ? (
-                        <SqlCompiler
-                          title={experiment.title}
-                          subtitle="Interactive Relational Schema & SQL Query Simulation Studio"
-                          initialSql={experiment.sections.sampleCode?.code || "SELECT * FROM students;"}
-                          currentExperimentId={experiment.id}
-                        />
-                      ) : experiment.labId === "c-programming" ? (
-                        <MultiLangCodeViewer
-                          title={`${experiment.title} (C Language)`}
-                          subtitle="Interactive C Virtual GCC Simulation & IDE Execution Studio"
-                          badge="GCC C11 ENGINE"
-                          defaultLanguage="cpp"
-                          snippets={[
-                            {
-                              language: "cpp",
-                              label: "main.c",
-                              code:
-                                experiment.sections.sampleCode?.code ||
-                                `// ${experiment.title}\n#include <stdio.h>\n\nint main() {\n    printf("Running ${experiment.title}\\n");\n    return 0;\n}`,
-                            },
-                          ]}
-                        />
-                      ) : experiment.labId === "python-programming" ? (
-                        <MultiLangCodeViewer
-                          title={`${experiment.title} (Python 3)`}
-                          subtitle="Interactive Python 3 Interpreter & REPL Studio"
-                          badge="CPython 3.11"
-                          defaultLanguage="python"
-                          snippets={[
-                            {
-                              language: "python",
-                              label: "solution.py",
-                              code:
-                                experiment.sections.sampleCode?.code ||
-                                `# ${experiment.title}\n\ndef main():\n    print("Running ${experiment.title}")\n\nif __name__ == "__main__":\n    main()`,
-                            },
-                          ]}
-                        />
-                      ) : experiment.labId === "oops-java" ? (
-                        <MultiLangCodeViewer
-                          title={`${experiment.title} (Java OOP)`}
-                          subtitle="Interactive Java OOP Virtual Machine & Execution Studio"
-                          badge="OpenJDK 17"
-                          defaultLanguage="java"
-                          snippets={[
-                            {
-                              language: "java",
-                              label: "Solution.java",
-                              code:
-                                experiment.sections.sampleCode?.code ||
-                                `// ${experiment.title}\npublic class Solution {\n    public static void main(String[] args) {\n        System.out.println("Running ${experiment.title}");\n    }\n}`,
-                            },
-                          ]}
-                        />
-                      ) : (
-                        /* data-structures */
+                    {/* Specific Visualizer Engine or Interactive Workbench */}
+                    <div className="w-full">
+                      {LABS_WITH_CODE_EDITOR.has(experiment.labId) ? (
                         <div className="space-y-6">
-                          {experiment.simulator === "stack" ? (
-                            <StackVisualizer content={<p>Java Stack LIFO simulation sandbox.</p>} />
-                          ) : experiment.simulator === "queue" ? (
-                            <QueueVisualizer content={<p>Java Queue FIFO simulation sandbox.</p>} />
-                          ) : experiment.simulator === "linked-list" ? (
-                            <LinkedListVisualizer content={<p>Java Singly Linked List dynamic pointer visualizer.</p>} />
-                          ) : experiment.simulator === "bubble-sort" ? (
-                            <SortingVisualizer
-                              algorithm="bubble"
-                              title="Bubble Sort Simulation"
-                              description="Observe adjacent comparison passes and bubbling of maximum unsorted values."
-                            />
-                          ) : experiment.simulator === "selection-sort" ? (
-                            <SortingVisualizer
-                              algorithm="selection"
-                              title="Selection Sort Simulation"
-                              description="Observe minimum index scanning across unsorted partition and minimal memory swaps."
-                            />
-                          ) : experiment.simulator === "insertion-sort" ? (
-                            <SortingVisualizer
-                              algorithm="insertion"
-                              title="Insertion Sort Simulation"
-                              description="Observe element extraction, backward shifting, and adaptive linear performance."
-                            />
-                          ) : null}
-
-                          {/* Interactive Code Editor for DSA */}
-                          <div className="pt-2">
-                            <MultiLangCodeViewer
-                              title={`${experiment.title} Implementation`}
-                              subtitle="Interactive Multi-Language Source Code & Live Compiler Runner"
-                              badge="DSA IDE ENGINE"
-                              defaultLanguage={
-                                experiment.sections.sampleCode?.language === "python"
-                                  ? "python"
-                                  : experiment.sections.sampleCode?.language === "c"
-                                  ? "cpp"
-                                  : "java"
+                          {experiment.labId === "dbms-lab" ? (
+                            <SqlCompiler
+                              title={experiment.title}
+                              subtitle="Interactive Relational Schema & SQL Query Simulation Studio"
+                              initialSql={
+                                experiment.sections.sampleCode?.code || "SELECT * FROM students;"
                               }
+                              currentExperimentId={experiment.id}
+                            />
+                          ) : experiment.labId === "c-programming" ? (
+                            <MultiLangCodeViewer
+                              title={`${experiment.title} (C Language)`}
+                              subtitle="Interactive C Virtual GCC Simulation & IDE Execution Studio"
+                              badge="GCC C11 ENGINE"
+                              defaultLanguage="cpp"
                               snippets={[
                                 {
-                                  language: experiment.sections.sampleCode?.language || "java",
-                                  label: `Solution.${
-                                    experiment.sections.sampleCode?.language === "python"
-                                      ? "py"
-                                      : experiment.sections.sampleCode?.language === "c"
-                                      ? "c"
-                                      : "java"
-                                  }`,
+                                  language: "cpp",
+                                  label: "main.c",
                                   code:
                                     experiment.sections.sampleCode?.code ||
-                                    `// ${experiment.title}\npublic class Solution {\n    public static void main(String[] args) {\n        System.out.println("${experiment.title}");\n    }\n}`,
+                                    `// ${experiment.title}\n#include <stdio.h>\n\nint main() {\n    printf("Running ${experiment.title}\\n");\n    return 0;\n}`,
                                 },
                               ]}
                             />
+                          ) : experiment.labId === "python-programming" ? (
+                            <MultiLangCodeViewer
+                              title={`${experiment.title} (Python 3)`}
+                              subtitle="Interactive Python 3 Interpreter & REPL Studio"
+                              badge="CPython 3.11"
+                              defaultLanguage="python"
+                              snippets={[
+                                {
+                                  language: "python",
+                                  label: "solution.py",
+                                  code:
+                                    experiment.sections.sampleCode?.code ||
+                                    `# ${experiment.title}\n\ndef main():\n    print("Running ${experiment.title}")\n\nif __name__ == "__main__":\n    main()`,
+                                },
+                              ]}
+                            />
+                          ) : experiment.labId === "oops-java" ? (
+                            <MultiLangCodeViewer
+                              title={`${experiment.title} (Java OOP)`}
+                              subtitle="Interactive Java OOP Virtual Machine & Execution Studio"
+                              badge="OpenJDK 17"
+                              defaultLanguage="java"
+                              snippets={[
+                                {
+                                  language: "java",
+                                  label: "Solution.java",
+                                  code:
+                                    experiment.sections.sampleCode?.code ||
+                                    `// ${experiment.title}\npublic class Solution {\n    public static void main(String[] args) {\n        System.out.println("Running ${experiment.title}");\n    }\n}`,
+                                },
+                              ]}
+                            />
+                          ) : (
+                            /* data-structures */
+                            <div className="space-y-6">
+                              {experiment.simulator === "stack" ? (
+                                <StackVisualizer
+                                  content={<p>Java Stack LIFO simulation sandbox.</p>}
+                                />
+                              ) : experiment.simulator === "queue" ? (
+                                <QueueVisualizer
+                                  content={<p>Java Queue FIFO simulation sandbox.</p>}
+                                />
+                              ) : experiment.simulator === "linked-list" ? (
+                                <LinkedListVisualizer
+                                  content={
+                                    <p>Java Singly Linked List dynamic pointer visualizer.</p>
+                                  }
+                                />
+                              ) : experiment.simulator === "bubble-sort" ? (
+                                <SortingVisualizer
+                                  algorithm="bubble"
+                                  title="Bubble Sort Simulation"
+                                  description="Observe adjacent comparison passes and bubbling of maximum unsorted values."
+                                />
+                              ) : experiment.simulator === "selection-sort" ? (
+                                <SortingVisualizer
+                                  algorithm="selection"
+                                  title="Selection Sort Simulation"
+                                  description="Observe minimum index scanning across unsorted partition and minimal memory swaps."
+                                />
+                              ) : experiment.simulator === "insertion-sort" ? (
+                                <SortingVisualizer
+                                  algorithm="insertion"
+                                  title="Insertion Sort Simulation"
+                                  description="Observe element extraction, backward shifting, and adaptive linear performance."
+                                />
+                              ) : null}
+
+                              {/* Interactive Code Editor for DSA */}
+                              <div className="pt-2">
+                                <MultiLangCodeViewer
+                                  title={`${experiment.title} Implementation`}
+                                  subtitle="Interactive Multi-Language Source Code & Live Compiler Runner"
+                                  badge="DSA IDE ENGINE"
+                                  defaultLanguage={
+                                    experiment.sections.sampleCode?.language === "python"
+                                      ? "python"
+                                      : experiment.sections.sampleCode?.language === "c"
+                                      ? "cpp"
+                                      : "java"
+                                  }
+                                  snippets={[
+                                    {
+                                      language:
+                                        experiment.sections.sampleCode?.language || "java",
+                                      label: `Solution.${
+                                        experiment.sections.sampleCode?.language === "python"
+                                          ? "py"
+                                          : experiment.sections.sampleCode?.language === "c"
+                                          ? "c"
+                                          : "java"
+                                      }`,
+                                      code:
+                                        experiment.sections.sampleCode?.code ||
+                                        `// ${experiment.title}\npublic class Solution {\n    public static void main(String[] args) {\n        System.out.println("${experiment.title}");\n    }\n}`,
+                                    },
+                                  ]}
+                                />
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        /* LABS WITHOUT CODE EDITOR */
+                        <div className="p-5 sm:p-6 rounded-lg bg-card border border-border shadow-xs space-y-6">
+                          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/50">
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <Terminal className="h-5 w-5 text-primary" />
+                                <h3 className="font-bold text-base text-foreground font-heading">
+                                  {experiment.title} — Interactive Simulation Sandbox
+                                </h3>
+                              </div>
+                              <p className="text-xs text-muted-foreground">
+                                Execute step-by-step simulation trace, inspect operational state transitions, and verify outputs.
+                              </p>
+                            </div>
+                            <Button
+                              type="button"
+                              onClick={handleRunSimulation}
+                              disabled={isSimulating}
+                              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-2 shadow-xs rounded-lg cursor-pointer"
+                            >
+                              {isSimulating ? (
+                                <>
+                                  <span className="w-3 h-3 rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground animate-spin" />
+                                  <span>Simulating Execution...</span>
+                                </>
+                              ) : (
+                                <>
+                                  <PlayCircle className="h-4 w-4" />
+                                  <span>Run Simulation Sandbox</span>
+                                </>
+                              )}
+                            </Button>
+                          </div>
+
+                          {/* Procedure Checklist & Console */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="space-y-3 p-4 rounded-lg bg-muted/30 border border-border/60">
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-primary font-mono flex items-center gap-1.5">
+                                <CheckCircle2 className="h-4 w-4" /> Execution Procedure Steps
+                              </h4>
+                              <div className="space-y-2">
+                                {experiment.sections.procedure.map((step, sIdx) => (
+                                  <div
+                                    key={sIdx}
+                                    className="p-2.5 rounded-md bg-card border border-border/60 text-xs text-muted-foreground flex items-start gap-2"
+                                  >
+                                    <span className="flex items-center justify-center h-4 w-4 rounded-sm bg-primary/10 text-primary text-[10px] font-bold shrink-0 mt-0.5 font-mono">
+                                      {sIdx + 1}
+                                    </span>
+                                    <span className="leading-snug text-foreground/90">
+                                      {step}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Live Output Terminal */}
+                            <div className="space-y-3 p-4 rounded-lg bg-stone-950 text-stone-100 border border-stone-800 flex flex-col justify-between">
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between border-b border-stone-800 pb-2">
+                                  <span className="text-[11px] font-mono text-stone-400 flex items-center gap-1.5">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                                    Simulation Console Stream
+                                  </span>
+                                  <Badge
+                                    variant="outline"
+                                    className="text-[10px] font-mono border-stone-700 text-stone-300 rounded-md"
+                                  >
+                                    {experiment.sections.sampleCode?.language?.toUpperCase() ||
+                                      "SYSTEM"}{" "}
+                                    SIMULATOR
+                                  </Badge>
+                                </div>
+                                <pre className="font-mono text-[13px] text-emerald-400 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto p-2.5 bg-black/40 rounded-md">
+                                  {simOutput || experiment.sections.expectedOutput}
+                                </pre>
+                              </div>
+
+                              <div className="pt-2 text-[10px] text-stone-400 font-mono flex items-center justify-between border-t border-stone-800/70">
+                                <span>Status: 0 Errors | Verification Complete</span>
+                                <span>State: READY</span>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       )}
                     </div>
-                  ) : (
-                    /* ========================================================== */
-                    /* LABS WITHOUT CODE EDITOR (Deep learning, ML, Networks, OS,  */
-                    /* Business analytics, Cloud computing, Big data analytics)   */
-                    /* ========================================================== */
-                    <div className="p-4 sm:p-6 rounded-none bg-card border border-border shadow-xs space-y-6">
-                      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/50">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <Terminal className="h-5 w-5 text-[#0284c7]" />
-                            <h3 className="font-bold text-base text-foreground font-heading">
-                              {experiment.title} Interactive Simulation Sandbox
-                            </h3>
-                          </div>
-                          <p className="text-xs text-muted-foreground">
-                            Execute step-by-step algorithm trace, inspect memory state transitions, and verify outputs.
-                          </p>
-                        </div>
-                        <Button
-                          onClick={handleRunSimulation}
-                          disabled={isSimulating}
-                          className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-2 shadow-xs rounded-none"
-                        >
-                          {isSimulating ? (
-                            <>
-                              <span className="w-3 h-3 rounded-none border-2 border-white/30 border-t-white animate-spin" />
-                              <span>Simulating Execution...</span>
-                            </>
-                          ) : (
-                            <>
-                              <PlayCircle className="h-4 w-4" />
-                              <span>Run Simulation Sandbox</span>
-                            </>
-                          )}
-                        </Button>
+
+                    {/* Recursion / Call Stack Panel if preset exists */}
+                    {experiment.sections.recursionPreset && (
+                      <div className="pt-4 border-t border-border/60">
+                        <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                          <Code2 className="h-4 w-4 text-primary" />
+                          <span>Call Stack &amp; Recursion Tree Inspector</span>
+                        </h3>
+                        <RecursionVisualizerPanel
+                          initialCode={experiment.sections.recursionPreset.javaCode}
+                          functionName={experiment.sections.recursionPreset.functionName}
+                          sampleCall={experiment.sections.recursionPreset.sampleCall}
+                          description={experiment.sections.recursionPreset.description}
+                        />
                       </div>
+                    )}
 
-                      {/* Procedure Checklist & Console */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-3 p-4 rounded-none bg-muted/30 border border-border/60">
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-[#0284c7] font-mono flex items-center gap-1.5">
-                            <CheckCircle2 className="h-4 w-4" /> Execution Procedure Steps
-                          </h4>
-                          <div className="space-y-2">
-                            {experiment.sections.procedure.map((step, sIdx) => (
-                              <div key={sIdx} className="p-2.5 rounded-none bg-card border border-border/50 text-xs text-muted-foreground flex items-start gap-2">
-                                <span className="flex items-center justify-center h-4 w-4 rounded-none bg-[#0284c7]/10 text-[#0284c7] text-[10px] font-bold shrink-0 mt-0.5 font-mono">
-                                  {sIdx + 1}
-                                </span>
-                                <span className="leading-snug">{step}</span>
-                              </div>
-                            ))}
-                          </div>
+                    {/* LeetCode Practice Cards */}
+                    {experiment.sections.leetcodeProblems &&
+                      experiment.sections.leetcodeProblems.length > 0 && (
+                        <div className="pt-4 border-t border-border/60">
+                          <LeetCodePracticeCard problems={experiment.sections.leetcodeProblems} />
                         </div>
-
-                        {/* Live Output Terminal */}
-                        <div className="space-y-3 p-4 rounded-none bg-slate-950 text-slate-100 border border-slate-800 shadow-inner flex flex-col justify-between">
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                              <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-none bg-emerald-400" />
-                                Simulation Console Stream
-                              </span>
-                              <Badge variant="outline" className="text-[10px] font-mono border-slate-700 text-slate-300 rounded-none">
-                                {experiment.sections.sampleCode?.language?.toUpperCase() || "SYSTEM"} SIMULATOR
-                              </Badge>
-                            </div>
-                            <pre className="font-mono text-xs text-emerald-400 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto p-2 bg-black/40 rounded-none">
-                              {simOutput || experiment.sections.expectedOutput}
-                            </pre>
-                          </div>
-
-                          <div className="pt-2 text-[10px] text-slate-500 font-mono flex items-center justify-between border-t border-slate-800/60">
-                            <span>Status: 0 Errors | Verification Complete</span>
-                            <span>State: READY</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Recursion / Call Stack Panel if preset exists */}
-                {experiment.sections.recursionPreset && (
-                  <div className="pt-4 border-t border-border/60">
-                    <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
-                      <Code2 className="h-4 w-4 text-indigo-400" />
-                      Call Stack &amp; Recursion Tree Inspector
-                    </h3>
-                    <RecursionVisualizerPanel
-                      initialCode={experiment.sections.recursionPreset.javaCode}
-                      functionName={experiment.sections.recursionPreset.functionName}
-                      sampleCall={experiment.sections.recursionPreset.sampleCall}
-                      description={experiment.sections.recursionPreset.description}
-                    />
-                  </div>
-                )}
-
-                {/* LeetCode Practice Cards */}
-                {experiment.sections.leetcodeProblems && experiment.sections.leetcodeProblems.length > 0 && (
-                  <div className="pt-4 border-t border-border/60">
-                    <LeetCodePracticeCard problems={experiment.sections.leetcodeProblems} />
-                  </div>
-                )}
+                      )}
                   </>
                 )}
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("procedure")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("procedure")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> Procedure
                   </Button>
-                  <Button onClick={() => setActiveTab("posttest")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("posttest")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Posttest <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -1268,11 +1450,11 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 6. POSTTEST (Screenshot 112742)                                */}
+            {/* 6. POSTTEST                                                    */}
             {/* ============================================================== */}
             {activeTab === "posttest" && (
               <div className="space-y-6">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
@@ -1288,10 +1470,20 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 />
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("simulation")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("simulation")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> Simulation
                   </Button>
-                  <Button onClick={() => setActiveTab("references")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("references")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: References <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -1299,11 +1491,11 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 7. REFERENCES (Screenshot 112757 & 104649)                     */}
+            {/* 7. REFERENCES                                                  */}
             {/* ============================================================== */}
             {activeTab === "references" && (
               <div className="space-y-6">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
@@ -1320,12 +1512,16 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                           videoLectures: [
                             {
                               presenter: "IIIT Hyderabad / MoE Virtual Labs",
-                              title: "Policy Iteration Algorithm & Markov Decision Process in Gridworld",
-                              url: experiment.sections.videoUrl || "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
+                              title:
+                                "Policy Iteration Algorithm & Markov Decision Process in Gridworld",
+                              url:
+                                experiment.sections.videoUrl ||
+                                "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
                             },
                             {
                               presenter: "Prof. Pieter Abbeel (UC Berkeley CS188)",
-                              title: "Markov Decision Processes, Policy Evaluation & Policy Improvement",
+                              title:
+                                "Markov Decision Processes, Policy Evaluation & Policy Improvement",
                               url: "https://www.youtube.com/results?search_query=CS188+Policy+Iteration+Abbeel",
                             },
                           ],
@@ -1335,10 +1531,20 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 />
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("posttest")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("posttest")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> Posttest
                   </Button>
-                  <Button onClick={() => setActiveTab("contributors")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("contributors")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Contributors <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -1346,11 +1552,11 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 8. CONTRIBUTORS (Screenshot 112821)                            */}
+            {/* 8. CONTRIBUTORS                                                */}
             {/* ============================================================== */}
             {activeTab === "contributors" && (
               <div className="space-y-6">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
@@ -1358,15 +1564,25 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   labInstitute={
                     experiment.labId === "artificial-intelligence"
                       ? "IIIT Hyderabad / Participating in Virtual Labs (MoE)"
-                      : (lab?.institute || "Virtual Labs Network")
+                      : lab?.institute || "Virtual Labs Network"
                   }
                 />
 
                 <div className="pt-4 border-t border-border/60 flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={() => setActiveTab("references")} className="text-xs gap-1 rounded-none">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActiveTab("references")}
+                    className="text-xs gap-1 rounded-lg cursor-pointer"
+                  >
                     <ChevronLeft className="h-4 w-4" /> References
                   </Button>
-                  <Button onClick={() => setActiveTab("feedback")} className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                  <Button
+                    type="button"
+                    onClick={() => setActiveTab("feedback")}
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                  >
                     Next: Feedback <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
@@ -1374,16 +1590,16 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             )}
 
             {/* ============================================================== */}
-            {/* 9. FEEDBACK (Screenshot 112841)                                */}
+            {/* 9. FEEDBACK                                                    */}
             {/* ============================================================== */}
             {activeTab === "feedback" && (
               <div className="space-y-6 max-w-4xl text-sm leading-relaxed">
-                <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                <h2 className="text-xl sm:text-2xl font-bold text-primary font-heading tracking-tight">
                   {experiment.title}
                 </h2>
 
-                <div className="space-y-4 font-sans text-foreground">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
+                <div className="space-y-4 font-sans text-foreground max-w-prose">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Feedback
                   </h3>
                   <p className="font-bold text-foreground">Dear User,</p>
@@ -1396,25 +1612,27 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                       type="button"
                       variant="outline"
                       onClick={() => setIsShareModalOpen(true)}
-                      className="h-9 px-4 text-xs font-semibold rounded-none border-[#0284c7] text-[#0284c7] hover:bg-[#0284c7]/10"
+                      className="h-9 px-4 text-xs font-semibold rounded-lg border-primary/40 text-primary hover:bg-primary/10 cursor-pointer"
                     >
                       Share Your Experience
                     </Button>
                   </div>
 
                   <div className="pt-2 text-foreground space-y-0.5">
-                    <p>Thanks for your time !</p>
-                    <p className="font-bold underline decoration-[#0284c7] underline-offset-4">
+                    <p>Thanks for your time!</p>
+                    <p className="font-bold underline decoration-primary/50 underline-offset-4">
                       The Virtual Labs Team
                     </p>
                   </div>
                 </div>
 
-                {/* Dialog Modal for Share Your Experience matching Screenshot 112841 */}
+                {/* Dialog Modal for Share Your Experience */}
                 <Dialog open={isShareModalOpen} onOpenChange={setIsShareModalOpen}>
-                  <DialogContent className="max-w-md rounded-none p-6">
+                  <DialogContent className="max-w-md rounded-lg p-6">
                     <DialogHeader>
-                      <DialogTitle className="text-lg font-bold font-heading">Share Your Experience</DialogTitle>
+                      <DialogTitle className="text-lg font-bold font-heading">
+                        Share Your Experience
+                      </DialogTitle>
                       <DialogDescription className="text-xs text-muted-foreground">
                         Help us improve Virtual Labs for all students and faculty.
                       </DialogDescription>
@@ -1429,16 +1647,24 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                     ) : (
                       <form onSubmit={handleFeedbackSubmit} className="space-y-4 pt-2">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold">Laboratory Rating (1 - 5 Stars)</label>
-                          <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-semibold block">
+                            Laboratory Rating (1 – 5 Stars)
+                          </span>
+                          <div
+                            role="group"
+                            aria-label="Laboratory rating from 1 to 5 stars"
+                            className="flex items-center gap-1.5"
+                          >
                             {[1, 2, 3, 4, 5].map((s) => (
                               <button
                                 key={s}
                                 type="button"
+                                aria-label={`Rate ${s} out of 5`}
+                                aria-pressed={s === userRating}
                                 onClick={() => setUserRating(s)}
-                                className={`h-8 w-8 rounded-none text-xs font-bold border transition-all cursor-pointer ${
+                                className={`h-8 w-8 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
                                   s === userRating
-                                    ? "bg-[#0284c7] text-white border-[#0284c7] shadow-xs"
+                                    ? "bg-primary text-primary-foreground border-primary shadow-2xs"
                                     : "bg-muted/50 hover:bg-muted text-muted-foreground border-border"
                                 }`}
                               >
@@ -1449,13 +1675,16 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                         </div>
 
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold">Your Review &amp; Suggestions</label>
+                          <label htmlFor="exp-feedback-comment" className="text-xs font-semibold">
+                            Your Review &amp; Suggestions
+                          </label>
                           <Textarea
+                            id="exp-feedback-comment"
                             value={feedbackComment}
                             onChange={(e) => setFeedbackComment(e.target.value)}
                             placeholder="Type your feedback here regarding simulations or curriculum preparation..."
                             rows={4}
-                            className="text-xs rounded-none"
+                            className="text-xs rounded-lg"
                             required
                           />
                         </div>
@@ -1465,12 +1694,16 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                             type="button"
                             variant="outline"
                             size="sm"
-                            className="rounded-none"
+                            className="rounded-lg cursor-pointer"
                             onClick={() => setIsShareModalOpen(false)}
                           >
                             Cancel
                           </Button>
-                          <Button type="submit" size="sm" className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                          <Button
+                            type="submit"
+                            size="sm"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer"
+                          >
                             <Send className="h-3.5 w-3.5" /> Submit Experience
                           </Button>
                         </div>
@@ -1483,7 +1716,6 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
           </div>
         </div>
       </div>
-
     </div>
   );
 }

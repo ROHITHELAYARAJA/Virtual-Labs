@@ -28,13 +28,13 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
   ];
 
   return (
-    <div className="w-full bg-card border border-border rounded-lg overflow-hidden shadow-xs hover:border-primary/50 transition-colors flex flex-col md:flex-row md:items-stretch justify-between">
+    <div className="w-full bg-card border border-border rounded-lg overflow-hidden hover:border-primary/40 transition-colors flex flex-col md:flex-row md:items-stretch justify-between">
       {/* Left Content Area */}
       <div className="p-4 sm:p-5 flex-1 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             variant="outline"
-            className="text-[11px] font-mono font-bold bg-primary/10 text-primary border-primary/25 rounded-md"
+            className="text-[11px] font-mono font-bold bg-accent text-accent-foreground border-primary/25 rounded-md"
           >
             {lab.code}
           </Badge>
@@ -48,7 +48,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
           {lab.tags?.includes("New") && (
             <Badge
               variant="outline"
-              className="text-[10px] font-mono font-bold bg-orange-500/10 text-[#ea580c] border-orange-500/25 rounded-md"
+              className="text-[10px] font-mono font-bold bg-accent text-accent-foreground border-primary/25 rounded-md"
             >
               NEW
             </Badge>

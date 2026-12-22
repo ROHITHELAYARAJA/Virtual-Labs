@@ -133,7 +133,7 @@ export function LabHeaderBanner({
             size="sm"
             variant="outline"
             onClick={() => setIsRateModalOpen(true)}
-            className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5 border-border hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5 bg-background border-border hover:border-primary hover:text-primary hover:bg-accent/50 transition-colors cursor-pointer"
           >
             <Star className="h-3.5 w-3.5" />
             <span>Rate Lab</span>
@@ -143,7 +143,7 @@ export function LabHeaderBanner({
             size="sm"
             variant="outline"
             onClick={() => setIsBugModalOpen(true)}
-            className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5 border-border hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5 bg-background border-border hover:border-primary hover:text-primary hover:bg-accent/50 transition-colors cursor-pointer"
           >
             <Bug className="h-3.5 w-3.5" />
             <span>Report Issue</span>

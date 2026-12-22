@@ -95,118 +95,125 @@ export default function LabsCataloguePage() {
   }, [selectedSemester, searchQuery]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 pt-36 sm:pt-40 pb-16 bg-muted/20">
-        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {/* Static Institutional Department Header */}
-          <div className="bg-[#0f2942] dark:bg-slate-900 text-white p-6 sm:p-8 rounded-lg border border-slate-800 shadow-sm space-y-4">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300 font-sans">
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-                <span>&gt;</span>
-                <span className="text-white font-semibold">Artificial Intelligence &amp; Data Science</span>
-                <span>&gt;</span>
-                <span className="text-sky-300 font-mono">
-                  {selectedSemester === "sem1"
-                    ? "I Year • Semester I Labs"
-                    : selectedSemester === "sem2"
-                    ? "I Year • Semester II Labs"
-                    : selectedSemester === "sem3"
-                    ? "II Year • Semester III Labs"
-                    : selectedSemester === "sem4"
-                    ? "II Year • Semester IV Labs"
-                    : selectedSemester === "sem5"
-                    ? "III Year • Semester V Labs"
-                    : "All Academic Labs"}
-                </span>
-              </div>
-
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pt-1">
-                <div>
-                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-heading">
-                    Department of Artificial Intelligence &amp; Data Science
-                  </h1>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
-                    Virtual Laboratories in Artificial Intelligence, Machine Learning, Deep Learning,
-                    Big Data Analytics, Cloud Computing, Database Systems, and Data Structures.
-                  </p>
-                </div>
-
-                {/* Search Bar */}
-                <div className="relative w-full md:w-80 shrink-0">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <Input
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search labs (e.g. AI, Big Data, Java, DSA)..."
-                    className="pl-9 h-10 text-xs bg-white/10 text-white placeholder:text-slate-300 border-white/20 rounded-lg focus-visible:ring-1 focus-visible:ring-sky-400"
-                  />
-                </div>
-              </div>
-
-              {/* Expandable Discipline Reference & Syllabus Triggers */}
-              <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setIsDisciplineBooksOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-lg cursor-pointer transition-colors"
-                >
-                  <BookOpen className="h-3.5 w-3.5 text-sky-300" />
-                  <span>Reference Books</span>
-                  {isDisciplineBooksOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setIsDisciplineSyllabusOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-lg cursor-pointer transition-colors"
-                >
-                  <GraduationCap className="h-3.5 w-3.5 text-sky-300" />
-                  <span>Syllabus Mapping</span>
-                  {isDisciplineSyllabusOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
-                </button>
-              </div>
-
-              {/* Collapsible Reference Books Panel */}
-              {isDisciplineBooksOpen && (
-                <div className="mt-3 p-4 bg-slate-950/60 border border-white/15 rounded-lg text-xs space-y-2 text-slate-200">
-                  <h4 className="font-bold text-sky-300 uppercase tracking-wider text-[11px]">
-                    Recommended Core Textbooks across Artificial Intelligence &amp; Data Science
-                  </h4>
-                  <ul className="list-disc list-inside space-y-1 pl-1 text-slate-300">
-                    <li>Stuart Russell, Peter Norvig. Artificial Intelligence: A Modern Approach, 4th Edition. Pearson.</li>
-                    <li>Tom White. Hadoop: The Definitive Guide, 4th Edition. O&apos;Reilly Media.</li>
-                    <li>Arshdeep Bahga, Vijay Madisetti. Cloud Computing: A Hands-On Approach. Universities Press.</li>
-                    <li>Mark Allen Weiss. Data Structures and Algorithm Analysis in Java, 3rd Edition. Pearson.</li>
-                    <li>Abraham Silberschatz, Peter B. Galvin, Greg Gagne. Operating System Concepts, 10th Edition. Wiley.</li>
-                  </ul>
-                </div>
-              )}
-
-              {/* Collapsible Syllabus Mapping Panel */}
-              {isDisciplineSyllabusOpen && (
-                <div className="mt-3 p-4 bg-slate-950/60 border border-white/15 rounded-lg text-xs space-y-2 text-slate-200">
-                  <h4 className="font-bold text-sky-300 uppercase tracking-wider text-[11px]">
-                    Anna University &amp; Autonomous Regulation Laboratory Mapping (AI &amp; DS)
-                  </h4>
-                  <ul className="list-disc list-inside space-y-1 pl-1 text-slate-300">
-                    <li>Semester I &amp; II (I Year): GE3171 C Programming Lab • GE3271 Python Programming Lab</li>
-                    <li>Semester III (II Year): AD8302 OOP (Java) Lab • AD8301 Data Structures Design Lab • AD8303 DBMS Lab</li>
-                    <li>Semester IV (II Year): CS3461 Operating Systems Lab • AD8482 Business Analytics Lab • AD8581 Computer Networks Lab • AD8481 Deep Learning Lab</li>
-                    <li>Semester V (III Year): AI3401 Artificial Intelligence Lab • CS8711 Big Data Analytics Lab • CS8811 Cloud Service Management Lab</li>
-                  </ul>
-                </div>
-              )}
+      <main className="flex-1 pb-16 bg-background">
+        {/* Clean Warm-Ivory & Crimson-Accented Institutional Academic Header */}
+        <section className="bg-card border-b border-border pt-28 sm:pt-32 pb-8">
+          <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground font-sans">
+              <Link href="/" className="hover:text-primary transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-foreground font-semibold">Artificial Intelligence &amp; Data Science</span>
+              <span>/</span>
+              <span className="text-primary font-mono font-semibold">
+                {selectedSemester === "sem1"
+                  ? "I Year • Semester I Labs"
+                  : selectedSemester === "sem2"
+                  ? "I Year • Semester II Labs"
+                  : selectedSemester === "sem3"
+                  ? "II Year • Semester III Labs"
+                  : selectedSemester === "sem4"
+                  ? "II Year • Semester IV Labs"
+                  : selectedSemester === "sem5"
+                  ? "III Year • Semester V Labs"
+                  : "All Academic Labs"}
+              </span>
             </div>
+
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="block w-8 h-0.5 bg-primary shrink-0" aria-hidden="true" />
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-primary font-semibold">
+                    V.S.B. Engineering College · Laboratory Catalogue
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight font-heading">
+                  Department of Artificial Intelligence &amp; Data Science
+                </h1>
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                  Virtual Laboratories in Artificial Intelligence, Machine Learning, Deep Learning,
+                  Big Data Analytics, Cloud Computing, Database Systems, and Data Structures.
+                </p>
+              </div>
+
+              {/* Search Bar */}
+              <div className="relative w-full md:w-80 shrink-0">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search labs (e.g. AI, Big Data, Java, DSA)..."
+                  className="pl-9 h-10 text-xs bg-background text-foreground placeholder:text-muted-foreground border-border rounded-lg focus-visible:ring-1 focus-visible:ring-primary"
+                />
+              </div>
+            </div>
+
+            {/* Expandable Discipline Reference & Syllabus Triggers */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setIsDisciplineBooksOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-background hover:bg-accent hover:text-accent-foreground border border-border text-foreground rounded-lg cursor-pointer transition-colors"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-primary" />
+                <span>Reference Books</span>
+                {isDisciplineBooksOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsDisciplineSyllabusOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-background hover:bg-accent hover:text-accent-foreground border border-border text-foreground rounded-lg cursor-pointer transition-colors"
+              >
+                <GraduationCap className="h-3.5 w-3.5 text-primary" />
+                <span>Syllabus Mapping</span>
+                {isDisciplineSyllabusOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+
+            {/* Collapsible Reference Books Panel */}
+            {isDisciplineBooksOpen && (
+              <div className="p-4 bg-muted/40 border border-border rounded-lg text-xs space-y-2 text-foreground">
+                <h4 className="font-bold text-primary uppercase tracking-wider text-[11px] font-mono">
+                  Recommended Core Textbooks across Artificial Intelligence &amp; Data Science
+                </h4>
+                <ul className="list-disc list-inside space-y-1 pl-1 text-muted-foreground">
+                  <li>Stuart Russell, Peter Norvig. Artificial Intelligence: A Modern Approach, 4th Edition. Pearson.</li>
+                  <li>Tom White. Hadoop: The Definitive Guide, 4th Edition. O&apos;Reilly Media.</li>
+                  <li>Arshdeep Bahga, Vijay Madisetti. Cloud Computing: A Hands-On Approach. Universities Press.</li>
+                  <li>Mark Allen Weiss. Data Structures and Algorithm Analysis in Java, 3rd Edition. Pearson.</li>
+                  <li>Abraham Silberschatz, Peter B. Galvin, Greg Gagne. Operating System Concepts, 10th Edition. Wiley.</li>
+                </ul>
+              </div>
+            )}
+
+            {/* Collapsible Syllabus Mapping Panel */}
+            {isDisciplineSyllabusOpen && (
+              <div className="p-4 bg-muted/40 border border-border rounded-lg text-xs space-y-2 text-foreground">
+                <h4 className="font-bold text-primary uppercase tracking-wider text-[11px] font-mono">
+                  Anna University &amp; Autonomous Regulation Laboratory Mapping (AI &amp; DS)
+                </h4>
+                <ul className="list-disc list-inside space-y-1 pl-1 text-muted-foreground">
+                  <li>Semester I &amp; II (I Year): GE3171 C Programming Lab • GE3271 Python Programming Lab</li>
+                  <li>Semester III (II Year): AD8302 OOP (Java) Lab • AD8301 Data Structures Design Lab • AD8303 DBMS Lab</li>
+                  <li>Semester IV (II Year): CS3461 Operating Systems Lab • AD8482 Business Analytics Lab • AD8581 Computer Networks Lab • AD8481 Deep Learning Lab</li>
+                  <li>Semester V (III Year): AI3401 Artificial Intelligence Lab • CS8711 Big Data Analytics Lab • CS8811 Cloud Service Management Lab</li>
+                </ul>
+              </div>
+            )}
           </div>
+        </section>
+
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
 
           {/* Semester Awareness & Unified Filter Bar */}
           <div className="bg-card border border-border rounded-lg p-4 sm:p-5 shadow-xs space-y-4">
-            <div className="p-3.5 rounded-lg bg-primary/5 border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-3.5 rounded-lg bg-accent/50 border border-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div className="space-y-0.5 text-xs">
@@ -348,7 +355,7 @@ export default function LabsCataloguePage() {
                     </CardTitle>
                     <Badge
                       variant="outline"
-                      className="text-[10px] font-mono uppercase bg-primary/10 text-primary border-primary/20 rounded-md"
+                      className="text-[10px] font-mono uppercase bg-accent text-accent-foreground border-primary/20 rounded-md"
                     >
                       AI &amp; DS Dept
                     </Badge>
@@ -465,7 +472,7 @@ export default function LabsCataloguePage() {
                     </CardTitle>
                     <Badge
                       variant="outline"
-                      className="text-[10px] font-sans font-semibold bg-primary/10 text-primary border-primary/20 rounded-md"
+                      className="text-[10px] font-sans font-semibold bg-accent text-accent-foreground border-primary/20 rounded-md"
                     >
                       Live Updates
                     </Badge>
@@ -503,7 +510,7 @@ export default function LabsCataloguePage() {
 
                   <div className="p-3 rounded-lg bg-muted/40 border border-border/70 space-y-1.5 hover:border-primary/40 transition-colors">
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400">New Simulators</span>
+                      <span className="font-semibold text-primary">New Simulators</span>
                       <span className="font-medium">v3.2</span>
                     </div>
                     <p className="font-bold text-foreground leading-snug">

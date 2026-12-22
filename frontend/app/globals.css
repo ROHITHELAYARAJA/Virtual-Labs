@@ -4,66 +4,66 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 40 27% 97%;
+    --foreground: 20 14% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 20 14% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 211 76% 24%;
+    --popover-foreground: 20 14% 10%;
+    --primary: 357 65% 33%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 40%;
-    --accent: 214 95% 93%;
-    --accent-foreground: 211 76% 24%;
+    --secondary: 43 19% 94%;
+    --secondary-foreground: 20 14% 15%;
+    --muted: 43 19% 94%;
+    --muted-foreground: 25 5% 32%;
+    --accent: 0 39% 95%;
+    --accent-foreground: 357 65% 33%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 211 76% 24%;
+    --border: 20 6% 90%;
+    --input: 20 6% 90%;
+    --ring: 357 65% 33%;
     --radius: 0.5rem;
 
-    --sidebar-background: 210 40% 98%;
-    --sidebar-foreground: 222 47% 18%;
-    --sidebar-primary: 211 76% 24%;
+    --sidebar-background: 40 27% 97%;
+    --sidebar-foreground: 20 14% 15%;
+    --sidebar-primary: 357 65% 33%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 214 95% 93%;
-    --sidebar-accent-foreground: 211 76% 24%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 211 76% 24%;
+    --sidebar-accent: 0 39% 95%;
+    --sidebar-accent-foreground: 357 65% 33%;
+    --sidebar-border: 20 6% 90%;
+    --sidebar-ring: 357 65% 33%;
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 96%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 96%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 199 89% 60%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 15%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 217 33% 15%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 18%;
-    --accent-foreground: 210 40% 96%;
+    --background: 30 11% 7%;
+    --foreground: 60 9% 96%;
+    --card: 20 14% 10%;
+    --card-foreground: 60 9% 96%;
+    --popover: 20 14% 10%;
+    --popover-foreground: 60 9% 96%;
+    --primary: 357 68% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 12 6% 15%;
+    --secondary-foreground: 60 9% 96%;
+    --muted: 12 6% 15%;
+    --muted-foreground: 24 5% 64%;
+    --accent: 357 35% 18%;
+    --accent-foreground: 357 80% 80%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 217 33% 18%;
-    --input: 217 33% 18%;
-    --ring: 199 89% 60%;
+    --border: 12 6% 18%;
+    --input: 12 6% 18%;
+    --ring: 357 68% 58%;
 
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 210 40% 90%;
-    --sidebar-primary: 199 89% 60%;
-    --sidebar-primary-foreground: 222 47% 11%;
-    --sidebar-accent: 217 33% 15%;
-    --sidebar-accent-foreground: 210 40% 96%;
-    --sidebar-border: 217 33% 18%;
-    --sidebar-ring: 199 89% 60%;
+    --sidebar-background: 30 11% 7%;
+    --sidebar-foreground: 60 9% 92%;
+    --sidebar-primary: 357 68% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 357 35% 18%;
+    --sidebar-accent-foreground: 357 80% 80%;
+    --sidebar-border: 12 6% 18%;
+    --sidebar-ring: 357 68% 58%;
   }
 }
 
@@ -72,6 +72,7 @@
     @apply border-border;
   }
   html {
+    scroll-padding-top: 8rem;
     -webkit-text-size-adjust: 100%;
     touch-action: manipulation;
   }
@@ -81,17 +82,17 @@
     -webkit-tap-highlight-color: transparent;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-heading), Georgia, serif;
   }
 }
 
 .font-serif-italic {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), Georgia, serif;
   font-style: italic;
 }
 
 .font-heading {
-  font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-heading), Georgia, serif;
   font-weight: 700;
 }
 

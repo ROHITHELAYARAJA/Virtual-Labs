@@ -34,8 +34,10 @@ export const OS_ROADMAP_CATEGORIES: DSACategory[] = [
        │ GRUB Bootloader Menu -> Loads Kernel & initramfs
        ▼
 [ Linux Kernel v6.x ] ──► Systemd (PID 1) ──► Target Multi-User`,
-        complexities: [
-          { operation: "Boot Sequence", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(disk)" }
+        complexities: [],
+        tools: [
+          { tool: "VirtualBox / VMware / QEMU", purpose: "Hardware virtualization for guest OS installation", notes: "UEFI & GPT partitioning" },
+          { tool: "lsblk / df / mkfs.ext4 / mount", purpose: "Block device inspection, filesystem formatting, and mounting", notes: "Linux storage & GRUB bootloader" }
         ],
         codeSnippets: [
           {
@@ -84,8 +86,11 @@ sudo mount /dev/sdb1 /mnt/vlab_drive`
         diagramTitle: "UNIX Pipe Stream IPC Architecture",
         diagram: `  [ cat logfile.txt ] ──► (stdout) ──► [ grep "ERROR" ] ──► [ awk '{print $4}' ] ──► [ sort | uniq -c ]
                                  Pipeline Stream Flow`,
-        complexities: [
-          { operation: "Pipe Throughput", best: "O(n)", avg: "O(n)", worst: "O(n)", space: "O(pipe_buf)" }
+        complexities: [],
+        tools: [
+          { tool: "GNU Bash", purpose: "Shell scripting, conditionals, loops, and automation", notes: "POSIX-compliant shell environment" },
+          { tool: "grep / awk / sed / sort / uniq", purpose: "Text stream filtering and UNIX pipeline processing", notes: "Standard UNIX CLI utilities" },
+          { tool: "chmod / ps / top / kill", purpose: "File permissions and live process inspection", notes: "Linux administration tools" }
         ],
         codeSnippets: [
           {
@@ -155,8 +160,10 @@ awk -F',' '$3 >= 80 {print "ID: " $1 " | Name: " $2 " | Score: " $3}' grades.csv
        │◄── Child Terminated ──┘
        ▼
   Parent Resumes (Collects Exit Status 0)`,
-        complexities: [
-          { operation: "Process Fork (Copy-on-Write)", best: "O(1)", avg: "O(1)", worst: "O(pages)", space: "O(1)" }
+        complexities: [],
+        tools: [
+          { tool: "Linux POSIX API (<unistd.h>, <sys/wait.h>)", purpose: "Process creation, program replacement, and status reaping", notes: "fork(), execvp(), getpid(), waitpid(), exit()" },
+          { tool: "gcc / strace", purpose: "Compile C system programs and trace live kernel syscalls", notes: "gcc proc.c -o proc" }
         ],
         codeSnippets: [
           {
@@ -235,9 +242,10 @@ int main() {
   0      2      4      6      8      10     12
   Turnaround Time = Completion Time - Arrival Time
   Waiting Time    = Turnaround Time - Burst Time`,
-        complexities: [
-          { operation: "FCFS / SJF Scheduling", best: "O(n log n)", avg: "O(n log n)", worst: "O(n log n)", space: "O(n)" },
-          { operation: "Round Robin Queue Simulation", best: "O(total_burst / quantum)", avg: "O(total_burst / quantum)", worst: "O(total_burst)", space: "O(n)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Compile and run CPU scheduling simulations", notes: "FCFS, SJF, Priority, Round Robin" },
+          { tool: "Gantt Chart & Metrics Analyzer", purpose: "Calculate Waiting Time (WT), Turnaround Time (TAT), and CPU utilization", notes: "Preemptive & non-preemptive scheduling" }
         ],
         codeSnippets: [
           {
@@ -318,9 +326,10 @@ int main() {
   Shared Memory (Zero Copy Kernel Bypass):
   [ Process A ] ──┐
                   ├─► [ Shared Physical RAM Segment (shm_open / shmat) ] ◄─┤ [ Process B ]`,
-        complexities: [
-          { operation: "Pipe Read / Write", best: "O(bytes)", avg: "O(bytes)", worst: "O(bytes)", space: "O(pipe_buf)" },
-          { operation: "Shared Memory Access", best: "O(1) Direct RAM", avg: "O(1)", worst: "O(1)", space: "O(segment)" }
+        complexities: [],
+        tools: [
+          { tool: "IPC Pipes / Shared Memory (pipe, shmget, shmat)", purpose: "Inter-process data transfer via kernel buffers and shared RAM", notes: "POSIX & System V IPC" },
+          { tool: "gcc / ipcs / ipcrm", purpose: "Compile IPC programs and inspect active shared memory or message queues", notes: "Linux kernel IPC diagnostics" }
         ],
         codeSnippets: [
           {
@@ -391,8 +400,10 @@ int main() {
           ▼                                                ▼
     sem_post(&mutex)                                 sem_post(&mutex)
     sem_post(&full)                                  sem_post(&empty)`,
-        complexities: [
-          { operation: "Semaphore Wait / Post", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(1)" }
+        complexities: [],
+        tools: [
+          { tool: "POSIX Semaphores (<semaphore.h> / sem_t)", purpose: "Counting semaphore synchronization with sem_wait() and sem_post()", notes: "Producer-Consumer bounded buffer" },
+          { tool: "pthreads (pthread_mutex_t)", purpose: "Mutual exclusion locks for critical sections", notes: "Compile with gcc -pthread" }
         ],
         codeSnippets: [
           {
@@ -491,8 +502,10 @@ int main() {
 │ Append P_i to Safe Sequence│   --> SYSTEM IS SAFE      │
 │ (Repeat until all finish)  │ Else: SYSTEM IS UNSAFE    │
 └────────────────────────────┴───────────────────────────┘`,
-        complexities: [
-          { operation: "Safety Algorithm", best: "O(m * n^2)", avg: "O(m * n^2)", worst: "O(m * n^2)", space: "O(n * m)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Simulate Banker's Safety and Resource-Request algorithms", notes: "Allocation, Max, Need, and Available matrices" },
+          { tool: "Linux CLI", purpose: "Verify safe execution sequences and unsafe state rejections", notes: "Deadlock avoidance modeling" }
         ],
         codeSnippets: [
           {
@@ -587,8 +600,10 @@ int main() {
       └─────────────┘                      └─────────────┘
               ▲                                   │
               └──────── CIRCULAR WAIT CYCLE ──────┘`,
-        complexities: [
-          { operation: "Deadlock Cycle Detection", best: "O(m * n^2)", avg: "O(m * n^2)", worst: "O(m * n^2)", space: "O(n * m)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Implement multi-instance deadlock detection and cycle analysis", notes: "Request & Allocation matrices, Wait-For Graph" },
+          { tool: "Linux CLI", purpose: "Identify deadlocked process PIDs for recovery simulation", notes: "Deadlock detection & recovery" }
         ],
         codeSnippets: [
           {
@@ -683,8 +698,10 @@ int main() {
 │ Thread 1: Stack   │ Thread 2: Stack  │ Thread 3: Stack │
 │ Thread 1: Regs    │ Thread 2: Regs   │ Thread 3: Regs  │
 └───────────────────┴──────────────────┴─────────────────┘`,
-        complexities: [
-          { operation: "Thread Spawning Overhead", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(stack_size)" }
+        complexities: [],
+        tools: [
+          { tool: "pthreads (<pthread.h>)", purpose: "Lightweight thread creation, joining, and shared-memory parallelism", notes: "pthread_create(), pthread_join(), pthread_exit()" },
+          { tool: "gcc (-pthread)", purpose: "Link POSIX thread library and compile concurrent C programs", notes: "gcc -pthread matmul.c -o matmul" }
         ],
         codeSnippets: [
           {
@@ -777,8 +794,10 @@ int main() {
                                                 │
                                                 ▼
   Physical Address: [ Frame Number f: 8 ] [ Offset d: 0x48 ]`,
-        complexities: [
-          { operation: "Page Table Lookup", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(pages)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Simulate MMU logical-to-physical page table address translation", notes: "Page Number, Offset, and Frame mapping" },
+          { tool: "/proc/pid/maps & pmap", purpose: "Inspect real Linux process virtual memory page mappings", notes: "OS memory management diagnostics" }
         ],
         codeSnippets: [
           {
@@ -842,9 +861,10 @@ int main() {
   First Fit: Allocates [ 500 KB ] (1st match) -> Leftover: 288 KB
   Best Fit:  Allocates [ 300 KB ] (Tightest)  -> Leftover: 88 KB
   Worst Fit: Allocates [ 600 KB ] (Largest)   -> Leftover: 388 KB`,
-        complexities: [
-          { operation: "First Fit", best: "O(1)", avg: "O(blocks)", worst: "O(blocks)", space: "O(1)" },
-          { operation: "Best / Worst Fit", best: "O(blocks)", avg: "O(blocks)", worst: "O(blocks)", space: "O(1)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Simulate First Fit, Best Fit, and Worst Fit partition placement", notes: "Contiguous memory allocation & fragmentation" },
+          { tool: "Linux CLI", purpose: "Benchmark memory utilization and leftover hole sizes", notes: "Memory management lab" }
         ],
         codeSnippets: [
           {
@@ -920,9 +940,10 @@ int main() {
   │   │ │ 0 │ │ 0 │ │ 0 │ │ 0 │ │ 0 │
   │   │ │   │ │ 1 │ │ 1 │ │ 1 │ │ 3 │
   └───┘ └───┘ └───┘ └───┘ └───┘ └───┘`,
-        complexities: [
-          { operation: "FIFO Page Check", best: "O(1)", avg: "O(frames)", worst: "O(frames)", space: "O(frames)" },
-          { operation: "LRU Timestamp / Stack", best: "O(1)", avg: "O(frames)", worst: "O(frames)", space: "O(frames)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Simulate FIFO, LRU, and Optimal demand paging replacement policies", notes: "Page fault counting & Belady's anomaly" },
+          { tool: "vmstat / free", purpose: "Observe live OS page faults and virtual memory swap activity", notes: "Linux virtual memory telemetry" }
         ],
         codeSnippets: [
           {
@@ -1015,8 +1036,10 @@ int main() {
          /alice       /bob         passwd
             │           │
          file.txt    script.py`,
-        complexities: [
-          { operation: "Tree Path Traversal", best: "O(depth)", avg: "O(depth * fanout)", worst: "O(nodes)", space: "O(tree)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Model single-level, two-level, and hierarchical directory structures", notes: "MFD, UFD, and path resolution" },
+          { tool: "Linux POSIX File API / tree", purpose: "Inspect directory trees and inode links on real filesystems", notes: "opendir(), readdir(), stat()" }
         ],
         codeSnippets: [
           {
@@ -1078,10 +1101,10 @@ int main() {
 │ Single Indirect Pointer ──► Pointer Table ──►│
 │ Double Indirect Pointer ──► Index Table ────►│
 └──────────────────────────────────────────────┘`,
-        complexities: [
-          { operation: "Contiguous Direct Access", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(1)" },
-          { operation: "Linked Sequential Seek", best: "O(1)", avg: "O(k)", worst: "O(k)", space: "O(pointers)" },
-          { operation: "Indexed Inode Lookup", best: "O(1)", avg: "O(levels)", worst: "O(levels)", space: "O(index_blocks)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Simulate contiguous, linked (FAT), and indexed (Inode) block allocation", notes: "Disk block pointer chains & index blocks" },
+          { tool: "stat / debugfs", purpose: "Inspect actual ext4 inode metadata and direct/indirect block pointers", notes: "Linux filesystem internals" }
         ],
         codeSnippets: [
           {
@@ -1141,9 +1164,10 @@ int main() {
 
   SCAN:   53 ──► 65 ──► 98 ──► 183 ──► 199 (Boundary) ──► 37 ──► 14 (Reverses)
   C-SCAN: 53 ──► 65 ──► 98 ──► 183 ──► 199 ──► 0 (Jumps without service) ──► 14 ──► 37`,
-        complexities: [
-          { operation: "SSTF Head Movement", best: "O(n^2)", avg: "O(n^2)", worst: "O(n^2)", space: "O(n)" },
-          { operation: "SCAN / C-SCAN Sorting", best: "O(n log n)", avg: "O(n log n)", worst: "O(n log n)", space: "O(n)" }
+        complexities: [],
+        tools: [
+          { tool: "gcc (C Compiler)", purpose: "Simulate FCFS, SSTF, SCAN, C-SCAN, and LOOK disk head movement", notes: "Total Head Movement (THM) cylinder calculation" },
+          { tool: "iostat / lsblk", purpose: "Inspect Linux block I/O schedulers and disk seek performance", notes: "Storage I/O subsystem" }
         ],
         codeSnippets: [
           {

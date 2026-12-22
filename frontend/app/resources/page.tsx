@@ -169,7 +169,7 @@ function ResourcesPageContent() {
       case "Curriculum Handbook":
       case "Official Academic Guide":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] border border-sky-500/30">
+          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/30">
             Academic Curriculum
           </span>
         );
@@ -181,8 +181,8 @@ function ResourcesPageContent() {
         );
       case "VSB Autonomous Curriculum":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#0284c7]/15 text-[#0284c7] dark:text-[#38bdf8] border border-[#0284c7]/30 flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7]" />
+          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             <span>VSB Autonomous Curriculum</span>
           </span>
         );
@@ -209,8 +209,8 @@ function ResourcesPageContent() {
         );
       case "W3Schools":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] border border-sky-500/30 flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
+          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-accent text-foreground border border-border flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             <span>Reference Guide</span>
           </span>
         );
@@ -234,7 +234,7 @@ function ResourcesPageContent() {
             <span>Curated In-App Academic Vault</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground font-heading">
-            Department <span className="bg-gradient-to-r from-primary via-rose-500 to-indigo-500 bg-clip-text text-transparent">Resource Vault</span>
+            Department <span className="text-primary">Resource Vault</span>
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
             Direct in-app access to verified academic study materials, official institutional laboratory manuals, video masterclasses, and interactive virtual laboratories.

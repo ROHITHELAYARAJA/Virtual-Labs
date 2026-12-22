@@ -39,22 +39,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -124,22 +109,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -209,22 +179,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -294,22 +249,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -379,22 +319,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -464,22 +389,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -549,22 +459,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -634,22 +529,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -719,22 +599,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -804,22 +669,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -889,22 +739,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -974,22 +809,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -1059,22 +879,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -1144,22 +949,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",
@@ -1229,22 +1019,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
             "desc": "Atomic state transitions, consistency preservation, and isolation levels."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Indexed Lookup",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(log n)",
-            "space": "O(n)"
-          },
-          {
-            "operation": "Full Table Scan",
-            "best": "O(n)",
-            "avg": "O(n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise resource planning (ERP) and e-commerce transactional engines",
           "Core banking and financial ledger processing systems",

@@ -392,18 +392,18 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-6 font-sans">
           {/* Header Banner */}
-          <div className="bg-card rounded-none border border-border/80 p-6 sm:p-7 shadow-xs">
+          <div className="bg-card rounded-lg border border-border/80 p-6 sm:p-7 shadow-xs">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5 mb-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-none bg-sky-500/10 border border-sky-500/20 text-[#0284c7] dark:text-[#38bdf8] text-xs font-semibold">
+                  <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-lg bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
                     <span>{lab.shortTitle}</span>
-                    <span className="w-1.5 h-1.5 bg-[#0284c7]" />
+                    <span className="w-1.5 h-1.5 bg-primary" />
                     <span className="font-mono text-xs font-bold">{lab.code}</span>
                   </div>
                   <span className="text-xs sm:text-sm text-muted-foreground font-medium">• {lab.institute}</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-bold text-primary font-heading tracking-tight">
                   {lab.name}
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
@@ -413,13 +413,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
               {lab.id === "c-programming" && (
                 <div className="flex items-center gap-2 shrink-0">
-                  <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 px-3 py-1 text-xs font-mono font-bold rounded-none">
+                  <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 px-3 py-1 text-xs font-mono font-bold rounded-lg">
                     ★ 8-Week AI&amp;DS Foundation Track
                   </Badge>
                   <Button
                     size="sm"
                     onClick={() => setActiveTab("c-study-plan")}
-                    className="bg-[#0284c7] hover:bg-[#0369a1] text-white font-semibold text-xs gap-1.5 cursor-pointer rounded-none"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs gap-1.5 cursor-pointer rounded-lg"
                   >
                     <BookOpen className="h-4 w-4" />
                     View Study Plan
@@ -433,7 +433,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
               <div className="mt-6 pt-5 border-t border-border/60">
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-[#0284c7]" />
+                    <Calendar className="h-4 w-4 text-primary" />
                     <span className="text-xs font-bold uppercase tracking-wider text-foreground font-mono">
                       Weekly Learning Pattern &amp; Engineering Workflow
                     </span>
@@ -444,46 +444,46 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                  <div className="p-3 rounded-none bg-blue-500/10 border border-blue-500/30 flex flex-col justify-between space-y-1">
+                  <div className="p-3 rounded-lg bg-primary/10 border border-primary/25 flex flex-col justify-between space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold font-mono text-blue-600 dark:text-blue-400">Mon – Wed</span>
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-blue-500/30 text-blue-500 rounded-none">Day 1-3</Badge>
+                      <span className="text-[11px] font-bold font-mono text-primary">Mon – Wed</span>
+                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-primary/30 text-primary rounded-md">Day 1-3</Badge>
                     </div>
                     <p className="text-xs font-bold text-foreground">Concept Learning</p>
                     <p className="text-[11px] text-muted-foreground">+ Video Lectures &amp; Notes</p>
                   </div>
 
-                  <div className="p-3 rounded-none bg-indigo-500/10 border border-indigo-500/30 flex flex-col justify-between space-y-1">
+                  <div className="p-3 rounded-lg bg-accent/60 border border-border flex flex-col justify-between space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold font-mono text-indigo-600 dark:text-indigo-400">Thursday</span>
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-indigo-500/30 text-indigo-500 rounded-none">Day 4</Badge>
+                      <span className="text-[11px] font-bold font-mono text-accent-foreground">Thursday</span>
+                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-border text-muted-foreground rounded-md">Day 4</Badge>
                     </div>
                     <p className="text-xs font-bold text-foreground">Program Practice</p>
                     <p className="text-[11px] text-muted-foreground">Hands-on Sandbox Coding</p>
                   </div>
 
-                  <div className="p-3 rounded-none bg-purple-500/10 border border-purple-500/30 flex flex-col justify-between space-y-1">
+                  <div className="p-3 rounded-lg bg-muted/50 border border-border flex flex-col justify-between space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold font-mono text-purple-600 dark:text-purple-400">Friday</span>
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-purple-500/30 text-purple-500 rounded-none">Day 5</Badge>
+                      <span className="text-[11px] font-bold font-mono text-foreground">Friday</span>
+                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-border text-muted-foreground rounded-md">Day 5</Badge>
                     </div>
                     <p className="text-xs font-bold text-foreground">MCQ / MSQ Practice</p>
                     <p className="text-[11px] text-muted-foreground">Diagnostic Questions</p>
                   </div>
 
-                  <div className="p-3 rounded-none bg-emerald-500/10 border border-emerald-500/30 flex flex-col justify-between space-y-1">
+                  <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex flex-col justify-between space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold font-mono text-emerald-600 dark:text-emerald-400">Saturday</span>
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-emerald-500/30 text-emerald-500 rounded-none">Day 6</Badge>
+                      <span className="text-[11px] font-bold font-mono text-emerald-700 dark:text-emerald-400">Saturday</span>
+                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 rounded-md">Day 6</Badge>
                     </div>
                     <p className="text-xs font-bold text-foreground">Coding Assignment</p>
                     <p className="text-[11px] text-muted-foreground">+ Peer Discussion Circle</p>
                   </div>
 
-                  <div className="p-3 rounded-none bg-amber-500/10 border border-amber-500/30 flex flex-col justify-between space-y-1">
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 flex flex-col justify-between space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold font-mono text-amber-600 dark:text-amber-400">Sunday</span>
-                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-amber-500/30 text-amber-500 rounded-none">Day 7</Badge>
+                      <span className="text-[11px] font-bold font-mono text-amber-700 dark:text-amber-400">Sunday</span>
+                      <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-amber-500/30 text-amber-700 dark:text-amber-400 rounded-md">Day 7</Badge>
                     </div>
                     <p className="text-xs font-bold text-foreground">Revision &amp; Mock Test</p>
                     <p className="text-[11px] text-muted-foreground">Weekly Evaluation Assessment</p>
@@ -525,30 +525,30 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                 {activeTab === "c-study-plan" && (
                   <div className="space-y-6">
                     {/* Goal & Department Alignment Card */}
-                    <Card className="border border-border/80 bg-card rounded-none shadow-xs overflow-hidden border-l-4 border-l-[#0284c7]">
+                    <Card className="border border-border/80 bg-card rounded-lg shadow-xs overflow-hidden border-l-4 border-l-primary">
                       <CardHeader className="pb-3">
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-2">
                             <Trophy className="h-5 w-5 text-amber-500" />
-                            <CardTitle className="text-xl font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading">
+                            <CardTitle className="text-xl font-bold text-primary font-heading">
                               C Programming Foundation – 8 Week Study Plan
                             </CardTitle>
                           </div>
-                          <Badge variant="outline" className="bg-sky-500/10 text-[#0284c7] border-sky-500/20 font-mono text-xs rounded-none">
+                          <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 font-mono text-xs rounded-lg">
                             For AI&amp;DS Students (Engineering Level)
                           </Badge>
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-4 text-sm leading-relaxed">
-                        <div className="p-3.5 rounded-none bg-sky-500/5 border border-sky-500/20">
+                        <div className="p-3.5 rounded-lg bg-primary/5 border border-primary/20">
                           <p className="font-semibold text-foreground">
                             <strong>Goal:</strong> To help AI&amp;DS students build a strong computational and algorithmic foundation required for <strong>Data Structures, AI/ML programming, competitive coding, and departmental laboratory projects</strong>.
                           </p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-                          <div className="p-3.5 rounded-none bg-muted/30 border border-border space-y-1">
-                            <div className="flex items-center gap-2 text-[#0284c7] dark:text-[#38bdf8] font-bold text-xs">
+                          <div className="p-3.5 rounded-lg bg-muted/30 border border-border space-y-1">
+                            <div className="flex items-center gap-2 text-primary font-bold text-xs">
                               <BrainCircuit className="h-4 w-4" />
                               <span>Memory Management</span>
                             </div>
@@ -557,7 +557,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             </p>
                           </div>
 
-                          <div className="p-3.5 rounded-none bg-muted/30 border border-border space-y-1">
+                          <div className="p-3.5 rounded-lg bg-muted/30 border border-border space-y-1">
                             <div className="flex items-center gap-2 text-indigo-500 font-bold text-xs">
                               <Cpu className="h-4 w-4" />
                               <span>AI &amp; Tensor Foundation</span>
@@ -567,7 +567,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             </p>
                           </div>
 
-                          <div className="p-3.5 rounded-none bg-muted/30 border border-border space-y-1">
+                          <div className="p-3.5 rounded-lg bg-muted/30 border border-border space-y-1">
                             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
                               <ShieldCheck className="h-4 w-4" />
                               <span>Department Certification</span>
@@ -584,7 +584,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <h3 className="text-lg font-bold text-foreground font-heading flex items-center gap-2">
-                          <ListTree className="h-5 w-5 text-[#0284c7]" />
+                          <ListTree className="h-5 w-5 text-primary" />
                           <span>Week-by-Week Curriculum Breakdown (Weeks 1 – 8)</span>
                         </h3>
                         <span className="text-xs text-muted-foreground font-mono">
@@ -599,21 +599,22 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           return (
                             <div
                               key={w.week}
-                              className={`rounded-none border transition-all overflow-hidden ${
+                              className={`rounded-lg border transition-colors overflow-hidden ${
                                 isExpanded
-                                  ? "bg-card border-[#0284c7]/50 shadow-xs ring-1 ring-[#0284c7]/20"
+                                  ? "bg-card border-primary/50 shadow-xs ring-1 ring-primary/20"
                                   : "bg-card/70 border-border hover:border-border/80"
                               }`}
                             >
                               {/* Week Header Row */}
                               <button
                                 type="button"
+                                aria-expanded={isExpanded}
                                 onClick={() => setExpandedWeek(isExpanded ? null : w.week)}
                                 className="w-full p-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                               >
                                 <div className="flex items-center gap-3.5 min-w-0">
-                                  <div className={`flex items-center justify-center h-9 w-9 rounded-none font-bold text-xs shrink-0 font-mono shadow-2xs ${
-                                    isExpanded ? "bg-[#0284c7] text-white" : "bg-muted text-foreground"
+                                  <div className={`flex items-center justify-center h-9 w-9 rounded-lg font-bold text-xs shrink-0 font-mono shadow-2xs ${
+                                    isExpanded ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"
                                   }`}>
                                     W{w.week}
                                   </div>
@@ -624,17 +625,17 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                       </span>
                                     </div>
                                     <p className="text-xs text-muted-foreground truncate">
-                                      Assessment: <span className="font-semibold text-[#0284c7]">{w.assessment}</span> • {w.programs.length} Practice Programs
+                                      Assessment: <span className="font-semibold text-primary">{w.assessment}</span> • {w.programs.length} Practice Programs
                                     </p>
                                   </div>
                                 </div>
 
                                 <div className="flex items-center gap-2.5 shrink-0">
-                                  <Badge variant="outline" className="text-[11px] font-mono hidden sm:inline-flex rounded-none">
+                                  <Badge variant="outline" className="text-[11px] font-mono hidden sm:inline-flex rounded-lg">
                                     {w.assessment}
                                   </Badge>
                                   <ChevronRight className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${
-                                    isExpanded ? "rotate-90 text-[#0284c7]" : ""
+                                    isExpanded ? "rotate-90 text-primary" : ""
                                   }`} />
                                 </div>
                               </button>
@@ -644,9 +645,9 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 <div className="px-5 pb-5 pt-2 border-t border-border/50 space-y-4 bg-muted/10">
                                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
                                     {/* Topics */}
-                                    <div className="p-3.5 rounded-none bg-card border border-border space-y-2">
+                                    <div className="p-3.5 rounded-lg bg-card border border-border space-y-2">
                                       <div className="flex items-center gap-2">
-                                        <CheckSquare className="h-4 w-4 text-[#0284c7]" />
+                                        <CheckSquare className="h-4 w-4 text-primary" />
                                         <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-mono">
                                           Core Topics
                                         </h4>
@@ -662,9 +663,9 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                     </div>
 
                                     {/* Programs to Practice */}
-                                    <div className="p-3.5 rounded-none bg-card border border-border space-y-2">
+                                    <div className="p-3.5 rounded-lg bg-card border border-border space-y-2">
                                       <div className="flex items-center gap-2">
-                                        <Code2 className="h-4 w-4 text-[#0284c7]" />
+                                        <Code2 className="h-4 w-4 text-primary" />
                                         <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-mono">
                                           Programs to Practice
                                         </h4>
@@ -672,7 +673,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                       <ul className="space-y-1.5 text-xs text-muted-foreground">
                                         {w.programs.map((prog, pIdx) => (
                                           <li key={pIdx} className="flex items-start gap-2">
-                                            <span className="text-[#0284c7] font-mono font-bold">•</span>
+                                            <span className="text-primary font-mono font-bold">•</span>
                                             <span className="text-foreground/90 font-semibold">{prog}</span>
                                           </li>
                                         ))}
@@ -683,7 +684,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                   {/* Curriculum Focus & AI&DS Connection */}
                                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                     {/* Focus Area */}
-                                    <div className="p-3.5 rounded-none bg-amber-500/5 border border-amber-500/20 space-y-2">
+                                    <div className="p-3.5 rounded-lg bg-amber-500/5 border border-amber-500/20 space-y-2">
                                       <div className="flex items-center gap-2">
                                         <Award className="h-4 w-4 text-amber-500" />
                                         <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 font-mono">
@@ -706,10 +707,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                     </div>
 
                                     {/* AI&DS Connection */}
-                                    <div className="p-3.5 rounded-none bg-sky-500/5 border border-sky-500/20 space-y-2">
+                                    <div className="p-3.5 rounded-lg bg-primary/5 border border-primary/20 space-y-2">
                                       <div className="flex items-center gap-2">
-                                        <BrainCircuit className="h-4 w-4 text-[#0284c7]" />
-                                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8] font-mono">
+                                        <BrainCircuit className="h-4 w-4 text-primary" />
+                                        <h4 className="text-xs font-bold uppercase tracking-wider text-primary font-mono">
                                           AI&amp;DS Engineering Connection
                                         </h4>
                                       </div>
@@ -732,13 +733,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                           setSelectedQuizExpId(w.expId);
                                           setActiveTab("quizzes");
                                         }}
-                                        className="text-xs gap-1.5 font-semibold border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer rounded-none"
+                                        className="text-xs gap-1.5 font-semibold border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer rounded-lg"
                                       >
                                         <HelpCircle className="h-3.5 w-3.5" />
                                         <span>Take {w.assessment}</span>
                                       </Button>
 
-                                      <Button asChild size="sm" className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs gap-1.5 font-semibold cursor-pointer rounded-none">
+                                      <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs gap-1.5 font-semibold cursor-pointer rounded-lg">
                                         <Link href={`/experiments/${w.slug}`}>
                                           <PlayCircle className="h-4 w-4" />
                                           <span>Start Week {w.week} Lab</span>
@@ -755,10 +756,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                     </div>
 
                     {/* WEEKLY EVALUATION PATTERN TABLE */}
-                    <Card className="border border-border/80 bg-card rounded-none shadow-xs p-5 sm:p-6 space-y-4">
+                    <Card className="border border-border/80 bg-card rounded-lg shadow-xs p-5 sm:p-6 space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <CardTitle className="text-base sm:text-lg font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading flex items-center gap-2">
+                          <CardTitle className="text-base sm:text-lg font-bold text-primary font-heading flex items-center gap-2">
                             <CheckCircle2 className="h-4.5 w-4.5 text-emerald-500" />
                             <span>Weekly Evaluation Pattern for Students</span>
                           </CardTitle>
@@ -766,12 +767,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             Weekly milestone assessments aligned directly with the autonomous curriculum schedule.
                           </CardDescription>
                         </div>
-                        <Badge variant="outline" className="text-xs font-mono bg-sky-500/10 text-[#0284c7] border-sky-500/20 rounded-none">
+                        <Badge variant="outline" className="text-xs font-mono bg-primary/10 text-primary border-primary/20 rounded-lg">
                           8 Weekly Tests
                         </Badge>
                       </div>
 
-                      <div className="overflow-x-auto rounded-none border border-border">
+                      <div className="overflow-x-auto rounded-lg border border-border">
                         <table className="w-full text-left text-xs border-collapse">
                           <thead>
                             <tr className="bg-muted/60 border-b border-border text-muted-foreground font-mono uppercase text-[11px]">
@@ -785,7 +786,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <tbody className="divide-y divide-border/60 text-foreground">
                             {C_WEEKS_DATA.map((w) => (
                               <tr key={w.week} className="hover:bg-muted/30 transition-colors">
-                                <td className="p-2.5 font-mono font-bold text-[#0284c7]">Week {w.week}</td>
+                                <td className="p-2.5 font-mono font-bold text-primary">Week {w.week}</td>
                                 <td className="p-2.5 font-bold">{w.assessment}</td>
                                 <td className="p-2.5 text-muted-foreground">{w.title}</td>
                                 <td className="p-2.5 font-mono text-muted-foreground">5 Questions</td>
@@ -797,7 +798,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                       setSelectedQuizExpId(w.expId);
                                       setActiveTab("quizzes");
                                     }}
-                                    className="text-xs py-1 h-7 font-semibold border-[#0284c7]/30 text-[#0284c7] hover:bg-[#0284c7]/10 cursor-pointer rounded-none"
+                                    className="text-xs py-1 h-7 font-semibold border-primary/30 text-primary hover:bg-primary/10 cursor-pointer rounded-lg"
                                   >
                                     Launch Test
                                   </Button>
@@ -815,18 +816,18 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
               {activeTab === "mini-projects" && (
                 <div className="space-y-6">
                   {/* Mini Projects Showcase Card */}
-                  <Card className="border border-border/80 bg-card rounded-none shadow-xs p-5 sm:p-6 space-y-4">
+                  <Card className="border border-border/80 bg-card rounded-lg shadow-xs p-5 sm:p-6 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/60 pb-3">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <Badge variant="outline" className="text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 rounded-none">
+                          <Badge variant="outline" className="text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 rounded-lg">
                             Hands-on Engineering
                           </Badge>
-                          <Badge variant="outline" className="text-xs font-mono text-[#0284c7] border-[#0284c7]/30 bg-sky-500/10 rounded-none">
+                          <Badge variant="outline" className="text-xs font-mono text-primary border-primary/30 bg-primary/10 rounded-lg">
                             C Applications in AI&amp;DS
                           </Badge>
                         </div>
-                        <CardTitle className="text-xl font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading flex items-center gap-2">
+                        <CardTitle className="text-xl font-bold text-primary font-heading flex items-center gap-2">
                           <Sparkles className="h-5 w-5 text-amber-500" />
                           <span>Suggested AI&amp;DS Mini Projects Using C</span>
                         </CardTitle>
@@ -840,15 +841,15 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       {AI_DS_MINI_PROJECTS.map((proj) => (
                         <div
                           key={proj.id}
-                          className="p-4 rounded-none border border-border bg-card hover:border-[#0284c7]/50 transition-all flex flex-col justify-between space-y-3 shadow-2xs group"
+                          className="p-4 rounded-lg border border-border bg-card hover:border-primary/50 transition-colors flex flex-col justify-between space-y-3 shadow-2xs group"
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-2">
-                              <Badge variant="outline" className="text-[10px] font-mono font-bold bg-sky-500/10 text-[#0284c7] border-sky-500/20 rounded-none">
+                              <Badge variant="outline" className="text-[10px] font-mono font-bold bg-primary/10 text-primary border-primary/20 rounded-lg">
                                 {proj.highlight}
                               </Badge>
                             </div>
-                            <h4 className="text-sm font-bold text-foreground group-hover:text-[#0284c7] transition-colors leading-snug">
+                            <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
                               {proj.title}
                             </h4>
                             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -859,7 +860,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <div className="space-y-2.5 pt-2 border-t border-border/50">
                             <div className="flex flex-wrap gap-1">
                               {proj.concepts.map((c, cIdx) => (
-                                <span key={cIdx} className="px-1.5 py-0.5 rounded-none text-[10px] font-mono bg-muted text-foreground/80">
+                                <span key={cIdx} className="px-1.5 py-0.5 rounded-lg text-[10px] font-mono bg-muted text-foreground/80">
                                   {c}
                                 </span>
                               ))}
@@ -869,7 +870,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               size="sm"
                               variant="outline"
                               onClick={() => setActiveTab("experiments")}
-                              className="w-full text-xs font-semibold border-[#0284c7]/30 text-[#0284c7] hover:bg-[#0284c7] hover:text-white transition-all cursor-pointer rounded-none"
+                              className="w-full text-xs font-semibold border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer rounded-lg"
                             >
                               Explore Related Labs <ArrowRight className="h-3.5 w-3.5 ml-1" />
                             </Button>
@@ -880,10 +881,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   </Card>
 
                   {/* Faculty Implementation Idea Card */}
-                  <Card className="border border-border/80 bg-card rounded-none shadow-xs p-5 sm:p-6 space-y-4 border-l-4 border-l-[#0284c7]">
+                  <Card className="border border-border/80 bg-card rounded-lg shadow-xs p-5 sm:p-6 space-y-4 border-l-4 border-l-primary">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-none bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-[#0284c7]">
+                        <div className="h-8 w-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
                           <Users className="h-4.5 w-4.5" />
                         </div>
                         <div>
@@ -895,34 +896,34 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           </p>
                         </div>
                       </div>
-                      <Badge className="bg-sky-500/10 text-[#0284c7] border-sky-500/20 font-mono text-xs rounded-none">
+                      <Badge className="bg-primary/10 text-primary border-primary/20 font-mono text-xs rounded-lg">
                         20–30 Champions Roster
                       </Badge>
                     </div>
 
-                    <div className="p-3.5 rounded-none bg-sky-500/5 border border-sky-500/20 text-xs text-foreground leading-relaxed">
+                    <div className="p-3.5 rounded-lg bg-primary/5 border border-primary/20 text-xs text-foreground leading-relaxed">
                       Select <strong>20–30 interested students as C Programming Champions</strong>. They support peer learning and student retention by conducting:
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                      <div className="p-3.5 rounded-none bg-card border border-border space-y-1">
-                        <span className="text-[#0284c7] font-mono font-bold text-xs block">01. Practice Circles</span>
+                      <div className="p-3.5 rounded-lg bg-card border border-border space-y-1">
+                        <span className="text-primary font-mono font-bold text-xs block">01. Practice Circles</span>
                         <h5 className="text-xs font-bold text-foreground">Weekly Coding Practice</h5>
                         <p className="text-[11px] text-muted-foreground">
                           Hands-on Thursday problem-solving circles in college computer labs.
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-none bg-card border border-border space-y-1">
-                        <span className="text-[#0284c7] font-mono font-bold text-xs block">02. Mentorship</span>
+                      <div className="p-3.5 rounded-lg bg-card border border-border space-y-1">
+                        <span className="text-primary font-mono font-bold text-xs block">02. Mentorship</span>
                         <h5 className="text-xs font-bold text-foreground">Doubt-Clearing Sessions</h5>
                         <p className="text-[11px] text-muted-foreground">
                           Targeted peer support on pointer arithmetic, recursion, and memory bugs.
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-none bg-card border border-border space-y-1">
-                        <span className="text-[#0284c7] font-mono font-bold text-xs block">03. Certification</span>
+                      <div className="p-3.5 rounded-lg bg-card border border-border space-y-1">
+                        <span className="text-primary font-mono font-bold text-xs block">03. Certification</span>
                         <h5 className="text-xs font-bold text-foreground">Weekly Quiz Discussions</h5>
                         <p className="text-[11px] text-muted-foreground">
                           Friday MCQ/MSQ problem analysis and Sunday mock test reviews.
@@ -941,12 +942,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
               {activeTab === "introduction" && (
                 <div className="space-y-6">
                   {manual && (
-                    <div className="p-4 sm:p-5 bg-sky-500/5 border border-[#0284c7]/20 rounded-none space-y-2">
+                    <div className="p-4 sm:p-5 bg-primary/5 border border-primary/20 rounded-lg space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8]">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                           {manual.institution}
                         </span>
-                        <Badge variant="outline" className="font-mono text-[11px] rounded-none bg-sky-500/10 text-[#0284c7] border-[#0284c7]/30">
+                        <Badge variant="outline" className="font-mono text-[11px] rounded-lg bg-primary/10 text-primary border-primary/30">
                           {manual.courseCode} • {manual.regulation}
                         </Badge>
                       </div>
@@ -959,9 +960,9 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                     </div>
                   )}
 
-                  <Card className="border-border bg-card shadow-xs rounded-none">
+                  <Card className="border-border bg-card shadow-xs rounded-lg">
                     <CardHeader className="pb-2">
-                      <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                      <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                         {manual ? "Laboratory Overview & Scope" : lab.name}
                       </h2>
                     </CardHeader>
@@ -974,8 +975,8 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       {manual && (
                         <div className="space-y-4 pt-4 border-t border-border/50">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="p-4 bg-muted/30 border border-border/60 rounded-none space-y-2">
-                              <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8]">
+                            <div className="p-4 bg-muted/30 border border-border/60 rounded-lg space-y-2">
+                              <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-primary">
                                 College Vision &amp; Mission
                               </h4>
                               <p className="text-xs text-foreground/90 leading-relaxed font-sans">
@@ -986,7 +987,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               </p>
                             </div>
 
-                            <div className="p-4 bg-muted/30 border border-border/60 rounded-none space-y-2">
+                            <div className="p-4 bg-muted/30 border border-border/60 rounded-lg space-y-2">
                               <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-[#ea580c] dark:text-[#f97316]">
                                 Department Vision &amp; Mission
                               </h4>
@@ -1012,20 +1013,20 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   {/* LAB VIDEO TUTORIALS: SEPARATE ENGLISH & TAMIL SECTIONS */}
                   <div className="py-2 my-4 space-y-4">
                     {/* Language Selection Header */}
-                    <div className="flex items-center justify-between gap-2 p-1.5 bg-muted/60 rounded-none border border-border">
+                    <div className="flex items-center justify-between gap-2 p-1.5 bg-muted/60 rounded-lg border border-border">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => setVideoLanguageTab("english")}
-                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none transition-all ${
+                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                             videoLanguageTab === "english"
-                              ? "bg-[#0284c7] text-white shadow-xs font-bold"
+                              ? "bg-primary text-primary-foreground shadow-xs font-bold"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
                           <Video className="h-3.5 w-3.5" />
                           <span>English</span>
-                          <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-none ${videoLanguageTab === "english" ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"}`}>
+                          <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-lg ${videoLanguageTab === "english" ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"}`}>
                             {lab.englishVideo?.timestamps?.length ? `${lab.englishVideo.timestamps.length} Chapters` : (lab.englishVideo?.duration || "Full Course")}
                           </Badge>
                         </button>
@@ -1033,7 +1034,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <button
                             type="button"
                             onClick={() => setVideoLanguageTab("tamil")}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none transition-all ${
+                            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
                               videoLanguageTab === "tamil"
                                 ? "bg-[#ea580c] text-white shadow-xs font-bold"
                                 : "text-muted-foreground hover:text-orange-500"
@@ -1041,13 +1042,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           >
                             <Video className="h-3.5 w-3.5" />
                             <span>Tamil</span>
-                            <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-none ${videoLanguageTab === "tamil" ? "bg-white/20 text-white" : "bg-orange-500/10 text-orange-600 dark:text-orange-400"}`}>
+                            <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-lg ${videoLanguageTab === "tamil" ? "bg-white/20 text-white" : "bg-orange-500/10 text-orange-600 dark:text-orange-400"}`}>
                               {lab.tamilVideo.timestamps?.length ? `${lab.tamilVideo.timestamps.length} Chapters` : (lab.tamilVideo.duration || "Full Course")}
                             </Badge>
                           </button>
                         )}
                       </div>
-                      <Badge variant="outline" className="hidden sm:inline-flex text-[10px] font-mono text-muted-foreground rounded-none">
+                      <Badge variant="outline" className="hidden sm:inline-flex text-[10px] font-mono text-muted-foreground rounded-lg">
                         {videoLanguageTab === "english" ? "English Video Track" : "Tamil Video Track"}
                       </Badge>
                     </div>
@@ -1064,26 +1065,26 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                       return (
                         <div className="space-y-4">
-                          <div className="aspect-video w-full rounded-none bg-black/90 border border-[#0284c7]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                          <div className="aspect-video w-full rounded-lg bg-black/90 border border-primary/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
                             <iframe
                               key={`english-overview-${baseEnglishUrl}-${englishVideoTime}`}
                               src={iframeEnglishSrc}
                               title={`${lab.name} English Video Tutorial`}
-                              className="w-full h-full rounded-none border-0"
+                              className="w-full h-full rounded-lg border-0"
                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                               allowFullScreen
                             />
                           </div>
 
-                          <div className="p-4 bg-sky-500/5 rounded-none border border-[#0284c7]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                          <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#0284c7] dark:text-[#38bdf8] bg-sky-500/10 border-[#0284c7]/30 rounded-none inline-flex items-center gap-1">
+                                <Badge variant="outline" className="text-[10px] font-mono font-bold text-primary bg-primary/10 border-primary/30 rounded-lg inline-flex items-center gap-1">
                                   <Video className="h-3 w-3" />
                                   <span>{activeEnglishItem?.category || "English Video Tutorial & Theory"}</span>
                                 </Badge>
                                 {lab.englishVideo?.channel && (
-                                  <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
+                                  <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-lg">
                                     {lab.englishVideo.channel}
                                   </Badge>
                                 )}
@@ -1104,7 +1105,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 href={activeEnglishItem?.url || (lab.englishVideo?.url || lab.videoUrl).replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=")}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[#0284c7]/30 text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:bg-[#0284c7]/10 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/30 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
                               >
                                 <span>Watch on YouTube</span>
                                 <ExternalLink className="h-3.5 w-3.5" />
@@ -1119,7 +1120,6 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               onSelectTimestamp={handleSelectEnglishTimestamp}
                               currentVideoTime={englishVideoTime}
                               compact={true}
-                              accentColor="blue"
                             />
                           )}
                         </div>
@@ -1138,25 +1138,25 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                       return (
                         <div className="space-y-4">
-                          <div className="aspect-video w-full rounded-none bg-black/90 border border-[#ea580c]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                          <div className="aspect-video w-full rounded-lg bg-black/90 border border-[#ea580c]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
                             <iframe
                               key={`tamil-overview-${baseTamilUrl}-${tamilVideoTime}`}
                               src={iframeTamilSrc}
                               title={lab.tamilVideo.title}
-                              className="w-full h-full rounded-none border-0"
+                              className="w-full h-full rounded-lg border-0"
                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                               allowFullScreen
                             />
                           </div>
 
-                          <div className="p-4 bg-orange-500/5 rounded-none border border-[#ea580c]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                          <div className="p-4 bg-orange-500/5 rounded-lg border border-[#ea580c]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#ea580c] dark:text-[#f97316] bg-orange-500/10 border-[#ea580c]/30 rounded-none">
+                                <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#ea580c] dark:text-[#f97316] bg-orange-500/10 border-[#ea580c]/30 rounded-lg">
                                   {activeTamilItem?.category || "தமிழ் Full Course Tutorial"}
                                 </Badge>
                                 {lab.tamilVideo.channel && (
-                                  <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
+                                  <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-lg">
                                     {lab.tamilVideo.channel}
                                   </Badge>
                                 )}
@@ -1177,7 +1177,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 href={activeTamilItem?.url || lab.tamilVideo.url.replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=")}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[#ea580c]/30 text-xs font-semibold text-[#ea580c] dark:text-[#f97316] hover:bg-orange-500/10 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#ea580c]/30 text-xs font-semibold text-[#ea580c] dark:text-[#f97316] hover:bg-orange-500/10 transition-colors"
                               >
                                 <span>Watch on YouTube</span>
                                 <ExternalLink className="h-3.5 w-3.5" />
@@ -1206,19 +1206,19 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
               {/* TAB 2: VIDEO TUTORIALS */}
               {activeTab === "video-tutorials" && (
                 <div className="space-y-6">
-                  <Card className="border-border bg-card shadow-xs rounded-none">
+                  <Card className="border-border bg-card shadow-xs rounded-lg">
                     <CardHeader className="pb-4 border-b border-border/50">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="outline" className="text-xs font-mono bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] border-[#0284c7]/20 rounded-none">
+                            <Badge variant="outline" className="text-xs font-mono bg-primary/10 text-primary border-primary/20 rounded-lg">
                               Comprehensive Masterclasses
                             </Badge>
-                            <Badge variant="outline" className="text-xs font-mono text-[#059669] dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10 rounded-none">
+                            <Badge variant="outline" className="text-xs font-mono text-[#059669] dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10 rounded-lg">
                               2 Language Tracks
                             </Badge>
                           </div>
-                          <CardTitle className="text-xl sm:text-2xl font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading">
+                          <CardTitle className="text-xl sm:text-2xl font-bold text-primary font-heading">
                             {lab.name} — Full Video Tutorial Series
                           </CardTitle>
                           <CardDescription className="text-xs mt-1">
@@ -1227,13 +1227,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </div>
 
                         {/* Language Selector */}
-                        <div className="flex items-center gap-1.5 p-1 bg-muted/60 rounded-none border border-border shrink-0">
+                        <div className="flex items-center gap-1.5 p-1 bg-muted/60 rounded-lg border border-border shrink-0">
                           <button
                             type="button"
                             onClick={() => setVideoLanguageTab("english")}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                               videoLanguageTab === "english"
-                                ? "bg-[#0284c7] text-white shadow-xs font-bold"
+                                ? "bg-primary text-primary-foreground shadow-xs font-bold"
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
@@ -1244,7 +1244,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             <button
                               type="button"
                               onClick={() => setVideoLanguageTab("tamil")}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
                                 videoLanguageTab === "tamil"
                                   ? "bg-[#ea580c] text-white shadow-xs font-bold"
                                   : "text-muted-foreground hover:text-orange-500"
@@ -1271,26 +1271,26 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                         return (
                           <div className="space-y-6">
-                            <div className="aspect-video w-full rounded-none bg-black/90 border border-[#0284c7]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                            <div className="aspect-video w-full rounded-lg bg-black/90 border border-primary/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
                               <iframe
                                 key={`english-tab-${baseEnglishUrl}-${englishVideoTime}`}
                                 src={iframeEnglishSrc}
                                 title={`${lab.name} English Video Suite`}
-                                className="w-full h-full rounded-none border-0"
+                                className="w-full h-full rounded-lg border-0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
                               />
                             </div>
 
-                            <div className="p-5 bg-sky-500/5 rounded-none border border-[#0284c7]/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div className="p-5 bg-primary/5 rounded-lg border border-primary/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                               <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
-                                  <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#0284c7] dark:text-[#38bdf8] bg-sky-500/10 border-[#0284c7]/30 rounded-none inline-flex items-center gap-1">
+                                  <Badge variant="outline" className="text-[10px] font-mono font-bold text-primary bg-primary/10 border-primary/30 rounded-lg inline-flex items-center gap-1">
                                     <Video className="h-3 w-3" />
                                     <span>{activeEnglishItem?.category || "English Lecture & Practical Demonstration"}</span>
                                   </Badge>
                                   {lab.englishVideo?.channel && (
-                                    <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
+                                    <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-lg">
                                       Channel: {lab.englishVideo.channel}
                                     </Badge>
                                   )}
@@ -1311,12 +1311,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                   href={activeEnglishItem?.url || (lab.englishVideo?.url || lab.videoUrl).replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=")}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[#0284c7]/30 text-xs font-semibold text-[#0284c7] dark:text-[#38bdf8] hover:bg-[#0284c7]/10 transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/30 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
                                 >
                                   <span>Watch on YouTube</span>
                                   <ExternalLink className="h-3.5 w-3.5" />
                                 </a>
-                                <Button onClick={() => setActiveTab("experiments")} size="sm" className="text-xs font-bold gap-1.5 bg-[#0284c7] hover:bg-[#0369a1] text-white rounded-none">
+                                <Button onClick={() => setActiveTab("experiments")} size="sm" className="text-xs font-bold gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg">
                                   Practice Experiments <ChevronRight className="h-4 w-4" />
                                 </Button>
                               </div>
@@ -1329,7 +1329,6 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 onSelectTimestamp={handleSelectEnglishTimestamp}
                                 currentVideoTime={englishVideoTime}
                                 compact={false}
-                                accentColor="blue"
                               />
                             )}
                           </div>
@@ -1348,25 +1347,25 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                         return (
                           <div className="space-y-6">
-                            <div className="aspect-video w-full rounded-none bg-black/90 border border-[#ea580c]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                            <div className="aspect-video w-full rounded-lg bg-black/90 border border-[#ea580c]/30 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
                               <iframe
                                 key={`tamil-tab-${baseTamilUrl}-${tamilVideoTime}`}
                                 src={iframeTamilSrc}
                                 title={lab.tamilVideo.title}
-                                className="w-full h-full rounded-none border-0"
+                                className="w-full h-full rounded-lg border-0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
                               />
                             </div>
 
-                            <div className="p-5 bg-orange-500/5 rounded-none border border-[#ea580c]/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div className="p-5 bg-orange-500/5 rounded-lg border border-[#ea580c]/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                               <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
-                                  <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#ea580c] dark:text-[#f97316] bg-orange-500/10 border-[#ea580c]/30 rounded-none">
+                                  <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#ea580c] dark:text-[#f97316] bg-orange-500/10 border-[#ea580c]/30 rounded-lg">
                                     {activeTamilItem?.category || "தமிழ் Full Course Tutorial"}
                                   </Badge>
                                   {lab.tamilVideo.channel && (
-                                    <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
+                                    <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-lg">
                                       Channel: {lab.tamilVideo.channel}
                                     </Badge>
                                   )}
@@ -1387,12 +1386,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                   href={activeTamilItem?.url || lab.tamilVideo.url.replace("youtube-nocookie.com/embed/", "youtube.com/watch?v=")}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[#ea580c]/30 text-xs font-semibold text-[#ea580c] dark:text-[#f97316] hover:bg-orange-500/10 transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#ea580c]/30 text-xs font-semibold text-[#ea580c] dark:text-[#f97316] hover:bg-orange-500/10 transition-colors"
                                 >
                                   <span>Watch on YouTube</span>
                                   <ExternalLink className="h-3.5 w-3.5" />
                                 </a>
-                                <Button onClick={() => setActiveTab("experiments")} size="sm" className="text-xs font-bold gap-1.5 bg-[#ea580c] hover:bg-[#c2410c] text-white rounded-none">
+                                <Button onClick={() => setActiveTab("experiments")} size="sm" className="text-xs font-bold gap-1.5 bg-[#ea580c] hover:bg-[#c2410c] text-white rounded-lg">
                                   Practice Experiments <ChevronRight className="h-4 w-4" />
                                 </Button>
                               </div>
@@ -1422,16 +1421,16 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   {manual ? (
                     <>
                       {/* Institutional Lab Header */}
-                      <div className="p-4 sm:p-5 bg-sky-500/5 border border-[#0284c7]/20 rounded-none space-y-2">
+                      <div className="p-4 sm:p-5 bg-primary/5 border border-primary/20 rounded-lg space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8]">
+                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                             {manual.institution}
                           </span>
                           <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="font-mono text-[11px] rounded-none bg-sky-500/10 text-[#0284c7] border-[#0284c7]/30">
+                            <Badge variant="outline" className="font-mono text-[11px] rounded-lg bg-primary/10 text-primary border-primary/30">
                               {manual.courseCode}
                             </Badge>
-                            <Badge variant="outline" className="font-mono text-[11px] rounded-none border-border">
+                            <Badge variant="outline" className="font-mono text-[11px] rounded-lg border-border">
                               {manual.regulation}
                             </Badge>
                           </div>
@@ -1445,10 +1444,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </div>
 
                       {/* Course Objectives */}
-                      <Card className="border-border bg-card shadow-xs rounded-none">
+                      <Card className="border-border bg-card shadow-xs rounded-lg">
                         <CardHeader className="pb-3 border-b border-border/50">
                           <div className="flex items-center gap-2">
-                            <Target className="h-5 w-5 text-[#0284c7] dark:text-[#38bdf8]" />
+                            <Target className="h-5 w-5 text-primary" />
                             <h3 className="text-lg sm:text-xl font-bold text-foreground">
                               Course Objectives
                             </h3>
@@ -1469,7 +1468,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </Card>
 
                       {/* Course Outcomes (COs) */}
-                      <Card className="border-border bg-card shadow-xs rounded-none">
+                      <Card className="border-border bg-card shadow-xs rounded-lg">
                         <CardHeader className="pb-3 border-b border-border/50">
                           <div className="flex items-center justify-between flex-wrap gap-2">
                             <div className="flex items-center gap-2">
@@ -1491,11 +1490,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             {manual.courseOutcomes.map((co) => (
                               <div key={co.code} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start gap-3 hover:bg-muted/30 transition-colors">
                                 <div className="flex items-center gap-2 sm:flex-col sm:items-start shrink-0 sm:w-28">
-                                  <Badge className="bg-[#0284c7] text-white font-mono text-xs rounded-none px-2 py-0.5 font-bold shadow-2xs">
+                                  <Badge className="bg-primary text-primary-foreground font-mono text-xs rounded-lg px-2 py-0.5 font-bold shadow-2xs">
                                     {co.code}
                                   </Badge>
                                   {co.bloomsLevel && (
-                                    <Badge variant="outline" className="text-[10px] font-mono text-[#ea580c] dark:text-[#f97316] border-[#ea580c]/30 bg-orange-500/5 rounded-none px-1.5 py-0">
+                                    <Badge variant="outline" className="text-[10px] font-mono text-[#ea580c] dark:text-[#f97316] border-[#ea580c]/30 bg-orange-500/5 rounded-lg px-1.5 py-0">
                                       {co.bloomsLevel}
                                     </Badge>
                                   )}
@@ -1510,11 +1509,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </Card>
 
                       {/* CO-PO and CO-PSO Correlation Articulation Matrix */}
-                      <Card className="border-border bg-card shadow-xs rounded-none">
+                      <Card className="border-border bg-card shadow-xs rounded-lg">
                         <CardHeader className="pb-3 border-b border-border/50">
                           <div className="flex items-center justify-between flex-wrap gap-2">
                             <div className="flex items-center gap-2">
-                              <Layers className="h-5 w-5 text-[#0284c7] dark:text-[#38bdf8]" />
+                              <Layers className="h-5 w-5 text-primary" />
                               <h3 className="text-lg sm:text-xl font-bold text-foreground">
                                 CO-PO &amp; CO-PSO Correlation Mapping Matrix
                               </h3>
@@ -1557,7 +1556,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                     rIdx % 2 === 0 ? "bg-background" : "bg-muted/20"
                                   }`}
                                 >
-                                  <td className="p-2 text-left font-bold text-[#0284c7] dark:text-[#38bdf8] border-r border-border">
+                                  <td className="p-2 text-left font-bold text-primary border-r border-border">
                                     {row.coCode}
                                   </td>
                                   {row.po.map((val, pIdx) => (
@@ -1565,7 +1564,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                       key={`po-${pIdx}`}
                                       className={`p-2 border-r border-border/40 ${
                                         val === 3
-                                          ? "font-bold text-foreground bg-sky-500/10"
+                                          ? "font-bold text-foreground bg-primary/10"
                                           : val === 2
                                           ? "text-foreground/90 font-medium"
                                           : val === 1
@@ -1597,12 +1596,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 </tr>
                               ))}
                               {/* Average Row */}
-                              <tr className="bg-sky-500/10 font-bold border-t-2 border-[#0284c7]/40 text-foreground">
-                                <td className="p-2.5 text-left text-[#0284c7] dark:text-[#38bdf8] border-r border-border">
+                              <tr className="bg-primary/10 font-bold border-t-2 border-primary/40 text-foreground">
+                                <td className="p-2.5 text-left text-primary border-r border-border">
                                   Average
                                 </td>
                                 {manual.coPoMapping.averageRow.po.map((avgVal, pIdx) => (
-                                  <td key={`avg-po-${pIdx}`} className="p-2 border-r border-border/40 text-[#0284c7] dark:text-[#38bdf8]">
+                                  <td key={`avg-po-${pIdx}`} className="p-2 border-r border-border/40 text-primary">
                                     {avgVal}
                                   </td>
                                 ))}
@@ -1624,24 +1623,24 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                       {/* Department PEOs & PSOs */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <Card className="border-border bg-card shadow-xs rounded-none">
+                        <Card className="border-border bg-card shadow-xs rounded-lg">
                           <CardHeader className="pb-3 border-b border-border/50">
                             <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
-                              <Award className="h-4 w-4 text-[#0284c7]" />
+                              <Award className="h-4 w-4 text-primary" />
                               Program Educational Objectives (PEOs)
                             </h4>
                           </CardHeader>
                           <CardContent className="pt-4 space-y-3">
                             {manual.peos.map((peo) => (
                               <div key={peo.code} className="text-xs space-y-1">
-                                <span className="font-bold text-[#0284c7] font-mono">{peo.code}:</span>
+                                <span className="font-bold text-primary font-mono">{peo.code}:</span>
                                 <p className="text-muted-foreground leading-relaxed">{peo.text}</p>
                               </div>
                             ))}
                           </CardContent>
                         </Card>
 
-                        <Card className="border-border bg-card shadow-xs rounded-none">
+                        <Card className="border-border bg-card shadow-xs rounded-lg">
                           <CardHeader className="pb-3 border-b border-border/50">
                             <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                               <Sparkles className="h-4 w-4 text-[#ea580c]" />
@@ -1660,11 +1659,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </div>
                     </>
                   ) : lab.id === "artificial-intelligence" ? (
-                    <Card className="border-border bg-card shadow-xs rounded-none">
+                    <Card className="border-border bg-card shadow-xs rounded-lg">
                       <CardHeader className="pb-3 border-b border-border/50">
                         <div className="flex items-center gap-2">
-                          <Target className="h-5 w-5 text-[#0284c7] dark:text-[#38bdf8]" />
-                          <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                          <Target className="h-5 w-5 text-primary" />
+                          <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                             {lab.name}
                           </h2>
                         </div>
@@ -1688,7 +1687,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </div>
 
                         <div className="pt-4 border-t border-border/60 space-y-3">
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-[#0284c7] font-mono">
+                          <h4 className="text-xs font-bold uppercase tracking-wider text-primary font-mono">
                             Interactive Laboratory Modules (8 Experiments)
                           </h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1721,9 +1720,9 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </CardContent>
                     </Card>
                   ) : (
-                    <Card className="border-border bg-card shadow-xs rounded-none">
+                    <Card className="border-border bg-card shadow-xs rounded-lg">
                       <CardHeader className="pb-2">
-                        <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                        <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                           {lab.name}
                         </h2>
                       </CardHeader>
@@ -1752,9 +1751,9 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
               {/* TAB: TARGET AUDIENCE (Screenshot 112910) */}
               {activeTab === "target-audience" && (
-                <Card className="border-border bg-card shadow-xs rounded-none">
+                <Card className="border-border bg-card shadow-xs rounded-lg">
                   <CardHeader className="pb-2">
-                    <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                    <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                       {lab.name}
                     </h2>
                   </CardHeader>
@@ -1801,8 +1800,8 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                      <div className="p-4 rounded-none bg-card border border-border space-y-2 shadow-2xs">
-                        <div className="flex items-center gap-2 text-[#0284c7] dark:text-[#38bdf8] font-bold text-sm">
+                      <div className="p-4 rounded-lg bg-card border border-border space-y-2 shadow-2xs">
+                        <div className="flex items-center gap-2 text-primary font-bold text-sm">
                           <GraduationCap className="h-4 w-4" />
                           <span>Undergraduate Students</span>
                         </div>
@@ -1811,8 +1810,8 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-none bg-card border border-border space-y-2 shadow-2xs">
-                        <div className="flex items-center gap-2 text-[#0284c7] dark:text-[#38bdf8] font-bold text-sm">
+                      <div className="p-4 rounded-lg bg-card border border-border space-y-2 shadow-2xs">
+                        <div className="flex items-center gap-2 text-primary font-bold text-sm">
                           <Users className="h-4 w-4" />
                           <span>Postgraduate &amp; Research Scholars</span>
                         </div>
@@ -1821,7 +1820,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-none bg-card border border-border space-y-2 shadow-2xs">
+                      <div className="p-4 rounded-lg bg-card border border-border space-y-2 shadow-2xs">
                         <div className="flex items-center gap-2 text-[#ea580c] dark:text-[#f97316] font-bold text-sm">
                           <Trophy className="h-4 w-4" />
                           <span>Competitive Coders &amp; GATE Aspirants</span>
@@ -1831,7 +1830,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-none bg-card border border-border space-y-2 shadow-2xs">
+                      <div className="p-4 rounded-lg bg-card border border-border space-y-2 shadow-2xs">
                         <div className="flex items-center gap-2 text-[#059669] dark:text-emerald-400 font-bold text-sm">
                           <BookOpen className="h-4 w-4" />
                           <span>Faculty Educators &amp; Instructors</span>
@@ -1854,17 +1853,17 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   )}
 
                   {/* Experiments List Card matching Screenshot 112512 */}
-                  <Card className="border-border bg-card shadow-xs rounded-none">
+                  <Card className="border-border bg-card shadow-xs rounded-lg">
                     <CardHeader className="pb-3 border-b border-border/50">
                       <div className="flex flex-col gap-1">
-                        <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                        <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                           {lab.name}
                         </h2>
                         <div className="flex items-center justify-between pt-1">
                           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground font-mono">
                             List of experiments ({experiments.length})
                           </span>
-                          <Badge variant="outline" className="text-xs font-mono rounded-none">
+                          <Badge variant="outline" className="text-xs font-mono rounded-lg">
                             {LAB_ROADMAPS_DATA[lab.id]?.badge || "Engineering Sandbox"}
                           </Badge>
                         </div>
@@ -1882,7 +1881,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             </span>
                             <Link
                               href={`/experiments/${exp.slug}`}
-                              className="text-sm sm:text-base font-normal text-[#0284c7] dark:text-[#38bdf8] hover:underline hover:text-[#ea580c] transition-colors"
+                              className="text-sm sm:text-base font-normal text-primary hover:underline hover:text-[#ea580c] transition-colors"
                             >
                               {exp.title}
                             </Link>
@@ -1910,12 +1909,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 setSelectedQuizExpId(exp.id);
                                 setActiveTab("quizzes");
                               }}
-                              className="text-xs h-7.5 px-3 font-semibold border-[#0284c7]/30 text-[#0284c7] dark:text-[#38bdf8] hover:bg-[#0284c7]/10 cursor-pointer shadow-2xs rounded-none"
+                              className="text-xs h-7.5 px-3 font-semibold border-primary/30 text-primary hover:bg-primary/10 cursor-pointer shadow-2xs rounded-lg"
                             >
                               <HelpCircle className="h-3.5 w-3.5 mr-1" />
                               <span>5-Q Quiz</span>
                             </Button>
-                            <Button asChild size="sm" className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs h-7.5 px-3.5 font-bold shadow-xs rounded-none">
+                            <Button asChild size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs h-7.5 px-3.5 font-bold shadow-xs rounded-lg">
                               <Link href={`/experiments/${exp.slug}`}>
                                 <PlayCircle className="h-3.5 w-3.5 mr-1" />
                                 <span>Start Experiment</span>
@@ -1935,12 +1934,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   {manual ? (
                     <>
                       {/* Institutional Lab Header */}
-                      <div className="p-4 sm:p-5 bg-sky-500/5 border border-[#0284c7]/20 rounded-none space-y-2">
+                      <div className="p-4 sm:p-5 bg-primary/5 border border-primary/20 rounded-lg space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8]">
+                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                             {manual.institution}
                           </span>
-                          <Badge variant="outline" className="font-mono text-[11px] rounded-none bg-sky-500/10 text-[#0284c7] border-[#0284c7]/30">
+                          <Badge variant="outline" className="font-mono text-[11px] rounded-lg bg-primary/10 text-primary border-primary/30">
                             {manual.courseCode} • {manual.regulation}
                           </Badge>
                         </div>
@@ -1953,7 +1952,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </div>
 
                       {/* Continuous Assessment 75-Mark Evaluation Rubric */}
-                      <Card className="border-border bg-card shadow-xs rounded-none">
+                      <Card className="border-border bg-card shadow-xs rounded-lg">
                         <CardHeader className="pb-3 border-b border-border/50">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -1962,7 +1961,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 Laboratory Continuous Assessment Rubric (75 Marks)
                               </h3>
                             </div>
-                            <Badge className="bg-[#ea580c] text-white rounded-none font-mono">
+                            <Badge className="bg-[#ea580c] text-white rounded-lg font-mono">
                               Total: {manual.marksRubric.total} Marks
                             </Badge>
                           </div>
@@ -1973,11 +1972,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         <CardContent className="pt-4 space-y-5">
                           {/* 3 Core Metric Cards */}
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div className="p-4 rounded-none bg-sky-500/10 border border-[#0284c7]/30 text-center space-y-1">
+                            <div className="p-4 rounded-lg bg-primary/10 border border-primary/30 text-center space-y-1">
                               <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-bold">
                                 Performance / Execution
                               </span>
-                              <div className="text-3xl font-black text-[#0284c7] dark:text-[#38bdf8]">
+                              <div className="text-3xl font-black text-primary">
                                 {manual.marksRubric.performance}
                               </div>
                               <span className="text-[11px] text-muted-foreground block">
@@ -1985,7 +1984,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               </span>
                             </div>
 
-                            <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/30 text-center space-y-1">
+                            <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/30 text-center space-y-1">
                               <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-bold">
                                 Viva-Voce
                               </span>
@@ -1997,7 +1996,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               </span>
                             </div>
 
-                            <div className="p-4 rounded-none bg-emerald-500/10 border border-emerald-500/30 text-center space-y-1">
+                            <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center space-y-1">
                               <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-bold">
                                 Lab Record / Observation
                               </span>
@@ -2026,7 +2025,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                     <td className="p-3 font-semibold text-foreground">
                                       {row.component}
                                     </td>
-                                    <td className="p-3 text-center font-mono font-bold text-[#0284c7] dark:text-[#38bdf8]">
+                                    <td className="p-3 text-center font-mono font-bold text-primary">
                                       {row.marks} Marks
                                     </td>
                                     <td className="p-3 text-muted-foreground">
@@ -2043,10 +2042,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       {/* System Hardware & Software Requirements */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Hardware Specs */}
-                        <Card className="border-border bg-card shadow-xs rounded-none">
+                        <Card className="border-border bg-card shadow-xs rounded-lg">
                           <CardHeader className="pb-3 border-b border-border/50">
                             <div className="flex items-center gap-2">
-                              <Cpu className="h-5 w-5 text-[#0284c7] dark:text-[#38bdf8]" />
+                              <Cpu className="h-5 w-5 text-primary" />
                               <h3 className="text-base font-bold text-foreground">
                                 Hardware Requirements
                               </h3>
@@ -2056,7 +2055,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             <ul className="space-y-2 text-xs text-muted-foreground">
                               {manual.systemRequirements.hardware.map((hw, i) => (
                                 <li key={i} className="flex items-start gap-2">
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0284c7] shrink-0 mt-0.5" />
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                                   <span>{hw}</span>
                                 </li>
                               ))}
@@ -2065,7 +2064,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </Card>
 
                         {/* Software Specs */}
-                        <Card className="border-border bg-card shadow-xs rounded-none">
+                        <Card className="border-border bg-card shadow-xs rounded-lg">
                           <CardHeader className="pb-3 border-b border-border/50">
                             <div className="flex items-center gap-2">
                               <Terminal className="h-5 w-5 text-[#ea580c] dark:text-[#f97316]" />
@@ -2088,7 +2087,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </div>
 
                       {/* Student Lab Code of Conduct & Guidelines */}
-                      <Card className="border-border bg-card shadow-xs rounded-none">
+                      <Card className="border-border bg-card shadow-xs rounded-lg">
                         <CardHeader className="pb-3 border-b border-border/50">
                           <div className="flex items-center gap-2">
                             <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
@@ -2129,12 +2128,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   {manual ? (
                     <>
                       {/* Case Study Banner */}
-                      <div className="p-4 sm:p-5 bg-gradient-to-r from-[#0284c7]/10 via-sky-500/5 to-[#ea580c]/10 border border-[#0284c7]/30 rounded-none space-y-2">
+                      <div className="p-4 sm:p-5 bg-primary/5 border border-primary/20 rounded-lg space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <Badge className="bg-[#0284c7] text-white rounded-none font-mono text-[10px] uppercase">
+                          <Badge className="bg-primary text-primary-foreground rounded-md font-mono text-[10px] uppercase">
                             {manual.caseStudy.domain}
                           </Badge>
-                          <Badge variant="outline" className="font-mono text-[11px] rounded-none border-border">
+                          <Badge variant="outline" className="font-mono text-[11px] rounded-md border-border">
                             {manual.courseCode} Capstone Manual
                           </Badge>
                         </div>
@@ -2147,7 +2146,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </div>
 
                       {/* Scenario Narrative */}
-                      <Card className="border-border bg-card shadow-xs rounded-none">
+                      <Card className="border-border bg-card shadow-xs rounded-lg">
                         <CardHeader className="pb-3 border-b border-border/50">
                           <div className="flex items-center gap-2">
                             <Sparkles className="h-5 w-5 text-[#ea580c] dark:text-[#f97316]" />
@@ -2163,13 +2162,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                           {/* Architectural Highlights */}
                           <div className="space-y-2 pt-2 border-t border-border/50">
-                            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8]">
+                            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                               Key Architecture &amp; Implementation Highlights
                             </h4>
                             <ul className="space-y-1.5 text-xs text-muted-foreground">
                               {manual.caseStudy.architectureHighlights.map((hl, i) => (
                                 <li key={i} className="flex items-start gap-2">
-                                  <CheckSquare className="h-3.5 w-3.5 text-[#0284c7] shrink-0 mt-0.5" />
+                                  <CheckSquare className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                                   <span>{hl}</span>
                                 </li>
                               ))}
@@ -2181,34 +2180,34 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       {/* Code Snippet & Terminal Output */}
                       {manual.caseStudy.codeSnippet && (
                         <div className="space-y-4">
-                          <Card className="border-border bg-zinc-950 text-zinc-100 shadow-xs rounded-none overflow-hidden font-mono">
-                            <CardHeader className="py-2.5 px-4 bg-zinc-900 border-b border-zinc-800 flex flex-row items-center justify-between">
-                              <span className="text-xs text-zinc-400">
+                          <Card className="border-stone-800 bg-stone-950 text-stone-100 shadow-xs rounded-lg overflow-hidden font-mono">
+                            <CardHeader className="py-2.5 px-4 bg-stone-900 border-b border-stone-800 flex flex-row items-center justify-between">
+                              <span className="text-xs text-stone-300">
                                 Implementation Script / Schema DDL
                               </span>
-                              <Badge variant="outline" className="text-[10px] border-zinc-700 bg-zinc-800 text-zinc-300 rounded-none">
+                              <Badge variant="outline" className="text-[10px] border-stone-700 bg-stone-800 text-stone-300 rounded-md">
                                 Verified Code
                               </Badge>
                             </CardHeader>
-                            <CardContent className="p-4 text-xs overflow-x-auto leading-relaxed">
-                              <pre className="text-sky-300">
+                            <CardContent className="p-4 sm:p-5 text-[13px] overflow-x-auto leading-6">
+                              <pre className="text-stone-100">
                                 <code>{manual.caseStudy.codeSnippet}</code>
                               </pre>
                             </CardContent>
                           </Card>
 
                           {manual.caseStudy.outputSnippet && (
-                            <Card className="border-border bg-black text-emerald-400 shadow-xs rounded-none overflow-hidden font-mono">
-                              <CardHeader className="py-2.5 px-4 bg-zinc-900/80 border-b border-zinc-800 flex flex-row items-center justify-between">
+                            <Card className="border-stone-800 bg-stone-950 text-emerald-400 shadow-xs rounded-lg overflow-hidden font-mono">
+                              <CardHeader className="py-2.5 px-4 bg-stone-900 border-b border-stone-800 flex flex-row items-center justify-between">
                                 <span className="text-xs text-emerald-400 flex items-center gap-1.5">
                                   <Terminal className="h-3.5 w-3.5" />
                                   Execution Console Output
                                 </span>
-                                <Badge variant="outline" className="text-[10px] border-emerald-900 bg-emerald-950/40 text-emerald-400 rounded-none">
+                                <Badge variant="outline" className="text-[10px] border-emerald-900 bg-emerald-950/40 text-emerald-400 rounded-md">
                                   Exit Code 0
                                 </Badge>
                               </CardHeader>
-                              <CardContent className="p-4 text-xs overflow-x-auto leading-relaxed">
+                              <CardContent className="p-4 sm:p-5 text-[13px] overflow-x-auto leading-relaxed">
                                 <pre className="text-emerald-300">
                                   <code>{manual.caseStudy.outputSnippet}</code>
                                 </pre>
@@ -2220,7 +2219,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                       {/* Analysis Conclusion */}
                       {manual.caseStudy.analysisConclusion && (
-                        <div className="p-4 bg-muted/40 border border-border rounded-none space-y-1">
+                        <div className="p-4 bg-muted/40 border border-border rounded-lg space-y-1">
                           <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-[#ea580c] dark:text-[#f97316]">
                             Engineering Takeaway &amp; Cost/Performance Trade-Off
                           </h4>
@@ -2246,18 +2245,18 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                 return (
                   <div className="space-y-8">
                     {/* Section 1: Interactive 5-Question Lab Assessment */}
-                    <Card className="border-border bg-card shadow-xs p-6 space-y-6 rounded-none">
+                    <Card className="border-border bg-card shadow-xs p-6 space-y-6 rounded-lg">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border/60 pb-4">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="outline" className="text-xs font-mono bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] border-[#0284c7]/20 rounded-none">
+                            <Badge variant="outline" className="text-xs font-mono bg-primary/10 text-primary border-primary/20 rounded-lg">
                               {lab.id === "c-programming" ? "Weekly Evaluation Assessment" : "5-Question Assessment"}
                             </Badge>
-                            <Badge variant="outline" className="text-xs font-mono text-[#059669] dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10 rounded-none">
+                            <Badge variant="outline" className="text-xs font-mono text-[#059669] dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10 rounded-lg">
                               Passing: 80% (4/5)
                             </Badge>
                           </div>
-                          <CardTitle className="text-xl sm:text-2xl font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading flex items-center gap-2">
+                          <CardTitle className="text-xl sm:text-2xl font-bold text-primary font-heading flex items-center gap-2">
                             <Award className="h-5 w-5 text-amber-500" />
                             <span>{lab.name} — Evaluation Tests</span>
                           </CardTitle>
@@ -2280,13 +2279,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 key={exp.id}
                                 type="button"
                                 onClick={() => setSelectedQuizExpId(exp.id)}
-                                className={`px-3 py-1.5 rounded-none text-xs font-semibold transition-all border flex items-center gap-1.5 cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors border flex items-center gap-1.5 cursor-pointer ${
                                   isSelected
-                                    ? "bg-[#0284c7] text-white border-[#0284c7] shadow-xs"
+                                    ? "bg-primary text-primary-foreground border-primary shadow-xs"
                                     : "bg-card hover:bg-muted text-muted-foreground hover:text-foreground border-border"
                                 }`}
                               >
-                                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-none ${
+                                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-lg ${
                                   isSelected ? "bg-white/20 text-white" : "bg-muted text-foreground"
                                 }`}>
                                   {lab.id === "c-programming" ? `Week ${idx + 1}` : `Exp ${idx + 1}`}
@@ -2304,7 +2303,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <QuizEngine key={activeQuiz.id} quiz={activeQuiz} />
                         </div>
                       ) : (
-                        <div className="p-8 text-center text-sm text-muted-foreground bg-muted/20 rounded-none border border-border">
+                        <div className="p-8 text-center text-sm text-muted-foreground bg-muted/20 rounded-lg border border-border">
                           Select an assessment above to launch its evaluation quiz.
                         </div>
                       )}
@@ -2317,11 +2316,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
               {activeTab === "course-alignment" && (
                 <div className="space-y-6">
                   {lab.id === "artificial-intelligence" ? (
-                    <Card className="border-border bg-card shadow-xs rounded-none">
+                    <Card className="border-border bg-card shadow-xs rounded-lg">
                       <CardHeader className="pb-3 border-b border-border/50">
                         <div className="flex items-center gap-2">
-                          <GraduationCap className="h-5 w-5 text-[#0284c7] dark:text-[#38bdf8]" />
-                          <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                          <GraduationCap className="h-5 w-5 text-primary" />
+                          <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                             {lab.name}
                           </h2>
                         </div>
@@ -2332,28 +2331,28 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         </p>
                         <div className="space-y-3 font-sans text-sm text-foreground pt-1">
                           <div className="p-3.5 bg-muted/20 border border-border flex items-start gap-3">
-                            <span className="flex items-center justify-center h-6 w-6 rounded-none bg-[#0284c7]/10 text-[#0284c7] font-mono text-xs font-bold shrink-0 mt-0.5">1</span>
+                            <span className="flex items-center justify-center h-6 w-6 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold shrink-0 mt-0.5">1</span>
                             <div>
                               <h4 className="font-bold text-foreground">Pondicherry University</h4>
                               <p className="text-xs text-muted-foreground">Course: Artificial Intelligence (Computer Science &amp; Engineering)</p>
                             </div>
                           </div>
                           <div className="p-3.5 bg-muted/20 border border-border flex items-start gap-3">
-                            <span className="flex items-center justify-center h-6 w-6 rounded-none bg-[#0284c7]/10 text-[#0284c7] font-mono text-xs font-bold shrink-0 mt-0.5">2</span>
+                            <span className="flex items-center justify-center h-6 w-6 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold shrink-0 mt-0.5">2</span>
                             <div>
                               <h4 className="font-bold text-foreground">Jawaharlal Nehru Technological University (JNTU)</h4>
                               <p className="text-xs text-muted-foreground">Course: Artificial Intelligence (B.Tech CSE / IT)</p>
                             </div>
                           </div>
                           <div className="p-3.5 bg-muted/20 border border-border flex items-start gap-3">
-                            <span className="flex items-center justify-center h-6 w-6 rounded-none bg-[#0284c7]/10 text-[#0284c7] font-mono text-xs font-bold shrink-0 mt-0.5">3</span>
+                            <span className="flex items-center justify-center h-6 w-6 rounded-lg bg-primary/10 text-primary font-mono text-xs font-bold shrink-0 mt-0.5">3</span>
                             <div>
                               <h4 className="font-bold text-foreground">Malla Reddy College of Engineering and Technology (MRCET)</h4>
                               <p className="text-xs text-muted-foreground">Course: Artificial Intelligence Laboratory</p>
                             </div>
                           </div>
                           <div className="p-3.5 bg-muted/20 border border-border flex items-start gap-3">
-                            <span className="flex items-center justify-center h-6 w-6 rounded-none bg-[#ea580c]/10 text-[#ea580c] font-mono text-xs font-bold shrink-0 mt-0.5">4</span>
+                            <span className="flex items-center justify-center h-6 w-6 rounded-lg bg-[#ea580c]/10 text-[#ea580c] font-mono text-xs font-bold shrink-0 mt-0.5">4</span>
                             <div>
                               <h4 className="font-bold text-foreground">Anna University / V.S.B. Engineering College</h4>
                               <p className="text-xs text-muted-foreground">Course: Artificial Intelligence and Machine Learning Laboratory (B.Tech AI&amp;DS, Regulation 2021/2023)</p>
@@ -2363,9 +2362,9 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                       </CardContent>
                     </Card>
                   ) : (
-                    <Card className="border-border bg-card shadow-xs rounded-none">
+                    <Card className="border-border bg-card shadow-xs rounded-lg">
                       <CardHeader className="pb-2">
-                        <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                        <h2 className="text-2xl sm:text-3xl font-normal text-primary font-sans">
                           {lab.name}
                         </h2>
                       </CardHeader>
@@ -2395,37 +2394,37 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
               {/* TAB 7: RESOURCES & TUTORIALS */}
               {activeTab === "resources" && (
                 <div className="space-y-6">
-                  <Card className="border-border bg-card shadow-xs rounded-none">
-                    <CardHeader className="pb-4 border-b border-border/50">
+                  <Card className="border-border bg-card shadow-xs rounded-lg overflow-hidden">
+                    <CardHeader className="pb-4 border-b border-border/60">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge variant="outline" className="text-xs font-mono bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] border-[#0284c7]/20 rounded-none">
-                              Curated Study Material
+                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                            <Badge variant="outline" className="text-xs font-mono bg-primary/10 text-primary border-primary/25 rounded-md">
+                              In-App Study Material
                             </Badge>
-                            <Badge variant="outline" className="text-xs font-mono border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded-none">
+                            <Badge variant="outline" className="text-xs font-mono border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 rounded-md">
                               GeeksforGeeks
                             </Badge>
-                            <Badge variant="outline" className="text-xs font-mono border-sky-500/30 text-sky-600 dark:text-sky-400 bg-sky-500/10 rounded-none">
+                            <Badge variant="outline" className="text-xs font-mono border-border text-accent-foreground bg-accent rounded-md">
                               W3Schools
                             </Badge>
                           </div>
-                          <CardTitle className="text-xl sm:text-2xl font-bold text-[#0284c7] dark:text-[#38bdf8] font-heading">
+                          <CardTitle className="text-xl sm:text-2xl font-bold text-foreground font-heading">
                             {lab.name} — Handbooks &amp; Interactive Tutorials
                           </CardTitle>
                           <CardDescription className="text-xs mt-1">
-                            Master core concepts through curated, industry-standard tutorials and documentation from official handbooks, GeeksforGeeks, and W3Schools.
+                            Click any study guide, GeeksforGeeks handbook, or W3Schools tutorial below to open it directly inside the Virtual Labs AI&amp;DS reader.
                           </CardDescription>
                         </div>
 
                         {/* Source Filter Buttons */}
-                        <div className="flex items-center gap-1.5 p-1 bg-muted/60 rounded-none border border-border shrink-0">
+                        <div className="flex items-center gap-1 p-1 bg-muted/60 rounded-lg border border-border shrink-0">
                           <button
                             type="button"
                             onClick={() => setResourceSourceFilter("ALL")}
-                            className={`px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                               resourceSourceFilter === "ALL"
-                                ? "bg-[#0284c7] text-white shadow-xs font-bold"
+                                ? "bg-primary text-primary-foreground shadow-2xs"
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
@@ -2434,10 +2433,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <button
                             type="button"
                             onClick={() => setResourceSourceFilter("GeeksforGeeks")}
-                            className={`px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                               resourceSourceFilter === "GeeksforGeeks"
-                                ? "bg-[#059669] text-white shadow-xs font-bold"
-                                : "text-muted-foreground hover:text-emerald-500"
+                                ? "bg-primary text-primary-foreground shadow-2xs"
+                                : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
                             GeeksforGeeks
@@ -2445,10 +2444,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <button
                             type="button"
                             onClick={() => setResourceSourceFilter("W3Schools")}
-                            className={`px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                               resourceSourceFilter === "W3Schools"
-                                ? "bg-[#0284c7] text-white shadow-xs font-bold"
-                                : "text-muted-foreground hover:text-sky-500"
+                                ? "bg-primary text-primary-foreground shadow-2xs"
+                                : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
                             W3Schools
@@ -2466,34 +2465,35 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             const isOfficial = res.source === "Official Docs";
 
                             const resourceItem: ResourceItem = {
-                              id: res.materialId || res.url.replace('/resources/', ''),
+                              id: res.materialId || res.url.replace("/resources/", ""),
                               subject: lab.name,
                               title: res.title,
-                              unit: 'All',
-                              type: 'Lab Material',
+                              unit: "All",
+                              type: "Lab Material",
                               provider: res.source,
-                              format: 'Web Guide',
+                              format: "Web Guide",
                               fileUrl: res.url,
                               description: res.description,
                               tags: [res.category, res.source],
                             };
 
                             return (
-                              <div
+                              <button
                                 key={rIdx}
+                                type="button"
                                 onClick={() => setSelectedMaterialResource(resourceItem)}
-                                className="group p-5 rounded-none bg-card hover:bg-muted/30 border border-border hover:border-[#0284c7]/50 transition-all duration-200 shadow-2xs hover:shadow-xs flex flex-col justify-between cursor-pointer"
+                                className="group w-full text-left p-5 rounded-lg bg-card hover:bg-accent/40 border border-border hover:border-primary/40 transition-colors shadow-2xs flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                               >
-                                <div className="space-y-3">
+                                <div className="space-y-3 w-full">
                                   <div className="flex items-center justify-between gap-2">
                                     <Badge
                                       variant="outline"
-                                      className={`text-[10px] font-bold font-mono rounded-none inline-flex items-center gap-1 ${
+                                      className={`text-[10px] font-bold font-mono rounded-md inline-flex items-center gap-1 ${
                                         isOfficial
-                                          ? "bg-orange-500/10 text-[#ea580c] dark:text-[#f97316] border-orange-500/30"
+                                          ? "bg-primary/10 text-primary border-primary/25"
                                           : isGfg
-                                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
-                                          : "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30"
+                                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                                          : "bg-accent text-accent-foreground border-border"
                                       }`}
                                     >
                                       {isOfficial ? (
@@ -2504,22 +2504,22 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                       ) : isGfg ? (
                                         <>
                                           <BookOpen className="h-3 w-3" />
-                                          <span>GeeksforGeeks Material</span>
+                                          <span>GeeksforGeeks Guide</span>
                                         </>
                                       ) : (
                                         <>
                                           <Code2 className="h-3 w-3" />
-                                          <span>W3Schools Material</span>
+                                          <span>W3Schools Tutorial</span>
                                         </>
                                       )}
                                     </Badge>
 
-                                    <Badge variant="outline" className="text-[10px] font-mono text-muted-foreground rounded-none">
+                                    <Badge variant="outline" className="text-[10px] font-mono text-muted-foreground rounded-md">
                                       {res.category}
                                     </Badge>
                                   </div>
 
-                                  <h4 className="text-sm font-bold text-foreground group-hover:text-[#0284c7] transition-colors leading-snug">
+                                  <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
                                     {res.title}
                                   </h4>
 
@@ -2528,78 +2528,130 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                   </p>
                                 </div>
 
-                                <div className="pt-4 mt-4 border-t border-border/50 flex flex-wrap items-center justify-between gap-2">
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="outline"
-                                    className="h-8 text-xs font-semibold rounded-none border-[#0284c7]/30 hover:bg-[#0284c7]/10 text-[#0284c7] dark:text-[#38bdf8] flex items-center gap-1.5"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setSelectedMaterialResource(resourceItem);
-                                    }}
-                                  >
+                                <div className="pt-3.5 mt-4 w-full border-t border-border/60 flex items-center justify-between gap-2">
+                                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                                     <BookOpen className="h-3.5 w-3.5" />
-                                    <span>Read In-Lab (Modal)</span>
-                                  </Button>
-
-                                  <Button
-                                    asChild
-                                    size="sm"
-                                    className="h-8 text-xs font-bold rounded-none bg-[#0284c7] hover:bg-[#0369a1] text-white flex items-center gap-1.5 shadow-2xs"
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
-                                    <Link href={res.url}>
-                                      <span>Full Handbook</span>
-                                      <ChevronRight className="h-3.5 w-3.5" />
-                                    </Link>
-                                  </Button>
+                                    <span>Open In-App Reader</span>
+                                  </span>
+                                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-transform" />
                                 </div>
-                              </div>
+                              </button>
                             );
                           })}
                       </div>
 
-                      {/* In-App Curated Portal Vaults */}
-                      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-6 border-t border-border/50">
-                        <div className="p-4 rounded-none bg-emerald-500/5 border border-emerald-500/20 flex items-center justify-between">
+                      {/* In-App Curated Portal Quick Openers */}
+                      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-6 border-t border-border/60">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const gfgRes =
+                              (lab.resources || []).find((r) => r.source === "GeeksforGeeks") ||
+                              lab.resources?.[0];
+                            if (gfgRes) {
+                              setSelectedMaterialResource({
+                                id: gfgRes.materialId || gfgRes.url.replace("/resources/", ""),
+                                subject: lab.name,
+                                title: gfgRes.title,
+                                unit: "All",
+                                type: "Lab Material",
+                                provider: "GeeksforGeeks",
+                                format: "Web Guide",
+                                fileUrl: gfgRes.url,
+                                description: gfgRes.description,
+                                tags: [gfgRes.category, "GeeksforGeeks"],
+                              });
+                            } else {
+                              setSelectedMaterialResource({
+                                id: `${lab.id}-gfg-guide`,
+                                subject: lab.name,
+                                title: `${lab.name} — GeeksforGeeks Study Guide`,
+                                unit: "All",
+                                type: "Lab Material",
+                                provider: "GeeksforGeeks",
+                                format: "Web Guide",
+                                fileUrl: "",
+                                description: lab.shortDesc || lab.description,
+                                tags: [lab.shortTitle, "GeeksforGeeks"],
+                              });
+                            }
+                          }}
+                          className="p-4 rounded-lg bg-emerald-500/5 hover:bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
                           <div className="space-y-0.5">
-                            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 block font-mono">
+                            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 block font-mono">
                               GeeksforGeeks Lab Materials
                             </span>
-                            <p className="text-[11px] text-muted-foreground">Theory, algorithms, code & viva Q&amp;A</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              Theory, algorithms, code &amp; viva Q&amp;A
+                            </p>
                           </div>
-                          <Button asChild size="sm" variant="outline" className="text-xs border-emerald-500/30 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold shrink-0 rounded-none">
-                            <Link href="/resources?search=GeeksforGeeks">
-                              Browse GfG ↗
-                            </Link>
-                          </Button>
-                        </div>
+                          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 px-2.5 py-1 rounded-md border border-emerald-500/30 shrink-0">
+                            Read In-App
+                          </span>
+                        </button>
 
-                        <div className="p-4 rounded-none bg-sky-500/5 border border-[#0284c7]/20 flex items-center justify-between">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const w3Res =
+                              (lab.resources || []).find((r) => r.source === "W3Schools") ||
+                              lab.resources?.[0];
+                            if (w3Res) {
+                              setSelectedMaterialResource({
+                                id: w3Res.materialId || w3Res.url.replace("/resources/", ""),
+                                subject: lab.name,
+                                title: w3Res.title,
+                                unit: "All",
+                                type: "Lab Material",
+                                provider: "W3Schools",
+                                format: "Interactive Tutorial",
+                                fileUrl: w3Res.url,
+                                description: w3Res.description,
+                                tags: [w3Res.category, "W3Schools"],
+                              });
+                            } else {
+                              setSelectedMaterialResource({
+                                id: `${lab.id}-w3schools-guide`,
+                                subject: lab.name,
+                                title: `${lab.name} — W3Schools Syntax & Lab Guide`,
+                                unit: "All",
+                                type: "Lab Material",
+                                provider: "W3Schools",
+                                format: "Interactive Tutorial",
+                                fileUrl: "",
+                                description: lab.shortDesc || lab.description,
+                                tags: [lab.shortTitle, "W3Schools"],
+                              });
+                            }
+                          }}
+                          className="p-4 rounded-lg bg-accent/40 hover:bg-accent/70 border border-border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
                           <div className="space-y-0.5">
-                            <span className="text-xs font-bold text-[#0284c7] dark:text-[#38bdf8] block font-mono">
+                            <span className="text-xs font-bold text-primary block font-mono">
                               W3Schools In-App Guides
                             </span>
-                            <p className="text-[11px] text-muted-foreground">Interactive syntax cheatsheets &amp; tips</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              Interactive syntax cheatsheets &amp; tips
+                            </p>
                           </div>
-                          <Button asChild size="sm" variant="outline" className="text-xs border-[#0284c7]/30 hover:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] font-bold shrink-0 rounded-none">
-                            <Link href="/resources?search=W3Schools">
-                              W3Schools ↗
-                            </Link>
-                          </Button>
-                        </div>
+                          <span className="text-xs font-semibold text-primary px-2.5 py-1 rounded-md border border-primary/30 shrink-0">
+                            Read In-App
+                          </span>
+                        </button>
 
-                        <div className="p-4 rounded-none bg-purple-500/5 border border-purple-500/20 flex items-center justify-between sm:col-span-2 lg:col-span-1">
+                        <div className="p-4 rounded-lg bg-muted/40 border border-border flex items-center justify-between gap-3 sm:col-span-2 lg:col-span-1">
                           <div className="space-y-0.5">
-                            <span className="text-xs font-bold text-purple-600 dark:text-purple-400 block font-mono">
+                            <span className="text-xs font-bold text-foreground block font-mono">
                               Resource Vault &amp; Notes
                             </span>
-                            <p className="text-[11px] text-muted-foreground">All academic lab materials &amp; PDFs</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              All academic lab materials &amp; guides
+                            </p>
                           </div>
-                          <Button asChild size="sm" variant="outline" className="text-xs border-purple-500/30 hover:bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold shrink-0 rounded-none">
+                          <Button asChild size="sm" variant="outline" className="text-xs border-border hover:border-primary/40 hover:text-primary font-semibold shrink-0 rounded-md">
                             <Link href="/resources">
-                              Open Vault ↗
+                              Open Vault
                             </Link>
                           </Button>
                         </div>
@@ -2609,17 +2661,17 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                 </div>
               )}
 
-              {/* TAB 8: FEEDBACK (Screenshot 112939) */}
+              {/* TAB 8: FEEDBACK */}
               {activeTab === "feedback" && (
-                <Card className="border-border bg-card shadow-xs rounded-none">
+                <Card className="border-border bg-card shadow-xs rounded-lg">
                   <CardHeader className="pb-2">
-                    <h2 className="text-2xl sm:text-3xl font-normal text-[#0284c7] dark:text-[#38bdf8] font-sans">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-primary font-heading tracking-tight">
                       {lab.name}
                     </h2>
                   </CardHeader>
                   <CardContent className="space-y-6 text-sm leading-relaxed max-w-3xl">
                     <div className="space-y-4 font-sans text-foreground">
-                      <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4">
                         Feedback
                       </h3>
                       <p className="font-bold text-foreground">
@@ -2634,23 +2686,23 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           type="button"
                           variant="outline"
                           onClick={() => setIsShareModalOpen(true)}
-                          className="h-9 px-4 text-xs font-semibold rounded-none border-[#0284c7] text-[#0284c7] hover:bg-[#0284c7]/10"
+                          className="h-9 px-4 text-xs font-semibold rounded-lg border-primary/40 text-primary hover:bg-primary/10 cursor-pointer"
                         >
                           Share Your Experience
                         </Button>
                       </div>
 
                       <div className="pt-2 text-foreground space-y-0.5">
-                        <p>Thanks for your time !</p>
-                        <p className="font-bold underline decoration-[#0284c7] underline-offset-4">
+                        <p>Thanks for your time!</p>
+                        <p className="font-bold underline decoration-primary/50 underline-offset-4">
                           The Virtual Labs Team
                         </p>
                       </div>
                     </div>
 
-                    {/* In-place or Dialog Modal Feedback */}
+                    {/* Dialog Modal Feedback */}
                     <Dialog open={isShareModalOpen} onOpenChange={setIsShareModalOpen}>
-                      <DialogContent className="max-w-md rounded-none p-6">
+                      <DialogContent className="max-w-md rounded-lg p-6">
                         <DialogHeader>
                           <DialogTitle className="text-lg font-bold font-heading">Share Your Experience</DialogTitle>
                           <DialogDescription className="text-xs text-muted-foreground">
@@ -2667,16 +2719,22 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                         ) : (
                           <form onSubmit={handleSendFeedback} className="space-y-4 pt-2">
                             <div className="space-y-1.5">
-                              <label className="text-xs font-semibold">Laboratory Rating (1 - 5)</label>
-                              <div className="flex items-center gap-1.5">
+                              <span className="text-xs font-semibold block">Laboratory Rating (1 – 5)</span>
+                              <div
+                                role="group"
+                                aria-label="Laboratory rating from 1 to 5"
+                                className="flex items-center gap-1.5"
+                              >
                                 {[1, 2, 3, 4, 5].map((s) => (
                                   <button
                                     key={s}
                                     type="button"
+                                    aria-label={`Rate ${s} out of 5`}
+                                    aria-pressed={s === feedbackRating}
                                     onClick={() => setFeedbackRating(s)}
-                                    className={`h-8 w-8 rounded-none text-xs font-bold border transition-all cursor-pointer ${
+                                    className={`h-8 w-8 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
                                       s === feedbackRating
-                                        ? "bg-[#0284c7] text-white border-[#0284c7] shadow-xs"
+                                        ? "bg-primary text-primary-foreground border-primary shadow-2xs"
                                         : "bg-muted/50 hover:bg-muted text-muted-foreground border-border"
                                     }`}
                                   >
@@ -2687,13 +2745,16 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             </div>
 
                             <div className="space-y-1.5">
-                              <label className="text-xs font-semibold">Your Review &amp; Suggestions</label>
+                              <label htmlFor="lab-feedback-textarea" className="text-xs font-semibold">
+                                Your Review &amp; Suggestions
+                              </label>
                               <Textarea
+                                id="lab-feedback-textarea"
                                 value={feedbackText}
                                 onChange={(e) => setFeedbackText(e.target.value)}
                                 placeholder="Type your feedback here regarding simulations or curriculum preparation..."
                                 rows={4}
-                                className="text-xs rounded-none"
+                                className="text-xs rounded-lg"
                                 required
                               />
                             </div>
@@ -2703,12 +2764,12 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 type="button"
                                 variant="outline"
                                 size="sm"
-                                className="rounded-none"
+                                className="rounded-lg cursor-pointer"
                                 onClick={() => setIsShareModalOpen(false)}
                               >
                                 Cancel
                               </Button>
-                              <Button type="submit" size="sm" className="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-bold gap-1.5 shadow-xs rounded-none">
+                              <Button type="submit" size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 shadow-xs rounded-lg cursor-pointer">
                                 <Send className="h-3.5 w-3.5" /> Submit Experience
                               </Button>
                             </div>

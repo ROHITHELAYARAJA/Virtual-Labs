@@ -185,8 +185,8 @@ export function LabSidebar({
                 className={cn(
                   "w-full text-left py-2 px-3 text-sm transition-colors flex items-center justify-between gap-2 cursor-pointer rounded-lg",
                   isActive
-                    ? "bg-primary/10 text-primary font-bold border border-primary/25"
-                    : "text-foreground/80 font-medium hover:text-primary hover:bg-muted/50 border border-transparent"
+                    ? "bg-accent text-accent-foreground font-bold border border-primary/25"
+                    : "text-foreground/80 font-medium hover:text-primary hover:bg-accent/50 border border-transparent"
                 )}
               >
                 <div className="flex items-center gap-2.5 truncate">
@@ -234,7 +234,7 @@ export function LabSidebar({
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="w-full flex items-center justify-center gap-1.5 py-2 px-2.5 text-xs font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 border border-border transition-colors cursor-pointer rounded-lg"
+            className="w-full flex items-center justify-center gap-1.5 py-2 px-2.5 text-xs font-medium text-muted-foreground hover:text-primary hover:bg-accent/50 border border-border transition-colors cursor-pointer rounded-lg"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             <span>Back to top</span>

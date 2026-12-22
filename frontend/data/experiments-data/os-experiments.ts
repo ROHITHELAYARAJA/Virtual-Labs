@@ -27,9 +27,7 @@ export const OS_EXPERIMENTS: Experiment[] = [
           { title: "GPT Partitioning Scheme", desc: "GUID Partition Table supports up to 128 primary partitions with CRC redundancy." },
           { title: "Mount Points & Filesystems", desc: "Root (/), /boot/efi (FAT32), /home (ext4), and Swap space for virtual memory paging." }
         ],
-        complexities: [
-          { operation: "Kernel Boot Sequence", best: "O(1)", avg: "2-5s", worst: "15s", space: "O(initramfs_RAM)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Enterprise bare-metal server cluster provisioning",
           "Automated cloud VM image creation (Cloud-init)",
@@ -92,9 +90,7 @@ sda
           { title: "Stream Redirection", desc: "> overwrites file, >> appends, 2>&1 redirects stderr to stdout." },
           { title: "Stream Editor (sed & awk)", desc: "sed performs regex string substitutions; awk processes column records." }
         ],
-        complexities: [
-          { operation: "Pipe Stream Processing", best: "O(n)", avg: "O(n)", worst: "O(n)", space: "O(pipe_buffer_64KB)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "CI/CD continuous integration build pipelines",
           "Automated server log parsing and alerting scripts",
@@ -160,9 +156,7 @@ echo "$LOG_DATA" | grep -v '^$' | awk '{print $1}' | sort | uniq -c | sort -nr`
           { title: "execvp() Image Replacement", desc: "Replaces text, data, heap, and stack segments with specified target program." },
           { title: "Zombie & Orphan States", desc: "Zombie: Terminated child uncollected by parent wait(); Orphan: Parent terminates before child." }
         ],
-        complexities: [
-          { operation: "fork() with Copy-on-Write", best: "O(1)", avg: "O(1 page table copy)", worst: "O(pages)", space: "O(page_tables)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Unix shell command line interpreter (e.g. bash, zsh)",
           "Web server worker process spawning (e.g. Nginx master-worker architecture)",
@@ -243,9 +237,7 @@ Hello from execvp system call!
           { title: "Shortest Job First (SJF)", desc: "Mathematically optimal minimum average waiting time for non-preemptive workloads." },
           { title: "Round Robin Time Quantum", desc: "Preempts active process and appends to tail of ready queue when slice expires." }
         ],
-        complexities: [
-          { operation: "Round Robin Scheduling", best: "O(1 dispatch)", avg: "O(n * bursts/quantum)", worst: "O(n * max_burst)", space: "O(n)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Linux Completely Fair Scheduler (CFS) red-black tree process queue",
           "Windows kernel interactive priority boost scheduling",
@@ -339,10 +331,7 @@ Average Waiting Time: 12.00`,
           { title: "Shared Memory (mmap)", desc: "Fastest IPC mechanism; requires mutex/semaphores for race condition synchronization." },
           { title: "Message Queues", desc: "Structured message delivery with priority tagging independent of process lifecycle." }
         ],
-        complexities: [
-          { operation: "Pipe Write & Read", best: "O(1)", avg: "O(bytes)", worst: "O(bytes)", space: "O(kernel_buf)" },
-          { operation: "Shared Memory Read", best: "O(1)", avg: "O(1 RAM access)", worst: "O(1)", space: "O(mapped_pages)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Chrome multi-process browser tab and GPU IPC channels",
           "High-frequency financial trading IPC engines",
@@ -421,9 +410,7 @@ int main() {
           { title: "Binary Mutex Semaphore", desc: "Guarantees that at most one thread enters the critical section at any instant." },
           { title: "Deadlock Prevention Order", desc: "Resource semaphores must always be acquired before mutex semaphores." }
         ],
-        complexities: [
-          { operation: "sem_wait() / sem_post()", best: "O(1)", avg: "O(1)", worst: "O(1 lock)", space: "O(1)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Thread pool work queue task dispatching",
           "Streaming video audio/video decoding buffer pipelines",
@@ -529,9 +516,7 @@ int main() {
           { title: "Work & Finish Vectors", desc: "Work initialized to Available vector; Finish[i] tracked until all true." },
           { title: "Resource-Request Safety Check", desc: "If Request <= Need and Request <= Available, test speculative allocation for safety." }
         ],
-        complexities: [
-          { operation: "Safety Algorithm", best: "O(m * n)", avg: "O(m * n^2)", worst: "O(m * n^2)", space: "O(m * n)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Distributed database multi-resource lock schedulers",
           "Cloud virtualization hypervisor GPU/RAM reservation allocators",
@@ -622,9 +607,7 @@ Safe Sequence: P1 -> P3 -> P4 -> P0 -> P2`,
           { title: "Deadlock Flagging", desc: "Any process where Finish[i] == false cannot proceed and is permanently stuck." },
           { title: "Recovery Strategies", desc: "Process termination (abort all vs abort one-by-one) or resource preemption." }
         ],
-        complexities: [
-          { operation: "Deadlock Detection", best: "O(m * n)", avg: "O(m * n^2)", worst: "O(m * n^2)", space: "O(m * n)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "DBMS multi-transaction lock graph deadlock detection (e.g. Postgres deadlock_timeout)",
           "Distributed transaction 2PC abort and rollback handlers",
@@ -711,9 +694,7 @@ int main() {
           { title: "Race Condition", desc: "Non-deterministic output caused by concurrent uncontrolled memory updates." },
           { title: "pthread_mutex_lock()", desc: "Blocks all other threads until the lock owner calls pthread_mutex_unlock()." }
         ],
-        complexities: [
-          { operation: "Mutex Lock / Unlock", best: "O(1 atomic CAS)", avg: "O(1)", worst: "O(1 sys_futex)", space: "O(1)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "High-performance multi-threaded web servers (Node.js libuv, Nginx)",
           "Game engine graphics and physics physics parallel loops",
@@ -797,9 +778,7 @@ int main() {
           { title: "Page Table Entry (PTE)", desc: "Contains Frame Number, Present/Absent valid bit, Dirty bit, Read/Write permissions." },
           { title: "Internal Fragmentation", desc: "Unused residual bytes within the final allocated page." }
         ],
-        complexities: [
-          { operation: "Address Translation", best: "O(1 TLB hit)", avg: "O(1)", worst: "O(page_walk)", space: "O(page_table)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "x86-64 4-level and 5-level paging in Linux/Windows",
           "Process memory isolation and shared memory mapping",
@@ -878,10 +857,7 @@ int main() {
           { title: "Best Fit", desc: "Searches entire list to find min(hole_size - process_size >= 0)." },
           { title: "Worst Fit", desc: "Searches entire list to allocate in max(hole_size)." }
         ],
-        complexities: [
-          { operation: "First Fit Allocation", best: "O(1)", avg: "O(partitions)", worst: "O(partitions)", space: "O(1)" },
-          { operation: "Best / Worst Fit", best: "O(p)", avg: "O(partitions)", worst: "O(partitions)", space: "O(1)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "C runtime malloc/free glibc ptmalloc heap chunk managers",
           "Embedded systems static memory pool management",
@@ -968,9 +944,7 @@ P4	426		5`,
           { title: "Belady's Anomaly (FIFO)", desc: "Counter-intuitive phenomenon where increasing frame count increases page fault count." },
           { title: "Least Recently Used (LRU)", desc: "Approximates Optimal by leveraging temporal locality of reference." }
         ],
-        complexities: [
-          { operation: "LRU with Doubly Linked List & Hash", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(frames)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Operating system kernel page cache eviction (LRU clock 2-handed algorithm)",
           "Redis and Memcached in-memory key-value eviction policies",
@@ -1079,9 +1053,7 @@ int main() {
           { title: "Two-Level", desc: "Isolates users but prevents sharing and sub-categorization." },
           { title: "Hierarchical Tree", desc: "POSIX standard (e.g. /home/student/lab/exp.c) with full tree navigation." }
         ],
-        complexities: [
-          { operation: "Hierarchical Path Lookup", best: "O(1)", avg: "O(depth * d)", worst: "O(depth * d)", space: "O(tree_nodes)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Linux VFS (Virtual File System) ext4 / btrfs directory trees",
           "Windows NTFS drive and directory tree structures",
@@ -1160,10 +1132,7 @@ root.display()`
           { title: "Linked Allocation", desc: "Directory entry stores <First Block, Last Block>; blocks hold pointer to next block." },
           { title: "Indexed Inode Allocation", desc: "Index block contains direct, indirect, double-indirect disk block pointers." }
         ],
-        complexities: [
-          { operation: "Indexed Random Seek", best: "O(1)", avg: "O(1)", worst: "O(1)", space: "O(index_block)" },
-          { operation: "Linked Random Seek", best: "O(1)", avg: "O(k)", worst: "O(file_blocks)", space: "O(pointers)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Linux ext4 inode direct and extent tree block allocation",
           "FAT32 File Allocation Table linked block structures",
@@ -1238,9 +1207,7 @@ Block Pointer Table:
           { title: "SSTF Starvation", desc: "Requests on distant cylinders starved by cluster of nearby requests." },
           { title: "SCAN (Elevator Algorithm)", desc: "Sweeps back and forth across disk cylinders servicing pending requests." }
         ],
-        complexities: [
-          { operation: "SCAN Track Ordering", best: "O(n log n)", avg: "O(n log n)", worst: "O(n log n)", space: "O(n)" }
-        ],
+        complexities: [],
         realWorldApplications: [
           "Linux block layer BFQ (Budget Fair Queueing) and MQ-Deadline disk I/O schedulers",
           "Enterprise SAN / RAID controller command queue elevators",

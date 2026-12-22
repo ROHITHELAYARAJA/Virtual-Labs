@@ -39,15 +39,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -116,15 +108,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -193,15 +177,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -270,15 +246,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -347,15 +315,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -424,15 +384,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -501,15 +453,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -578,15 +522,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Modeling future demand and customer behavior with predictive analytics."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Financial credit risk assessment and default probability modeling",
           "Supply chain inventory forecasting and safety stock optimization",
@@ -655,15 +591,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Seamless connectivity across flat files (CSV, XLSX), SQL relational engines, and cloud data warehouses."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Data Processing",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise KPI performance monitoring and executive scorecarding",
           "Automated monthly management reporting and interactive drill-downs"
@@ -730,15 +658,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Joining dimension tables and unioning partitioned monthly fact records seamlessly."
           }
         ],
-        "complexities": [
-          {
-            "operation": "ETL Transformation",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Automated reconciliation of messy enterprise sales feeds and invoice streams",
           "Null value elimination and customer deduplication pipelines"
@@ -805,15 +725,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Filters placed on dimension attributes automatically slice and aggregate numeric facts."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Relational Filter Propagation",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(n)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Multi-product retail transactional modeling and inventory balance tracking",
           "Cross-departmental financial analytics across cost centers"
@@ -880,15 +792,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Dynamic calculation of YTD, QTD, Month-Over-Month growth, and moving averages."
           }
         ],
-        "complexities": [
-          {
-            "operation": "DAX Dynamic Aggregation",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Dynamic Year-Over-Year profit margin and revenue variance calculations",
           "Customer churn retention rates and cohort lifetime value tracking"
@@ -955,15 +859,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Custom hover cards revealing deeper customer and product metrics on demand."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Report Rendering",
-            "best": "O(1)",
-            "avg": "O(k)",
-            "worst": "O(k * n)",
-            "space": "O(k)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Regional sales performance reports presented to Chief Revenue Officers",
           "Supply chain bottleneck monitors for logistics controllers"
@@ -1030,15 +926,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Uncovering latent correlations between market conditions and product line performance through point-and-click slicing."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Dashboard Tile Query",
-            "best": "O(1)",
-            "avg": "O(log n)",
-            "worst": "O(n)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Live executive dashboards displayed in enterprise operations centers",
           "Real-time e-commerce conversion and server health telemetry monitoring"
@@ -1106,15 +994,7 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
             "desc": "Framing technical metrics into strategic institutional policy recommendations for training and placement cells."
           }
         ],
-        "complexities": [
-          {
-            "operation": "End-to-End Pipeline Execution",
-            "best": "O(n)",
-            "avg": "O(n log n)",
-            "worst": "O(n^2)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "University training & placement predictive intervention systems",
           "Corporate talent acquisition and campus hiring optimization"

@@ -2,165 +2,115 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  Mail,
-  MapPin,
-  Award,
-  ShieldCheck,
-} from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+
+const CORE_LABS = [
+  { name: "Data Structures (Java)", href: "/visualizer/bubble-sort" },
+  { name: "Machine Learning Lab", href: "/labs/ai-machine-learning" },
+  { name: "Operating Systems Lab", href: "/labs/operating-systems" },
+  { name: "C Programming Lab", href: "/labs/c-programming" },
+  { name: "Artificial Intelligence", href: "/labs/artificial-intelligence" },
+  { name: "Cloud Services (AWS)", href: "/labs/cloud-service-management" },
+];
+
+const QUICK_LINKS = [
+  { name: "Virtual Labs", href: "/labs" },
+  { name: "DSA Visualizer", href: "/dsa-visualization" },
+  { name: "Curriculum & Syllabus", href: "/courses" },
+  { name: "Resource Vault", href: "/resources" },
+  { name: "Student Dashboard", href: "/dashboard" },
+  { name: "Admin Portal", href: "/admin" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B1F3A] text-slate-300 relative overflow-hidden border-t border-slate-800/80">
-      {/* Main Footer Directory */}
-      <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-14 relative z-10">
+    <footer className="bg-[#F3F1EC] dark:bg-[#181614] text-foreground border-t border-border">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-
-          {/* Left: Creator Profile (Cols 1-5) */}
-          <div className="md:col-span-5 space-y-4">
+          {/* Column 1: Institution & Address */}
+          <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3.5">
               <img
                 src="/vsb-seal.png"
-                alt="V.S.B. Engineering College"
-                className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 drop-shadow-md select-none"
+                alt="V.S.B. Engineering College Seal"
+                className="w-12 h-12 rounded-full object-contain bg-white p-0.5 ring-1 ring-border shadow-xs shrink-0 select-none"
               />
-              <div className="flex flex-col justify-center">
-                <span className="font-extrabold text-base sm:text-lg text-white tracking-tight leading-tight">
-                  V.S.B. ENGINEERING COLLEGE
+              <div className="flex flex-col">
+                <span className="font-heading font-bold text-base sm:text-lg text-foreground tracking-tight leading-snug">
+                  V.S.B. Engineering College
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-[#0284c7] tracking-tight leading-tight mt-0.5">
-                  Department of Artificial Intelligence and Data Science
+                <span className="text-xs sm:text-[13px] font-medium text-primary tracking-tight leading-tight">
+                  Department of Artificial Intelligence &amp; Data Science
                 </span>
               </div>
             </div>
 
-            <p className="text-slate-400 text-xs sm:text-sm font-light max-w-md leading-relaxed">
-              Official Virtual Laboratory Platform — experiential learning through interactive algorithmic simulations, execution traces, and self-assessment evaluations.
+            <p className="text-muted-foreground text-xs sm:text-sm max-w-md leading-relaxed">
+              Official departmental virtual laboratory platform supporting experiential learning through interactive simulations, execution traces, and structured self-assessments.
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-sky-500/15 hover:bg-[#0284c7] text-[#38bdf8] hover:text-white border border-[#0284c7]/30 text-xs font-bold transition-all shadow-xs"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>Admin Portal</span>
-              </Link>
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition-all"
-              >
-                <Award className="h-3.5 w-3.5 text-amber-400" />
-                <span>Student Dashboard</span>
-              </Link>
+            <div className="pt-1 space-y-2 text-xs text-muted-foreground">
+              <div className="flex items-start gap-2">
+                <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                <span>NH-67, Karur – 639 111, Tamil Nadu, India</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+                <a
+                  href="mailto:aids@vsb.ac.in"
+                  className="hover:text-primary transition-colors"
+                >
+                  aids@vsb.ac.in
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Columns 2-4: Links Categories (Cols 6-12) */}
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
+          {/* Column 2: Core Laboratories */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="font-sans text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+              Core Laboratories
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-[13px]">
+              {CORE_LABS.map((lab) => (
+                <li key={lab.href}>
+                  <Link
+                    href={lab.href}
+                    className="text-foreground/80 hover:text-primary transition-colors"
+                  >
+                    {lab.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Column: PLATFORM */}
-            <div className="space-y-3">
-              <span className="font-sans text-[11px] uppercase tracking-wider text-slate-400 font-bold block">
-                PLATFORM
-              </span>
-              <ul className="space-y-2.5">
-                <li>
-                  <Link href="/labs" className="text-slate-400 hover:text-white transition-colors">
-                    Virtual Labs
+          {/* Column 3: Quick Links */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="font-sans text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
+              Quick Links
+            </h3>
+            <ul className="space-y-2 text-xs sm:text-[13px]">
+              {QUICK_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-foreground/80 hover:text-primary transition-colors"
+                  >
+                    {link.name}
                   </Link>
                 </li>
-                <li>
-                  <Link href="/dsa-visualization" className="text-slate-400 hover:text-white transition-colors">
-                    DSA Visualizer
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/courses" className="text-slate-400 hover:text-white transition-colors">
-                    Curriculum &amp; Syllabus
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/labs/ai-machine-learning" className="text-slate-400 hover:text-white transition-colors">
-                    AI &amp; ML Track
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/resources" className="text-slate-400 hover:text-white transition-colors">
-                    Resource Vault
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/colleges" className="text-slate-400 hover:text-white transition-colors">
-                    College Portals
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column: LABS */}
-            <div className="space-y-3">
-              <span className="font-sans text-[11px] uppercase tracking-wider text-slate-400 font-bold block">
-                LABORATORIES
-              </span>
-              <ul className="space-y-2.5">
-                <li>
-                  <Link href="/visualizer/bubble-sort" className="text-slate-400 hover:text-white transition-colors">
-                    Data Structures (Java)
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/labs/ai-machine-learning" className="text-slate-400 hover:text-white transition-colors">
-                    Machine Learning Lab
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/labs/operating-systems" className="text-slate-400 hover:text-white transition-colors">
-                    Operating Systems Lab
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/labs/c-programming" className="text-slate-400 hover:text-white transition-colors">
-                    C Programming Lab
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/labs/artificial-intelligence" className="text-slate-400 hover:text-white transition-colors">
-                    Artificial Intelligence
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/labs/cloud-service-management" className="text-slate-400 hover:text-white transition-colors">
-                    Cloud Services (AWS)
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column: INSTITUTION */}
-            <div className="space-y-3">
-              <span className="font-sans text-[11px] uppercase tracking-wider text-slate-400 font-bold block">
-                INSTITUTION
-              </span>
-              <ul className="space-y-2.5 text-slate-400">
-                <li className="flex items-start gap-2">
-                  <MapPin className="h-3.5 w-3.5 text-sky-400 shrink-0 mt-0.5" />
-                  <span>V.S.B. Engineering College, NH-67, Karur - 639 111, TN.</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Mail className="h-3.5 w-3.5 text-sky-400 shrink-0" />
-                  <span>aids@vsb.ac.in</span>
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright Strip */}
-        <div className="pt-10 mt-10 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center text-center gap-4 text-xs text-slate-400 font-sans">
+        {/* Understated Single-Line Copyright */}
+        <div className="pt-8 mt-10 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <p>
-            &copy; {new Date().getFullYear()} Virtual Laboratories Platform. Designed &amp; Developed by Rohith E &amp; Nishanth A.
+            &copy; {new Date().getFullYear()} V.S.B. Engineering College &middot; Department of AI &amp; DS Virtual Laboratories.
           </p>
+          <p>Designed &amp; Developed by Rohith E &amp; Nishanth A</p>
         </div>
       </div>
     </footer>

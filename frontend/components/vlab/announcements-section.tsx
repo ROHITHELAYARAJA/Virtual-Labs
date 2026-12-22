@@ -1,151 +1,83 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { BellRing, ExternalLink, Calendar, Compass } from "lucide-react";
+import React from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-const ANNOUNCEMENTS = [
+const ACADEMIC_NOTICES = [
   {
-    id: "ann-1",
-    title: "Expression of Interest (EoI) 2026 for Virtual Labs Nodal Center",
+    id: "notice-1",
     date: "Aug 24, 2026",
-    isNew: true,
-    desc: "Department student registrations open for the annual Algorithmic Problem Solving & Simulation Hackathon.",
+    title: "Virtual Labs Nodal Center — Semester Registration Open",
+    summary: "Department student enrollment open for algorithmic problem solving and simulation tracks.",
     link: "/labs",
-  },
-  {
-    id: "ann-2",
-    title: "New Data Structures Interactive Lab Modules Released",
-    date: "Aug 18, 2026",
     isNew: true,
-    desc: "Added interactive simulators for Circular Queues, AVL Tree balancing rotations, and Dijkstra shortest-path algorithms.",
-    link: "/labs/data-structures",
   },
   {
-    id: "ann-3",
-    title: "Faculty Workshop on Simulation-Based Pedagogy",
+    id: "notice-2",
+    date: "Aug 18, 2026",
+    title: "Updated Data Structures Interactive Lab Modules",
+    summary: "New simulators available for Circular Queues, AVL tree rotations, and Dijkstra shortest paths.",
+    link: "/labs/data-structures",
+    isNew: true,
+  },
+  {
+    id: "notice-3",
     date: "Aug 10, 2026",
-    isNew: false,
-    desc: "Curriculum alignment guide and NMEICT ICT-initiative documentation on digital virtual laboratories available for student reference.",
+    title: "Regulation 2021/2026 Practical Syllabus Alignment",
+    summary: "Updated lab manuals, evaluation rubrics, and semester course mappings are now published.",
     link: "/courses",
+    isNew: false,
   },
 ];
 
 export function AnnouncementsSection() {
   return (
-    <section className="py-14 border-b border-border/60">
-      <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* Left Column: Announcements list */}
-          <Card className="border border-border bg-card rounded-lg flex flex-col justify-between shadow-xs">
-            <CardHeader className="pb-4">
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="text-lg sm:text-xl font-bold font-heading flex items-center gap-2 text-foreground">
-                  <BellRing className="h-5 w-5 text-primary shrink-0" />
-                  <span>Announcements &amp; Circulars</span>
-                </CardTitle>
-                <Badge variant="outline" className="text-xs text-primary border-primary/30 rounded-md">
-                  Latest Updates
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4 flex-1 flex flex-col justify-between">
-              <div className="space-y-3.5 divide-y divide-border/60">
-                {ANNOUNCEMENTS.map((item) => (
-                  <div key={item.id} className="pt-3.5 first:pt-0 space-y-1.5 group">
-                    <div className="flex items-center gap-2">
-                      {item.isNew && (
-                        <span className="px-1.5 py-0.5 rounded bg-orange-500/10 text-[#ea580c] dark:text-[#f97316] text-[10px] font-bold uppercase tracking-wider border border-orange-500/20">
-                          NEW
-                        </span>
-                      )}
-                      <span className="text-[11px] text-muted-foreground flex items-center gap-1 font-mono">
-                        <Calendar className="h-3 w-3" /> {item.date}
-                      </span>
-                    </div>
+    <section className="py-14 sm:py-16 px-4 sm:px-6 bg-background">
+      <div className="container max-w-6xl mx-auto space-y-6">
+        <div className="flex items-end justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-primary font-semibold">
+              Department Circulars
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground font-heading">
+              Academic Notices
+            </h2>
+          </div>
+        </div>
 
-                    <Link
-                      href={item.link}
-                      className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors inline-flex items-center gap-1.5"
-                    >
-                      <span>{item.title}</span>
-                      <ExternalLink className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
-                    </Link>
-
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-4 border-t border-border/60 text-xs text-muted-foreground">
-                <span>
-                  * ICT initiatives under the Ministry of Education &amp; National Mission on Education through ICT.
-                </span>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Right Column: Platform Quick Start Guide */}
-          <Card className="border border-border bg-card rounded-lg flex flex-col overflow-hidden shadow-xs">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-lg sm:text-xl font-bold font-heading flex items-center gap-2 text-foreground">
-                <Compass className="h-5 w-5 text-primary shrink-0" />
-                <span>Virtual Labs Orientation &amp; Features</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 flex-1 flex flex-col justify-between">
-              <div className="grid grid-cols-1 gap-3 p-4 rounded-lg bg-muted/30 border border-border/60">
-                <div className="flex items-start gap-3">
-                  <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
-                    1
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-foreground font-heading">
-                      Explore Department Labs
-                    </h4>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                      Browse Data Structures, Operating Systems, Computer Networks, and AI/ML modules.
-                    </p>
-                  </div>
+        <div className="bg-card border border-border rounded-lg divide-y divide-border">
+          {ACADEMIC_NOTICES.map((notice) => (
+            <Link
+              key={notice.id}
+              href={notice.link}
+              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-4 hover:bg-accent/40 transition-colors"
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {notice.date}
+                  </span>
+                  {notice.isNew && (
+                    <span className="px-1.5 py-0.5 rounded bg-accent text-accent-foreground border border-primary/20 font-mono text-[10px] font-semibold uppercase tracking-wider">
+                      New
+                    </span>
+                  )}
                 </div>
-                <div className="flex items-start gap-3 pt-3 border-t border-border/60">
-                  <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
-                    2
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-foreground font-heading">
-                      Interactive Simulators
-                    </h4>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                      Step through algorithm execution with real-time stack tracing and tree visualizers.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 pt-3 border-t border-border/60">
-                  <div className="h-8 w-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-foreground font-heading">
-                      Practice &amp; Master
-                    </h4>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                      Solve curated problem sets with live asymptotic complexity analysis.
-                    </p>
-                  </div>
-                </div>
+                <h3 className="font-heading text-sm sm:text-base font-bold text-foreground group-hover:text-primary transition-colors">
+                  {notice.title}
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-1">
+                  {notice.summary}
+                </p>
               </div>
 
-              <div className="p-3.5 rounded-lg bg-muted/40 border border-border/60 text-xs text-muted-foreground leading-relaxed">
-                <strong className="text-foreground font-semibold">How to use: </strong>
-                Browse our department lab catalogue, select any experiment to study the theory &amp;
-                step-by-step procedures, and launch the interactive simulation sandbox.
-              </div>
-            </CardContent>
-          </Card>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary shrink-0">
+                <span>View</span>
+                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

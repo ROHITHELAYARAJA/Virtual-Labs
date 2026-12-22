@@ -69,39 +69,40 @@ export default function CoursesPage() {
       <Navbar />
       <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-16">
         {/* Header Banner */}
-        <div className="mb-10 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-3">
-            <GraduationCap className="h-4 w-4" />
-            <span>Anna University Approved Regulation 2021/2026</span>
+        <div className="mb-10 max-w-3xl space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="block w-8 h-0.5 bg-primary shrink-0" aria-hidden="true" />
+            <span className="text-xs font-mono uppercase tracking-[0.14em] text-primary font-semibold">
+              Anna University Approved Regulation 2021/2026
+            </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground font-heading">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-heading">
             Curriculum &amp; <span className="text-primary">Semester Courses</span>
           </h1>
-          <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
             Explore foundational, core, and advanced Artificial Intelligence and Data Science
-            courses. Review laboratory sessions, curriculum roadmaps, and integrated digital
-            learning resources.
+            courses, laboratory sessions, and curriculum roadmaps.
           </p>
 
           {/* Quick Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-            <div className="p-3.5 bg-card border border-border rounded-lg shadow-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div className="p-3.5 bg-card border border-border rounded-lg">
               <div className="text-2xl font-bold text-foreground font-heading">{COURSES_DATA.length}</div>
               <div className="text-xs text-muted-foreground">Total Subjects</div>
             </div>
-            <div className="p-3.5 bg-card border border-border rounded-lg shadow-xs">
+            <div className="p-3.5 bg-card border border-border rounded-lg">
               <div className="text-2xl font-bold text-primary font-heading">
                 {COURSES_DATA.filter((c) => !c.isLab).length}
               </div>
               <div className="text-xs text-muted-foreground">Theory Courses</div>
             </div>
-            <div className="p-3.5 bg-card border border-border rounded-lg shadow-xs">
-              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-heading">
+            <div className="p-3.5 bg-card border border-border rounded-lg">
+              <div className="text-2xl font-bold text-primary font-heading">
                 {COURSES_DATA.filter((c) => c.isLab).length}
               </div>
               <div className="text-xs text-muted-foreground">Practical Labs</div>
             </div>
-            <div className="p-3.5 bg-card border border-border rounded-lg shadow-xs">
+            <div className="p-3.5 bg-card border border-border rounded-lg">
               <div className="text-2xl font-bold text-foreground font-heading">8</div>
               <div className="text-xs text-muted-foreground">Semesters</div>
             </div>
@@ -166,7 +167,7 @@ export default function CoursesPage() {
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 rounded-lg bg-primary/10 text-primary border border-primary/20 shrink-0">
+                      <div className="p-2.5 rounded-lg bg-accent text-accent-foreground border border-primary/20 shrink-0">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
@@ -177,16 +178,12 @@ export default function CoursesPage() {
                       </div>
                     </div>
                     <Badge
-                      variant={
-                        course.type === "Foundation"
-                          ? "secondary"
-                          : course.type === "Core"
-                          ? "default"
-                          : course.type === "Advanced"
-                          ? "destructive"
-                          : "outline"
+                      variant={course.type === "Core" ? "default" : "outline"}
+                      className={
+                        course.type === "Advanced"
+                          ? "text-[10px] rounded-md bg-accent text-accent-foreground border-primary/25"
+                          : "text-[10px] rounded-md"
                       }
-                      className="text-[10px] rounded-md"
                     >
                       {course.type}
                     </Badge>
@@ -211,7 +208,7 @@ export default function CoursesPage() {
                         asChild
                         size="sm"
                         variant="default"
-                        className="text-xs h-7 gap-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg"
+                        className="text-xs h-7 gap-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg"
                       >
                         <Link href={course.labUrl || "/labs"}>
                           <FlaskConical className="h-3.5 w-3.5" /> Virtual Lab

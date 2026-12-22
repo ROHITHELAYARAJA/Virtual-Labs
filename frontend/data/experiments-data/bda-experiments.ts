@@ -40,15 +40,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",
@@ -117,15 +109,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",
@@ -194,15 +178,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",
@@ -271,15 +247,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",
@@ -348,15 +316,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",
@@ -425,15 +385,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",
@@ -502,15 +454,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
             "desc": "Executing analytical queries on Petabyte-scale data lakes."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Parallel Map Phase",
-            "best": "O(n/p)",
-            "avg": "O(n/p)",
-            "worst": "O(n/p)",
-            "space": "O(n)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Global search engine web crawling and indexing pipelines",
           "Financial fraud transaction monitoring over streaming big data",

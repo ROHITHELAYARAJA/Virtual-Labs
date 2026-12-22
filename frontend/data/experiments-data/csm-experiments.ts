@@ -39,15 +39,7 @@ export const CSM_EXPERIMENTS: Experiment[] = [
             "desc": "Proactive incident detection with metric thresholds and SNS alarms."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Cloud API Request",
-            "best": "O(1)",
-            "avg": "O(1)",
-            "worst": "O(1)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise multi-tenant cloud migrations and compliance controls",
           "FinOps budget governance and cloud bill reduction programs",
@@ -115,15 +107,7 @@ export const CSM_EXPERIMENTS: Experiment[] = [
             "desc": "Proactive incident detection with metric thresholds and SNS alarms."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Cloud API Request",
-            "best": "O(1)",
-            "avg": "O(1)",
-            "worst": "O(1)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise multi-tenant cloud migrations and compliance controls",
           "FinOps budget governance and cloud bill reduction programs",
@@ -191,15 +175,7 @@ export const CSM_EXPERIMENTS: Experiment[] = [
             "desc": "Proactive incident detection with metric thresholds and SNS alarms."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Cloud API Request",
-            "best": "O(1)",
-            "avg": "O(1)",
-            "worst": "O(1)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise multi-tenant cloud migrations and compliance controls",
           "FinOps budget governance and cloud bill reduction programs",
@@ -267,15 +243,7 @@ export const CSM_EXPERIMENTS: Experiment[] = [
             "desc": "Proactive incident detection with metric thresholds and SNS alarms."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Cloud API Request",
-            "best": "O(1)",
-            "avg": "O(1)",
-            "worst": "O(1)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise multi-tenant cloud migrations and compliance controls",
           "FinOps budget governance and cloud bill reduction programs",
@@ -343,15 +311,7 @@ export const CSM_EXPERIMENTS: Experiment[] = [
             "desc": "Proactive incident detection with metric thresholds and SNS alarms."
           }
         ],
-        "complexities": [
-          {
-            "operation": "Cloud API Request",
-            "best": "O(1)",
-            "avg": "O(1)",
-            "worst": "O(1)",
-            "space": "O(1)"
-          }
-        ],
+        "complexities": [],
         "realWorldApplications": [
           "Enterprise multi-tenant cloud migrations and compliance controls",
           "FinOps budget governance and cloud bill reduction programs",
