@@ -403,7 +403,7 @@ export function SortingVisualizer({ algorithm, title, description }: SortingVisu
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="text-foreground flex items-center gap-1.5 font-mono">
-                  <span className="h-2 w-2 rounded-full bg-[#1e88e5] animate-ping" />
+                  <span className="h-2 w-2 rounded-full bg-[#1e88e5]" />
                   Timeline Scrubber: Step {currentStepIndex + 1} of {totalSteps}
                 </span>
                 <span className="font-mono text-muted-foreground">

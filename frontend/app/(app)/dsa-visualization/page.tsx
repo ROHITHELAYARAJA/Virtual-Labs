@@ -184,19 +184,19 @@ export default function DSAVisualizationPage() {
 
       {/* VIEW 1: DSA Practice Sheets */}
       {activeView === "sheets" ? (
-        <div className="pt-2 animate-in fade-in duration-300">
+        <div className="pt-2">
           <CodingSheetsView />
         </div>
       ) : (
         /* VIEW 2: DSA Visualizers Roadmap */
-        <div className="space-y-8 animate-in fade-in duration-300">
+        <div className="space-y-8">
           {/* Interactive Progress Tracking Banner */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Badge variant="outline" className={`font-mono text-xs font-bold ${readinessTier.bg} ${readinessTier.color}`}>
-                    <Flame className="h-3.5 w-3.5 mr-1 inline animate-bounce" /> {readinessTier.label}
+                    <Flame className="h-3.5 w-3.5 mr-1 inline" /> {readinessTier.label}
                   </Badge>
                   <Badge variant="secondary" className="font-mono text-xs">
                     DSA Syllabus Tracker
@@ -394,7 +394,7 @@ export default function DSAVisualizationPage() {
                     return (
                       <div
                         key={item.id}
-                        className="transition-all duration-300 hover:-translate-y-1.5"
+                        className="transition-all duration-300"
                       >
                         <Card
                           className={`h-full border transition-all duration-300 flex flex-col justify-between relative overflow-hidden group ${
@@ -406,7 +406,7 @@ export default function DSAVisualizationPage() {
                           {/* Status Checkmark Ribbon Top-Right */}
                           {isDone && (
                             <div className="absolute top-0 right-0 w-12 h-12 overflow-hidden pointer-events-none">
-                              <div className="bg-emerald-500 text-white text-[9px] font-bold py-0.5 text-center transform rotate-45 translate-x-3 translate-y-1 shadow-xs animate-in fade-in zoom-in duration-200">
+                              <div className="bg-emerald-500 text-white text-[9px] font-bold py-0.5 text-center transform rotate-45 translate-x-3 translate-y-1 shadow-xs">
                                 DONE
                               </div>
                             </div>
@@ -416,12 +416,10 @@ export default function DSAVisualizationPage() {
                             <div className="flex items-start justify-between gap-3">
                               <Link
                                 href={item.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
                                 className="flex items-center gap-3 group-hover:text-primary transition-colors flex-1 min-w-0"
-                                title={`Open ${item.name} in new tab`}
+                                title={`Open ${item.name}`}
                               >
-                                <div className={`p-2.5 rounded-xl border shrink-0 transition-all duration-300 group-hover:scale-105 shadow-2xs ${
+                                <div className={`p-2.5 rounded-xl border shrink-0 transition-colors duration-200 shadow-2xs ${
                                   isDone
                                     ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 shadow-emerald-500/10"
                                     : "bg-primary/5 text-primary border-primary/20 group-hover:border-primary/50 group-hover:bg-primary/15 group-hover:shadow-xs"
@@ -440,9 +438,9 @@ export default function DSAVisualizationPage() {
                               <button
                                 onClick={(e) => toggleComplete(item.id, e)}
                                 title={isDone ? "Mark as Incomplete" : "Mark as Mastered (Check off)"}
-                                className={`p-1.5 rounded-lg border transition-all duration-200 shrink-0 hover:scale-110 active:scale-95 ${
+                                className={`p-1.5 rounded-lg border transition-colors duration-200 shrink-0 ${
                                   isDone
-                                    ? "bg-emerald-500 text-white border-emerald-600 shadow-xs scale-105"
+                                    ? "bg-emerald-500 text-white border-emerald-600 shadow-xs"
                                     : "bg-muted/50 border-border text-muted-foreground hover:border-emerald-500/50 hover:text-emerald-500 hover:bg-emerald-500/10"
                                 }`}
                               >
@@ -458,10 +456,8 @@ export default function DSAVisualizationPage() {
                           <CardContent className="p-5 pt-1 space-y-4">
                             <Link
                               href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
                               className="block"
-                              title={`Open ${item.name} in new tab`}
+                              title={`Open ${item.name}`}
                             >
                               <CardDescription className="text-xs leading-relaxed line-clamp-3 text-muted-foreground group-hover:text-foreground/90 transition-colors">
                                 {item.description}
@@ -489,9 +485,7 @@ export default function DSAVisualizationPage() {
                               >
                                 <Link
                                   href={item.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  title={`Open ${item.name} Studio in new tab`}
+                                  title={`Open ${item.name} Studio`}
                                 >
                                   <span>Launch Studio</span>
                                   <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
@@ -513,7 +507,7 @@ export default function DSAVisualizationPage() {
       {/* Interactive 5-Question DSA Assessment Modal */}
       {activeQuizTopic && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-4xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden my-8 animate-in zoom-in-95 duration-200">
+          <div className="w-full max-w-4xl bg-card border border-border rounded-2xl shadow-2xl overflow-hidden my-8">
             <div className="p-4 border-b border-border bg-muted/40 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Badge className="bg-amber-500/10 text-amber-500 border-amber-500/30 gap-1 text-xs">

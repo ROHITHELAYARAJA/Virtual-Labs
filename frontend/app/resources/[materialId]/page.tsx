@@ -173,7 +173,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
       <Navbar />
 
       {/* Top Breadcrumbs & Mode Switcher Bar */}
-      <div className="border-b border-border/80 bg-card/50 backdrop-blur-md pt-20 sm:pt-24 pb-3">
+      <div className="border-b border-border/80 bg-card/50 backdrop-blur-md pt-32 sm:pt-36 pb-3">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground truncate">
             <Button variant="ghost" size="sm" className="h-7 px-2 text-xs font-bold gap-1 rounded-xl" asChild>

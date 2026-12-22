@@ -181,7 +181,7 @@ export function MaterialReaderDialog({
               <TabsTrigger value="guide" className="text-xs font-bold gap-1.5 data-[state=active]:bg-card">
                 <BookOpen className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Study Guide</span>
-                <span className="sm:hidden">Notes</span>
+                <span className="sm:hidden">Guide</span>
               </TabsTrigger>
               <TabsTrigger value="code" className="text-xs font-bold gap-1.5 data-[state=active]:bg-card">
                 <Code2 className="h-3.5 w-3.5" />

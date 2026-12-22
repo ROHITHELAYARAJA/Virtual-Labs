@@ -1,20 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { DSATopic } from "@/data/dsa-topic-data";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
-  ExternalLink,
   CheckCircle2,
-  Clock,
   ChevronLeft,
   ChevronRight,
   BookOpen,
-  FlaskConical,
-  Code2,
-  LayoutDashboard,
   Terminal,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -471,41 +465,10 @@ export function DSATopicArticle({
         nextTopic={nextTopic}
         onSelectTopic={onSelectTopic}
       />
-
-      <PersistentVLabToolbar />
     </div>
   );
 }
 
 export function PersistentVLabToolbar() {
-  return (
-    <aside
-      aria-label="Persistent Quick Navigation Toolbar"
-      className="fixed bottom-5 right-5 z-40 flex items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 shadow-xl rounded-full px-3 py-1.5 gap-2 text-xs font-medium"
-    >
-      <Link
-        href="/labs"
-        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-slate-700 dark:text-slate-200 hover:text-[#0284c7] hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors"
-      >
-        <FlaskConical className="h-3.5 w-3.5 text-[#0284c7]" />
-        <span>Labs</span>
-      </Link>
-      <span className="text-slate-300 dark:text-slate-700 select-none">|</span>
-      <Link
-        href="/visualizer"
-        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-slate-700 dark:text-slate-200 hover:text-[#0284c7] hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors"
-      >
-        <Code2 className="h-3.5 w-3.5 text-[#ea580c]" />
-        <span>&lt;/&gt; Visualizer</span>
-      </Link>
-      <span className="text-slate-300 dark:text-slate-700 select-none">|</span>
-      <Link
-        href="/dashboard"
-        className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-slate-700 dark:text-slate-200 hover:text-[#0284c7] hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors"
-      >
-        <LayoutDashboard className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-        <span>Dashboard</span>
-      </Link>
-    </aside>
-  );
+  return null;
 }

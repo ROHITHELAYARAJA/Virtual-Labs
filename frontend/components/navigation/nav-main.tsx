@@ -63,7 +63,7 @@ export function NavMain({ items }: { items: NavMainItem[] }) {
                   {item.badge}
                 </Badge>
               ) : isActive ? (
-                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse shrink-0" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white shrink-0" />
               ) : null}
             </Link>
           );

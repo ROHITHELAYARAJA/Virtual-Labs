@@ -298,7 +298,7 @@ export function PlatformAnalytics() {
 
             {/* SRS Confidence Buttons */}
             {isFlipped && (
-              <div className="space-y-2 pt-2 animate-in fade-in duration-200">
+              <div className="space-y-2 pt-2">
                 <span className="text-center block text-[11px] font-mono text-muted-foreground">
                   How well did you recall this pattern? (Schedules next review)
                 </span>

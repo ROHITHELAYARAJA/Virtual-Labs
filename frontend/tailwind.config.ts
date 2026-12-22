@@ -57,27 +57,17 @@ export default {
   			}
   		},
   		borderRadius: {
-  			none: '0px',
-  			sm: '0px',
-  			DEFAULT: '0px',
-  			md: '0px',
-  			lg: '0px',
-  			xl: '0px',
-  			'2xl': '0px',
-  			'3xl': '0px',
+  			lg: 'var(--radius)',
+  			md: 'calc(var(--radius) - 2px)',
+  			sm: 'calc(var(--radius) - 4px)',
   		},
   		fontFamily: {
-  			sans: ["'Plus Jakarta Sans'", "Inter", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
-  			heading: ["'Plus Jakarta Sans'", "Inter", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
-  			display: ["'Plus Jakarta Sans'", "Inter", "sans-serif"],
-  			pilcrow: ["'Plus Jakarta Sans'", "Inter", "sans-serif"],
-  			serif: ["Georgia", "serif"],
-  			mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+  			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+  			heading: ['var(--font-heading)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+  			serif: ['Georgia', 'serif'],
+  			mono: ['var(--font-mono)', 'monospace'],
   		},
   		animation: {
-  			'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-  			'marquee': 'marquee 30s linear infinite',
-  			'marquee-reverse': 'marquee-reverse 30s linear infinite',
   			'accordion-down': 'accordion-down 0.2s ease-out',
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		}

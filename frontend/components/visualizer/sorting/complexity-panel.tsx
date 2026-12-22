@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Clock,
   HardDrive,
@@ -596,7 +595,7 @@ export function ComplexityPanel({ algorithm }: ComplexityPanelProps) {
                 >
                   {/* Floating User Avatar Badge on top of User Bar */}
                   {bin.isUser && (
-                    <div className="absolute -top-7 z-20 flex flex-col items-center animate-bounce">
+                    <div className="absolute -top-7 z-20 flex flex-col items-center">
                       <div className="w-6 h-6 rounded-full bg-[#1e293b] border-2 border-[#38bdf8] shadow-lg shadow-sky-500/50 flex items-center justify-center text-[10px]">
                         🐾
                       </div>
@@ -605,10 +604,8 @@ export function ComplexityPanel({ algorithm }: ComplexityPanelProps) {
                   )}
 
                   {/* Individual Distribution Bar */}
-                  <motion.div
-                    initial={{ height: 0 }}
-                    animate={{ height: `${bin.height}%` }}
-                    transition={{ duration: 0.5, delay: idx * 0.02 }}
+                  <div
+                    style={{ height: `${bin.height}%` }}
                     className={`w-full rounded-full transition-all duration-300 ${
                       bin.isUser
                         ? "bg-[#007aff] shadow-lg shadow-[#007aff]/60 w-[85%]"

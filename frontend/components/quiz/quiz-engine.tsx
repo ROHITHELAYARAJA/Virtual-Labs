@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import confetti from "canvas-confetti";
 import { Quiz } from "@/data/quizzes";
 import { useStudentProgress } from "@/hooks/use-student-progress";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -27,11 +26,13 @@ export function QuizEngine({ quiz, onCompleted }: QuizEngineProps) {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [score, setScore] = useState<number>(0);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const pastAttempt = progress.quizAttempts[quiz.experimentId];
 
   const handleSelectOption = (questionIndex: number, optionIndex: number) => {
     if (isSubmitted) return;
+    setValidationError(null);
     setSelectedAnswers((prev) => ({
       ...prev,
       [questionIndex]: optionIndex
@@ -40,9 +41,11 @@ export function QuizEngine({ quiz, onCompleted }: QuizEngineProps) {
 
   const handleSubmit = () => {
     if (Object.keys(selectedAnswers).length < quiz.questions.length) {
-      alert("Please answer all questions before submitting your assessment.");
+      setValidationError("Please answer all questions before submitting your assessment.");
       return;
     }
+
+    setValidationError(null);
 
     let calculatedScore = 0;
     quiz.questions.forEach((q, idx) => {
@@ -64,17 +67,6 @@ export function QuizEngine({ quiz, onCompleted }: QuizEngineProps) {
       }
     }
 
-    if (calculatedScore >= quiz.passingScore) {
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch {
-      }
-    }
-
     if (onCompleted) {
       onCompleted(calculatedScore);
     }
@@ -84,6 +76,7 @@ export function QuizEngine({ quiz, onCompleted }: QuizEngineProps) {
     setSelectedAnswers({});
     setIsSubmitted(false);
     setScore(0);
+    setValidationError(null);
   };
 
   const isPassed = score >= quiz.passingScore;
@@ -121,7 +114,7 @@ export function QuizEngine({ quiz, onCompleted }: QuizEngineProps) {
                   {score} / {quiz.questions.length}
                 </div>
                 <div className="text-[11px] font-medium">
-                  {isPassed ? "🎉 Passed & Recorded!" : "Keep practicing!"}
+                  {isPassed ? "Passed & Recorded!" : "Keep practicing!"}
                 </div>
               </div>
             )}
@@ -222,13 +215,16 @@ export function QuizEngine({ quiz, onCompleted }: QuizEngineProps) {
 
       {/* Action Footer */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl border border-border/60 bg-card/40">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-xs text-muted-foreground space-y-1">
           {!isSubmitted ? (
             <span>Answered {answeredCount} of {quiz.questions.length} questions</span>
           ) : (
             <span>
               Pass mark requirement: <strong>{quiz.passingScore}/{quiz.questions.length}</strong> (75%)
             </span>
+          )}
+          {validationError && (
+            <p className="text-xs text-rose-500 font-medium">{validationError}</p>
           )}
         </div>
 

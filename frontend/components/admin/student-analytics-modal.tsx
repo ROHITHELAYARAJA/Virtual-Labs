@@ -322,7 +322,7 @@ export function StudentAnalyticsModal({
                   {studentInitial}
                 </div>
                 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-background flex items-center justify-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
                 </span>
               </div>
 

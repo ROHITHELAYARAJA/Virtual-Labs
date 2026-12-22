@@ -406,7 +406,7 @@ export function RecursionBacktrackingVisualizer({ defaultMode = "nqueens" }: { d
       case "backtrack":
         return <Badge variant="outline" className="bg-slate-500/20 text-slate-400 border-slate-500/30">Backtrack Unwind</Badge>;
       case "success":
-        return <Badge className="bg-emerald-500 text-white animate-bounce">Goal Achieved</Badge>;
+        return <Badge className="bg-emerald-500 text-white">Goal Achieved</Badge>;
       case "move":
         return <Badge className="bg-indigo-500/20 text-indigo-400 border-indigo-500/30">Disk Transfer</Badge>;
       default:

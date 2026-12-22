@@ -3,14 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import {
-  FlaskConical,
   LogIn,
-  User as UserIcon,
   Search,
-  Award,
-  ShieldCheck,
   X,
   ArrowRight,
   Menu
@@ -29,14 +24,14 @@ const NAV_ITEMS = [
 ];
 
 const SEARCH_ITEMS = [
-  { title: "Bubble Sort Algorithm", category: "Data Structures", url: "/experiments/bubble-sort", desc: "Adjacent comparisons and bubbling passes in Java" },
-  { title: "Selection Sort Algorithm", category: "Data Structures", url: "/experiments/selection-sort", desc: "Minimum index scanning and in-place swapping" },
-  { title: "Insertion Sort Algorithm", category: "Data Structures", url: "/experiments/insertion-sort", desc: "Key extraction and adaptive backward shifting" },
-  { title: "Stack Operations & LIFO", category: "Data Structures", url: "/experiments/stack-operations", desc: "Push, pop, peek, overflow & underflow in Java" },
-  { title: "Queue & Circular Queue", category: "Data Structures", url: "/experiments/queue-operations", desc: "FIFO operations, modulo wrap & buffer management" },
-  { title: "Singly Linked List", category: "Data Structures", url: "/experiments/singly-linked-list", desc: "Dynamic node allocations, head/tail insert & reversal" },
-  { title: "Linear Regression & Gradient Descent", category: "Machine Learning", url: "/experiments/linear-regression", desc: "Vectorized MSE loss minimization with NumPy" },
-  { title: "K-Nearest Neighbors (KNN)", category: "Machine Learning", url: "/experiments/knn-classification", desc: "Euclidean distance classification & decision boundary" },
+  { title: "Bubble Sort Algorithm", category: "Data Structures", url: "/visualizer/bubble-sort", desc: "Adjacent comparisons and bubbling passes in Java" },
+  { title: "Selection Sort Algorithm", category: "Data Structures", url: "/visualizer/selection-sort", desc: "Minimum index scanning and in-place swapping" },
+  { title: "Insertion Sort Algorithm", category: "Data Structures", url: "/visualizer/insertion-sort", desc: "Key extraction and adaptive backward shifting" },
+  { title: "Stack Operations & LIFO", category: "Data Structures", url: "/visualizer/stack", desc: "Push, pop, peek, overflow & underflow in Java" },
+  { title: "Queue & Circular Queue", category: "Data Structures", url: "/visualizer/queue", desc: "FIFO operations, modulo wrap & buffer management" },
+  { title: "Singly Linked List", category: "Data Structures", url: "/experiments/dsa-exp-1-singly-linked-list-implementation-and-operations", desc: "Dynamic node allocations, head/tail insert & reversal" },
+  { title: "Linear Regression & Gradient Descent", category: "Machine Learning", url: "/labs/ai-machine-learning", desc: "Vectorized MSE loss minimization with NumPy" },
+  { title: "K-Nearest Neighbors (KNN)", category: "Machine Learning", url: "/labs/data-science-analytics", desc: "Euclidean distance classification & decision boundary" },
   { title: "C Programming Lab", category: "Virtual Labs", url: "/labs/c-programming", desc: "Formatted I/O, Pointers, Memory Allocation & Structures" },
   { title: "Python Programming Lab", category: "Virtual Labs", url: "/labs/python-programming", desc: "Dynamic typing, Loops, List Comprehensions, OOP & Exceptions" },
   { title: "Operating Systems Lab", category: "Virtual Labs", url: "/labs/operating-systems", desc: "CPU Scheduling (FCFS/SJF), Semaphores & Banker's Algorithm" },
@@ -146,7 +141,7 @@ export function Navbar() {
               <img
                 src="/vsb-logo.png"
                 alt="VSB Engineering College"
-                className="h-12 sm:h-14 md:h-16 w-auto max-h-[64px] object-contain transition-transform duration-200 group-hover:scale-105"
+                className="h-12 sm:h-14 md:h-16 w-auto max-h-[64px] object-contain"
               />
               <div className="flex flex-col">
                 <span className="font-extrabold text-sm sm:text-base md:text-lg text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -163,11 +158,11 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden sm:flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-400 hover:border-[#0284c7] transition-all cursor-pointer rounded-none"
+                className="hidden sm:flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-400 hover:border-primary transition-all cursor-pointer rounded-md"
               >
                 <Search className="h-3.5 w-3.5 text-slate-500" />
                 <span className="text-[11px] font-sans">Search labs, topics...</span>
-                <span className="text-[10px] font-mono px-1 py-0.2 bg-white dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 rounded-none ml-2">
+                <span className="text-[10px] font-mono px-1 py-0.2 bg-white dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 rounded-sm ml-2">
                   Ctrl+K
                 </span>
               </button>
@@ -277,36 +272,36 @@ export function Navbar() {
             </div>
           </div>
         </div>
-      </header>
 
-      {/* Mobile Menu Dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed top-14 inset-x-0 z-50 p-4 border-b border-border bg-background/98 backdrop-blur-2xl shadow-xl space-y-1 rounded-none">
-          {NAV_ITEMS.map((item) => (
+        {/* Mobile Menu Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full inset-x-0 z-50 p-4 border-b border-border bg-background/98 backdrop-blur-2xl shadow-xl space-y-1">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-md text-xs font-semibold text-foreground hover:bg-muted"
+              >
+                {item.name}
+              </Link>
+            ))}
             <Link
-              key={item.href}
-              href={item.href}
+              href="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-none text-xs font-semibold text-foreground hover:bg-muted"
+              className="block px-3 py-2 rounded-md text-xs font-semibold text-foreground hover:bg-muted"
             >
-              {item.name}
+              Student Dashboard
             </Link>
-          ))}
-          <Link
-            href="/dashboard"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block px-3 py-2 rounded-none text-xs font-semibold text-foreground hover:bg-muted"
-          >
-            Student Dashboard
-          </Link>
-        </div>
-      )}
+          </div>
+        )}
+      </header>
 
       {/* Global Search Dialog Modal */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="max-w-xl p-0 overflow-hidden bg-background border border-border shadow-2xl rounded-none">
+        <DialogContent className="max-w-xl p-0 overflow-hidden bg-background border border-border shadow-2xl rounded-lg">
           <DialogHeader className="p-4 pb-0">
-            <div className="flex items-center gap-2.5 px-3 py-2 rounded-none bg-muted/50 border border-border/60">
+            <div className="flex items-center gap-2.5 px-3 py-2 rounded-md bg-muted/50 border border-border/60">
               <Search className="h-4 w-4 text-muted-foreground" />
               <input
                 value={searchQuery}
@@ -335,11 +330,11 @@ export function Navbar() {
                   setSearchOpen(false);
                   router.push(item.url);
                 }}
-                className="p-2.5 rounded-none hover:bg-muted/60 transition-colors cursor-pointer flex items-start justify-between gap-3 group"
+                className="p-2.5 rounded-md hover:bg-muted/60 transition-colors cursor-pointer flex items-start justify-between gap-3 group"
               >
                 <div className="space-y-0.5 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-foreground group-hover:text-rose-600 transition-colors">
+                    <span className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
                       {item.title}
                     </span>
                     <Badge variant="outline" className="text-[10px] font-sans font-medium">
@@ -350,7 +345,7 @@ export function Navbar() {
                     {item.desc}
                   </p>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-rose-600 group-hover:translate-x-1 transition-all mt-1 shrink-0" />
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors mt-1 shrink-0" />
               </div>
             ))}
 

@@ -66,12 +66,19 @@ interface LabDetailPageProps {
 
 export default function LabDetailPage({ params }: LabDetailPageProps) {
   const { labId } = use(params);
-  const lab = LABS_DATA.find((l) => l.id === labId) || LABS_DATA[0];
+  const lab = LABS_DATA.find((l) => l.id === labId);
+
+  if (!lab) {
+    notFound();
+  }
+
+  return <LabDetailContent lab={lab} />;
+}
+
+function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
   const manual = LAB_MANUALS_DATA[lab.id];
 
-  const [activeTab, setActiveTab] = useState<LabTab>(() => 
-    labId === "artificial-intelligence" ? "introduction" : "dsa-roadmap"
-  );
+  const [activeTab, setActiveTab] = useState<LabTab>("introduction");
   const [feedbackRating, setFeedbackRating] = useState<number>(5);
   const [feedbackText, setFeedbackText] = useState<string>("");
   const [feedbackSent, setFeedbackSent] = useState<boolean>(false);
@@ -117,7 +124,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 1,
       title: "Introduction to C Programming & Basics",
       assessment: "Basic C Quiz",
-      slug: "c-fundamentals-variables-formatted-io",
+      slug: "c-exp-1-distance-between-two-points",
       expId: "c-exp-1",
       topics: [
         "History and features of C",
@@ -144,7 +151,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 2,
       title: "Operators, Expressions & Decision Making",
       assessment: "Conditional Programming Test",
-      slug: "control-flow-decision-making-switch-case",
+      slug: "c-exp-2-temperature-conversion-fahrenheit-to-celsius-and-vice-versa",
       expId: "c-exp-2",
       topics: [
         "Arithmetic operators",
@@ -172,7 +179,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 3,
       title: "Loop Constructs & Iterative Algorithms",
       assessment: "Loop Coding Challenge",
-      slug: "iterative-loops-and-pattern-generation",
+      slug: "c-exp-3-count-zeros-and-ones-in-a-binary-number",
       expId: "c-exp-3",
       topics: [
         "for loop",
@@ -200,7 +207,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 4,
       title: "Functions and Recursion",
       assessment: "Function & Recursion Test",
-      slug: "functions-and-recursion-factorial-gcd",
+      slug: "c-exp-6-recursive-programs-fibonacci-series-and-gcd-of-two-numbers",
       expId: "c-exp-4",
       topics: [
         "Function declaration (prototypes)",
@@ -226,7 +233,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 5,
       title: "Arrays and Pointers",
       assessment: "Array & Pointer Challenge",
-      slug: "1d-arrays-and-statistical-calculations",
+      slug: "c-exp-7-matrix-addition-multiplication-and-transpose-using-2d-arrays",
       expId: "c-exp-5",
       topics: [
         "One-dimensional arrays",
@@ -243,9 +250,9 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
         "Matrix multiplication (2D dot products)"
       ],
       examFocus: [
-        "⭐ *(a+i) address dereferencing concept",
-        "⭐ Contiguous memory address calculation: Base + (i * size)",
-        "⭐ Pointer increment/decrement precedence"
+        "*(a+i) address dereferencing concept",
+        "Contiguous memory address calculation: Base + (i * size)",
+        "Pointer increment/decrement precedence"
       ],
       aidsConnection: "Arrays and 2D matrices are the primary foundation for tensors, numerical computing, machine learning datasets, and image processing."
     },
@@ -253,7 +260,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 6,
       title: "Dynamic Memory & File Handling",
       assessment: "File Handling Assignment",
-      slug: "pointers-and-dynamic-memory-allocation",
+      slug: "c-exp-10-dynamic-array-creation-and-manipulation-using-malloc-calloc-realloc-and-free",
       expId: "c-exp-6",
       topics: [
         "Memory allocation: malloc(), calloc(), realloc(), free()",
@@ -277,7 +284,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 7,
       title: "Structures and Linked Lists",
       assessment: "Mini Project Test",
-      slug: "structures-unions-and-typedef",
+      slug: "c-exp-11-structures-to-store-and-display-student-information",
       expId: "c-exp-7",
       topics: [
         "Structure declaration & typedef",
@@ -303,7 +310,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
       week: 8,
       title: "Complete Revision + Comprehensive Exam Preparation",
       assessment: "Comprehensive Mock Exam",
-      slug: "file-handling-and-preprocessor-directives",
+      slug: "c-exp-13-file-handling-create-write-read-and-append-data-to-a-file",
       expId: "c-exp-8",
       topics: [
         "Comprehensive Revision: Variables, Operators, Conditions, Loops",
@@ -375,7 +382,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 bg-muted/20 pt-20 sm:pt-24 pb-14">
+      <main className="flex-1 bg-muted/20 pt-28 sm:pt-36 pb-14">
         {/* Discipline Breadcrumbs & Rating Header Banner matching Screenshots 112419 - 112512 */}
         <LabHeaderBanner
           discipline={lab.department || "Artificial Intelligence & Data Science"}
@@ -924,7 +931,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                     </div>
 
                     <p className="text-xs text-muted-foreground italic pt-1">
-                      💡 <strong>Department Impact:</strong> This initiative dramatically improves the <strong>engineering programming culture</strong> and foundational problem-solving across the Artificial Intelligence &amp; Data Science department.
+                      <strong>Department Impact:</strong> This initiative dramatically improves the <strong>engineering programming culture</strong> and foundational problem-solving across the Artificial Intelligence &amp; Data Science department.
                     </p>
                   </Card>
                 </div>
@@ -1016,7 +1023,8 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
-                          <span>🇬🇧 English Tutorial</span>
+                          <Video className="h-3.5 w-3.5" />
+                          <span>English</span>
                           <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-none ${videoLanguageTab === "english" ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"}`}>
                             {lab.englishVideo?.timestamps?.length ? `${lab.englishVideo.timestamps.length} Chapters` : (lab.englishVideo?.duration || "Full Course")}
                           </Badge>
@@ -1031,7 +1039,8 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                 : "text-muted-foreground hover:text-orange-500"
                             }`}
                           >
-                            <span>🇮🇳 தமிழ் Tutorial (Tamil)</span>
+                            <Video className="h-3.5 w-3.5" />
+                            <span>Tamil</span>
                             <Badge variant="outline" className={`text-[9px] px-1.5 py-0 border-0 rounded-none ${videoLanguageTab === "tamil" ? "bg-white/20 text-white" : "bg-orange-500/10 text-orange-600 dark:text-orange-400"}`}>
                               {lab.tamilVideo.timestamps?.length ? `${lab.tamilVideo.timestamps.length} Chapters` : (lab.tamilVideo.duration || "Full Course")}
                             </Badge>
@@ -1051,7 +1060,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                       const baseEnglishUrl = selectedEnglishVideoUrl || lab.englishVideo?.url || lab.videoUrl;
                       const iframeEnglishSrc = englishVideoTime > 0
                         ? `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}start=${englishVideoTime}&autoplay=1`
-                        : `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                        : baseEnglishUrl;
 
                       return (
                         <div className="space-y-4">
@@ -1069,8 +1078,9 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                           <div className="p-4 bg-sky-500/5 rounded-none border border-[#0284c7]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#0284c7] dark:text-[#38bdf8] bg-sky-500/10 border-[#0284c7]/30 rounded-none">
-                                  🇬🇧 {activeEnglishItem?.category || "English Video Tutorial & Theory"}
+                                <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#0284c7] dark:text-[#38bdf8] bg-sky-500/10 border-[#0284c7]/30 rounded-none inline-flex items-center gap-1">
+                                  <Video className="h-3 w-3" />
+                                  <span>{activeEnglishItem?.category || "English Video Tutorial & Theory"}</span>
                                 </Badge>
                                 {lab.englishVideo?.channel && (
                                   <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
@@ -1124,7 +1134,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                       const baseTamilUrl = selectedTamilVideoUrl || lab.tamilVideo.url;
                       const iframeTamilSrc = tamilVideoTime > 0
                         ? `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}start=${tamilVideoTime}&autoplay=1`
-                        : `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                        : baseTamilUrl;
 
                       return (
                         <div className="space-y-4">
@@ -1221,25 +1231,27 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                           <button
                             type="button"
                             onClick={() => setVideoLanguageTab("english")}
-                            className={`px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-none transition-all ${
                               videoLanguageTab === "english"
                                 ? "bg-[#0284c7] text-white shadow-xs font-bold"
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
-                            🇬🇧 English Suite
+                            <Video className="h-3.5 w-3.5" />
+                            <span>English</span>
                           </button>
                           {lab.tamilVideo && (
                             <button
                               type="button"
                               onClick={() => setVideoLanguageTab("tamil")}
-                              className={`px-3 py-1 text-xs font-semibold rounded-none transition-all ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-none transition-all ${
                                 videoLanguageTab === "tamil"
                                   ? "bg-[#ea580c] text-white shadow-xs font-bold"
                                   : "text-muted-foreground hover:text-orange-500"
                               }`}
                             >
-                              🇮🇳 தமிழ் Course
+                              <Video className="h-3.5 w-3.5" />
+                              <span>Tamil</span>
                             </button>
                           )}
                         </div>
@@ -1255,7 +1267,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                         const baseEnglishUrl = selectedEnglishVideoUrl || lab.englishVideo?.url || lab.videoUrl;
                         const iframeEnglishSrc = englishVideoTime > 0
                           ? `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}start=${englishVideoTime}&autoplay=1`
-                          : `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                          : baseEnglishUrl;
 
                         return (
                           <div className="space-y-6">
@@ -1273,8 +1285,9 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                             <div className="p-5 bg-sky-500/5 rounded-none border border-[#0284c7]/20 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                               <div className="space-y-1.5">
                                 <div className="flex items-center gap-2">
-                                  <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#0284c7] dark:text-[#38bdf8] bg-sky-500/10 border-[#0284c7]/30 rounded-none">
-                                    🇬🇧 {activeEnglishItem?.category || "English Lecture & Practical Demonstration"}
+                                  <Badge variant="outline" className="text-[10px] font-mono font-bold text-[#0284c7] dark:text-[#38bdf8] bg-sky-500/10 border-[#0284c7]/30 rounded-none inline-flex items-center gap-1">
+                                    <Video className="h-3 w-3" />
+                                    <span>{activeEnglishItem?.category || "English Lecture & Practical Demonstration"}</span>
                                   </Badge>
                                   {lab.englishVideo?.channel && (
                                     <Badge variant="outline" className="text-[10px] font-mono border-border bg-background/50 rounded-none">
@@ -1331,7 +1344,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                         const baseTamilUrl = selectedTamilVideoUrl || lab.tamilVideo.url;
                         const iframeTamilSrc = tamilVideoTime > 0
                           ? `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}start=${tamilVideoTime}&autoplay=1`
-                          : `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}autoplay=1`;
+                          : baseTamilUrl;
 
                         return (
                           <div className="space-y-6">
@@ -1880,7 +1893,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                 <Star
                                   key={s}
                                   className={`h-3.5 w-3.5 ${
-                                    s <= (idx === 1 ? 5 : (exp.rating >= 4.5 ? 4 : 4))
+                                    s <= Math.round(exp.rating || 4.5)
                                       ? "fill-amber-400 text-amber-400"
                                       : "text-amber-400/40"
                                   }`}
@@ -2475,7 +2488,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                   <div className="flex items-center justify-between gap-2">
                                     <Badge
                                       variant="outline"
-                                      className={`text-[10px] font-bold font-mono rounded-none ${
+                                      className={`text-[10px] font-bold font-mono rounded-none inline-flex items-center gap-1 ${
                                         isOfficial
                                           ? "bg-orange-500/10 text-[#ea580c] dark:text-[#f97316] border-orange-500/30"
                                           : isGfg
@@ -2483,7 +2496,22 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
                                           : "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30"
                                       }`}
                                     >
-                                      {isOfficial ? "★ Official Manual" : isGfg ? "🟢 GeeksforGeeks Material" : "🔵 W3Schools Material"}
+                                      {isOfficial ? (
+                                        <>
+                                          <Award className="h-3 w-3" />
+                                          <span>Official Manual</span>
+                                        </>
+                                      ) : isGfg ? (
+                                        <>
+                                          <BookOpen className="h-3 w-3" />
+                                          <span>GeeksforGeeks Material</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Code2 className="h-3 w-3" />
+                                          <span>W3Schools Material</span>
+                                        </>
+                                      )}
                                     </Badge>
 
                                     <Badge variant="outline" className="text-[10px] font-mono text-muted-foreground rounded-none">
@@ -2632,7 +2660,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
 
                         {feedbackSent ? (
                           <div className="py-6 text-center space-y-2 text-emerald-600 dark:text-emerald-400">
-                            <CheckCircle2 className="h-10 w-10 mx-auto animate-bounce" />
+                            <CheckCircle2 className="h-10 w-10 mx-auto" />
                             <p className="font-bold text-sm">Thank you for your feedback!</p>
                             <p className="text-xs text-muted-foreground">— The Virtual Labs Team</p>
                           </div>

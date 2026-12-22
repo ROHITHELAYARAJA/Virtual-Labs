@@ -13,10 +13,10 @@ import {
 } from "@/components/ui/breadcrumb"
 import { usePathname } from "next/navigation"
 
-const routes = {
+const routes: Record<string, { name: string; path: string }> = {
   "/": {
     name: "Virtual Lab",
-    path: "/home",
+    path: "/",
   },
   "/visualizer": {
     name: "DSA Visualization",
@@ -79,6 +79,13 @@ export function Breadcrumbs({
 }) {
   const pathname = usePathname()
 
+  const formatSegment = (segment: string) =>
+    decodeURIComponent(segment)
+      .split("-")
+      .filter(Boolean)
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ")
+
   const getBreadcrumbs = () => {
     const segments = pathname.split('/').filter(Boolean)
     const items = []
@@ -92,24 +99,25 @@ export function Breadcrumbs({
 
     segments.forEach((segment, index) => {
       currentPath += `/${segment}`
-      const route = routes[currentPath as keyof typeof routes]
+      const route = routes[currentPath] ?? {
+        name: formatSegment(segment),
+        path: currentPath,
+      }
 
-      if (route) {
-        items.push(<BreadcrumbSeparator key={`separator-${index}`} />)
+      items.push(<BreadcrumbSeparator key={`separator-${index}`} />)
 
-        if (index === segments.length - 1) {
-          items.push(
-            <BreadcrumbItem key={currentPath}>
-              <BreadcrumbPage>{route.name}</BreadcrumbPage>
-            </BreadcrumbItem>
-          )
-        } else {
-          items.push(
-            <BreadcrumbItem key={currentPath}>
-              <BreadcrumbLink href={route.path}>{route.name}</BreadcrumbLink>
-            </BreadcrumbItem>
-          )
-        }
+      if (index === segments.length - 1) {
+        items.push(
+          <BreadcrumbItem key={currentPath}>
+            <BreadcrumbPage>{route.name}</BreadcrumbPage>
+          </BreadcrumbItem>
+        )
+      } else {
+        items.push(
+          <BreadcrumbItem key={currentPath}>
+            <BreadcrumbLink href={route.path}>{route.name}</BreadcrumbLink>
+          </BreadcrumbItem>
+        )
       }
     })
 

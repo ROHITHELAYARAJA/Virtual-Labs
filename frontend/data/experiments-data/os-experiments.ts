@@ -16,7 +16,7 @@ export const OS_EXPERIMENTS: Experiment[] = [
     sections: {
       introduction: "Operating System installation configures system bootloader firmware (BIOS/UEFI), disk partitioning schemes (GPT vs MBR), filesystems (ext4, NTFS), and device driver hardware abstraction layers.",
       objective: "Understand bootloader initialization, configure dual-boot GPT partition tables with root (/), swap, and boot EFI partitions, and install Ubuntu Linux alongside Windows.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Linux Installation & Disk Partitioning",
       videoChannel: "NetworkChuck",
       prerequisites: ["Computer Hardware Basics", "BIOS/UEFI Configuration"],
@@ -81,7 +81,7 @@ sda
     sections: {
       introduction: "UNIX shell scripts automate system administration, file pipeline processing, stream redirection (stdin, stdout, stderr), and regex text transformations via standard POSIX utilities.",
       objective: "Master core shell commands (grep, sed, awk, find, cut, sort) and write automated Bash shell scripts with conditional logic, loops, and pipeline filters.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Linux Bash Scripting Fundamentals",
       videoChannel: "FreeCodeCamp",
       prerequisites: ["Linux Command Line", "Basic Programming"],
@@ -149,7 +149,7 @@ echo "$LOG_DATA" | grep -v '^$' | awk '{print $1}' | sort | uniq -c | sort -nr`
     sections: {
       introduction: "System calls represent the programmatic interface between user-space applications and kernel-space hardware services for process lifecycle management.",
       objective: "Write C programs implementing fork(), exec(), getpid(), getppid(), wait(), exit(), and close() system calls to manage child process hierarchies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Linux Process System Calls (fork, exec, wait)",
       videoChannel: "Jacob Sorber",
       prerequisites: ["C Programming Pointers", "Kernel vs User Space"],
@@ -232,7 +232,7 @@ Hello from execvp system call!
     sections: {
       introduction: "CPU Scheduling algorithms determine the order in which ready processes are allocated CPU core execution time to minimize Average Waiting Time (AWT) and Turnaround Time (TAT).",
       objective: "Simulate and compare First-Come First-Served (FCFS), Shortest Job First (SJF), Priority Scheduling, and Round Robin (RR) with quantum preemption.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "CPU Scheduling Algorithms Explained",
       videoChannel: "Operating Systems Lecture Series",
       prerequisites: ["Process Control Block (PCB)", "Ready Queue"],
@@ -328,7 +328,7 @@ Average Waiting Time: 12.00`,
     sections: {
       introduction: "Inter-Process Communication (IPC) mechanisms enable isolated, memory-protected OS processes to synchronize and exchange data streams safely.",
       objective: "Implement unidirectional anonymous UNIX Pipes (pipe()), POSIX Shared Memory (shm_open(), mmap()), and POSIX Message Queues.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Linux IPC: Pipes & Shared Memory",
       videoChannel: "Jacob Sorber",
       prerequisites: ["Process System Calls", "Virtual Memory Paging"],
@@ -410,7 +410,7 @@ int main() {
     sections: {
       introduction: "Semaphores provide integer synchronization primitives supporting atomic wait (sem_wait / P) and signal (sem_post / V) operations to solve concurrency race conditions.",
       objective: "Implement thread-safe Producer-Consumer bounded-buffer synchronization using counting semaphores (empty, full) and a binary mutex semaphore.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Producer Consumer with Semaphores",
       videoChannel: "Operating Systems Lecture Series",
       prerequisites: ["POSIX Threads", "Race Conditions"],
@@ -518,7 +518,7 @@ int main() {
     sections: {
       introduction: "Banker's Algorithm by Edsger Dijkstra is a deadlock avoidance algorithm that tests safety by simulating the allocation of predetermined maximum possible amounts of all resources.",
       objective: "Compute the Need matrix (Need = Max - Allocation), verify the Safe State invariant, and output a valid Safe Execution Sequence <P0, P1, ..., Pn-1>.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Banker's Algorithm Safe State Determination",
       videoChannel: "Gate Smashers",
       prerequisites: ["Deadlock Coffman Conditions", "Matrix Algebra"],
@@ -611,7 +611,7 @@ Safe Sequence: P1 -> P3 -> P4 -> P0 -> P2`,
     sections: {
       introduction: "Deadlock Detection algorithms inspect the instantaneous Resource-Allocation Graph / Request Matrix to detect deadlocked processes when allocation requests are granted immediately without avoidance checks.",
       objective: "Simulate Deadlock Detection on an active system, identify circular wait chains, and flag deadlocked process identifiers.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Deadlock Detection Algorithms",
       videoChannel: "Gate Smashers",
       prerequisites: ["Banker's Algorithm", "Resource Allocation Graphs"],
@@ -700,7 +700,7 @@ int main() {
     sections: {
       introduction: "POSIX Threads (pthreads) execute concurrent lightweight execution contexts sharing identical process memory, requiring Mutex locks to protect shared state from race conditions.",
       objective: "Create multi-threaded worker pools in C with pthread_create(), protect shared counter increments with pthread_mutex_lock(), and synchronize completion via pthread_join().",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "POSIX Threads & Mutex Locks in C",
       videoChannel: "Jacob Sorber",
       prerequisites: ["C Pointers", "Atomic Operations"],
@@ -786,7 +786,7 @@ int main() {
     sections: {
       introduction: "Paging is a memory management scheme that eliminates external fragmentation by partitioning logical process memory into fixed-size Pages and physical RAM into Frames.",
       objective: "Implement a Page Table translation engine that translates 16-bit Virtual Addresses <Page Number, Offset> into Physical Addresses <Frame Number, Offset>.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Virtual Memory Paging & Address Translation",
       videoChannel: "Computerphile",
       prerequisites: ["Binary Bit Shifts", "Memory Addressing"],
@@ -867,7 +867,7 @@ int main() {
     sections: {
       introduction: "Contiguous memory allocation algorithms search variable-sized free memory partitions to fulfill dynamic process heap memory requests.",
       objective: "Implement First Fit (first sufficient hole), Best Fit (smallest sufficient hole), and Worst Fit (largest available hole) memory allocation strategies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "First Fit, Best Fit, Worst Fit Allocation",
       videoChannel: "Gate Smashers",
       prerequisites: ["Contiguous Memory", "External Fragmentation"],
@@ -957,7 +957,7 @@ P4	426		5`,
     sections: {
       introduction: "Page Replacement algorithms manage virtual memory swapping by selecting victim pages for eviction when physical RAM frame capacity is exhausted.",
       objective: "Simulate FIFO (First-In First-Out), LRU (Least Recently Used), and OPT (Belady's Optimal Page Replacement) algorithms and compute Page Fault frequencies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Page Replacement: FIFO, LRU, Optimal",
       videoChannel: "Gate Smashers",
       prerequisites: ["Paging Concepts", "Belady's Anomaly"],
@@ -1068,7 +1068,7 @@ int main() {
     sections: {
       introduction: "File organization structures determine directory namespace organization and file path resolution within filesystems.",
       objective: "Simulate Flat Single-Level directory, Two-Level User File Directory (UFD/MFD), and Multi-Level Hierarchical Tree directory structures.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "File System Directory Structures",
       videoChannel: "Gate Smashers",
       prerequisites: ["Tree Data Structures", "POSIX File Paths"],
@@ -1149,7 +1149,7 @@ root.display()`
     sections: {
       introduction: "File allocation strategies define how disk physical sectors/blocks are assigned to files on storage volumes.",
       objective: "Simulate Contiguous/Sequential Allocation, Linked-List Allocation (FAT), and Indexed Allocation (UNIX Inodes).",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "File Allocation: Contiguous, Linked, Indexed",
       videoChannel: "Gate Smashers",
       prerequisites: ["Disk Block Addressing", "Linked Lists"],
@@ -1227,7 +1227,7 @@ Block Pointer Table:
     sections: {
       introduction: "Disk Scheduling algorithms order pending block I/O requests to minimize physical read/write head seek distance and arm travel time on mechanical disk drives.",
       objective: "Simulate and calculate Total Head Movement (THM) for FCFS, SSTF (Shortest Seek Time First), SCAN (Elevator algorithm), C-SCAN, and LOOK.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
       videoTitle: "Disk Scheduling: FCFS, SSTF, SCAN, C-SCAN",
       videoChannel: "Gate Smashers",
       prerequisites: ["Disk Geometry", "Seek Time & Latency"],

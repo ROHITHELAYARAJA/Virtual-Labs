@@ -113,7 +113,7 @@ export const Features = () => {
                   <img
                     src={feature.image}
                     alt={feature.title}
-                    className="object-cover w-full h-full transition-transform group-hover:scale-105"
+                    className="object-cover w-full h-full"
                   />
                 </div>
                 <h3 className="text-xl tracking-tight">{feature.title}</h3>

@@ -293,7 +293,7 @@ export function RecursionTreeEngine({
       >
         {nodes.length === 0 ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground gap-2">
-            <Layers className="h-8 w-8 opacity-40 animate-pulse" />
+            <Layers className="h-8 w-8 opacity-40" />
             <p className="text-xs font-mono">No active recursion tree. Run an algorithm to visualize branching.</p>
           </div>
         ) : (

@@ -2,30 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
-  ArrowRight,
   Mail,
-  Phone,
   MapPin,
-  ExternalLink,
-  Code2,
-  BrainCircuit,
-  Database,
-  Network,
   Award,
   ShieldCheck,
-  Github,
-  Linkedin
 } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#070709] text-slate-300 relative overflow-hidden border-t border-slate-800/80">
-      {/* Background Accent Gradients */}
-      <div className="absolute -top-32 left-1/4 w-96 h-96 bg-sky-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-
+    <footer className="bg-[#0B1F3A] text-slate-300 relative overflow-hidden border-t border-slate-800/80">
       {/* Main Footer Directory */}
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-14 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -36,7 +22,7 @@ export function Footer() {
               <img
                 src="/vsb-seal.png"
                 alt="V.S.B. Engineering College"
-                className="w-13 h-13 sm:w-14 sm:h-14 object-contain shrink-0 drop-shadow-md select-none hover:scale-105 transition-transform"
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 drop-shadow-md select-none"
               />
               <div className="flex flex-col justify-center">
                 <span className="font-extrabold text-base sm:text-lg text-white tracking-tight leading-tight">
@@ -55,14 +41,14 @@ export function Footer() {
             <div className="pt-2 flex items-center gap-3">
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-sky-500/15 hover:bg-[#0284c7] text-[#0284c7] hover:text-white border border-[#0284c7]/30 text-xs font-bold transition-all shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-sky-500/15 hover:bg-[#0284c7] text-[#38bdf8] hover:text-white border border-[#0284c7]/30 text-xs font-bold transition-all shadow-xs"
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>Admin Portal</span>
               </Link>
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition-all"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition-all"
               >
                 <Award className="h-3.5 w-3.5 text-amber-400" />
                 <span>Student Dashboard</span>
@@ -119,12 +105,12 @@ export function Footer() {
               </span>
               <ul className="space-y-2.5">
                 <li>
-                  <Link href="/experiments/bubble-sort" className="text-slate-400 hover:text-white transition-colors">
+                  <Link href="/visualizer/bubble-sort" className="text-slate-400 hover:text-white transition-colors">
                     Data Structures (Java)
                   </Link>
                 </li>
                 <li>
-                  <Link href="/experiments/linear-regression" className="text-slate-400 hover:text-white transition-colors">
+                  <Link href="/labs/ai-machine-learning" className="text-slate-400 hover:text-white transition-colors">
                     Machine Learning Lab
                   </Link>
                 </li>
@@ -171,9 +157,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Strip */}
-        <div className="pt-10 mt-10 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center text-center gap-4 text-xs text-slate-500 font-sans">
+        <div className="pt-10 mt-10 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center text-center gap-4 text-xs text-slate-400 font-sans">
           <p>
-            &copy; {new Date().getFullYear()} Virtual Laboratories Platform. Designed &amp; Developed with ❤️ by Rohith E &amp; Nishanth A.
+            &copy; {new Date().getFullYear()} Virtual Laboratories Platform. Designed &amp; Developed by Rohith E &amp; Nishanth A.
           </p>
         </div>
       </div>

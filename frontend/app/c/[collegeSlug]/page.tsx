@@ -69,7 +69,7 @@ export default function CollegePortalPage({ params }: CollegePortalPageProps) {
     code: "0000",
     tagline: "Autonomous Institution on V-Labs Multi-Campus Cloud",
     location: "Tamil Nadu, India",
-    logo: "/icons/vsb-logo.png",
+    logo: "/virtual-lab-icon.png",
     bannerGradient: "from-slate-900 via-zinc-900 to-rose-950",
     accentColor: "#e11d48",
     accreditation: ["Autonomous", "NBA Ready", "AICTE Approved"],
@@ -357,7 +357,7 @@ export default function CollegePortalPage({ params }: CollegePortalPageProps) {
                   <div className="text-[10px] text-muted-foreground">Sorting & Trees</div>
                 </Link>
 
-                <Link href="/experiments/mldl" className="p-3.5 rounded-none bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md text-center space-y-1.5">
+                <Link href="/labs/ai-machine-learning" className="p-3.5 rounded-none bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md text-center space-y-1.5">
                   <div className="w-8 h-8 rounded-none bg-blue-500/10 text-blue-600 mx-auto flex items-center justify-center font-bold text-xs">
                     ML
                   </div>
@@ -365,7 +365,7 @@ export default function CollegePortalPage({ params }: CollegePortalPageProps) {
                   <div className="text-[10px] text-muted-foreground">Regression & CNN</div>
                 </Link>
 
-                <Link href="/experiments/dbms" className="p-3.5 rounded-none bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md text-center space-y-1.5">
+                <Link href="/labs/dbms-lab" className="p-3.5 rounded-none bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md text-center space-y-1.5">
                   <div className="w-8 h-8 rounded-none bg-amber-500/10 text-amber-600 mx-auto flex items-center justify-center font-bold text-xs">
                     SQL
                   </div>
@@ -373,7 +373,7 @@ export default function CollegePortalPage({ params }: CollegePortalPageProps) {
                   <div className="text-[10px] text-muted-foreground">Query Execution</div>
                 </Link>
 
-                <Link href="/experiments/c-programming" className="p-3.5 rounded-none bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md text-center space-y-1.5">
+                <Link href="/labs/c-programming" className="p-3.5 rounded-none bg-card border border-border hover:border-primary/50 transition-all hover:shadow-md text-center space-y-1.5">
                   <div className="w-8 h-8 rounded-none bg-emerald-500/10 text-emerald-600 mx-auto flex items-center justify-center font-bold text-xs">
                     C
                   </div>

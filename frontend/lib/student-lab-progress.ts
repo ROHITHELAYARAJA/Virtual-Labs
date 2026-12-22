@@ -305,6 +305,7 @@ export function generateGmailReminderUrl(student: StudentProfile): string {
       ? evalData.finishedLabs.map((l) => `  * [FINISHED] ${l.code}: ${l.name}`).join("\n")
       : "  * No semester laboratories completed yet (0% progress)";
 
+  const loginUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/auth/login`;
   const bodyText = `Dear ${student.name},
 
 Student Register Number: ${student.registerNumber}
@@ -328,10 +329,9 @@ ${pendingList}
 
 ACTION REQUIRED:
 1. Log in immediately to the official VSB Virtual Labs Portal:
-   URL: http://localhost:3010/auth/login
-2. Sign in with your institutional credentials:
+   URL: ${loginUrl}
+2. Sign in with your institutional student credentials:
    - Register Number: ${student.registerNumber}
-   - Password: ${student.name} (in CAPS lock)
 3. Navigate to "Laboratories", select ${evalData.semester}, and execute all pending practical experiments and test evaluations before the deadline.
 
 For any queries regarding lab observations, contact your Lab Incharge or Faculty Advisor: ${student.advisor || "Dr. D. Anandhan / Dr. S. Meenakshi"}.
@@ -348,5 +348,6 @@ V.S.B. Engineering College, NH-67, Karur - 639 111, Tamil Nadu.
 export function generateReminderClipboardText(student: StudentProfile): string {
   const evalData = evaluateStudentProgress(student);
   const pendingNames = evalData.pendingLabs.map((l) => `${l.code} ${l.shortName}`).join(", ") || "None";
-  return `VSB V-LAB REMINDER: Dear ${student.name} (${student.registerNumber}), you have ${evalData.pendingLabs.length} pending labs for ${evalData.semester}: [${pendingNames}]. Current progress: ${evalData.percentage}%. Please log in at http://localhost:3010/auth/login and complete your labs immediately.`;
+  const loginUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/auth/login`;
+  return `VSB V-LAB REMINDER: Dear ${student.name} (${student.registerNumber}), you have ${evalData.pendingLabs.length} pending labs for ${evalData.semester}: [${pendingNames}]. Current progress: ${evalData.percentage}%. Please log in at ${loginUrl} and complete your labs immediately.`;
 }

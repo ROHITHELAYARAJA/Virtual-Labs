@@ -1376,7 +1376,7 @@ ORDER BY s.gpa DESC;`
             type="button"
             onClick={handleRunSql}
             disabled={isExecuting}
-            className="inline-flex items-center justify-center h-8 px-3.5 rounded-none bg-blue-600 hover:bg-blue-700 active:scale-98 text-white text-xs font-bold gap-1.5 shadow-sm shadow-blue-500/20 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center h-8 px-3.5 rounded-none bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold gap-1.5 shadow-sm shadow-blue-500/20 transition-colors cursor-pointer"
             title="Run SQL Query (Ctrl + Enter)"
           >
             {isExecuting ? (
@@ -1390,7 +1390,7 @@ ORDER BY s.gpa DESC;`
           <button
             type="button"
             onClick={handleResetDb}
-            className="inline-flex items-center justify-center h-8 px-3 rounded-none bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white text-xs font-bold gap-1.5 shadow-sm shadow-emerald-500/20 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center h-8 px-3 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold gap-1.5 shadow-sm shadow-emerald-500/20 transition-colors cursor-pointer"
             title="Reset Database to Seed State"
           >
             <Cloud className="h-3.5 w-3.5" />

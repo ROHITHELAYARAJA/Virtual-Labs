@@ -233,9 +233,9 @@ export function LabRecordUploadPanel({ lab }: LabRecordUploadPanelProps) {
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-300">
+    <div className="space-y-8">
       {/* Top Header Card */}
-      <Card className="border-border bg-card/90 backdrop-blur-md shadow-sm">
+      <Card className="border-border bg-card shadow-xs rounded-lg">
         <CardHeader className="p-6 pb-4 border-b border-border/60">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -279,9 +279,9 @@ export function LabRecordUploadPanel({ lab }: LabRecordUploadPanelProps) {
                 onDragLeave={() => setDragOver(false)}
                 onDrop={handleFileDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border-2 border-dashed rounded-none p-8 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-3 min-h-[260px] ${
+                className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-3 min-h-[260px] ${
                   dragOver
-                    ? "border-primary bg-primary/10 scale-[1.01]"
+                    ? "border-primary bg-primary/10"
                     : selectedFile
                     ? "border-emerald-500 bg-emerald-500/5 shadow-xs"
                     : "border-border hover:border-primary/50 hover:bg-muted/40 bg-card/60"
@@ -555,8 +555,8 @@ export function LabRecordUploadPanel({ lab }: LabRecordUploadPanelProps) {
 
       {/* SUBMISSION RECEIPT MODAL */}
       {showReceiptRecord && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-card border border-border rounded-none max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
+          <div className="bg-card border border-border rounded-lg max-w-lg w-full p-6 space-y-5 shadow-2xl relative">
             <button
               onClick={() => setShowReceiptRecord(null)}
               className="absolute top-4 right-4 p-1.5 rounded-none text-muted-foreground hover:text-foreground hover:bg-muted"

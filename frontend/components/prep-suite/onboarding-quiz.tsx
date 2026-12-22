@@ -106,7 +106,7 @@ export function OnboardingQuiz() {
 
           {/* STEP 1: TARGET ROLE */}
           {currentStep === 1 && (
-            <div className="space-y-4 animate-in fade-in duration-200">
+            <div className="space-y-4">
               <h3 className="text-lg font-bold font-heading text-foreground flex items-center gap-2">
                 <Briefcase className="h-5 w-5 text-primary" />
                 What engineering role are you targeting?
@@ -135,7 +135,7 @@ export function OnboardingQuiz() {
 
           {/* STEP 2: TARGET COMPANY */}
           {currentStep === 2 && (
-            <div className="space-y-4 animate-in fade-in duration-200">
+            <div className="space-y-4">
               <h3 className="text-lg font-bold font-heading text-foreground flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-primary" />
                 Which company loop are you preparing for?
@@ -164,7 +164,7 @@ export function OnboardingQuiz() {
 
           {/* STEP 3: TIMELINE */}
           {currentStep === 3 && (
-            <div className="space-y-4 animate-in fade-in duration-200">
+            <div className="space-y-4">
               <h3 className="text-lg font-bold font-heading text-foreground flex items-center gap-2">
                 <Calendar className="h-5 w-5 text-primary" />
                 What is your preparation timeline?
@@ -226,7 +226,7 @@ export function OnboardingQuiz() {
         </Card>
       ) : (
         /* SUCCESS COMPLETION DASHBOARD */
-        <Card className="p-8 bg-card border-border/80 rounded-3xl shadow-xl space-y-6 text-center animate-in zoom-in-95 duration-200">
+        <Card className="p-8 bg-card border-border/80 rounded-3xl shadow-xl space-y-6 text-center">
           <div className="h-14 w-14 rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto shadow-md">
             <CheckCircle2 className="h-8 w-8" />
           </div>

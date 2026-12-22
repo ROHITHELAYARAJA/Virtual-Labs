@@ -211,7 +211,7 @@ export function CompanyTracks() {
                     </span>
                   </div>
 
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-1 shrink-0 ml-2" />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0 ml-2" />
                 </Link>
               ))}
             </div>

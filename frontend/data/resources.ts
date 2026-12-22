@@ -416,7 +416,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     type: 'Lab Manual',
     provider: 'Virtual Labs Manual',
     format: 'PDF Manual',
-    fileUrl: '#',
+    fileUrl: '/labs/operating-systems',
     description: 'Complete lab guide covering fork(), pthread, semaphores, Banker\'s algorithm, and page replacement in C.',
     downloadCount: 980,
     tags: ['Lab Manual', 'OS', 'C Programming']
@@ -812,7 +812,7 @@ export const RESOURCES_DATA: ResourceItem[] = [
     type: 'Lab Manual',
     provider: 'Virtual Labs Manual',
     format: 'PDF Manual',
-    fileUrl: '#',
+    fileUrl: '/labs/computer-networks',
     description: 'C and Python network socket programming, Wireshark packet capture analysis, simulation of CSMA/CD, and routing table implementations.',
     downloadCount: 1010,
     tags: ['Lab Manual', 'Networks', 'Sockets', 'Wireshark']

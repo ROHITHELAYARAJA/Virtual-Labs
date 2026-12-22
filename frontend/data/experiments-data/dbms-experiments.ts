@@ -16,7 +16,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To design a complete Entity-Relationship (ER) diagram for an E-Commerce System\rinvolving Customers, Products, Orders, Payments, and Suppliers, and to systematically convert the\rER model into a normalized relational schema with appropriate primary keys, foreign keys, and\rconstraints implemented in MySQL.",
       "objective": "To design a complete Entity-Relationship (ER) diagram for an E-Commerce System\rinvolving Customers, Products, Orders, Payments, and Suppliers, and to systematically convert the\rER model into a normalized relational schema with appropriate primary keys, foreign keys, and\rconstraints implemented in MySQL.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Design of ER Diagram and Relational Schema for an E-Commerce System",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -101,7 +101,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To identify entities, attributes, relationships, and keys for a University Management System\rand to systematically normalize the relational schema through First Normal Form (1NF), Second\rNormal Form (2NF), Third Normal Form (3NF), and Boyce-Codd Normal Form (BCNF) to eliminate\rall data redundancy, partial dependencies, transitive dependencies, and anomalies.",
       "objective": "To identify entities, attributes, relationships, and keys for a University Management System\rand to systematically normalize the relational schema through First Normal Form (1NF), Second\rNormal Form (2NF), Third Normal Form (3NF), and Boyce-Codd Normal Form (BCNF) to eliminate\rall data redundancy, partial dependencies, transitive dependencies, and anomalies.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Database Normalization from UNF to BCNF for a University Management System",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -186,7 +186,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To understand and demonstrate the four ACID properties — Atomicity, Consistency,\rIsolation, and Durability — of database transactions, and to analyze the CAP Theorem (Consistency,\rAvailability, Partition Tolerance) through a practical Online Shopping System. SQL transactions are\rused to show how ACID guarantees protect data integrity during order placement, payment\rprocessing, and failure recovery scenarios.",
       "objective": "To understand and demonstrate the four ACID properties — Atomicity, Consistency,\rIsolation, and Durability — of database transactions, and to analyze the CAP Theorem (Consistency,\rAvailability, Partition Tolerance) through a practical Online Shopping System. SQL transactions are\rused to show how ACID guarantees protect data integrity during order placement, payment\rprocessing, and failure recovery scenarios.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Implementation of ACID Properties and CAP Theorem Using MySQL",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -271,7 +271,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create the Student, Department, and Course tables in a relational database using DDL\rcommands such as CREATE TABLE, and to modify the schema structure using ALTER TABLE\rstatements by adding new columns, modifying column data types, renaming columns, and dropping\rcolumns — demonstrating complete lifecycle management of a database schema in MySQL.",
       "objective": "To create the Student, Department, and Course tables in a relational database using DDL\rcommands such as CREATE TABLE, and to modify the schema structure using ALTER TABLE\rstatements by adding new columns, modifying column data types, renaming columns, and dropping\rcolumns — demonstrating complete lifecycle management of a database schema in MySQL.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Implementation of DDL Commands and ALTER TABLE Operations in MySQL",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -356,7 +356,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create an Employee database and perform DML operations — INSERT, UPDATE, and DELETE\r— on the Employee, Department, and Salary tables, and to systematically analyse the before-and-after\rstate of data after each operation using SELECT queries, demonstrating the complete impact of each\rDML command in a real-world HR scenario.",
       "objective": "To create an Employee database and perform DML operations — INSERT, UPDATE, and DELETE\r— on the Employee, Department, and Salary tables, and to systematically analyse the before-and-after\rstate of data after each operation using SELECT queries, demonstrating the complete impact of each\rDML command in a real-world HR scenario.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Performing INSERT, UPDATE, and DELETE Operations on an Employee Database",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -441,7 +441,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To design and implement a Product Inventory database consisting of Category, Product, and\rStock_Log tables, and to demonstrate the use of the DELETE, TRUNCATE, and DROP commands in\rMySQL for removing rows, clearing a table, and destroying database objects respectively, while\robserving how each command affects data, table structure, and the AUTO_INCREMENT sequence.",
       "objective": "To design and implement a Product Inventory database consisting of Category, Product, and\rStock_Log tables, and to demonstrate the use of the DELETE, TRUNCATE, and DROP commands in\rMySQL for removing rows, clearing a table, and destroying database objects respectively, while\robserving how each command affects data, table structure, and the AUTO_INCREMENT sequence.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Comparison of DELETE, TRUNCATE, and DROP Commands Using a Product",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -526,7 +526,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To design and implement the relational database schema for a Hospital Appointment System,\rand to create the DEPARTMENT, DOCTOR, PATIENT, APPOINTMENT, PRESCRIPTION and\rBILLING tables in MySQL using PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK and\rDEFAULT constraints so that entity integrity, referential integrity, and business rules are enforced\rautomatically by the database.",
       "objective": "To design and implement the relational database schema for a Hospital Appointment System,\rand to create the DEPARTMENT, DOCTOR, PATIENT, APPOINTMENT, PRESCRIPTION and\rBILLING tables in MySQL using PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK and\rDEFAULT constraints so that entity integrity, referential integrity, and business rules are enforced\rautomatically by the database.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Implementation of SQL Constraints in a Hospital Appointment System",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -611,7 +611,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To retrieve and analyze active customer records from a Customer Relationship Management\r(CRM) database using core SQL clauses — WHERE, ORDER BY, LIKE, IN, BETWEEN, and\rDISTINCT — and to apply these clauses individually and in combination to answer realistic\rcustomer-analytics questions such as filtering by status, ranking by purchase value, pattern-matching\ron names or emails, and identifying unique cities and membership tiers.",
       "objective": "To retrieve and analyze active customer records from a Customer Relationship Management\r(CRM) database using core SQL clauses — WHERE, ORDER BY, LIKE, IN, BETWEEN, and\rDISTINCT — and to apply these clauses individually and in combination to answer realistic\rcustomer-analytics questions such as filtering by status, ranking by purchase value, pattern-matching\ron names or emails, and identifying unique cities and membership tiers.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Customer Analytics Using WHERE, ORDER BY, LIKE, IN, BETWEEN, and",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -696,7 +696,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To generate structured monthly sales reports for a retail sales database by applying SQL\raggregate functions, GROUP BY, and HAVING to summarize revenue, using CASE WHEN to\rclassify monthly performance, and using string functions to format readable, presentation-ready report\rlabels.",
       "objective": "To generate structured monthly sales reports for a retail sales database by applying SQL\raggregate functions, GROUP BY, and HAVING to summarize revenue, using CASE WHEN to\rclassify monthly performance, and using string functions to format readable, presentation-ready report\rlabels.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Generating Monthly Sales Reports Using Aggregate Functions, GROUP BY,",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -781,7 +781,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To use the SQL window ranking functions ROW_NUMBER(), RANK(), DENSE_RANK(),\rand PERCENT_RANK() to rank products based on their sales performance (total revenue), and to\rcompare how each function behaves when two or more products have tied sales figures.",
       "objective": "To use the SQL window ranking functions ROW_NUMBER(), RANK(), DENSE_RANK(),\rand PERCENT_RANK() to rank products based on their sales performance (total revenue), and to\rcompare how each function behaves when two or more products have tied sales figures.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Ranking Products Based on Sales Performance Using SQL Window Functions",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -866,7 +866,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write and execute JOIN and Subquery-based SQL statements on a banking database in\rorder to retrieve complete customer transaction details, identify customers whose account balance is\rabove the average balance, and perform SELF JOIN operations to find customers linked through the\rsame branch.",
       "objective": "To write and execute JOIN and Subquery-based SQL statements on a banking database in\rorder to retrieve complete customer transaction details, identify customers whose account balance is\rabove the average balance, and perform SELF JOIN operations to find customers linked through the\rsame branch.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Banking Transaction Analysis — JOIN and Subquery-based SQL Statements",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -951,7 +951,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create SQL Views for simplifying complex multi-table queries on the ShopEasy e-\rcommerce database, to build Single-Column, Composite, and Unique Indexes on frequently queried\rcolumns, and to analyze and compare query execution performance before and after indexing using\rthe EXPLAIN plan.",
       "objective": "To create SQL Views for simplifying complex multi-table queries on the ShopEasy e-\rcommerce database, to build Single-Column, Composite, and Unique Indexes on frequently queried\rcolumns, and to analyze and compare query execution performance before and after indexing using\rthe EXPLAIN plan.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: ShopEasy E-Commerce Database — SQL Views, Indexing, and Query Performance",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -1036,7 +1036,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To design and implement stored procedures and user-defined functions in MySQL that\rautomatically calculate an employee's House Rent Allowance (HRA), performance-based bonus,\rgross salary, and net salary for a Payroll Management System, and to generate monthly payroll\rrecords for a single employee as well as for all employees in one batch run using a cursor.",
       "objective": "To design and implement stored procedures and user-defined functions in MySQL that\rautomatically calculate an employee's House Rent Allowance (HRA), performance-based bonus,\rgross salary, and net salary for a Payroll Management System, and to generate monthly payroll\rrecords for a single employee as well as for all employees in one batch run using a cursor.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Stored Procedures and Functions to Calculate Employee Salaries and Bonuses",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -1121,7 +1121,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement transaction control in MySQL using BEGIN/START TRANSACTION,\rCOMMIT, ROLLBACK, and SAVEPOINT, and to design a stored procedure that performs a secure\rbank fund transfer with structured exception handling, so that the database always remains in a\rconsistent state even if an error occurs midway through the transaction.",
       "objective": "To implement transaction control in MySQL using BEGIN/START TRANSACTION,\rCOMMIT, ROLLBACK, and SAVEPOINT, and to design a stored procedure that performs a secure\rbank fund transfer with structured exception handling, so that the database always remains in a\rconsistent state even if an error occurs midway through the transaction.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Banking Transaction Processing using BEGIN, COMMIT, ROLLBACK and",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [
@@ -1206,7 +1206,7 @@ export const DBMS_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To design and implement a complete database application for an Online Examination System\rby performing ER modelling and normalization, and by creating tables with integrity constraints,\rviews, indexes, stored procedures, triggers, and transactions in MySQL, so that students can be\rregistered for an exam, their answers evaluated automatically, and results generated and reported\raccurately and consistently.",
       "objective": "To design and implement a complete database application for an Online Examination System\rby performing ER modelling and normalization, and by creating tables with integrity constraints,\rviews, indexes, stored procedures, triggers, and transactions in MySQL, so that students can be\rregistered for an exam, their answers evaluated automatically, and results generated and reported\raccurately and consistently.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeRR3nw",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
       "videoTitle": "DBMS Practical: Design and Implementation of a Complete Database Application – Online",
       "videoChannel": "Database Systems & SQL Lab",
       "prerequisites": [

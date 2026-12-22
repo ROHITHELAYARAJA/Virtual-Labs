@@ -1039,7 +1039,7 @@ export function MultiLangCodeViewer({
           >
             <FileCode2 className="h-3.5 w-3.5 text-primary shrink-0" />
             <span>{LANG_META[activeLang].file}</span>
-            {isCodeModified && <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" title="Unsaved edits" />}
+            {isCodeModified && <span className="h-2 w-2 rounded-full bg-amber-400" title="Unsaved edits" />}
           </div>
         </div>
 
@@ -1114,7 +1114,7 @@ export function MultiLangCodeViewer({
             size="sm"
             onClick={handleRunCode}
             disabled={isRunning}
-            className="h-8 gap-1.5 text-xs font-sans font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md cursor-pointer min-w-[96px] active:scale-95 transition-transform"
+            className="h-8 gap-1.5 text-xs font-sans font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md cursor-pointer min-w-[96px]"
           >
             <Play className={`h-3.5 w-3.5 ${isRunning ? "animate-spin" : "fill-current"}`} />
             <span>{isRunning ? "Running..." : "Run Code"}</span>

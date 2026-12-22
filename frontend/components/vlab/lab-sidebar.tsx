@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { useStudentProgress } from "@/hooks/use-student-progress";
 import { EXPERIMENTS_DATA } from "@/data/experiments";
+import { LAB_MANUALS_DATA } from "@/data/lab-manuals-data";
 import {
   BookOpen,
   Target,
@@ -14,10 +15,10 @@ import {
   Layers,
   ExternalLink,
   Video,
-  Sparkles,
   Users,
-  Award,
   ArrowUp,
+  ClipboardCheck,
+  Calendar,
 } from "lucide-react";
 
 export type LabTab =
@@ -75,7 +76,6 @@ export function LabSidebar({
   activeTab,
   onTabChange,
   experimentsCount = 8,
-  resourcesCount = 6,
   progressPercent,
   labId,
   className,
@@ -93,15 +93,89 @@ export function LabSidebar({
     ).length;
     return Math.round((done / total) * 100);
   }, [progressPercent, labId, progress.completedExperiments]);
-  const tabs = labId === "artificial-intelligence" ? AI_LAB_TABS : DEFAULT_TABS;
-  const displayPercent = computedProgress;
+
+  const hasManual = Boolean(labId && LAB_MANUALS_DATA[labId]);
+
+  const tabs = useMemo(() => {
+    const base = labId === "artificial-intelligence" ? [...AI_LAB_TABS] : [...DEFAULT_TABS];
+    const extras: { id: LabTab; label: string; icon: React.ElementType }[] = [];
+
+    if (labId === "c-programming") {
+      extras.push({ id: "c-study-plan", label: "8-Week Study Plan", icon: Calendar });
+    }
+    if (hasManual) {
+      extras.push({ id: "manual-specs", label: "Manual & Rubric", icon: ClipboardCheck });
+    }
+
+    if (extras.length === 0) return base;
+
+    const feedbackIdx = base.findIndex((t) => t.id === "feedback");
+    if (feedbackIdx >= 0) {
+      return [...base.slice(0, feedbackIdx), ...extras, ...base.slice(feedbackIdx)];
+    }
+    return [...base, ...extras];
+  }, [labId, hasManual]);
+
+  const displayPercent = Math.min(100, Math.max(0, computedProgress));
 
   return (
     <aside className={cn("w-full lg:w-64 shrink-0", className)}>
-      <div className="sticky top-24 pr-4 border-r border-border/60 min-h-[460px] flex flex-col justify-between">
+      {/* Mobile & Tablet Horizontal Scrollable Tab Strip */}
+      <div className="lg:hidden space-y-2.5 pb-2 border-b border-border/60">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <span className="font-semibold">Lab Sections</span>
+          <span className="font-mono font-bold text-primary">{displayPercent}% Complete</span>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Laboratory sections"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-thin"
+        >
+          {tabs.map((tab) => {
+            const isActive = activeTab === tab.id;
+            const Icon = tab.icon;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => onTabChange(tab.id)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap shrink-0 rounded-lg border transition-colors cursor-pointer",
+                  isActive
+                    ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                    : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
+                )}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{tab.label}</span>
+                {tab.id === "experiments" && (
+                  <span
+                    className={cn(
+                      "px-1.5 py-0.5 rounded-full text-[10px] font-mono",
+                      isActive
+                        ? "bg-primary-foreground/20 text-primary-foreground"
+                        : "bg-muted text-muted-foreground"
+                    )}
+                  >
+                    {experimentsCount}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Sticky Vertical Sidebar */}
+      <div className="hidden lg:flex sticky top-24 pr-4 border-r border-border/60 min-h-[460px] flex-col justify-between">
         <div className="space-y-1">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
+            const Icon = tab.icon;
 
             return (
               <button
@@ -109,14 +183,19 @@ export function LabSidebar({
                 type="button"
                 onClick={() => onTabChange(tab.id)}
                 className={cn(
-                  "w-full text-left py-2 px-2.5 text-sm sm:text-base transition-all flex items-center justify-between cursor-pointer rounded-none",
+                  "w-full text-left py-2 px-3 text-sm transition-colors flex items-center justify-between gap-2 cursor-pointer rounded-lg",
                   isActive
-                    ? "text-[#ea580c] dark:text-[#f97316] font-bold bg-orange-500/10 dark:bg-orange-950/20 border-l-2 border-l-[#ea580c]"
-                    : "text-[#0284c7] dark:text-[#38bdf8] font-normal hover:text-[#ea580c] hover:bg-muted/40"
+                    ? "bg-primary/10 text-primary font-bold border border-primary/25"
+                    : "text-foreground/80 font-medium hover:text-primary hover:bg-muted/50 border border-transparent"
                 )}
               >
-                <div className="flex items-center gap-2 truncate">
-                  <tab.icon className={cn("h-4 w-4 shrink-0", isActive ? "text-[#ea580c]" : "text-[#0284c7] dark:text-[#38bdf8]")} />
+                <div className="flex items-center gap-2.5 truncate">
+                  <Icon
+                    className={cn(
+                      "h-4 w-4 shrink-0",
+                      isActive ? "text-primary" : "text-muted-foreground"
+                    )}
+                  />
                   <span className="truncate">{tab.label}</span>
                 </div>
 
@@ -124,7 +203,9 @@ export function LabSidebar({
                   <span
                     className={cn(
                       "px-2 py-0.5 rounded-full text-[11px] font-mono shrink-0",
-                      isActive ? "bg-orange-500/20 text-[#ea580c]" : "bg-muted text-muted-foreground"
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-muted-foreground"
                     )}
                   >
                     {experimentsCount}
@@ -135,17 +216,17 @@ export function LabSidebar({
           })}
         </div>
 
-        {/* Progress Indicator & Floating Back to Top Button */}
+        {/* Progress Indicator & Back to Top */}
         <div className="pt-4 mt-6 border-t border-border/60 space-y-3">
-          <div className="bg-muted/30 p-2.5 rounded-none border border-border/60 space-y-1.5">
+          <div className="bg-muted/30 p-3 rounded-lg border border-border/60 space-y-1.5">
             <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
               <span>Progress</span>
-              <span className="font-mono text-[#0284c7] dark:text-[#38bdf8] font-bold">{displayPercent}%</span>
+              <span className="font-mono text-primary font-bold">{displayPercent}%</span>
             </div>
             <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden">
               <div
-                className="bg-gradient-to-r from-[#0284c7] to-[#ea580c] h-full transition-all duration-300"
-                style={{ width: `${Math.min(100, Math.max(0, displayPercent))}%` }}
+                className="bg-primary h-full transition-all duration-300 rounded-full"
+                style={{ width: `${displayPercent}%` }}
               />
             </div>
           </div>
@@ -153,7 +234,7 @@ export function LabSidebar({
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="w-full flex items-center justify-center gap-1.5 py-1.5 px-2 text-xs font-medium text-muted-foreground hover:text-[#0284c7] hover:bg-muted/50 border border-dashed border-border/80 transition-all cursor-pointer rounded-none"
+            className="w-full flex items-center justify-center gap-1.5 py-2 px-2.5 text-xs font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 border border-border transition-colors cursor-pointer rounded-lg"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             <span>Back to top</span>

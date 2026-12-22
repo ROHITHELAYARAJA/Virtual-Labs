@@ -111,7 +111,7 @@ function AdminPageContent() {
   const [manuals, setManuals] = useState<CollegeLabManual[]>([]);
   const [customLabs, setCustomLabs] = useState<CollegeCustomLab[]>([]);
   const [videos, setVideos] = useState<CollegeVideoTutorial[]>([]);
-  const [isLoadingData, setIsLoadingData] = useState<boolean>(true);
+  const [isLoadingData, setIsLoadingData] = useState<boolean>(false);
 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedDept, setSelectedDept] = useState<string>("all");
@@ -156,8 +156,9 @@ function AdminPageContent() {
   }, []);
 
   useEffect(() => {
+    if (!isAdminAuthenticated) return;
     loadAllTenantData(activeCollegeSlug);
-  }, [activeCollegeSlug]);
+  }, [activeCollegeSlug, isAdminAuthenticated]);
 
   const [selectedCohortTab, setSelectedCohortTab] = useState<"all" | "II AIDS" | "III AIDS" | "IV AIDS">("all");
   const [selectedProgressFilter, setSelectedProgressFilter] = useState<"all" | "pending" | "completed">("all");
@@ -225,6 +226,11 @@ function AdminPageContent() {
 
   const handleLogout = () => {
     setIsAdminAuthenticated(false);
+    setStudents([]);
+    setMaterials([]);
+    setManuals([]);
+    setCustomLabs([]);
+    setVideos([]);
     try {
       localStorage.removeItem(ADMIN_STORAGE_KEY);
     } catch {}
@@ -323,6 +329,7 @@ function AdminPageContent() {
         ? "Semester V (III AIDS)"
         : "Semester Practical";
 
+    const loginUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/auth/login`;
     const subject = `[URGENT] Virtual Labs ${cohortLabel} Practical Lab Completion Notice - Mandatory CIE`;
     const body = `Dear Students,
 
@@ -330,9 +337,8 @@ This is an urgent academic notification from the Department of Artificial Intell
 
 According to continuous internal assessment records, you have pending laboratory simulations that must be completed immediately before the upcoming semester practical evaluation.
 
-Portal: http://localhost:3010/auth/login
-Login: Your Register Number
-Password: Your Name in CAPITAL LETTERS
+Portal: ${loginUrl}
+Sign in with your institutional student credentials (Register Number).
 
 Please log in, complete all experiments, and submit observations.
 
@@ -1199,9 +1205,6 @@ V.S.B. Engineering College`;
                     <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4 bg-rose-500/10 text-rose-600 dark:text-rose-400">
                       {cohortStats.ii}
                     </Badge>
-                    {cohortStats.iiIncomplete > 0 && (
-                      <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" title={`${cohortStats.iiIncomplete} students with pending Semester III labs`} />
-                    )}
                   </button>
 
                   <button
@@ -1217,9 +1220,6 @@ V.S.B. Engineering College`;
                     <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-4 bg-blue-500/10 text-blue-600 dark:text-blue-400">
                       {cohortStats.iii}
                     </Badge>
-                    {cohortStats.iiiIncomplete > 0 && (
-                      <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" title={`${cohortStats.iiiIncomplete} students with pending Semester V labs`} />
-                    )}
                   </button>
 
                   <button
@@ -1399,7 +1399,7 @@ V.S.B. Engineering College`;
                               {/* 1. Student Name & Email */}
                               <td className="p-3 pl-4">
                                 <div className="flex items-center gap-2.5">
-                                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary/20 to-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 border border-primary/20 group-hover:scale-105 transition-transform">
+                                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary/20 to-primary/10 text-primary flex items-center justify-center text-xs font-bold shrink-0 border border-primary/20">
                                     {s.name.charAt(0)}
                                   </div>
                                   <div>

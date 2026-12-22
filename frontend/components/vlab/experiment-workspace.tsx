@@ -6,6 +6,7 @@ import { Experiment, EXPERIMENTS_DATA } from "@/data/experiments";
 import { LABS_DATA } from "@/data/labs";
 import { QUIZZES_DATA, getQuizForExperiment } from "@/data/quizzes";
 import { useStudentProgress } from "@/hooks/use-student-progress";
+import { useAuth } from "@/context/auth-context";
 
 import { StackVisualizer } from "@/components/visualizer/stack/stack-visualizer";
 import { QueueVisualizer } from "@/components/visualizer/queue/queue-visualizer";
@@ -91,9 +92,16 @@ interface ExperimentWorkspaceProps {
 
 export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
   const { progress, saveFeedback, saveQuiz } = useStudentProgress();
+  const { markExperimentComplete: markAuthExperimentComplete, studentProfile } = useAuth();
   const markExperimentComplete = (id: string) => {
     saveQuiz(id, 5, 5, 4);
+    void markAuthExperimentComplete(id).catch((err) => {
+      console.warn("Failed to sync experiment completion:", err);
+    });
   };
+  const isPolicyIteration =
+    experiment.labId === "artificial-intelligence" &&
+    (experiment.slug.includes("policy") || experiment.title.toLowerCase().includes("policy"));
   const [activeTab, setActiveTab] = useState<ExperimentTab>("aim");
   const [userRating, setUserRating] = useState<number>(5);
   const [feedbackComment, setFeedbackComment] = useState<string>("");
@@ -178,12 +186,17 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
     QUIZZES_DATA[experiment.quizId] ||
     getQuizForExperiment(experiment.id, experiment.title) ||
     getQuizForExperiment(experiment.slug, experiment.title);
-  const isCompleted = progress.completedExperiments.includes(experiment.id);
+  const isCompleted =
+    progress.completedExperiments.includes(experiment.id) ||
+    Boolean(studentProfile?.completedExperiments?.includes(experiment.id));
 
-  const currentIndex = EXPERIMENTS_DATA.findIndex((e) => e.id === experiment.id);
-  const prevExp = currentIndex > 0 ? EXPERIMENTS_DATA[currentIndex - 1] : null;
+  const labExperiments = EXPERIMENTS_DATA.filter((e) => e.labId === experiment.labId);
+  const currentIndex = labExperiments.findIndex((e) => e.id === experiment.id);
+  const prevExp = currentIndex > 0 ? labExperiments[currentIndex - 1] : null;
   const nextExp =
-    currentIndex < EXPERIMENTS_DATA.length - 1 ? EXPERIMENTS_DATA[currentIndex + 1] : null;
+    currentIndex >= 0 && currentIndex < labExperiments.length - 1
+      ? labExperiments[currentIndex + 1]
+      : null;
 
   const handleFeedbackSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -291,7 +304,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                       {experiment.sections.objective ||
                         `To analyze, visualize, and simulate the core mechanisms of ${experiment.title}, verifying step-by-step memory transitions, asymptotic time complexities, and state invariants.`}
                     </p>
-                    {experiment.labId === "artificial-intelligence" ? (
+                    {isPolicyIteration ? (
                       <div className="space-y-3 pt-1">
                         <ul className="list-disc pl-6 space-y-2 text-foreground/90 font-sans">
                           <li>
@@ -380,7 +393,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                 <div className="space-y-3">
                   <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                    🔍 {experiment.title}
+                    {experiment.title}
                   </h3>
                   <p className="text-foreground/90 font-sans leading-relaxed">
                     {experiment.sections.theory.overview}
@@ -391,7 +404,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {experiment.sections.theory.keyConcepts && experiment.sections.theory.keyConcepts.length > 0 && (
                   <div className="space-y-3">
                     <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                      🔴 Key Concepts &amp; Invariants
+                      Key Concepts &amp; Invariants
                     </h3>
                     <div className="space-y-3 pl-1">
                       {experiment.sections.theory.keyConcepts.map((concept, cIdx) => (
@@ -410,7 +423,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {experiment.sections.theory.complexities && experiment.sections.theory.complexities.length > 0 && (
                   <div className="space-y-3">
                     <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                      ⚡ Asymptotic Runtime &amp; Space Complexity
+                      Asymptotic Runtime &amp; Space Complexity
                     </h3>
                     <div className="overflow-x-auto rounded-none border border-border shadow-2xs">
                       <table className="w-full text-left text-xs border-collapse">
@@ -442,10 +455,10 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {/* Critical Conditions & Invariants */}
                 <div className="space-y-3">
                   <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                    ⚠️ Critical Conditions &amp; Invariants
+                    Critical Conditions &amp; Invariants
                   </h3>
                   <ul className="list-disc list-outside pl-5 space-y-1.5 text-foreground/90 font-sans">
-                    {experiment.labId === "artificial-intelligence" ? (
+                    {isPolicyIteration ? (
                       <>
                         <li>Convergence threshold: Policy evaluation repeats until max state difference Δ &lt; θ (typically 1e-4).</li>
                         <li>Policy stability: Policy improvement verifies if old action equals new greedy action for every state.</li>
@@ -461,11 +474,11 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   </ul>
                 </div>
 
-                {/* Official Algorithm Pseudocode for AI Lab matching Screenshot 104435 */}
-                {experiment.labId === "artificial-intelligence" && (
+                {/* Official Algorithm Pseudocode for Policy Iteration */}
+                {isPolicyIteration && (
                   <div className="space-y-3 pt-3 border-t border-border/60">
                     <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-[#ea580c] underline-offset-4 font-heading">
-                      📜 Policy Iteration Algorithm (Sutton &amp; Barto, 2019)
+                      Policy Iteration Algorithm (Sutton &amp; Barto, 2019)
                     </h3>
                     <div className="p-4 bg-slate-950 text-slate-100 font-mono text-xs rounded-none border border-slate-800 space-y-3 overflow-x-auto">
                       <div className="text-emerald-400 font-bold border-b border-slate-800 pb-2">
@@ -670,8 +683,8 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   </Badge>
                 </div>
 
-                {/* If Artificial Intelligence Lab: Render PolicyIterationVisualizer */}
-                {experiment.labId === "artificial-intelligence" ? (
+                {/* Render PolicyIterationVisualizer only for Policy Iteration experiment */}
+                {isPolicyIteration ? (
                   <div className="space-y-6">
                     <PolicyIterationVisualizer />
 
@@ -835,8 +848,9 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                       {/* Right Column: Instruction Latencies Inputs */}
                       <div className="space-y-3">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans">
-                          ⚙ Instruction Latencies (Cycles)
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans inline-flex items-center gap-1.5">
+                          <Settings2 className="h-3.5 w-3.5 text-[#0284c7]" />
+                          <span>Instruction Latencies (Cycles)</span>
                         </h4>
                         <div className="border border-border rounded-none bg-muted/20 p-3">
                           <div className="grid grid-cols-5 gap-2 text-center text-xs">
@@ -1195,7 +1209,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                           <div className="space-y-2">
                             <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                               <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-none bg-emerald-400 animate-pulse" />
+                                <span className="w-2 h-2 rounded-none bg-emerald-400" />
                                 Simulation Console Stream
                               </span>
                               <Badge variant="outline" className="text-[10px] font-mono border-slate-700 text-slate-300 rounded-none">
@@ -1297,7 +1311,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   defaultTopic={experiment.title}
                   defaultVideoUrl={experiment.sections.videoUrl}
                   references={
-                    experiment.labId === "artificial-intelligence"
+                    isPolicyIteration
                       ? {
                           textBooks: [
                             "Russell, S., & Norvig, P. (2020). Artificial Intelligence: A Modern Approach (4th ed.). Pearson.",
@@ -1408,7 +1422,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                     {feedbackSubmitted ? (
                       <div className="py-6 text-center space-y-2 text-emerald-600 dark:text-emerald-400">
-                        <CheckCircle2 className="h-10 w-10 mx-auto animate-bounce" />
+                        <CheckCircle2 className="h-10 w-10 mx-auto" />
                         <p className="font-bold text-sm">Thank you for your feedback!</p>
                         <p className="text-xs text-muted-foreground">— The Virtual Labs Team</p>
                       </div>

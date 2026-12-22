@@ -290,7 +290,7 @@ export function LinkedListDisplay({
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 rounded-lg bg-[#1e88e5]/10 flex items-center justify-center text-[#1e88e5]">
             {highlightedNodes.length > 0 ? (
-              <Activity className="h-5 w-5 animate-pulse" />
+              <Activity className="h-5 w-5" />
             ) : (
               <CheckCircle2 className="h-5 w-5" />
             )}

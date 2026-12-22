@@ -32,7 +32,7 @@ export const Hero = () => (
             </p>
           </div>
           <div className="flex flex-row gap-4">
-            <Link href="https://github.com/yourusername/ds-visualizer" target="_blank" rel="noopener noreferrer">
+            <Link href="https://github.com/ROHITHELAYARAJA/Virtual-Labs" target="_blank" rel="noopener noreferrer">
               <Button className="gap-4" variant="outline">
                 View on GitHub <Github className="w-4 h-4" />
               </Button>

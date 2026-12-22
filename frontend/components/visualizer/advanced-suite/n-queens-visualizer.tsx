@@ -636,7 +636,7 @@ export function NQueensVisualizer() {
         <Card className="lg:col-span-7 p-6 bg-card border-border/80 rounded-2xl flex flex-col items-center justify-center min-h-[460px] shadow-xs relative overflow-hidden">
           {/* Solution celebratory glow */}
           {currentStep.actionType === "solution" && (
-            <div className="absolute inset-0 bg-emerald-500/10 border-2 border-emerald-500/40 rounded-2xl pointer-events-none animate-pulse" />
+            <div className="absolute inset-0 bg-emerald-500/10 border-2 border-emerald-500/40 rounded-2xl pointer-events-none" />
           )}
 
           {/* Board Header Status */}
@@ -646,12 +646,12 @@ export function NQueensVisualizer() {
             </span>
 
             {currentStep.actionType === "solution" ? (
-              <Badge className="bg-emerald-500 text-white font-mono font-bold animate-bounce gap-1">
+              <Badge className="bg-emerald-500 text-white font-mono font-bold gap-1">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Solution #{currentStep.solutionNumber} Discovered!
               </Badge>
             ) : currentStep.conflictCell ? (
-              <Badge variant="destructive" className="font-mono font-bold text-[10px] animate-pulse">
+              <Badge variant="destructive" className="font-mono font-bold text-[10px]">
                 Collision: Row {currentStep.conflictCell.r}, Col {currentStep.conflictCell.c}
               </Badge>
             ) : (

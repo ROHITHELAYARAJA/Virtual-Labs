@@ -255,7 +255,7 @@ export function CodingSheetsView() {
                       {meta.badge}
                     </Badge>
                     {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-[#1e88e5] animate-ping" />
+                      <span className="h-2 w-2 rounded-full bg-[#1e88e5]" />
                     )}
                   </div>
                   <h3 className="font-bold text-sm text-foreground">{meta.title}</h3>

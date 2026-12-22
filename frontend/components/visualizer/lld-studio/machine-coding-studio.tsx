@@ -614,7 +614,7 @@ export function MachineCodingStudio() {
           <Card className="p-5 bg-card border-border/80 rounded-2xl shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="p-3 bg-muted/60 rounded-2xl border border-border flex items-center gap-3">
-                <Clock className="h-6 w-6 text-primary animate-pulse" />
+                <Clock className="h-6 w-6 text-primary" />
                 <div>
                   <span className="text-[10px] font-mono text-muted-foreground uppercase font-bold block">Interview Timer</span>
                   <span className="text-2xl font-black font-mono text-foreground tracking-wider">

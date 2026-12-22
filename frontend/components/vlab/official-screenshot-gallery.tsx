@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, ZoomIn, Eye, Sparkles, Image as ImageIcon } from "lucide-react";
+import { ExternalLink, ZoomIn, Eye, Image as ImageIcon } from "lucide-react";
 
 export interface ScreenshotItem {
   id: string;
@@ -150,9 +149,9 @@ export function OfficialScreenshotGallery() {
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-none border transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
                 categoryFilter === cat
-                  ? "bg-[#0284c7] text-white border-[#0284c7]"
+                  ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-foreground/80 border-border hover:bg-muted"
               }`}
             >
@@ -168,13 +167,13 @@ export function OfficialScreenshotGallery() {
           <div
             key={item.id}
             onClick={() => setSelectedScreenshot(item)}
-            className="group border border-border/70 hover:border-[#0284c7] bg-card overflow-hidden rounded-none shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col"
+            className="group border border-border hover:border-primary/60 bg-card overflow-hidden rounded-lg shadow-xs transition-colors cursor-pointer flex flex-col"
           >
             <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
               <img
                 src={`/artificial-intelligence-labs/${encodeURIComponent(item.fileName)}`}
                 alt={item.title}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover object-top"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-semibold">

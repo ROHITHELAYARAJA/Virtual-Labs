@@ -16,7 +16,11 @@ export default function AuthCallbackPage() {
       try {
         const searchParams = new URLSearchParams(window.location.search);
         const code = searchParams.get("code");
-        const next = searchParams.get("next") || "/dashboard";
+        const rawNext = searchParams.get("next") || "/dashboard";
+        const next =
+          rawNext.startsWith("/") && !rawNext.startsWith("//") && !rawNext.startsWith("/\\")
+            ? rawNext
+            : "/dashboard";
 
         if (code) {
           const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);

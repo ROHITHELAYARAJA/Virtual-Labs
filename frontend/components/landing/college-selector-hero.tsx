@@ -55,7 +55,7 @@ export function CollegeSelectorHero() {
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Institutional Badge */}
         <div className="flex flex-col items-center text-center space-y-4 max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold shadow-sm animate-pulse">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold shadow-sm">
             <Globe2 className="h-3.5 w-3.5" />
             <span>Multi-Campus Virtual Laboratories Enterprise Platform</span>
           </div>
@@ -164,7 +164,7 @@ export function CollegeSelectorHero() {
               <Card
                 key={college.slug}
                 onClick={() => handleSelectCollege(college)}
-                className={`relative cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border overflow-hidden ${
+                className={`relative cursor-pointer transition-all duration-300 hover:shadow-xl border overflow-hidden ${
                   isSelected
                     ? "border-primary ring-2 ring-primary/20 bg-card shadow-lg"
                     : "border-border/70 hover:border-primary/50 bg-card/60"

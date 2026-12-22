@@ -54,7 +54,7 @@ export interface ExperimentSection {
     javaCode: string;
     description: string;
   };
-  leetcodeProblems: LeetCodeProblem[];
+  leetcodeProblems?: LeetCodeProblem[];
   expectedOutput: string;
   targetAudience: {
     ug: string[];
@@ -241,6 +241,7 @@ export const ML_PREREQUISITES_DATA: MLPrerequisiteTopic[] = [
 export const EXPERIMENTS_DATA: Experiment[] = [
   ...DATA_SCIENCE_EXPERIMENTS,
   ...NETWORKS_EXPERIMENTS,
+  ...ML_EXPERIMENTS,
   ...DL_EXPERIMENTS,
   ...OS_EXPERIMENTS,
   ...OOPS_JAVA_EXPERIMENTS,

@@ -103,7 +103,7 @@ export function SystemDesignSimulator() {
         {/* Master Countdown Timer Bar */}
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-card rounded-xl border border-border flex items-center gap-2.5 font-mono shadow-xs">
-            <Clock className="h-4 w-4 text-purple-500 animate-pulse" />
+            <Clock className="h-4 w-4 text-purple-500" />
             <span className="text-lg font-black text-foreground tracking-wider">
               {formatTimer(totalSecondsRemaining)}
             </span>

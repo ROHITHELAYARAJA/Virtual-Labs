@@ -81,15 +81,62 @@ function mapSupabaseAuthError(err: any, mode: "signin" | "signup"): string {
   return err?.message || "Authentication error occurred.";
 }
 
+function resolveAcademicCohort(rawYear: string, rawCohort: string, regNo: string) {
+  const year = (rawYear || "").trim();
+  const cohort = (rawCohort || "").trim();
+  const reg = (regNo || "").trim().toUpperCase();
+
+  if (
+    cohort.includes("IV") ||
+    year.includes("IV") ||
+    year.includes("Fourth") ||
+    year.includes("4th") ||
+    reg.startsWith("922523")
+  ) {
+    return { year: "IV Year", semester: "Semester VII", cohort: "IV AIDS" };
+  }
+
+  if (
+    cohort.includes("III") ||
+    year.includes("III") ||
+    year.includes("Third") ||
+    year.includes("3rd") ||
+    reg.startsWith("922524")
+  ) {
+    return { year: "III Year", semester: "Semester V", cohort: "III AIDS" };
+  }
+
+  if (
+    cohort.includes("II") ||
+    year.includes("II") ||
+    year.includes("Second") ||
+    year.includes("2nd") ||
+    reg.startsWith("922525")
+  ) {
+    return { year: "II Year", semester: "Semester III", cohort: "II AIDS" };
+  }
+
+  if (
+    /\bI\b/.test(cohort) ||
+    /\bI\b/.test(year) ||
+    year.includes("First") ||
+    year.includes("1st")
+  ) {
+    return { year: "I Year", semester: "Semester I", cohort: "I AIDS" };
+  }
+
+  return { year: "III Year", semester: "Semester V", cohort: "III AIDS" };
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (session?.user) {
-        handleUserSession(session.user);
+        await handleUserSession(session.user);
       } else {
         checkLocalFallback();
       }
@@ -97,8 +144,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_OUT") {
+        setUser(null);
+        setStudentProfile(null);
+        setLoading(false);
+        return;
+      }
       if (session?.user) {
         await handleUserSession(session.user);
+      } else {
         checkLocalFallback();
       }
       setLoading(false);
@@ -155,23 +209,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }));
       }
     } else {
-      let resolvedYear = currentUser.user_metadata?.year || "III Year";
-      let resolvedSemester = "Semester V";
-      let resolvedCohort = currentUser.user_metadata?.cohort || "III AIDS";
-
-      if (resolvedCohort.includes("II") || resolvedYear.includes("II") || regNo.startsWith("922525")) {
-        resolvedYear = "II Year";
-        resolvedSemester = "Semester III";
-        resolvedCohort = "II AIDS";
-      } else if (resolvedCohort.includes("IV") || resolvedYear.includes("IV") || regNo.startsWith("922523")) {
-        resolvedYear = "IV Year";
-        resolvedSemester = "Semester VII";
-        resolvedCohort = "IV AIDS";
-      } else {
-        resolvedYear = "III Year";
-        resolvedSemester = "Semester V";
-        resolvedCohort = "III AIDS";
-      }
+      const {
+        year: resolvedYear,
+        semester: resolvedSemester,
+        cohort: resolvedCohort
+      } = resolveAcademicCohort(
+        currentUser.user_metadata?.year || "",
+        currentUser.user_metadata?.cohort || "",
+        regNo
+      );
 
       const defaultProfile: StudentProfile = {
         uid: currentUser.id,
@@ -441,23 +487,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const reg = authenticatedStudent.registerNumber;
       const rawCohort = authenticatedStudent.cohort || "";
       const rawYear = authenticatedStudent.year || "";
-      let resolvedYear = rawYear || "III Year";
-      let resolvedSemester = "Semester V";
-      let resolvedCohort = rawCohort || "III AIDS";
-
-      if (rawCohort.includes("II") || rawYear.includes("II") || rawYear.includes("Second") || reg.startsWith("922525")) {
-        resolvedYear = "II Year";
-        resolvedSemester = "Semester III";
-        resolvedCohort = "II AIDS";
-      } else if (rawCohort.includes("IV") || rawYear.includes("IV") || rawYear.includes("Fourth") || reg.startsWith("922523")) {
-        resolvedYear = "IV Year";
-        resolvedSemester = "Semester VII";
-        resolvedCohort = "IV AIDS";
-      } else {
-        resolvedYear = "III Year";
-        resolvedSemester = "Semester V";
-        resolvedCohort = "III AIDS";
-      }
+      const {
+        year: resolvedYear,
+        semester: resolvedSemester,
+        cohort: resolvedCohort
+      } = resolveAcademicCohort(rawYear, rawCohort, reg);
 
       const existingDb = await getStudentProfileFromDb(authenticatedStudent.registerNumber);
       const studentCompletedExps = existingDb?.completedExperiments || [];
@@ -567,7 +601,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setStudentProfile(null);
       if (typeof window !== "undefined") {
         localStorage.removeItem("vsb_student_profile_data");
+        localStorage.removeItem("vlab_active_student");
         localStorage.removeItem("vlab_auth_token");
+        if (studentProfile?.uid) {
+          localStorage.removeItem(`vlab_student_${studentProfile.uid}`);
+        }
+        window.dispatchEvent(new Event("storage"));
       }
     } catch (err: any) {
       console.error("Delete account error:", err);

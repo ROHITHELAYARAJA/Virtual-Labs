@@ -26,7 +26,6 @@ import {
   Users,
   CheckCircle2
 } from "lucide-react";
-import { motion } from "framer-motion";
 import Link from "next/link";
 
 export default function StudentDashboardPage() {
@@ -79,14 +78,9 @@ export default function StudentDashboardPage() {
       <Navbar />
       <main className="flex-1 bg-muted/20 pt-36 sm:pt-40 pb-16">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          {/* Animated Motion Header */}
+          {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pb-2">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="space-y-2"
-            >
+            <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <Badge variant="outline" className="text-xs bg-primary/10 text-primary border-primary/30">
                   Academic Progress Hub
@@ -95,57 +89,22 @@ export default function StudentDashboardPage() {
                   {studentProfile?.semester || (studentProfile?.registerNumber?.startsWith("922525") ? "Semester III" : "Semester V")}
                 </Badge>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
                   Live Student Session
                 </span>
               </div>
 
-              {/* Animated Welcome & Student Name */}
+              {/* Welcome & Student Name */}
               <div className="flex items-center gap-2.5 flex-wrap">
-                <motion.h1
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="text-2xl sm:text-3xl lg:text-4xl font-black text-foreground tracking-tight font-heading flex items-center gap-2 flex-wrap"
-                >
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-foreground tracking-tight font-heading flex items-center gap-2 flex-wrap">
                   <span>Welcome back,</span>
-                  <motion.span
-                    className="bg-gradient-to-r from-primary via-rose-500 to-amber-500 bg-clip-text text-transparent font-extrabold"
-                    animate={{
-                      backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                    }}
-                    transition={{
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  >
+                  <span className="bg-gradient-to-r from-primary via-rose-500 to-amber-500 bg-clip-text text-transparent font-extrabold">
                     {studentName}
-                  </motion.span>
-                </motion.h1>
-
-                <motion.span
-                  className="inline-block text-2xl sm:text-3xl origin-[70%_70%] cursor-default"
-                  animate={{
-                    rotate: [0, 14, -8, 14, -4, 10, 0],
-                  }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    repeatDelay: 1,
-                    ease: "easeInOut",
-                  }}
-                >
-                  👋
-                </motion.span>
+                  </span>
+                </h1>
               </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.25 }}
-                className="flex items-center gap-2 text-xs text-muted-foreground font-mono flex-wrap pt-0.5"
-              >
+              <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono flex-wrap pt-0.5">
                 <span className="px-2.5 py-0.5 rounded-md bg-primary/10 text-primary font-semibold border border-primary/20">
                   Reg No: {studentRollNo}
                 </span>
@@ -165,15 +124,10 @@ export default function StudentDashboardPage() {
                 <span>Dept. of Artificial Intelligence &amp; Data Science</span>
                 <span>•</span>
                 <span className="text-slate-500">VSB Engineering College</span>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex items-center gap-2 flex-wrap"
-            >
+            <div className="flex items-center gap-2 flex-wrap">
               <Button
                 variant="outline"
                 size="sm"
@@ -196,7 +150,7 @@ export default function StudentDashboardPage() {
                 <LogOut className="h-3.5 w-3.5" /> Sign Out
               </Button>
 
-            </motion.div>
+            </div>
           </div>
 
           {/* Academic Semester Awareness Banner */}

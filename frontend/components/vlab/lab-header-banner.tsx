@@ -2,9 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Star, Bug, MessageSquareHeart, Home, Users, Mail, CheckCircle2 } from "lucide-react";
+import { Star, Bug, CheckCircle2, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,140 +58,114 @@ export function LabHeaderBanner({
     }, 1200);
   };
 
+  const experimentsHref = labId ? `/labs/${labId}` : "/labs";
+
   return (
-    <div className="w-full bg-background border-b border-border/60 font-sans">
-      {/* Official Top Bar matching Screenshots 112447, 112538 */}
-      <div className="w-full bg-white dark:bg-card border-b border-border/40">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-          {/* Left Brand: Hamburger + MoE Virtual Labs Logo */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/labs"
-              className="p-1.5 text-muted-foreground hover:text-foreground transition-colors"
-              title="Toggle Navigation"
-            >
-              <span className="text-xl font-bold leading-none">☰</span>
-            </Link>
+    <div className="w-full bg-card border-b border-border font-sans">
+      <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        {/* Contextual Breadcrumbs */}
+        <nav
+          aria-label="Laboratory Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-muted-foreground min-w-0"
+        >
+          <Link href="/labs" className="text-primary hover:underline transition-colors">
+            {discipline}
+          </Link>
 
-            <Link href="/" className="flex items-center gap-2.5 group select-none">
-              <img
-                src="/virtual-lab-icon.png"
-                alt="Virtual Lab"
-                className="w-8 h-8 object-contain rounded-md transition-transform group-hover:scale-105"
-              />
-              <span className="text-base font-black tracking-tight leading-tight text-[#0284c7] dark:text-[#38bdf8] font-heading">
-                Virtual Lab
+          {labName && (
+            <>
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 shrink-0" />
+              {labId ? (
+                <Link href={`/labs/${labId}`} className="text-primary hover:underline transition-colors">
+                  {labName}
+                </Link>
+              ) : (
+                <span className="text-foreground font-semibold">{labName}</span>
+              )}
+            </>
+          )}
+
+          {experimentTitle && (
+            <>
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 shrink-0" />
+              <Link
+                href={experimentsHref}
+                className="text-primary hover:underline transition-colors"
+              >
+                Experiments
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 shrink-0 hidden sm:inline" />
+              <span className="text-foreground font-semibold truncate max-w-[260px] hidden sm:inline">
+                {experimentTitle}
               </span>
-            </Link>
+            </>
+          )}
+        </nav>
+
+        {/* Contextual Actions: Star Rating, Rate Lab & Report Issue */}
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-0.5" title="Rate this lab / experiment">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                aria-label={`Rate ${star} out of 5 stars`}
+                onClick={() => {
+                  setRating(star);
+                  setIsRateModalOpen(true);
+                }}
+                onMouseEnter={() => setHoverRating(star)}
+                onMouseLeave={() => setHoverRating(null)}
+                className="text-amber-500 hover:text-amber-400 transition-colors p-0.5 cursor-pointer"
+              >
+                <Star
+                  className={`h-4 w-4 ${
+                    (hoverRating !== null ? star <= hoverRating : star <= rating)
+                      ? "fill-amber-400 text-amber-400"
+                      : "text-amber-400/30"
+                  }`}
+                />
+              </button>
+            ))}
           </div>
 
-          {/* Right Tools: Star Rating, Rate Me, Report a Bug, Top Links */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Interactive Star Rating matching Screenshots 112447 & 112538 */}
-            <div className="flex items-center gap-0.5" title="Rate this lab / experiment">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => {
-                    setRating(star);
-                    setIsRateModalOpen(true);
-                  }}
-                  onMouseEnter={() => setHoverRating(star)}
-                  onMouseLeave={() => setHoverRating(null)}
-                  className="text-amber-400 hover:scale-110 transition-transform p-0.5 cursor-pointer"
-                >
-                  <Star
-                    className={`h-4 w-4 ${
-                      (hoverRating !== null ? star <= hoverRating : star <= rating)
-                        ? "fill-amber-400 text-amber-400"
-                        : "text-amber-400/30"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setIsRateModalOpen(true)}
+            className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5 border-border hover:border-primary hover:text-primary transition-colors cursor-pointer"
+          >
+            <Star className="h-3.5 w-3.5" />
+            <span>Rate Lab</span>
+          </Button>
 
-            {/* Action Buttons: Rate Me & Report a Bug (Screenshot 112538) */}
-            <div className="flex items-center gap-2">
-              <Button
-                size="sm"
-                onClick={() => setIsRateModalOpen(true)}
-                className="h-8 px-3.5 rounded-full text-xs font-semibold bg-[#0284c7] hover:bg-[#0369a1] text-white shadow-xs"
-              >
-                Rate Me
-              </Button>
-
-              <Button
-                size="sm"
-                onClick={() => setIsBugModalOpen(true)}
-                className="h-8 px-3.5 rounded-full text-xs font-semibold bg-[#0284c7] hover:bg-[#0369a1] text-white shadow-xs"
-              >
-                Report a Bug
-              </Button>
-            </div>
-
-            {/* Top nav links (Screenshot 112447: HOME, PARTNERS, CONTACT) */}
-            <div className="hidden lg:flex items-center gap-4 pl-3 border-l border-border text-xs font-bold text-[#0284c7] dark:text-[#38bdf8]">
-              <Link href="/" className="hover:underline transition-colors uppercase">
-                HOME
-              </Link>
-              <Link href="/colleges" className="hover:underline transition-colors uppercase">
-                PARTNERS
-              </Link>
-              <Link href="/faculty" className="hover:underline transition-colors uppercase">
-                CONTACT
-              </Link>
-            </div>
-          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setIsBugModalOpen(true)}
+            className="h-8 px-3 rounded-lg text-xs font-semibold gap-1.5 border-border hover:border-primary hover:text-primary transition-colors cursor-pointer"
+          >
+            <Bug className="h-3.5 w-3.5" />
+            <span>Report Issue</span>
+          </Button>
         </div>
       </div>
 
-      {/* Prominent Bright Orange Horizontal Line matching Screenshots 112447, 112538 */}
-      <div className="h-1 bg-[#ea580c] w-full" />
-
-      {/* Breadcrumb Hierarchy matching Screenshot 112447 & 112538 */}
-      <div className="max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center gap-2 text-sm sm:text-base font-medium text-[#0284c7] dark:text-[#38bdf8]">
-        <Link href="/labs" className="hover:underline">
-          {discipline}
-        </Link>
-
-        {labName && (
-          <>
-            <span className="text-muted-foreground font-semibold px-0.5">&gt;</span>
-            {labId ? (
-              <Link href={`/labs/${labId}`} className="hover:underline">
-                {labName}
-              </Link>
-            ) : (
-              <span>{labName}</span>
-            )}
-          </>
-        )}
-
-        {experimentTitle && (
-          <>
-            <span className="text-muted-foreground font-semibold px-0.5">&gt;</span>
-            <span className="hover:underline text-[#0284c7] dark:text-[#38bdf8]">
-              Experiments
-            </span>
-          </>
-        )}
-      </div>
-
-      {/* Rate Me Modal */}
+      {/* Rate Lab Modal */}
       <Dialog open={isRateModalOpen} onOpenChange={setIsRateModalOpen}>
-        <DialogContent className="max-w-md rounded-none p-6">
+        <DialogContent className="max-w-md rounded-lg p-6">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold font-heading">Rate This Laboratory Experience</DialogTitle>
+            <DialogTitle className="text-lg font-bold font-heading">
+              Rate This Laboratory Experience
+            </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Your feedback helps national academic institutes improve interactive simulations.
+              Your feedback helps our department improve interactive simulations and lab manuals.
             </DialogDescription>
           </DialogHeader>
 
           {rateSuccess ? (
             <div className="py-6 text-center space-y-2 text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-10 w-10 mx-auto animate-bounce" />
+              <CheckCircle2 className="h-10 w-10 mx-auto" />
               <p className="font-bold text-sm">Thank you for rating Virtual Labs!</p>
             </div>
           ) : (
@@ -208,21 +188,31 @@ export function LabHeaderBanner({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold">Your Review & Suggestions</Label>
+                <Label className="text-xs font-semibold">Your Review &amp; Suggestions</Label>
                 <Textarea
                   placeholder="What did you learn? How can we make the simulation smoother?"
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
-                  className="text-xs min-h-[90px] rounded-none"
+                  className="text-xs min-h-[90px] rounded-lg"
                   required
                 />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" size="sm" className="rounded-none" onClick={() => setIsRateModalOpen(false)}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="rounded-lg"
+                  onClick={() => setIsRateModalOpen(false)}
+                >
                   Cancel
                 </Button>
-                <Button type="submit" size="sm" className="bg-[#0284c7] hover:bg-[#0369a1] text-white rounded-none">
+                <Button
+                  type="submit"
+                  size="sm"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg"
+                >
                   Submit Rating
                 </Button>
               </div>
@@ -231,11 +221,13 @@ export function LabHeaderBanner({
         </DialogContent>
       </Dialog>
 
-      {/* Report a Bug Modal */}
+      {/* Report Issue Modal */}
       <Dialog open={isBugModalOpen} onOpenChange={setIsBugModalOpen}>
-        <DialogContent className="max-w-md rounded-none p-6">
+        <DialogContent className="max-w-md rounded-lg p-6">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold font-heading">Report a Simulation or Content Issue</DialogTitle>
+            <DialogTitle className="text-lg font-bold font-heading">
+              Report a Simulation or Content Issue
+            </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
               Help our development team fix issues in this experiment.
             </DialogDescription>
@@ -243,8 +235,10 @@ export function LabHeaderBanner({
 
           {bugSuccess ? (
             <div className="py-6 text-center space-y-2 text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-10 w-10 mx-auto animate-bounce" />
-              <p className="font-bold text-sm">Issue logged! Our developer team has been notified.</p>
+              <CheckCircle2 className="h-10 w-10 mx-auto" />
+              <p className="font-bold text-sm">
+                Issue logged! Our developer team has been notified.
+              </p>
             </div>
           ) : (
             <form onSubmit={handleBugSubmit} className="space-y-3.5 pt-2">
@@ -255,7 +249,7 @@ export function LabHeaderBanner({
                   value={bugReport.title}
                   onChange={(e) => setBugReport({ ...bugReport, title: e.target.value })}
                   required
-                  className="text-xs h-9 rounded-none"
+                  className="text-xs h-9 rounded-lg"
                 />
               </div>
 
@@ -267,7 +261,7 @@ export function LabHeaderBanner({
                   value={bugReport.email}
                   onChange={(e) => setBugReport({ ...bugReport, email: e.target.value })}
                   required
-                  className="text-xs h-9 rounded-none"
+                  className="text-xs h-9 rounded-lg"
                 />
               </div>
 
@@ -278,16 +272,26 @@ export function LabHeaderBanner({
                   value={bugReport.description}
                   onChange={(e) => setBugReport({ ...bugReport, description: e.target.value })}
                   required
-                  className="text-xs min-h-[90px] rounded-none"
+                  className="text-xs min-h-[90px] rounded-lg"
                 />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" size="sm" className="rounded-none" onClick={() => setIsBugModalOpen(false)}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="rounded-lg"
+                  onClick={() => setIsBugModalOpen(false)}
+                >
                   Cancel
                 </Button>
-                <Button type="submit" size="sm" className="bg-[#0369a1] hover:bg-[#075985] text-white rounded-none">
-                  Send Bug Report
+                <Button
+                  type="submit"
+                  size="sm"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg"
+                >
+                  Send Issue Report
                 </Button>
               </div>
             </form>

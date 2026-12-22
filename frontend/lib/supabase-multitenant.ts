@@ -102,7 +102,7 @@ const INITIAL_MATERIALS_SEED: CollegeMaterial[] = [
     category: "Lecture Notes",
     department: "CSE",
     semester: "Semester III",
-    fileUrl: "https://cit.edu.in/downloads/daa-handout.pdf",
+    fileUrl: "/resources",
     fileType: "pdf",
     uploadedBy: "CIT Lab Incharge",
     createdAt: new Date(Date.now() - 86400000 * 7).toISOString()
@@ -115,7 +115,7 @@ const INITIAL_MATERIALS_SEED: CollegeMaterial[] = [
     category: "Lecture Notes",
     department: "IT",
     semester: "Semester IV",
-    fileUrl: "https://psgtech.edu/notes/dbms-perf.pdf",
+    fileUrl: "/resources",
     fileType: "pdf",
     uploadedBy: "PSG IT Faculty",
     createdAt: new Date(Date.now() - 86400000 * 2).toISOString()
@@ -443,7 +443,7 @@ const INITIAL_VIDEOS_SEED: CollegeVideoTutorial[] = [
     title: "CIT Lab Orientation: Virtual Laboratory Workflow & Submission",
     topic: "Portal Orientation",
     department: "All Departments",
-    youtubeUrl: "https://www.youtube.com/watch?v=sample-cit",
+    youtubeUrl: "https://www.youtube.com/watch?v=8hly31xKli0",
     language: "English",
     duration: "12:30 mins",
     uploadedBy: "CIT E-Learning Cell",

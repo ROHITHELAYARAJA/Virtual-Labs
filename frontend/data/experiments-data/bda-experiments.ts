@@ -16,7 +16,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Downloading and installing Hadoop, Understand different Hadoop modes, Startup\rscripts, and Configuration files.",
       "objective": "Downloading and installing Hadoop, Understand different Hadoop modes, Startup\rscripts, and Configuration files.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Downloading and Installing Hadoop: Understanding Different",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [
@@ -93,7 +93,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement the following file management tasks in Hadoop:\r Gain hands-on experience with file management tasks in Hadoop using the Hadoop\rDistributed File System (HDFS)\r Learn how to add files and directories, retrieve files, and delete files in HDFS.\rBackground Information:\rHadoop is a powerful framework for the distributed processing of large datasets. The Hadoop\rDistributed File System (HDFS) is a key component of Hadoop that provides reliable and scalable\rstorage for big data. Understanding file management in HDFS is crucial for effective data\rprocessing and analysis in Hadoop.",
       "objective": "To implement the following file management tasks in Hadoop:\r Gain hands-on experience with file management tasks in Hadoop using the Hadoop\rDistributed File System (HDFS)\r Learn how to add files and directories, retrieve files, and delete files in HDFS.\rBackground Information:\rHadoop is a powerful framework for the distributed processing of large datasets. The Hadoop\rDistributed File System (HDFS) is a key component of Hadoop that provides reliable and scalable\rstorage for big data. Understanding file management in HDFS is crucial for effective data\rprocessing and analysis in Hadoop.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Hadoop Implementation of file management tasks, such as Adding",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [
@@ -170,7 +170,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Implement matrix multiplication using Hadoop MapReduce to understand the distributed\rprocessing capabilities of Hadoop.",
       "objective": "Implement matrix multiplication using Hadoop MapReduce to understand the distributed\rprocessing capabilities of Hadoop.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Implement of Matrix Multiplication with Hadoop MapReduce",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [
@@ -247,7 +247,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Implement Big Data distributed tasks for Run a basic Word Count MapReduce program to understand.",
       "objective": "Implement Big Data distributed tasks for Run a basic Word Count MapReduce program to understand.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Run a basic Word Count MapReduce program to understand",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [
@@ -324,7 +324,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To Install Apache Hive on a Hadoop cluster or standalone setup, document the process\rWith screenshots and configurations, and perform practical examples show casing HiveQL queries\rfor data management and analysis.\rSteps for hive installation\r• Download and Unzip Hive\r• Edit the. Bash rc file\r• Edit hive-config.sh file\r• Create Hive directories in HDFS\r• Initiate Derby database\r• Configure hive-site.xml file",
       "objective": "To Install Apache Hive on a Hadoop cluster or standalone setup, document the process\rWith screenshots and configurations, and perform practical examples show casing HiveQL queries\rfor data management and analysis.\rSteps for hive installation\r• Download and Unzip Hive\r• Edit the. Bash rc file\r• Edit hive-config.sh file\r• Create Hive directories in HDFS\r• Initiate Derby database\r• Configure hive-site.xml file",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Installation of Hive along with practice examples",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [
@@ -401,7 +401,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To Install HBase on Ubuntu18.04 HBase in a Standalone Mod",
       "objective": "To Install HBase on Ubuntu18.04 HBase in a Standalone Mod",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Installation of HBase, Installing thrift along with Practice",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [
@@ -478,7 +478,7 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To import or export, the order of columns in MySQL and Hive",
       "objective": "To import or export, the order of columns in MySQL and Hive",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
       "videoTitle": "Big Data Analytics: Practice importing and exporting data from various databases.",
       "videoChannel": "Big Data Engineering & Apache Hadoop",
       "prerequisites": [

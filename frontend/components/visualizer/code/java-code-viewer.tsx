@@ -527,7 +527,7 @@ export function JavaCodeViewer({
             <FileCode className="w-3.5 h-3.5 text-[#569cd6] shrink-0" />
             <span className="truncate">{displayFileName}</span>
             {hasModified && activeTab !== "view" && (
-              <span className="w-2 h-2 rounded-full bg-[#007acc] ml-1 shrink-0 animate-pulse" title="Modified code" />
+              <span className="w-2 h-2 rounded-full bg-[#007acc] ml-1 shrink-0" title="Modified code" />
             )}
           </div>
 
@@ -585,7 +585,7 @@ export function JavaCodeViewer({
             size="sm"
             onClick={handleRunJavaCode}
             disabled={isExecuting}
-            className="h-7 px-3 text-xs font-mono bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-md font-bold gap-1.5 shadow-xs transition-all hover:scale-102 cursor-pointer"
+            className="h-7 px-3 text-xs font-mono bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-md font-bold gap-1.5 shadow-xs transition-colors cursor-pointer"
             title="Compile & Run Java Code (Ctrl+Enter)"
           >
             {isExecuting ? (
@@ -851,7 +851,7 @@ export function JavaCodeViewer({
                 <span className="font-bold text-[#cccccc]">Execution Console</span>
 
                 {executionStatus === "running" && (
-                  <span className="flex items-center gap-1 text-[#ffd700] text-[11px] animate-pulse font-semibold">
+                  <span className="flex items-center gap-1 text-[#ffd700] text-[11px] font-semibold">
                     <Loader2 className="w-3 h-3 animate-spin" />
                     Compiling &amp; Running...
                   </span>
