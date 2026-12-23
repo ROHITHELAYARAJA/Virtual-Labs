@@ -930,6 +930,7 @@ export function MultiLangCodeViewer({
           language: activeLang,
           stdin: customStdin,
         }),
+        signal: AbortSignal.timeout(12000),
       });
 
       const data = await res.json();
