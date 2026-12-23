@@ -113,11 +113,11 @@ export function BroadAreasGrid() {
                 <div>
                   <CardHeader className="space-y-3.5 pb-3">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-border/80 bg-white p-0.5 shrink-0 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-border/80 bg-white p-2 shrink-0 flex items-center justify-center shadow-xs">
                         <img
-                          src={`/lab-logos/${lab.id}.png`}
+                          src={`/lab-logos/${lab.id}.svg`}
                           alt={`${lab.name} logo`}
-                          className="w-full h-full object-contain rounded-md"
+                          className="w-full h-full object-contain"
                         />
                       </div>
                       <span className="bg-accent text-primary border border-primary/15 font-mono text-[13px] font-medium px-2.5 py-1 rounded-md shrink-0">
