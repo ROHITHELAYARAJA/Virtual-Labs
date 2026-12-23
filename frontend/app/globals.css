@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
-    --font-heading: "Source Sans 3", "Roboto", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --background: 0 0% 100%;
     --foreground: 210 11% 15%;
@@ -86,9 +86,12 @@
     line-height: 1.6;
     -webkit-tap-highlight-color: transparent;
   }
-  h1, h2, h3, h4, .font-heading {
+  h1, h2, h3, h4, h5, h6, .font-heading {
     font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
     letter-spacing: -0.025em;
+  }
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   }
 }
 
