@@ -121,7 +121,6 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} V.S.B. Engineering College &middot; Department of Artificial Intelligence &amp; Data Science Virtual Laboratories.
           </p>
-          <p className="font-medium text-white/90">Rohith E &amp; Nishanth A</p>
         </div>
       </div>
     </footer>
