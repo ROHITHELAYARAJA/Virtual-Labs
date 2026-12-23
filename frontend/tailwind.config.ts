@@ -63,8 +63,7 @@ export default {
   		},
   		fontFamily: {
   			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-  			heading: ['var(--font-heading)', 'Georgia', 'serif'],
-  			serif: ['var(--font-heading)', 'Georgia', 'serif'],
+  			heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
   			mono: ['var(--font-mono)', 'monospace'],
   		},
   		animation: {

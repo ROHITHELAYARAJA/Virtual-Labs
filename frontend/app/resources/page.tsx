@@ -169,54 +169,54 @@ function ResourcesPageContent() {
       case "Curriculum Handbook":
       case "Official Academic Guide":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/30">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
             Academic Curriculum
           </span>
         );
       case "Virtual Labs Manual":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 text-primary border border-primary/30">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
             Virtual Labs Manual
           </span>
         );
       case "VSB Autonomous Curriculum":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/15 text-primary border border-primary/30 flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span>VSB Autonomous Curriculum</span>
           </span>
         );
       case "YouTube Video":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 flex items-center gap-1">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/25 inline-flex items-center gap-1">
             <Video className="h-3 w-3" />
             <span>Video Guide</span>
           </span>
         );
       case "Simulation Studio":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30 flex items-center gap-1">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 inline-flex items-center gap-1">
             <FlaskConical className="h-3 w-3" />
             <span>Interactive Simulator</span>
           </span>
         );
       case "GeeksforGeeks":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span>Lab Reference</span>
           </span>
         );
       case "W3Schools":
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-accent text-foreground border border-border flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-muted text-foreground border border-border/80 inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span>Reference Guide</span>
           </span>
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-muted text-muted-foreground border">
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-muted text-muted-foreground border border-border/80">
             {provider}
           </span>
         );
@@ -226,15 +226,15 @@ function ResourcesPageContent() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
-      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-14">
+      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16">
         {/* Header Banner */}
         <div className="mb-10 text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
             <GraduationCap className="h-4 w-4" />
             <span>Curated In-App Academic Vault</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-foreground font-heading">
-            Department <span className="text-primary">Resource Vault</span>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-heading">
+            Department <span className="text-emerald-700 dark:text-emerald-400">Resource Vault</span>
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
             Direct in-app access to verified academic study materials, official institutional laboratory manuals, video masterclasses, and interactive virtual laboratories.
@@ -242,7 +242,7 @@ function ResourcesPageContent() {
         </div>
 
         {/* Filter Toolbar */}
-        <div className="bg-card/80 backdrop-blur-md border border-border rounded-2xl p-5 mb-8 space-y-4 shadow-sm">
+        <div className="rounded-2xl bg-card border border-border/80 surface-elevated p-5 mb-8 space-y-4">
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
@@ -250,7 +250,7 @@ function ResourcesPageContent() {
               placeholder="Search by subject, topic (e.g. Stack, Semaphores, SQL Joins, A* Search, AWS, Python)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-background border border-border/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40 text-foreground shadow-xs"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-background border border-border/80 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/50 text-foreground"
             />
           </div>
 
@@ -261,13 +261,13 @@ function ResourcesPageContent() {
               return (
                 <Button
                   key={type.key}
-                  variant={isActive ? "default" : "outline"}
+                  variant="outline"
                   size="sm"
                   onClick={() => setSelectedType(type.key)}
-                  className={`text-xs font-bold transition-all gap-1.5 rounded-xl ${
+                  className={`text-xs font-semibold transition-all gap-1.5 rounded-full px-4 ${
                     isActive
-                      ? "bg-primary text-white shadow-xs"
-                      : "hover:bg-muted"
+                      ? "bg-foreground text-background border-foreground hover:bg-foreground/90 hover:text-background"
+                      : "bg-background text-muted-foreground border-border/80 hover:text-foreground hover:bg-muted/60"
                   }`}
                 >
                   <IconComp className="h-3.5 w-3.5" />
@@ -275,7 +275,7 @@ function ResourcesPageContent() {
                 </Button>
               );
             })}
-            <span className="ml-auto text-xs text-muted-foreground font-mono">
+            <span className="ml-auto text-xs text-muted-foreground font-mono tabular-nums">
               Showing {filteredResources.length} items
             </span>
           </div>
@@ -292,24 +292,24 @@ function ResourcesPageContent() {
             return (
               <Card
                 key={idx}
-                className="flex flex-col h-full border border-border bg-card/90 hover:border-primary/50 hover:shadow-md transition-all group rounded-2xl overflow-hidden"
+                className="flex flex-col h-full rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all group overflow-hidden"
               >
                 <CardHeader className="p-5 pb-3 space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="space-y-1">
-                      <span className="text-[11px] font-bold text-primary tracking-wide uppercase font-mono">
+                    <div className="space-y-1.5">
+                      <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 tracking-wide uppercase font-mono">
                         {res.subject}
                       </span>
                       <div className="flex items-center gap-2 pt-0.5">
                         {getProviderBadge(res.provider)}
                       </div>
                     </div>
-                    <Badge variant="outline" className="text-[10px] font-mono shrink-0">
+                    <Badge variant="outline" className="text-[10px] font-mono shrink-0 rounded-full border-border/80">
                       {res.type}
                     </Badge>
                   </div>
 
-                  <CardTitle className="text-sm font-bold text-foreground font-heading leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                  <CardTitle className="text-sm font-bold text-foreground font-heading leading-snug line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                     <Link href={targetUrl} className="hover:underline">
                       {res.title}
                     </Link>
@@ -320,19 +320,19 @@ function ResourcesPageContent() {
                   </CardDescription>
 
                   {(res.duration || res.language || res.difficulty) && (
-                    <div className="flex items-center gap-2 pt-1 text-[11px] font-semibold text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-semibold text-muted-foreground">
                       {res.language && (
-                        <span className="bg-red-500/10 text-red-600 px-2 py-0.5 rounded-md text-[10px] font-mono">
+                        <span className="bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-mono">
                           {res.language}
                         </span>
                       )}
                       {res.duration && (
-                        <span className="bg-muted px-2 py-0.5 rounded-md text-[10px] font-mono">
+                        <span className="bg-muted px-2.5 py-0.5 rounded-full text-[10px] font-mono tabular-nums">
                           {res.duration}
                         </span>
                       )}
                       {res.difficulty && (
-                        <span className="bg-emerald-500/10 text-emerald-600 px-2 py-0.5 rounded-md text-[10px] font-mono">
+                        <span className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-mono">
                           {res.difficulty}
                         </span>
                       )}
@@ -344,17 +344,17 @@ function ResourcesPageContent() {
                   {res.tags && res.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {res.tags.slice(0, 3).map((tag, tIdx) => (
-                        <span key={tIdx} className="text-[10px] px-2 py-0.5 rounded-md bg-muted/60 text-muted-foreground font-mono">
+                        <span key={tIdx} className="text-[10px] px-2.5 py-0.5 rounded-full bg-muted/70 text-muted-foreground font-mono">
                           #{tag}
                         </span>
                       ))}
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-border/40 flex items-center justify-end">
+                  <div className="pt-3 border-t border-border/60 flex items-center justify-end">
 
                     {res.type === "Virtual Lab" ? (
-                      <Button size="sm" className="h-8 text-xs font-bold gap-1.5 rounded-xl bg-primary text-white hover:bg-primary/90" asChild>
+                      <Button size="sm" className="h-8 px-4 text-xs font-semibold gap-1.5 rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
                         <Link href={res.fileUrl}>
                           <Play className="h-3 w-3" />
                           <span>Launch Simulator</span>
@@ -364,21 +364,21 @@ function ResourcesPageContent() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-8 text-xs font-bold gap-1.5 rounded-xl text-red-600 hover:bg-red-500/10 border-red-500/30 cursor-pointer"
+                        className="h-8 px-4 text-xs font-semibold gap-1.5 rounded-full text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 border-amber-500/30 cursor-pointer"
                         onClick={() => setSelectedVideo(res)}
                       >
                         <Video className="h-3.5 w-3.5" />
                         <span>Watch in App</span>
                       </Button>
                     ) : res.type === "Lab Manual" ? (
-                      <Button size="sm" variant="outline" className="h-8 text-xs font-bold gap-1.5 rounded-xl text-primary border-primary/30 hover:bg-primary/10" asChild>
+                      <Button size="sm" variant="outline" className="h-8 px-4 text-xs font-semibold gap-1.5 rounded-full text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10" asChild>
                         <Link href={targetUrl}>
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>View Manual</span>
                         </Link>
                       </Button>
                     ) : (
-                      <Button size="sm" className="h-8 text-xs font-bold gap-1.5 rounded-xl bg-primary text-white hover:bg-primary/90" asChild>
+                      <Button size="sm" className="h-8 px-4 text-xs font-semibold gap-1.5 rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
                         <Link href={targetUrl}>
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>Open Material</span>
@@ -395,21 +395,21 @@ function ResourcesPageContent() {
 
         {/* In-App Video Tutorial Player Modal */}
         <Dialog open={!!selectedVideo} onOpenChange={(open) => !open && setSelectedVideo(null)}>
-          <DialogContent className="max-w-4xl p-0 overflow-hidden bg-background border border-border rounded-2xl shadow-2xl">
+          <DialogContent className="max-w-4xl p-0 overflow-hidden bg-card border border-border/80 rounded-2xl surface-elevated shadow-2xl">
             {selectedVideo && (
               <div>
                 {/* Header */}
-                <div className="p-4 sm:p-5 bg-gradient-to-r from-red-500/10 via-background to-card border-b border-border flex items-start justify-between gap-4">
-                  <div className="space-y-1 pr-6">
+                <div className="p-4 sm:p-5 bg-muted/30 border-b border-border/80 flex items-start justify-between gap-4">
+                  <div className="space-y-1.5 pr-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="outline" className="text-[10px] font-mono border-red-500/30 text-red-600 bg-red-500/5">
+                      <Badge variant="outline" className="text-[10px] font-mono rounded-full border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10">
                         {selectedVideo.language || "English"}
                       </Badge>
-                      <Badge variant="secondary" className="text-[10px] font-mono">
+                      <Badge variant="secondary" className="text-[10px] font-mono rounded-full">
                         {selectedVideo.subject}
                       </Badge>
                       {selectedVideo.duration && (
-                        <span className="text-[11px] text-muted-foreground font-mono">
+                        <span className="text-[11px] text-muted-foreground font-mono tabular-nums">
                           • {selectedVideo.duration}
                         </span>
                       )}
@@ -437,20 +437,20 @@ function ResourcesPageContent() {
                 </div>
 
                 {/* Actions Footer */}
-                <div className="p-4 bg-muted/40 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                <div className="p-4 bg-muted/30 border-t border-border/80 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
                     <span>Instructor: {selectedVideo.provider}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Button size="sm" variant="outline" className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-red-500/30 text-red-600 hover:bg-red-500/10" asChild>
+                    <Button size="sm" variant="outline" className="h-8 px-4 text-xs font-semibold gap-1.5 rounded-full border-border/80 text-foreground hover:bg-muted" asChild>
                       <a href={selectedVideo.fileUrl} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Open on YouTube</span>
                       </a>
                     </Button>
 
-                    <Button size="sm" className="h-8 text-xs font-bold gap-1.5 rounded-xl bg-primary text-white hover:bg-primary/90" asChild>
+                    <Button size="sm" className="h-8 px-4 text-xs font-semibold gap-1.5 rounded-full bg-primary text-primary-foreground hover:bg-primary/90" asChild>
                       <Link
                         href={`/resources/${getResourceId(selectedVideo)}`}
                         onClick={() => setSelectedVideo(null)}
@@ -479,8 +479,8 @@ export default function ResourcesPage() {
       fallback={
         <div className="flex flex-col min-h-screen bg-background">
           <Navbar />
-          <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-14 flex items-center justify-center">
-            <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+          <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
           </main>
           <Footer />
         </div>

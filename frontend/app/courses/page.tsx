@@ -65,16 +65,14 @@ export default function CoursesPage() {
   });
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-16">
+      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20">
         {/* Header Banner */}
         <div className="mb-10 max-w-3xl space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="block w-8 h-0.5 bg-primary shrink-0" aria-hidden="true" />
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-primary font-semibold">
-              Anna University Approved Regulation 2021/2026
-            </span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-[11px] font-mono font-semibold uppercase tracking-wider">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Anna University Regulation 2021 / 2026
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-heading">
             Curriculum &amp; <span className="text-primary">Semester Courses</span>
@@ -86,118 +84,127 @@ export default function CoursesPage() {
 
           {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div className="p-3.5 bg-card border border-border rounded-lg">
+            <div className="p-4 bg-card border border-border/80 rounded-2xl surface-elevated">
               <div className="text-2xl font-bold text-foreground font-heading">{COURSES_DATA.length}</div>
-              <div className="text-xs text-muted-foreground">Total Subjects</div>
+              <div className="text-xs text-muted-foreground mt-0.5">Total Subjects</div>
             </div>
-            <div className="p-3.5 bg-card border border-border rounded-lg">
+            <div className="p-4 bg-card border border-border/80 rounded-2xl surface-elevated">
               <div className="text-2xl font-bold text-primary font-heading">
                 {COURSES_DATA.filter((c) => !c.isLab).length}
               </div>
-              <div className="text-xs text-muted-foreground">Theory Courses</div>
+              <div className="text-xs text-muted-foreground mt-0.5">Theory Courses</div>
             </div>
-            <div className="p-3.5 bg-card border border-border rounded-lg">
-              <div className="text-2xl font-bold text-primary font-heading">
+            <div className="p-4 bg-card border border-border/80 rounded-2xl surface-elevated">
+              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-heading">
                 {COURSES_DATA.filter((c) => c.isLab).length}
               </div>
-              <div className="text-xs text-muted-foreground">Practical Labs</div>
+              <div className="text-xs text-muted-foreground mt-0.5">Practical Labs</div>
             </div>
-            <div className="p-3.5 bg-card border border-border rounded-lg">
+            <div className="p-4 bg-card border border-border/80 rounded-2xl surface-elevated">
               <div className="text-2xl font-bold text-foreground font-heading">8</div>
-              <div className="text-xs text-muted-foreground">Semesters</div>
+              <div className="text-xs text-muted-foreground mt-0.5">Semesters</div>
             </div>
           </div>
         </div>
 
         {/* Filters and Controls */}
-        <div className="bg-card border border-border rounded-lg p-4 sm:p-6 mb-8 space-y-4 shadow-xs">
+        <div className="bg-card border border-border/80 rounded-2xl p-5 sm:p-6 mb-8 space-y-5 surface-elevated">
           <div>
-            <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2.5 block">
+            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 block font-mono">
               Filter by Semester
             </label>
             <div className="flex flex-wrap gap-2">
-              <Button
+              <button
                 type="button"
-                variant={selectedSem === "all" ? "default" : "outline"}
-                size="sm"
                 onClick={() => setSelectedSem("all")}
-                className="text-xs rounded-lg"
+                className={`px-4 py-2 text-xs font-semibold rounded-full transition-all duration-150 cursor-pointer ${
+                  selectedSem === "all"
+                    ? "bg-foreground text-background shadow-xs"
+                    : "bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80"
+                }`}
               >
                 All Semesters
-              </Button>
+              </button>
               {semesters.map((sem) => (
-                <Button
+                <button
                   key={sem}
                   type="button"
-                  variant={selectedSem === sem.toString() ? "default" : "outline"}
-                  size="sm"
                   onClick={() => setSelectedSem(sem.toString())}
-                  className="text-xs rounded-lg"
+                  className={`px-4 py-2 text-xs font-semibold rounded-full transition-all duration-150 cursor-pointer ${
+                    selectedSem === sem.toString()
+                      ? "bg-foreground text-background shadow-xs"
+                      : "bg-muted text-muted-foreground hover:text-foreground hover:bg-muted/80"
+                  }`}
                 >
                   Sem {sem}
-                </Button>
+                </button>
               ))}
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-1">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 type="text"
                 placeholder="Search by course code, name, or keywords (e.g., CS301, Machine Learning)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-foreground"
+                className="w-full pl-10 pr-4 py-2.5 text-sm bg-background border border-border/80 rounded-full focus:outline-none focus:ring-2 focus:ring-primary/40 text-foreground placeholder:text-muted-foreground"
               />
             </div>
           </div>
         </div>
 
         {/* Courses Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCourses.map((course) => {
             const Icon = getCourseIcon(course);
 
             return (
               <Card
                 key={course.code}
-                className="flex flex-col h-full border border-border rounded-lg bg-card hover:border-primary/50 transition-colors shadow-xs group"
+                className="flex flex-col h-full border border-border/80 rounded-2xl bg-card surface-elevated hover:border-primary/40 transition-all duration-200 group"
               >
-                <CardHeader className="pb-3">
+                <CardHeader className="pb-3 p-6">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 rounded-lg bg-accent text-accent-foreground border border-primary/20 shrink-0">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
                         <div className="text-xs font-mono font-bold text-primary">{course.code}</div>
-                        <Badge variant="outline" className="text-[10px] mt-0.5 rounded-md font-mono">
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] mt-1 rounded-full font-mono bg-muted/50 border-border/80 px-2.5"
+                        >
                           Sem {course.sem} • {course.credits} Cr
                         </Badge>
                       </div>
                     </div>
                     <Badge
-                      variant={course.type === "Core" ? "default" : "outline"}
+                      variant="outline"
                       className={
-                        course.type === "Advanced"
-                          ? "text-[10px] rounded-md bg-accent text-accent-foreground border-primary/25"
-                          : "text-[10px] rounded-md"
+                        course.type === "Core"
+                          ? "text-[10px] rounded-full px-2.5 font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25"
+                          : course.type === "Advanced"
+                          ? "text-[10px] rounded-full px-2.5 font-semibold bg-accent text-accent-foreground border-primary/25"
+                          : "text-[10px] rounded-full px-2.5 font-medium bg-muted text-muted-foreground border-border/80"
                       }
                     >
                       {course.type}
                     </Badge>
                   </div>
-                  <CardTitle className="text-base font-bold text-foreground font-heading mt-2.5 group-hover:text-primary transition-colors">
+                  <CardTitle className="text-base font-bold text-foreground font-heading mt-3 group-hover:text-primary transition-colors leading-snug">
                     {course.name}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-1 flex flex-col justify-between pt-0 space-y-4">
-                  <CardDescription className="text-xs leading-relaxed line-clamp-3">
+                <CardContent className="flex-1 flex flex-col justify-between pt-0 px-6 pb-6 space-y-5">
+                  <CardDescription className="text-xs sm:text-sm leading-relaxed line-clamp-3">
                     {course.desc}
                   </CardDescription>
 
-                  <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
+                  <div className="pt-4 border-t border-border/70 flex items-center justify-between text-xs text-muted-foreground">
                     <div className="flex items-center gap-1.5">
                       <BookOpen className="h-3.5 w-3.5 text-primary" />
                       <span>{course.resources} Study Materials</span>
@@ -208,14 +215,19 @@ export default function CoursesPage() {
                         asChild
                         size="sm"
                         variant="default"
-                        className="text-xs h-7 gap-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg"
+                        className="text-xs h-8 px-3.5 gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold"
                       >
                         <Link href={course.labUrl || "/labs"}>
                           <FlaskConical className="h-3.5 w-3.5" /> Virtual Lab
                         </Link>
                       </Button>
                     ) : (
-                      <Button asChild size="sm" variant="outline" className="text-xs h-7 gap-1 rounded-lg">
+                      <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="text-xs h-8 px-3.5 gap-1 rounded-full border-border/80 hover:border-primary/40 hover:text-primary"
+                      >
                         <Link href="/resources">
                           View Vault <ArrowRight className="h-3 w-3" />
                         </Link>
@@ -229,8 +241,8 @@ export default function CoursesPage() {
         </div>
 
         {filteredCourses.length === 0 && (
-          <div className="text-center py-14 bg-card border border-border rounded-lg p-8 max-w-2xl mx-auto shadow-xs space-y-4">
-            <div className="h-12 w-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto text-primary">
+          <div className="text-center py-14 bg-card border border-border/80 rounded-2xl p-8 max-w-2xl mx-auto surface-elevated space-y-4">
+            <div className="h-12 w-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
               <GraduationCap className="h-6 w-6" />
             </div>
             <div>
@@ -253,7 +265,7 @@ export default function CoursesPage() {
                 setSelectedSem("all");
                 setSearchQuery("");
               }}
-              className="mt-2 rounded-lg"
+              className="mt-2 rounded-full px-5"
             >
               Explore Semesters 1 – 5 Courses
             </Button>

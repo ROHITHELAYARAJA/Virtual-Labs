@@ -38,24 +38,42 @@ export function ExperimentNavigationSidebar({
   className,
 }: ExperimentNavigationSidebarProps) {
   return (
-    <aside className={cn("w-full lg:w-56 shrink-0", className)}>
-      <div className="sticky top-24 space-y-2 pr-4 border-r border-border/60 min-h-[460px]">
-        {EXPERIMENT_TABS.map((tab) => {
+    <aside className={cn("w-full lg:w-60 shrink-0", className)} aria-label="Experiment sections">
+      <div className="sticky top-20 rounded-2xl bg-card border border-border/80 surface-elevated p-3 space-y-1">
+        <div className="px-3 pt-1 pb-2 mb-1 border-b border-border/60">
+          <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+            Lab Procedure
+          </p>
+        </div>
+        {EXPERIMENT_TABS.map((tab, idx) => {
           const isActive = activeTab === tab.id;
 
           return (
             <button
               key={tab.id}
               type="button"
+              aria-current={isActive ? "page" : undefined}
               onClick={() => onTabChange(tab.id)}
               className={cn(
-                "w-full text-left py-2 px-3 text-base rounded-lg transition-colors flex items-center justify-between cursor-pointer",
+                "w-full text-left py-2.5 px-3 text-sm rounded-xl transition-colors flex items-center justify-between gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isActive
-                  ? "text-primary bg-primary/10 font-bold"
-                  : "text-muted-foreground font-normal hover:text-primary hover:bg-accent"
+                  ? "bg-accent text-accent-foreground font-semibold border border-primary/20 shadow-2xs"
+                  : "text-muted-foreground font-medium hover:text-foreground hover:bg-muted/60 border border-transparent"
               )}
             >
-              <span>{tab.label}</span>
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className={cn(
+                    "text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full tabular-nums shrink-0",
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground"
+                  )}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="truncate">{tab.label}</span>
+              </span>
             </button>
           );
         })}

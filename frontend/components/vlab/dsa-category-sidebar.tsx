@@ -77,12 +77,14 @@ export function DSACategorySidebar({
 
   return (
     <aside className={cn("w-full shrink-0", className)} aria-label={headerTitle}>
-      <div className="bg-card border border-border rounded-lg p-4 shadow-xs space-y-3.5 sticky top-24">
+      <div className="rounded-2xl bg-card border border-border/80 surface-elevated p-4 sm:p-5 space-y-4 sticky top-20">
         {/* Header & Search */}
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between pb-1.5 border-b border-border/60">
-            <h3 className="font-heading font-bold text-sm sm:text-base text-primary flex items-center gap-2 min-w-0">
-              <BookOpen className="h-4 w-4 text-primary shrink-0" />
+        <div className="space-y-3">
+          <div className="flex items-center justify-between pb-2.5 border-b border-border/60">
+            <h3 className="font-heading font-bold text-sm sm:text-base text-foreground flex items-center gap-2 min-w-0">
+              <span className="h-7 w-7 rounded-xl bg-accent text-accent-foreground flex items-center justify-center shrink-0 border border-primary/15">
+                <BookOpen className="h-3.5 w-3.5" />
+              </span>
               <span className="truncate">{headerTitle}</span>
             </h3>
           </div>
@@ -91,20 +93,20 @@ export function DSACategorySidebar({
             <label htmlFor="roadmap-topic-search" className="sr-only">
               Search topics in {headerTitle}
             </label>
-            <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+            <Search className="absolute left-3.5 top-2.5 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
             <Input
               id="roadmap-topic-search"
               type="search"
               placeholder="Search topic or concept..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 text-xs h-9 bg-muted/30 border-border rounded-md focus-visible:ring-2 focus-visible:ring-ring"
+              className="pl-9 text-xs h-9 bg-muted/40 border-border/80 rounded-full focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
         </div>
 
         {/* Category List */}
-        <div className="space-y-3.5 max-h-[420px] xl:max-h-[480px] overflow-y-auto overscroll-contain pr-1">
+        <div className="space-y-4 max-h-[420px] xl:max-h-[480px] overflow-y-auto overscroll-contain pr-1">
           {filteredCategories.length === 0 ? (
             <p className="text-xs text-muted-foreground py-4 text-center">
               No matching topics found.
@@ -125,12 +127,12 @@ export function DSACategorySidebar({
                         {category.name}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono font-medium tabular-nums bg-muted px-1.5 py-0.5 rounded-md text-muted-foreground shrink-0">
+                    <span className="text-[10px] font-mono font-semibold tabular-nums bg-muted px-2 py-0.5 rounded-full text-muted-foreground shrink-0">
                       {categoryCompletedCount}/{category.topics.length}
                     </span>
                   </div>
 
-                  <div className="space-y-1 pl-2 border-l border-border ml-1.5">
+                  <div className="space-y-1 pl-2.5 border-l border-border/80 ml-1.5">
                     {category.topics.map((topic) => {
                       const isActive = topic.id === activeTopicId;
                       const isDone = completedTopicIds.includes(topic.id);
@@ -142,10 +144,10 @@ export function DSACategorySidebar({
                           aria-current={isActive ? "true" : undefined}
                           onClick={() => onSelectTopic(topic)}
                           className={cn(
-                            "w-full flex items-center justify-between text-left px-2.5 py-2 rounded-md text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            "w-full flex items-center justify-between text-left px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                             isActive
-                              ? "text-primary font-semibold bg-primary/10 border border-primary/25"
-                              : "text-foreground/80 hover:text-primary hover:bg-accent/50 font-medium border border-transparent"
+                              ? "bg-accent text-accent-foreground font-semibold border border-primary/25 shadow-2xs"
+                              : "text-foreground/80 hover:text-foreground hover:bg-muted/60 font-medium border border-transparent"
                           )}
                         >
                           <div className="flex items-center gap-2 min-w-0 pr-2">
@@ -165,10 +167,10 @@ export function DSACategorySidebar({
                           {topic.visualizerType && (
                             <span
                               className={cn(
-                                "text-[10px] px-1.5 py-0.5 rounded-sm font-mono font-medium shrink-0 border",
+                                "text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold shrink-0 border",
                                 isActive
                                   ? "bg-primary text-primary-foreground border-primary"
-                                  : "bg-accent text-accent-foreground border-border"
+                                  : "bg-accent/70 text-accent-foreground border-primary/20"
                               )}
                             >
                               Sim

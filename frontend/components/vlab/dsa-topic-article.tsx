@@ -56,7 +56,7 @@ export function TopicDiagramBox({
           size="sm"
           onClick={handleCopy}
           aria-label="Copy architecture diagram"
-          className="h-7 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground rounded-md gap-1.5 cursor-pointer"
+          className="h-7 px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-full gap-1.5 cursor-pointer"
         >
           {copied ? (
             <>
@@ -71,7 +71,7 @@ export function TopicDiagramBox({
           )}
         </Button>
       </div>
-      <pre className="bg-stone-950 text-stone-100 p-4 rounded-lg text-[13px] leading-relaxed font-mono overflow-x-auto border border-stone-800 whitespace-pre">
+      <pre className="bg-[#0F1115] text-zinc-100 p-4 sm:p-5 rounded-xl text-[13px] leading-relaxed font-mono overflow-x-auto border border-zinc-800 whitespace-pre">
         <code>{diagram}</code>
       </pre>
     </div>
@@ -102,11 +102,11 @@ export function TopicReferenceCodeBox({
   };
 
   return (
-    <div className="rounded-lg border border-stone-800 bg-stone-950 text-stone-100 overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-stone-900/90 border-b border-stone-800">
+    <div className="rounded-xl border border-zinc-800 bg-[#0F1115] text-zinc-100 overflow-hidden shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#161920] border-b border-zinc-800">
         <div className="flex items-center gap-2 flex-wrap">
-          <Code2 className="h-3.5 w-3.5 text-stone-400" />
-          <span className="text-xs font-semibold text-stone-300">{title}</span>
+          <Code2 className="h-3.5 w-3.5 text-emerald-400" />
+          <span className="text-xs font-semibold text-zinc-200">{title}</span>
           {snippets.length > 1 ? (
             <div className="flex items-center gap-1 ml-1">
               {snippets.map((snip, idx) => (
@@ -115,10 +115,10 @@ export function TopicReferenceCodeBox({
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
                   className={cn(
-                    "px-2 py-0.5 text-[11px] font-mono font-semibold rounded-md transition-colors cursor-pointer",
+                    "px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-full transition-colors cursor-pointer",
                     idx === selectedIdx
                       ? "bg-primary text-primary-foreground"
-                      : "text-stone-400 hover:text-stone-100 hover:bg-stone-800"
+                      : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
                   )}
                 >
                   {snip.label || snip.language.toUpperCase()}
@@ -128,7 +128,7 @@ export function TopicReferenceCodeBox({
           ) : (
             <Badge
               variant="outline"
-              className="text-[10px] font-mono border-stone-700 text-stone-300 rounded-md px-1.5 py-0"
+              className="text-[10px] font-mono border-zinc-700 text-zinc-300 rounded-full px-2 py-0"
             >
               {activeSnippet.label || activeSnippet.language.toUpperCase()}
             </Badge>
@@ -141,7 +141,7 @@ export function TopicReferenceCodeBox({
           size="sm"
           onClick={handleCopy}
           aria-label="Copy source code"
-          className="h-7 px-2.5 text-xs font-medium text-stone-300 hover:text-white hover:bg-stone-800 rounded-md gap-1.5 cursor-pointer"
+          className="h-7 px-3 text-xs font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 rounded-full gap-1.5 cursor-pointer"
         >
           {copied ? (
             <>
@@ -166,11 +166,13 @@ export function TopicReferenceCodeBox({
 
 export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
   return (
-    <div className="p-5 sm:p-6 rounded-lg bg-card border border-border shadow-xs space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/60">
+    <div className="p-5 sm:p-6 rounded-2xl bg-card border border-border/80 surface-elevated space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-border/60">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4 text-primary" />
+            <span className="h-7 w-7 rounded-xl bg-accent text-accent-foreground flex items-center justify-center shrink-0 border border-primary/15">
+              <Terminal className="h-3.5 w-3.5" />
+            </span>
             <h3 className="font-bold text-base text-foreground font-heading">
               {topic.title} — Architecture &amp; Execution Specification
             </h3>
@@ -181,7 +183,7 @@ export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
         </div>
         <Badge
           variant="outline"
-          className="font-mono text-xs rounded-md bg-accent text-accent-foreground border-border"
+          className="font-mono text-xs rounded-full px-3 py-0.5 bg-accent text-accent-foreground border-primary/20"
         >
           Concept Workbench
         </Badge>
@@ -210,7 +212,7 @@ export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
             {topic.keyPoints.map((kp, kIdx) => (
               <li
                 key={kIdx}
-                className="p-3 rounded-lg bg-muted/30 border border-border/70 flex items-start gap-2.5 leading-relaxed"
+                className="p-3.5 rounded-xl bg-muted/30 border border-border/70 flex items-start gap-2.5 leading-relaxed"
               >
                 <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                 <span>{kp}</span>
@@ -259,7 +261,7 @@ export function DSATopicOverview({
   return (
     <div
       className={cn(
-        "bg-card border border-border p-5 sm:p-6 rounded-lg shadow-xs space-y-5 font-sans",
+        "rounded-2xl bg-card border border-border/80 surface-elevated p-5 sm:p-6 space-y-5 font-sans",
         className
       )}
     >
@@ -279,7 +281,7 @@ export function DSATopicOverview({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsReaderOpen(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-accent/60 hover:bg-accent px-3 h-8 rounded-lg border border-border cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold bg-accent text-accent-foreground hover:bg-accent/80 px-3.5 h-8 rounded-full border border-primary/20 cursor-pointer transition-colors"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>In-App Handbook</span>
@@ -294,8 +296,8 @@ export function DSATopicOverview({
               onClick={() => onToggleCompleted(topic.id)}
               className={
                 isCompleted
-                  ? "bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5 font-semibold h-8 px-3 cursor-pointer rounded-lg transition-colors"
-                  : "text-xs gap-1.5 h-8 px-3 cursor-pointer text-foreground/80 hover:text-primary hover:border-primary/40 rounded-lg transition-colors"
+                  ? "bg-emerald-600 hover:bg-emerald-700 text-white text-xs gap-1.5 font-semibold h-8 px-3.5 cursor-pointer rounded-full transition-colors"
+                  : "text-xs gap-1.5 h-8 px-3.5 cursor-pointer text-foreground/80 hover:text-accent-foreground hover:bg-accent hover:border-primary/30 rounded-full border-border/80 transition-colors"
               }
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -353,21 +355,21 @@ export function DSATopicOverview({
           <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-primary/35 underline-offset-4 font-heading">
             Tools, Protocols &amp; Environment
           </h3>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-xl border border-border/80">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-muted/60 border-b border-border text-muted-foreground uppercase text-[11px] font-semibold">
-                  <th className="p-2.5">Tool / Protocol</th>
-                  <th className="p-2.5">Purpose</th>
-                  <th className="p-2.5">Notes</th>
+                <tr className="bg-muted/50 border-b border-border/80 text-muted-foreground uppercase text-[11px] font-semibold">
+                  <th className="p-3">Tool / Protocol</th>
+                  <th className="p-3">Purpose</th>
+                  <th className="p-3">Notes</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60 text-foreground font-sans">
                 {topic.tools!.map((item, tIdx) => (
                   <tr key={tIdx} className="hover:bg-muted/30 transition-colors">
-                    <td className="p-2.5 font-semibold text-primary font-mono">{item.tool}</td>
-                    <td className="p-2.5 text-foreground">{item.purpose}</td>
-                    <td className="p-2.5 text-muted-foreground">{item.notes || "—"}</td>
+                    <td className="p-3 font-semibold text-primary font-mono">{item.tool}</td>
+                    <td className="p-3 text-foreground">{item.purpose}</td>
+                    <td className="p-3 text-muted-foreground">{item.notes || "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -379,15 +381,15 @@ export function DSATopicOverview({
           <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-primary/35 underline-offset-4 font-heading">
             Time &amp; Space Complexity Summary
           </h3>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-xl border border-border/80">
             <table className="w-full text-left text-xs border-collapse tabular-nums">
               <thead>
-                <tr className="bg-muted/60 border-b border-border text-muted-foreground uppercase text-[11px] font-semibold">
-                  <th className="p-2.5">Scope / Operation</th>
-                  <th className="p-2.5">Best Time</th>
-                  <th className="p-2.5">Average Time</th>
-                  <th className="p-2.5">Worst Time</th>
-                  <th className="p-2.5">Space</th>
+                <tr className="bg-muted/50 border-b border-border/80 text-muted-foreground uppercase text-[11px] font-semibold">
+                  <th className="p-3">Scope / Operation</th>
+                  <th className="p-3">Best Time</th>
+                  <th className="p-3">Average Time</th>
+                  <th className="p-3">Worst Time</th>
+                  <th className="p-3">Space</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60 text-foreground font-sans">
@@ -395,19 +397,19 @@ export function DSATopicOverview({
                   const extra = comp as unknown as Record<string, string | undefined>;
                   return (
                     <tr key={cIdx} className="hover:bg-muted/30 transition-colors">
-                      <td className="p-2.5 font-semibold text-foreground">
+                      <td className="p-3 font-semibold text-foreground">
                         {comp.operation || "Core Operation"}
                       </td>
-                      <td className="p-2.5 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <td className="p-3 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
                         {comp.best || extra.bestTime || "—"}
                       </td>
-                      <td className="p-2.5 font-mono text-primary font-semibold">
+                      <td className="p-3 font-mono text-primary font-semibold">
                         {comp.avg || "—"}
                       </td>
-                      <td className="p-2.5 font-mono text-amber-600 dark:text-amber-400 font-semibold">
+                      <td className="p-3 font-mono text-amber-600 dark:text-amber-400 font-semibold">
                         {comp.worst || extra.worstTime || "—"}
                       </td>
-                      <td className="p-2.5 font-mono text-foreground font-semibold">
+                      <td className="p-3 font-mono text-foreground font-semibold">
                         {comp.space || "—"}
                       </td>
                     </tr>
@@ -490,7 +492,7 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
   }
 
   return (
-    <div className="bg-card border border-border rounded-lg p-5 sm:p-6 shadow-xs space-y-4 font-sans">
+    <div className="rounded-2xl bg-card border border-border/80 surface-elevated p-5 sm:p-6 space-y-4 font-sans">
       <div className="space-y-1">
         <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/35 underline-offset-4 font-heading">
           References &amp; In-App Practice Guides
@@ -505,10 +507,10 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
           <button
             type="button"
             onClick={handleOpenHandbook}
-            className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-muted/20 hover:bg-accent/50 hover:border-primary/40 transition-colors text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center justify-between p-3.5 rounded-xl border border-border/80 bg-muted/20 hover:bg-accent/60 hover:border-primary/35 transition-colors text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="space-y-1 min-w-0 pr-2">
-              <span className="font-semibold text-xs sm:text-sm text-foreground group-hover:text-primary transition-colors truncate block">
+              <span className="font-semibold text-xs sm:text-sm text-foreground group-hover:text-accent-foreground transition-colors truncate block">
                 {topic.title} Handbook
               </span>
               <span className="text-[11px] text-primary font-medium block">
@@ -529,10 +531,10 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
               key={idx}
               type="button"
               onClick={() => handleOpenPractice(prob, idx)}
-              className="flex items-center justify-between p-3.5 rounded-lg border border-border bg-muted/20 hover:bg-accent/50 hover:border-primary/40 transition-colors group text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center justify-between p-3.5 rounded-xl border border-border/80 bg-muted/20 hover:bg-accent/60 hover:border-primary/35 transition-colors group text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="space-y-1 min-w-0 pr-2">
-                <span className="font-semibold text-xs sm:text-sm text-foreground group-hover:text-primary transition-colors truncate block">
+                <span className="font-semibold text-xs sm:text-sm text-foreground group-hover:text-accent-foreground transition-colors truncate block">
                   {prob.title}
                 </span>
                 <span className="text-[11px] text-muted-foreground group-hover:text-primary/90 transition-colors block">
@@ -540,7 +542,7 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
                 </span>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[10px] text-muted-foreground font-medium px-2 py-0.5 rounded-md bg-muted border border-border">
+                <span className="text-[10px] text-muted-foreground font-medium px-2.5 py-0.5 rounded-full bg-muted border border-border/80">
                   {prob.difficulty}
                 </span>
                 <BookOpen className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -571,14 +573,14 @@ export function DSATopicNavigation({
   onSelectTopic,
 }: DSATopicNavigationProps) {
   return (
-    <div className="flex items-center justify-between gap-3 p-4 bg-card border border-border rounded-lg shadow-xs text-sm">
+    <div className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-card border border-border/80 surface-elevated text-sm">
       {prevTopic ? (
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={() => onSelectTopic(prevTopic)}
-          className="gap-1.5 text-xs sm:text-sm h-9 px-3.5 cursor-pointer text-foreground hover:text-primary hover:border-primary/40 rounded-lg transition-colors"
+          className="gap-1.5 text-xs sm:text-sm h-9 px-4 cursor-pointer text-foreground hover:text-accent-foreground hover:bg-accent hover:border-primary/35 rounded-full border-border/80 transition-colors"
         >
           <ChevronLeft className="h-4 w-4 shrink-0" />
           <span className="truncate max-w-[160px] sm:max-w-none">
@@ -594,7 +596,7 @@ export function DSATopicNavigation({
           type="button"
           size="sm"
           onClick={() => onSelectTopic(nextTopic)}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm gap-1.5 font-semibold h-9 px-4 cursor-pointer rounded-lg transition-colors"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm gap-1.5 font-semibold h-9 px-4.5 cursor-pointer rounded-full transition-colors"
         >
           <span className="truncate max-w-[160px] sm:max-w-none">
             Next: {nextTopic.title}
