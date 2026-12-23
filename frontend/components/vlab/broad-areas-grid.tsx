@@ -136,22 +136,22 @@ export function BroadAreasGrid() {
                         </Link>
                       </CardTitle>
                       <p className="text-sm text-muted-foreground">
-                        {lab.semester} · {lab.department}
+                        {lab.semester}
                       </p>
                     </div>
                   </CardHeader>
 
-                  <CardContent className="space-y-4 pb-5">
-                    <CardDescription className="text-[14px] sm:text-[15px] text-muted-foreground leading-relaxed line-clamp-2">
+                  <CardContent className="space-y-3 pb-4">
+                    <CardDescription className="text-sm text-muted-foreground leading-relaxed line-clamp-1">
                       {lab.shortDesc}
                     </CardDescription>
 
                     {visibleTags.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
-                        {visibleTags.map((tag) => (
+                        {visibleTags.slice(0, 2).map((tag) => (
                           <span
                             key={tag}
-                            className="bg-muted text-muted-foreground text-[13px] px-2.5 py-0.5 rounded-md"
+                            className="bg-muted text-muted-foreground text-xs px-2 py-0.5 rounded"
                           >
                             {tag}
                           </span>
