@@ -249,21 +249,21 @@ export function MaterialReaderDialog({
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
-        className={`p-0 overflow-hidden flex flex-col bg-card border border-border/80 surface-elevated shadow-2xl rounded-2xl ${
+        className={`p-0 overflow-hidden flex flex-col bg-card border border-border rounded-md ${
           isFullscreen
             ? "!fixed !inset-2 !max-w-none !w-[calc(100vw-1rem)] !h-[calc(100vh-1rem)]"
             : "!max-w-5xl !w-[95vw] !h-[90vh]"
         }`}
       >
         {/* Top Editorial Header Bar */}
-        <div className="p-4 sm:p-6 pb-4 border-b border-border/80 bg-card flex flex-col gap-3.5 shrink-0">
+        <div className="p-4 sm:p-6 pb-4 border-b border-border bg-card flex flex-col gap-3.5 shrink-0">
           <div className="flex flex-wrap items-start justify-between gap-3 pr-6">
             <div className="space-y-1.5 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 {resource.provider && (
                   <Badge
                     variant="outline"
-                    className="text-[11px] font-mono font-semibold rounded-full px-2.5 bg-accent text-accent-foreground border-primary/25"
+                    className="text-[11px] font-mono font-semibold rounded-md px-2 bg-muted text-foreground border-border"
                   >
                     {resource.provider}
                   </Badge>
@@ -271,7 +271,7 @@ export function MaterialReaderDialog({
                 {resource.subject && (
                   <Badge
                     variant="outline"
-                    className="text-[11px] font-mono rounded-full px-2.5 bg-muted/60 text-foreground/85 border-border/80"
+                    className="text-[11px] font-mono rounded-md px-2 bg-background text-foreground border-border"
                   >
                     {resource.subject}
                   </Badge>
@@ -279,7 +279,7 @@ export function MaterialReaderDialog({
                 {(resource.difficulty || matchedPractice?.difficulty || matchedTopic?.difficulty) && (
                   <Badge
                     variant="outline"
-                    className="text-[11px] font-mono rounded-full px-2.5 border-border/80 text-muted-foreground"
+                    className="text-[11px] font-mono rounded-md px-2 border-border text-muted-foreground"
                   >
                     {resource.difficulty || matchedPractice?.difficulty || matchedTopic?.difficulty}
                   </Badge>
@@ -300,7 +300,7 @@ export function MaterialReaderDialog({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-8 px-3.5 text-xs font-semibold rounded-full gap-1.5 border-border/80 text-foreground hover:text-accent-foreground hover:bg-accent hover:border-primary/35"
+                  className="h-8 px-3 text-xs font-semibold rounded-md gap-1.5 border-border text-foreground hover:bg-muted"
                   asChild
                 >
                   <a href={referenceUrl} target="_blank" rel="noopener noreferrer">
@@ -314,7 +314,7 @@ export function MaterialReaderDialog({
               <div
                 role="group"
                 aria-label="Reader text size"
-                className="hidden md:flex items-center border border-border/80 rounded-full p-0.5 bg-muted/50"
+                className="hidden md:flex items-center border border-border rounded-md p-0.5 bg-background"
               >
                 <Button
                   type="button"
@@ -323,10 +323,10 @@ export function MaterialReaderDialog({
                   aria-label="Decrease font size"
                   aria-pressed={fontSize === "sm"}
                   onClick={() => setFontSize("sm")}
-                  className={`h-6 px-2.5 text-xs font-bold rounded-full cursor-pointer ${
+                  className={`h-6 px-2 text-xs font-bold rounded-sm cursor-pointer ${
                     fontSize === "sm"
-                      ? "bg-accent text-accent-foreground shadow-2xs"
-                      : "text-muted-foreground"
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   A-
@@ -338,10 +338,10 @@ export function MaterialReaderDialog({
                   aria-label="Default font size"
                   aria-pressed={fontSize === "base"}
                   onClick={() => setFontSize("base")}
-                  className={`h-6 px-2.5 text-xs font-bold rounded-full cursor-pointer ${
+                  className={`h-6 px-2 text-xs font-bold rounded-sm cursor-pointer ${
                     fontSize === "base"
-                      ? "bg-accent text-accent-foreground shadow-2xs"
-                      : "text-muted-foreground"
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   A
@@ -353,10 +353,10 @@ export function MaterialReaderDialog({
                   aria-label="Increase font size"
                   aria-pressed={fontSize === "lg"}
                   onClick={() => setFontSize("lg")}
-                  className={`h-6 px-2.5 text-xs font-bold rounded-full cursor-pointer ${
+                  className={`h-6 px-2 text-xs font-bold rounded-sm cursor-pointer ${
                     fontSize === "lg"
-                      ? "bg-accent text-accent-foreground shadow-2xs"
-                      : "text-muted-foreground"
+                      ? "bg-muted text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   A+
@@ -369,7 +369,7 @@ export function MaterialReaderDialog({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsFullscreen(!isFullscreen)}
-                className="h-8 w-8 p-0 rounded-full border-border/80 hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                className="h-8 w-8 p-0 rounded-md border-border hover:bg-muted hover:text-foreground cursor-pointer"
                 aria-label={isFullscreen ? "Exit fullscreen reader" : "Enter fullscreen reader"}
               >
                 {isFullscreen ? (
@@ -383,10 +383,10 @@ export function MaterialReaderDialog({
 
           {/* Navigation Sub-Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid grid-cols-5 w-full h-10 bg-muted/60 p-1 rounded-full border border-border/60">
+            <TabsList className="grid grid-cols-5 w-full h-10 bg-background p-1 rounded-md border border-border">
               <TabsTrigger
                 value="guide"
-                className="text-xs font-semibold gap-1.5 rounded-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-2xs cursor-pointer"
+                className="text-xs font-semibold gap-1.5 rounded-sm data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-none cursor-pointer"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Study Guide</span>
@@ -394,7 +394,7 @@ export function MaterialReaderDialog({
               </TabsTrigger>
               <TabsTrigger
                 value="code"
-                className="text-xs font-semibold gap-1.5 rounded-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-2xs cursor-pointer"
+                className="text-xs font-semibold gap-1.5 rounded-sm data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-none cursor-pointer"
               >
                 <Code2 className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Code Lab</span>
@@ -402,7 +402,7 @@ export function MaterialReaderDialog({
               </TabsTrigger>
               <TabsTrigger
                 value="viva"
-                className="text-xs font-semibold gap-1.5 rounded-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-2xs cursor-pointer"
+                className="text-xs font-semibold gap-1.5 rounded-sm data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-none cursor-pointer"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Viva Q&amp;A</span>
@@ -410,7 +410,7 @@ export function MaterialReaderDialog({
               </TabsTrigger>
               <TabsTrigger
                 value="notes"
-                className="text-xs font-semibold gap-1.5 rounded-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-2xs cursor-pointer"
+                className="text-xs font-semibold gap-1.5 rounded-sm data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-none cursor-pointer"
               >
                 <Edit3 className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">My Notes</span>
@@ -418,7 +418,7 @@ export function MaterialReaderDialog({
               </TabsTrigger>
               <TabsTrigger
                 value="web"
-                className="text-xs font-semibold gap-1.5 rounded-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-2xs cursor-pointer"
+                className="text-xs font-semibold gap-1.5 rounded-sm data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-none cursor-pointer"
               >
                 <Globe className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Source Info</span>
@@ -429,18 +429,18 @@ export function MaterialReaderDialog({
         </div>
 
         {/* Scrollable Editorial Body */}
-        <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-6 bg-background/60">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-6 bg-background">
           {/* TAB 1: STUDY GUIDE */}
           {activeTab === "guide" && (
             <div className={`space-y-6 ${fontSizeClass} max-w-4xl mx-auto leading-relaxed`}>
               {/* Practice Problem Context Banner (when opened from a specific practice problem link) */}
               {matchedPractice && matchedTopic && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-accent/60 border border-primary/20 space-y-2">
+                <div className="p-4 sm:p-5 rounded-md bg-muted border border-border space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-accent-foreground">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-foreground">
                       In-App Practice Problem Brief • {matchedTopic.title}
                     </span>
-                    <Badge variant="outline" className="text-xs font-mono rounded-full px-2.5 border-primary/25 bg-card">
+                    <Badge variant="outline" className="text-xs font-mono rounded-md px-2 border-border bg-background text-foreground">
                       {matchedPractice.difficulty} • {matchedPractice.platform}
                     </Badge>
                   </div>
@@ -452,9 +452,9 @@ export function MaterialReaderDialog({
               )}
 
               {/* Topic Overview Callout */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-accent/45 border border-primary/20 space-y-3">
-                <div className="flex items-center gap-2 text-accent-foreground font-bold text-sm">
-                  <BookOpen className="h-4 w-4 text-primary" />
+              <div className="p-5 sm:p-6 rounded-md bg-card border border-border space-y-3">
+                <div className="flex items-center gap-2 text-foreground font-bold text-sm">
+                  <BookOpen className="h-4 w-4 text-foreground" />
                   <span>
                     {matchedTopic
                       ? `${matchedTopic.title} — Concept & Syllabus Overview`
@@ -465,19 +465,19 @@ export function MaterialReaderDialog({
                   {matchedTopic?.quickSummary || matchedTopic?.summary || material.overview}
                 </p>
                 {matchedTopic && material.overview && material.overview !== matchedTopic.quickSummary && (
-                  <p className="text-muted-foreground text-xs sm:text-sm pt-1 border-t border-border/60">
+                  <p className="text-muted-foreground text-xs sm:text-sm pt-2 border-t border-border">
                     {material.overview}
                   </p>
                 )}
 
                 {material.simulatorUrl && (
-                  <div className="pt-2.5 flex items-center justify-between flex-wrap gap-2 border-t border-border/60">
+                  <div className="pt-2.5 flex items-center justify-between flex-wrap gap-2 border-t border-border">
                     <span className="text-xs text-muted-foreground font-mono">
                       Interactive Virtual Lab Workspace Available
                     </span>
                     <Button
                       size="sm"
-                      className="h-8 px-4 text-xs font-semibold rounded-full bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5"
+                      className="h-8 px-3.5 text-xs font-semibold rounded-md bg-foreground hover:bg-foreground/90 text-background gap-1.5"
                       asChild
                     >
                       <Link href={material.simulatorUrl} onClick={onClose}>
@@ -491,10 +491,10 @@ export function MaterialReaderDialog({
 
               {/* Matched Topic Specific Key Points & Architecture Diagram */}
               {matchedTopic?.keyPoints && matchedTopic.keyPoints.length > 0 && (
-                <Card className="border border-border/80 bg-card rounded-2xl surface-elevated">
+                <Card className="border border-border bg-card rounded-md shadow-none">
                   <CardHeader className="pb-2.5">
                     <CardTitle className="text-sm font-bold flex items-center gap-2 text-foreground">
-                      <Terminal className="h-4 w-4 text-primary" />
+                      <Terminal className="h-4 w-4 text-foreground" />
                       <span>Core Principles — {matchedTopic.title}</span>
                     </CardTitle>
                   </CardHeader>
@@ -515,17 +515,17 @@ export function MaterialReaderDialog({
                   <h3 className="text-sm font-bold text-foreground font-heading">
                     {matchedTopic.diagramTitle || "Architecture & Protocol Flow"}
                   </h3>
-                  <pre className="bg-[#0F1115] text-zinc-100 p-4 sm:p-5 rounded-xl text-[13px] leading-relaxed font-mono overflow-x-auto border border-zinc-800 whitespace-pre">
+                  <pre className="bg-[#111111] text-neutral-100 p-4 sm:p-5 rounded-md text-[13px] leading-relaxed font-mono overflow-x-auto border border-neutral-800 whitespace-pre">
                     <code>{matchedTopic.diagram}</code>
                   </pre>
                 </div>
               )}
 
               {/* Learning Objectives */}
-              <Card className="border border-border/80 bg-card rounded-2xl surface-elevated">
+              <Card className="border border-border bg-card rounded-md shadow-none">
                 <CardHeader className="pb-2.5">
                   <CardTitle className="text-sm font-bold flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    <CheckCircle2 className="h-4 w-4 text-foreground" />
                     <span>Key Learning Outcomes</span>
                   </CardTitle>
                 </CardHeader>
@@ -533,7 +533,7 @@ export function MaterialReaderDialog({
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-muted-foreground">
                     {material.learningObjectives.map((obj, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-foreground mt-2 shrink-0" />
                         <span className="text-foreground/90">{obj}</span>
                       </li>
                     ))}
@@ -547,7 +547,7 @@ export function MaterialReaderDialog({
                   Theoretical Foundations &amp; Architectural Mechanics
                 </h3>
                 {material.keyConcepts.map((concept, idx) => (
-                  <Card key={idx} className="border border-border/80 bg-card rounded-2xl surface-elevated">
+                  <Card key={idx} className="border border-border bg-card rounded-md shadow-none">
                     <CardHeader className="pb-2">
                       <CardTitle className="text-sm sm:text-base font-bold text-foreground">
                         {concept.title}
@@ -556,13 +556,13 @@ export function MaterialReaderDialog({
                     <CardContent className="space-y-3">
                       <p className="text-muted-foreground leading-relaxed">{concept.description}</p>
                       {concept.points && concept.points.length > 0 && (
-                        <div className="bg-muted/35 rounded-xl p-4 border border-border/60 space-y-1.5">
+                        <div className="bg-muted/50 rounded-md p-4 border border-border space-y-1.5">
                           {concept.points.map((pt, pIdx) => (
                             <div
                               key={pIdx}
                               className="flex items-start gap-2 text-xs sm:text-sm text-foreground/90"
                             >
-                              <span className="text-primary font-bold font-mono shrink-0">•</span>
+                              <span className="text-foreground font-bold font-mono shrink-0">•</span>
                               <span>{pt}</span>
                             </div>
                           ))}
@@ -583,9 +583,9 @@ export function MaterialReaderDialog({
                     {material.algorithmSteps.map((alg) => (
                       <div
                         key={alg.step}
-                        className="flex items-start gap-3 p-4 rounded-xl bg-card border border-border/80 surface-elevated"
+                        className="flex items-start gap-3 p-4 rounded-md bg-card border border-border"
                       >
-                        <div className="h-7 w-7 rounded-full bg-accent text-accent-foreground font-bold font-mono text-xs flex items-center justify-center shrink-0 border border-primary/20">
+                        <div className="h-7 w-7 rounded-md bg-muted text-foreground font-bold font-mono text-xs flex items-center justify-center shrink-0 border border-border">
                           {alg.step}
                         </div>
                         <div className="space-y-1">
@@ -606,19 +606,19 @@ export function MaterialReaderDialog({
                   <h4 className="text-sm font-bold text-foreground font-heading">
                     Tools, Protocols &amp; Environment
                   </h4>
-                  <div className="overflow-x-auto rounded-xl border border-border/80">
+                  <div className="overflow-x-auto rounded-md border border-border">
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="bg-muted/50 border-b border-border/80 text-muted-foreground uppercase text-[11px] font-semibold">
+                        <tr className="bg-muted border-b border-border text-muted-foreground uppercase text-[11px] font-semibold">
                           <th className="p-3">Tool / Protocol</th>
                           <th className="p-3">Purpose</th>
                           <th className="p-3">Notes</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border/60 bg-card">
+                      <tbody className="divide-y divide-border bg-card">
                         {matchedTopic.tools.map((item, idx) => (
                           <tr key={idx}>
-                            <td className="p-3 font-mono font-semibold text-primary">
+                            <td className="p-3 font-mono font-semibold text-foreground">
                               {item.tool}
                             </td>
                             <td className="p-3 text-foreground">{item.purpose}</td>
@@ -634,13 +634,13 @@ export function MaterialReaderDialog({
               {showTopicComplexities && matchedTopic?.complexities && (
                 <div className="space-y-2.5">
                   <h4 className="text-sm font-bold text-foreground font-heading flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-primary" />
+                    <Clock className="h-4 w-4 text-foreground" />
                     <span>Time &amp; Space Complexity Summary</span>
                   </h4>
-                  <div className="overflow-x-auto rounded-xl border border-border/80">
+                  <div className="overflow-x-auto rounded-md border border-border">
                     <table className="w-full text-left text-xs border-collapse tabular-nums">
                       <thead>
-                        <tr className="bg-muted/50 border-b border-border/80 text-muted-foreground uppercase text-[11px] font-semibold">
+                        <tr className="bg-muted border-b border-border text-muted-foreground uppercase text-[11px] font-semibold">
                           <th className="p-3">Operation</th>
                           <th className="p-3">Best</th>
                           <th className="p-3">Average</th>
@@ -648,17 +648,17 @@ export function MaterialReaderDialog({
                           <th className="p-3">Space</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border/60 bg-card font-mono">
+                      <tbody className="divide-y divide-border bg-card font-mono">
                         {matchedTopic.complexities.map((c, idx) => (
                           <tr key={idx}>
                             <td className="p-3 font-sans font-semibold text-foreground">
                               {c.operation}
                             </td>
-                            <td className="p-3 text-emerald-600 dark:text-emerald-400 font-semibold">
+                            <td className="p-3 text-foreground font-semibold">
                               {c.best}
                             </td>
-                            <td className="p-3 text-primary font-semibold">{c.avg}</td>
-                            <td className="p-3 text-amber-600 dark:text-amber-400 font-semibold">
+                            <td className="p-3 text-foreground font-semibold">{c.avg}</td>
+                            <td className="p-3 text-foreground font-semibold">
                               {c.worst}
                             </td>
                             <td className="p-3 text-foreground font-semibold">{c.space}</td>
@@ -671,25 +671,25 @@ export function MaterialReaderDialog({
               )}
 
               {showMaterialComplexity && (
-                <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated space-y-3">
+                <div className="p-5 rounded-md bg-card border border-border space-y-3">
                   <h4 className="text-sm font-bold text-foreground font-mono flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-primary" />
+                    <Clock className="h-4 w-4 text-foreground" />
                     <span>Asymptotic Complexity Profile</span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-mono">
-                    <div className="p-3.5 bg-muted/35 rounded-xl border border-border/70">
+                    <div className="p-3.5 bg-muted/50 rounded-md border border-border">
                       <span className="text-muted-foreground block text-[11px]">
                         Time Complexity:
                       </span>
-                      <span className="font-bold text-primary">
+                      <span className="font-bold text-foreground">
                         {material.complexityAnalysis.timeComplexity}
                       </span>
                     </div>
-                    <div className="p-3.5 bg-muted/35 rounded-xl border border-border/70">
+                    <div className="p-3.5 bg-muted/50 rounded-md border border-border">
                       <span className="text-muted-foreground block text-[11px]">
                         Space Complexity:
                       </span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-bold text-foreground">
                         {material.complexityAnalysis.spaceComplexity}
                       </span>
                     </div>
@@ -706,16 +706,16 @@ export function MaterialReaderDialog({
               {material.realWorldApplications && material.realWorldApplications.length > 0 && (
                 <div className="space-y-3">
                   <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
-                    <Lightbulb className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    <Lightbulb className="h-4 w-4 text-foreground" />
                     <span>Real-World Engineering &amp; Industry Use Cases</span>
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {material.realWorldApplications.map((app, aIdx) => (
                       <div
                         key={aIdx}
-                        className="p-3.5 rounded-xl bg-card border border-border/80 text-xs sm:text-sm text-foreground/90 flex items-start gap-2.5"
+                        className="p-3.5 rounded-md bg-card border border-border text-xs sm:text-sm text-foreground/90 flex items-start gap-2.5"
                       >
-                        <span className="h-2 w-2 rounded-full bg-primary mt-1.5 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-foreground mt-2 shrink-0" />
                         <span>{app}</span>
                       </div>
                     ))}
@@ -728,7 +728,7 @@ export function MaterialReaderDialog({
           {/* TAB 2: CODE LAB */}
           {activeTab === "code" && (
             <div className="space-y-4 max-w-4xl mx-auto">
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-card border border-border/80 surface-elevated rounded-2xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-card border border-border rounded-md">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {codeLanguages.map((lang) => (
                     <Button
@@ -737,10 +737,10 @@ export function MaterialReaderDialog({
                       size="sm"
                       variant={currentLang === lang ? "default" : "outline"}
                       onClick={() => setActiveCodeLang(lang)}
-                      className={`text-xs font-semibold font-mono rounded-full h-8 px-3.5 uppercase cursor-pointer ${
+                      className={`text-xs font-semibold font-mono rounded-md h-8 px-3 uppercase cursor-pointer ${
                         currentLang === lang
-                          ? "bg-primary text-primary-foreground"
-                          : "border-border/80 hover:bg-accent hover:text-accent-foreground"
+                          ? "bg-foreground text-background"
+                          : "border-border hover:bg-muted hover:text-foreground"
                       }`}
                     >
                       {lang}
@@ -753,12 +753,12 @@ export function MaterialReaderDialog({
                   size="sm"
                   variant="outline"
                   onClick={() => handleCopyCode(mergedCodeSnippets[currentLang] || "")}
-                  className="h-8 px-3.5 text-xs font-semibold gap-1.5 rounded-full border-border/80 hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                  className="h-8 px-3 text-xs font-semibold gap-1.5 rounded-md border-border hover:bg-muted hover:text-foreground cursor-pointer"
                 >
                   {copiedCode ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                      <Check className="h-3.5 w-3.5 text-foreground" />
+                      <span className="text-foreground">Copied</span>
                     </>
                   ) : (
                     <>
@@ -769,12 +769,12 @@ export function MaterialReaderDialog({
                 </Button>
               </div>
 
-              {/* Clean High-Contrast Obsidian Code Display */}
-              <div className="rounded-xl overflow-hidden border border-zinc-800 bg-[#0F1115] text-zinc-100 font-mono shadow-sm">
-                <div className="flex items-center justify-between px-4 py-2.5 bg-[#161920] border-b border-zinc-800 text-xs text-zinc-400">
+              {/* Clean High-Contrast Monochrome Code Display */}
+              <div className="rounded-md overflow-hidden border border-neutral-800 bg-[#111111] text-neutral-100 font-mono">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#111111] border-b border-neutral-800 text-xs text-neutral-400">
                   <div className="flex items-center gap-2">
-                    <Code2 className="h-3.5 w-3.5 text-emerald-400" />
-                    <span className="font-semibold uppercase text-zinc-200">
+                    <Code2 className="h-3.5 w-3.5 text-neutral-400" />
+                    <span className="font-semibold uppercase text-neutral-200">
                       {currentLang} Reference Implementation
                     </span>
                   </div>
@@ -794,9 +794,9 @@ export function MaterialReaderDialog({
           {/* TAB 3: VIVA VOCE & INTERVIEW Q&A */}
           {activeTab === "viva" && (
             <div className="space-y-4 max-w-4xl mx-auto">
-              <div className="p-4 sm:p-5 rounded-2xl bg-accent/60 border border-primary/20 text-foreground text-xs sm:text-sm space-y-1">
-                <h4 className="font-bold flex items-center gap-1.5 text-accent-foreground">
-                  <HelpCircle className="h-4 w-4 text-primary" />
+              <div className="p-4 sm:p-5 rounded-md bg-muted border border-border text-foreground text-xs sm:text-sm space-y-1">
+                <h4 className="font-bold flex items-center gap-1.5 text-foreground">
+                  <HelpCircle className="h-4 w-4 text-foreground" />
                   <span>University Examination &amp; Technical Viva Bank</span>
                 </h4>
                 <p className="text-muted-foreground">
@@ -810,16 +810,16 @@ export function MaterialReaderDialog({
                   return (
                     <Card
                       key={qIdx}
-                      className="border border-border/80 bg-card rounded-2xl overflow-hidden surface-elevated"
+                      className="border border-border bg-card rounded-md overflow-hidden shadow-none"
                     >
                       <button
                         type="button"
                         aria-expanded={isExpanded}
                         onClick={() => setExpandedVivaIdx(isExpanded ? null : qIdx)}
-                        className="w-full p-4 flex items-start justify-between gap-3 text-left cursor-pointer hover:bg-muted/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                        className="w-full p-4 flex items-start justify-between gap-3 text-left cursor-pointer hover:bg-muted/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                       >
                         <div className="space-y-1 flex-1">
-                          <span className="text-[11px] font-mono text-primary font-bold block">
+                          <span className="text-[11px] font-mono text-muted-foreground font-bold block">
                             Question {qIdx + 1}
                           </span>
                           <span className="text-sm font-bold text-foreground leading-snug block">
@@ -828,14 +828,14 @@ export function MaterialReaderDialog({
                         </div>
                         <ChevronRight
                           className={`h-4 w-4 text-muted-foreground shrink-0 mt-1 transition-transform duration-150 ${
-                            isExpanded ? "rotate-90 text-primary" : ""
+                            isExpanded ? "rotate-90 text-foreground" : ""
                           }`}
                         />
                       </button>
                       {isExpanded && (
-                        <CardContent className="p-4 pt-3 border-t border-border/60 bg-muted/20">
+                        <CardContent className="p-4 pt-3 border-t border-border bg-muted/40">
                           <div className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-sans">
-                            <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">
+                            <span className="font-bold text-foreground block mb-1">
                               Verified Academic Answer:
                             </span>
                             {viva.answer}
@@ -852,9 +852,9 @@ export function MaterialReaderDialog({
           {/* TAB 4: STUDENT SCRATCHPAD */}
           {activeTab === "notes" && (
             <div className="space-y-4 max-w-4xl mx-auto">
-              <div className="p-4 sm:p-5 rounded-2xl bg-accent/50 border border-primary/20 space-y-1">
-                <h4 className="font-bold text-sm text-accent-foreground flex items-center gap-1.5">
-                  <Edit3 className="h-4 w-4 text-primary" />
+              <div className="p-4 sm:p-5 rounded-md bg-muted border border-border space-y-1">
+                <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
+                  <Edit3 className="h-4 w-4 text-foreground" />
                   <span>Personal Study Scratchpad</span>
                 </h4>
                 <p className="text-xs text-muted-foreground">
@@ -875,7 +875,7 @@ export function MaterialReaderDialog({
                   value={studentNotes}
                   onChange={(e) => setStudentNotes(e.target.value)}
                   placeholder="Write your personal notes, observations, formulas, or key reminders for this topic..."
-                  className="w-full text-sm font-sans p-4 rounded-xl bg-card border-border/80 leading-relaxed"
+                  className="w-full text-sm font-sans p-4 rounded-md bg-card border-border leading-relaxed"
                 />
               </div>
 
@@ -887,7 +887,7 @@ export function MaterialReaderDialog({
                   <span
                     role="status"
                     aria-live="polite"
-                    className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"
+                    className="text-xs text-foreground font-semibold flex items-center gap-1"
                   >
                     {savedNoteMsg ? (
                       <>
@@ -899,7 +899,7 @@ export function MaterialReaderDialog({
                     type="button"
                     size="sm"
                     onClick={handleSaveNotes}
-                    className="h-8 px-4 text-xs font-semibold rounded-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
+                    className="h-8 px-4 text-xs font-semibold rounded-md bg-foreground hover:bg-foreground/90 text-background cursor-pointer"
                   >
                     Save Notes
                   </Button>
@@ -911,23 +911,23 @@ export function MaterialReaderDialog({
           {/* TAB 5: SOURCE & REFERENCE METADATA */}
           {activeTab === "web" && (
             <div className="space-y-4 max-w-4xl mx-auto py-4">
-              <Card className="border border-border/80 bg-card rounded-2xl p-6 sm:p-8 space-y-6 surface-elevated">
+              <Card className="border border-border bg-card rounded-md p-6 sm:p-8 space-y-6 shadow-none">
                 <div className="flex flex-col sm:flex-row items-start gap-4">
-                  <div className="h-11 w-11 rounded-xl bg-accent text-accent-foreground flex items-center justify-center shrink-0 border border-primary/20">
+                  <div className="h-11 w-11 rounded-md bg-muted text-foreground flex items-center justify-center shrink-0 border border-border">
                     <Globe className="h-5 w-5" />
                   </div>
                   <div className="space-y-2 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge
                         variant="outline"
-                        className="text-xs font-mono rounded-full px-3 border-primary/25 text-primary bg-accent/50"
+                        className="text-xs font-mono rounded-md px-2.5 border-border text-foreground bg-muted"
                       >
                         In-App Academic Edition
                       </Badge>
                       {resource.provider && (
                         <Badge
                           variant="secondary"
-                          className="text-xs font-mono rounded-full px-3 bg-accent text-accent-foreground"
+                          className="text-xs font-mono rounded-md px-2.5 bg-muted text-foreground border border-border"
                         >
                           {resource.provider}
                         </Badge>
@@ -944,7 +944,7 @@ export function MaterialReaderDialog({
                 </div>
 
                 {hasOriginalReference && (
-                  <div className="p-4 rounded-xl bg-muted/35 border border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="p-4 rounded-md bg-muted/50 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-0.5 text-xs min-w-0">
                       <span className="text-muted-foreground block font-mono">
                         Reference Path / URL:
@@ -957,7 +957,7 @@ export function MaterialReaderDialog({
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-9 px-4 text-xs font-semibold gap-1.5 rounded-full border-border/80 hover:border-primary/40 hover:bg-accent hover:text-accent-foreground shrink-0"
+                      className="h-9 px-4 text-xs font-semibold gap-1.5 rounded-md border-border hover:bg-muted hover:text-foreground shrink-0"
                       asChild
                     >
                       <a href={referenceUrl} target="_blank" rel="noopener noreferrer">
@@ -973,17 +973,17 @@ export function MaterialReaderDialog({
         </div>
 
         {/* Bottom Footer Toolbar */}
-        <div className="p-3.5 px-5 sm:px-6 border-t border-border/80 bg-card flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="p-3.5 px-5 sm:px-6 border-t border-border bg-card flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2">
             <Button
               type="button"
               size="sm"
               variant="outline"
               onClick={handleCopyCompleteGuide}
-              className="h-8 px-3.5 text-xs font-semibold rounded-full border-border/80 hover:bg-accent hover:text-accent-foreground gap-1.5 cursor-pointer"
+              className="h-8 px-3 text-xs font-semibold rounded-md border-border hover:bg-muted hover:text-foreground gap-1.5 cursor-pointer"
             >
               {copiedAll ? (
-                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-foreground" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -994,7 +994,7 @@ export function MaterialReaderDialog({
               size="sm"
               variant="outline"
               onClick={handlePrint}
-              className="h-8 px-3.5 text-xs font-semibold rounded-full border-border/80 hover:bg-accent hover:text-accent-foreground gap-1.5 hidden sm:inline-flex cursor-pointer"
+              className="h-8 px-3 text-xs font-semibold rounded-md border-border hover:bg-muted hover:text-foreground gap-1.5 hidden sm:inline-flex cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print Guide</span>
@@ -1005,7 +1005,7 @@ export function MaterialReaderDialog({
             {material.simulatorUrl && (
               <Button
                 size="sm"
-                className="h-8 px-4 text-xs font-semibold rounded-full bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5"
+                className="h-8 px-4 text-xs font-semibold rounded-md bg-foreground hover:bg-foreground/90 text-background gap-1.5"
                 asChild
               >
                 <Link href={material.simulatorUrl} onClick={onClose}>
@@ -1019,7 +1019,7 @@ export function MaterialReaderDialog({
               size="sm"
               variant="secondary"
               onClick={onClose}
-              className="h-8 px-4 text-xs font-semibold rounded-full cursor-pointer"
+              className="h-8 px-4 text-xs font-semibold rounded-md cursor-pointer"
             >
               Close
             </Button>

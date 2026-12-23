@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,11 +14,9 @@ import {
   RotateCcw,
   ArrowRight,
   FileText,
-  BookOpen,
   Award,
-  HelpCircle
 } from "lucide-react";
-import { DSA_SECTIONS, TopicItem, PhaseSection } from "@/data/dsa-sections";
+import { DSA_SECTIONS, TopicItem } from "@/data/dsa-sections";
 import { CodingSheetsView } from "@/components/practice/coding-sheets-view";
 import { QUIZZES_DATA, Quiz } from "@/data/quizzes";
 import { QuizEngine } from "@/components/quiz/quiz-engine";
@@ -98,10 +95,10 @@ export default function DSAVisualizationPage() {
   const progressPercentage = Math.round((completedCount / (totalCount || 1)) * 100);
 
   const readinessTier = useMemo(() => {
-    if (progressPercentage >= 80) return { label: "DSA Master", color: "text-amber-700 dark:text-amber-400", bg: "bg-amber-500/10 border-amber-500/25" };
-    if (progressPercentage >= 50) return { label: "Interview Ready", color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/25" };
-    if (progressPercentage >= 20) return { label: "Intermediate", color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/25" };
-    return { label: "Novice Preparation", color: "text-muted-foreground", bg: "bg-muted border-border/80" };
+    if (progressPercentage >= 80) return { label: "DSA Master", classes: "bg-foreground text-background border-foreground" };
+    if (progressPercentage >= 50) return { label: "Interview Ready", classes: "bg-muted text-foreground border-border" };
+    if (progressPercentage >= 20) return { label: "Intermediate", classes: "bg-muted text-foreground border-border" };
+    return { label: "Novice Preparation", classes: "bg-background text-muted-foreground border-border" };
   }, [progressPercentage]);
 
   const filteredSections = useMemo(() => {
@@ -132,11 +129,10 @@ export default function DSAVisualizationPage() {
   return (
     <div className="w-full max-w-[1700px] mx-auto py-6 sm:py-8 space-y-8 px-2 sm:px-4 min-w-0">
       {/* Header Section */}
-      <div className="flex flex-col items-center text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
-          <BrainCircuit className="h-4 w-4" />
-          <span>Interactive Algorithm &amp; Curriculum Studio</span>
-        </div>
+      <header className="space-y-2.5 pb-6 border-b border-border">
+        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+          Interactive Algorithm &amp; Curriculum Studio
+        </p>
         <h1 className="text-2xl sm:text-4xl font-bold tracking-tight font-heading text-foreground">
           Data Structure Visualizer
         </h1>
@@ -144,54 +140,40 @@ export default function DSAVisualizationPage() {
           Comprehensive data structures, interactive algorithms visualizer, and practice interview sheets suite.
           Explore interactive models, step through recursion trees, and master coding challenges.
         </p>
-      </div>
+      </header>
 
-      {/* Main Mode Toggle: DSA Visualizers vs DSA Sheets */}
-      <div className="flex items-center justify-center">
-        <div className="flex flex-wrap sm:inline-flex justify-center p-1.5 rounded-2xl sm:rounded-full bg-card border border-border/80 surface-elevated gap-1.5">
-          <button
-            onClick={() => switchView("visualizers")}
-            className={`flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full font-heading text-xs sm:text-sm font-semibold transition-all ${
-              activeView === "visualizers"
-                ? "bg-foreground text-background shadow-xs"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-            }`}
-          >
-            <BrainCircuit className="h-4 w-4" />
-            <span>DSA Visualizers &amp; Roadmap</span>
-            <Badge
-              variant="secondary"
-              className={`rounded-full text-[10px] ml-0.5 tabular-nums ${
-                activeView === "visualizers"
-                  ? "bg-background/15 text-background border-transparent"
-                  : ""
-              }`}
-            >
-              57 Topics
-            </Badge>
-          </button>
-          <button
-            onClick={() => switchView("sheets")}
-            className={`flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full font-heading text-xs sm:text-sm font-semibold transition-all ${
-              activeView === "sheets"
-                ? "bg-foreground text-background shadow-xs"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-            }`}
-          >
-            <FileText className="h-4 w-4" />
-            <span>DSA Practice Sheets</span>
-            <Badge
-              variant="outline"
-              className={`rounded-full text-[10px] ml-0.5 ${
-                activeView === "sheets"
-                  ? "border-background/30 text-background bg-background/10"
-                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25"
-              }`}
-            >
-              Top 150 &amp; 75
-            </Badge>
-          </button>
-        </div>
+      {/* Main Mode Toggle — Underline Tabs */}
+      <div className="flex items-center gap-6 border-b border-border overflow-x-auto">
+        <button
+          type="button"
+          onClick={() => switchView("visualizers")}
+          className={`flex items-center gap-2 pb-3 pt-1 font-heading text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            activeView === "visualizers"
+              ? "border-foreground text-foreground"
+              : "border-transparent text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          <BrainCircuit className="h-4 w-4" />
+          <span>DSA Visualizers &amp; Roadmap</span>
+          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums bg-muted text-foreground border border-border">
+            57 Topics
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => switchView("sheets")}
+          className={`flex items-center gap-2 pb-3 pt-1 font-heading text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            activeView === "sheets"
+              ? "border-foreground text-foreground"
+              : "border-transparent text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          <FileText className="h-4 w-4" />
+          <span>DSA Practice Sheets</span>
+          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-muted text-foreground border border-border">
+            Top 150 &amp; 75
+          </span>
+        </button>
       </div>
 
       {/* VIEW 1: DSA Practice Sheets */}
@@ -203,20 +185,20 @@ export default function DSAVisualizationPage() {
         /* VIEW 2: DSA Visualizers Roadmap */
         <div className="space-y-8">
           {/* Interactive Progress Tracking Banner */}
-          <div className="rounded-2xl border border-border/80 bg-card surface-elevated p-5 sm:p-6 space-y-5">
+          <div className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className={`rounded-full font-mono text-xs font-semibold ${readinessTier.bg} ${readinessTier.color}`}>
-                    <Flame className="h-3.5 w-3.5 mr-1 inline" /> {readinessTier.label}
-                  </Badge>
-                  <Badge variant="secondary" className="rounded-full font-mono text-xs">
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold border ${readinessTier.classes}`}>
+                    <Flame className="h-3 w-3" /> {readinessTier.label}
+                  </span>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] bg-muted text-muted-foreground border border-border">
                     DSA Syllabus Tracker
-                  </Badge>
+                  </span>
                 </div>
                 <div className="text-base sm:text-lg font-bold text-foreground flex flex-wrap items-center gap-2 tabular-nums">
                   <span>{completedCount} of {totalCount} Topics Mastered</span>
-                  <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400">({progressPercentage}% Completed)</span>
+                  <span className="text-xs font-mono text-muted-foreground">({progressPercentage}% Completed)</span>
                 </div>
               </div>
 
@@ -226,7 +208,7 @@ export default function DSAVisualizationPage() {
                     variant="ghost"
                     size="sm"
                     onClick={resetAllProgress}
-                    className="h-8 px-3 rounded-full text-xs font-mono text-muted-foreground hover:text-destructive gap-1.5"
+                    className="h-8 px-3 rounded-md text-xs font-mono text-muted-foreground hover:text-destructive gap-1.5"
                     title="Reset all completed checkboxes"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
@@ -238,14 +220,14 @@ export default function DSAVisualizationPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => switchView("sheets")}
-                  className="h-8 px-3.5 text-xs font-semibold gap-1.5 rounded-full border-border/80 hover:border-emerald-500/40"
+                  className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md border-border text-foreground hover:bg-muted"
                   title="Switch to DSA Practice Sheets"
                 >
-                  <FileText className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <FileText className="h-3.5 w-3.5" />
                   <span>DSA Sheets</span>
                 </Button>
 
-                <Button asChild size="sm" className="h-8 px-4 text-xs font-semibold gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">
+                <Button asChild size="sm" className="h-8 px-3.5 text-xs font-medium gap-1.5 bg-foreground hover:bg-foreground/90 text-background rounded-md">
                   <Link href="/visualizer/custom-recursion">
                     <BrainCircuit className="h-3.5 w-3.5" />
                     <span>Custom Recursion Studio</span>
@@ -254,12 +236,12 @@ export default function DSAVisualizationPage() {
               </div>
             </div>
 
-            {/* Dynamic Animated Progress Bar */}
+            {/* Monochrome Progress Bar */}
             <div className="space-y-2.5">
-              <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden border border-border/60 relative">
+              <div className="h-2 w-full bg-muted rounded-sm overflow-hidden border border-border relative">
                 <div
                   style={{ width: `${progressPercentage}%` }}
-                  className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-500 ease-out"
+                  className="h-full bg-foreground transition-all duration-500 ease-out"
                 />
               </div>
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-between gap-x-3 gap-y-1.5 text-[10px] sm:text-xs font-mono text-muted-foreground">
@@ -271,10 +253,10 @@ export default function DSAVisualizationPage() {
               </div>
             </div>
 
-            {/* Phase Filter Tabs & Search Bar */}
-            <div className="pt-4 border-t border-border/60 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-              {/* Phase Filter Pills */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 max-w-full">
+            {/* Phase Filter Underline Tabs & Search Controls */}
+            <div className="pt-4 border-t border-border space-y-4">
+              {/* Phase Filter Underline Tabs */}
+              <div className="flex items-center gap-5 overflow-x-auto border-b border-border max-w-full">
                 {[
                   { id: "all", label: `All Topics (${totalCount})` },
                   { id: "phase-1", label: "Phase 1: Complexity" },
@@ -288,42 +270,41 @@ export default function DSAVisualizationPage() {
                 ].map((phase) => {
                   const isActive = selectedPhase === phase.id;
                   return (
-                    <Button
+                    <button
                       key={phase.id}
-                      size="sm"
-                      variant="outline"
+                      type="button"
                       onClick={() => setSelectedPhase(phase.id)}
-                      className={`h-8 px-3.5 text-xs font-semibold rounded-full shrink-0 transition-all ${
+                      className={`pb-2.5 pt-1 text-xs font-medium border-b-2 -mb-px shrink-0 whitespace-nowrap transition-colors cursor-pointer ${
                         isActive
-                          ? "bg-foreground text-background border-foreground hover:bg-foreground/90 hover:text-background"
-                          : "bg-background text-muted-foreground border-border/80 hover:text-foreground hover:bg-muted/60"
+                          ? "border-foreground text-foreground font-semibold"
+                          : "border-transparent text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       {phase.label}
-                    </Button>
+                    </button>
                   );
                 })}
               </div>
 
               {/* Status & Search Control */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
                 <select
                   value={filterState}
                   onChange={(e) => setFilterState(e.target.value as any)}
-                  className="h-8 text-xs font-sans rounded-full border border-border/80 bg-background px-3.5 text-foreground focus:outline-none focus:border-emerald-500/50 cursor-pointer"
+                  className="h-8 text-xs font-sans rounded-md border border-border bg-background px-3 text-foreground focus:outline-none focus:border-foreground cursor-pointer"
                 >
                   <option value="all">Status: All</option>
                   <option value="completed">Status: Mastered (✓)</option>
                   <option value="pending">Status: Incomplete</option>
                 </select>
 
-                <div className="relative w-full sm:w-56">
+                <div className="relative w-full sm:w-64">
                   <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                   <Input
                     placeholder="Filter topics..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-8 text-xs pl-9 rounded-full font-sans bg-background border-border/80"
+                    className="h-8 text-xs pl-9 rounded-md font-sans bg-background border-border"
                   />
                 </div>
               </div>
@@ -334,10 +315,10 @@ export default function DSAVisualizationPage() {
           <div className="space-y-12">
             {filteredSections.map((section) => (
               <section key={section.id} className="space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold font-mono bg-muted text-foreground border border-border">
                         {section.badge}
                       </span>
                       <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-heading">
@@ -347,7 +328,7 @@ export default function DSAVisualizationPage() {
                     <p className="text-xs sm:text-sm text-muted-foreground">{section.description}</p>
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/80 text-xs font-mono tabular-nums text-muted-foreground self-start sm:self-auto">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted border border-border text-xs font-mono tabular-nums text-muted-foreground self-start sm:self-auto">
                     <span className="font-semibold text-foreground">{section.items.filter((i) => completedMap[i.id]).length}</span>
                     <span>/</span>
                     <span>{section.items.length} Mastered</span>
@@ -360,21 +341,18 @@ export default function DSAVisualizationPage() {
                     const isDone = !!completedMap[item.id];
 
                     return (
-                      <div
-                        key={item.id}
-                        className="transition-all duration-300"
-                      >
+                      <div key={item.id} className="transition-colors duration-200">
                         <Card
-                          className={`h-full rounded-2xl border transition-all duration-300 flex flex-col justify-between relative overflow-hidden group surface-elevated ${
+                          className={`h-full rounded-lg border shadow-none transition-colors duration-200 flex flex-col justify-between relative overflow-hidden group ${
                             isDone
-                              ? "bg-emerald-500/[0.04] border-emerald-500/40 hover:border-emerald-500/60"
-                              : "bg-card border-border/80 hover:border-emerald-500/40"
+                              ? "bg-muted/30 border-foreground/40 hover:border-foreground/70"
+                              : "bg-card border-border hover:border-foreground/40"
                           }`}
                         >
-                          {/* Status Checkmark Ribbon Top-Right */}
+                          {/* Monochrome Status Ribbon Top-Right */}
                           {isDone && (
                             <div className="absolute top-0 right-0 w-12 h-12 overflow-hidden pointer-events-none">
-                              <div className="bg-emerald-600 text-white text-[9px] font-bold py-0.5 text-center transform rotate-45 translate-x-3 translate-y-1 shadow-xs">
+                              <div className="bg-foreground text-background text-[9px] font-mono font-bold py-0.5 text-center transform rotate-45 translate-x-3 translate-y-1">
                                 DONE
                               </div>
                             </div>
@@ -384,18 +362,14 @@ export default function DSAVisualizationPage() {
                             <div className="flex items-start justify-between gap-3">
                               <Link
                                 href={item.href}
-                                className="flex items-center gap-3 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors flex-1 min-w-0"
+                                className="flex items-center gap-3 text-foreground transition-colors flex-1 min-w-0"
                                 title={`Open ${item.name}`}
                               >
-                                <div className={`p-2.5 rounded-xl border shrink-0 transition-colors duration-200 ${
-                                  isDone
-                                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-400"
-                                    : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 group-hover:border-emerald-500/40 group-hover:bg-emerald-500/15"
-                                }`}>
-                                  <Icon className="h-5 w-5" />
+                                <div className="p-2 rounded-md border shrink-0 bg-muted text-foreground border-border">
+                                  <Icon className="h-4 w-4" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <CardTitle className="text-base font-bold tracking-tight line-clamp-1 flex items-center gap-1.5 font-heading">
+                                  <CardTitle className="text-base font-bold tracking-tight line-clamp-1 flex items-center gap-1.5 font-heading group-hover:underline underline-offset-4">
                                     <span>{item.name}</span>
                                     <span className="text-xs opacity-0 group-hover:opacity-70 transition-opacity font-mono text-muted-foreground">↗</span>
                                   </CardTitle>
@@ -404,12 +378,13 @@ export default function DSAVisualizationPage() {
 
                               {/* Interactive Checklist Checkbox */}
                               <button
+                                type="button"
                                 onClick={(e) => toggleComplete(item.id, e)}
                                 title={isDone ? "Mark as Incomplete" : "Mark as Mastered (Check off)"}
-                                className={`p-1.5 rounded-full border transition-colors duration-200 shrink-0 ${
+                                className={`p-1.5 rounded-md border transition-colors duration-200 shrink-0 cursor-pointer ${
                                   isDone
-                                    ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-                                    : "bg-muted/50 border-border/80 text-muted-foreground hover:border-emerald-500/50 hover:text-emerald-600 hover:bg-emerald-500/10"
+                                    ? "bg-foreground text-background border-foreground"
+                                    : "bg-background border-border text-muted-foreground hover:border-foreground hover:text-foreground"
                                 }`}
                               >
                                 {isDone ? (
@@ -433,13 +408,13 @@ export default function DSAVisualizationPage() {
                             </Link>
 
                             {/* Action Buttons Row */}
-                            <div className="pt-3.5 border-t border-border/60 flex items-center justify-between gap-2">
+                            <div className="pt-3.5 border-t border-border flex items-center justify-between gap-2">
                               <Button
                                 type="button"
                                 size="sm"
                                 variant="outline"
                                 onClick={() => setActiveQuizTopic(item)}
-                                className="h-8 text-xs font-semibold gap-1.5 px-3 rounded-full border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all cursor-pointer"
+                                className="h-8 text-xs font-medium gap-1.5 px-3 rounded-md border-border bg-background text-foreground hover:bg-muted transition-colors cursor-pointer"
                                 title={`Take 5-question assessment on ${item.name}`}
                               >
                                 <Award className="h-3.5 w-3.5" />
@@ -449,7 +424,7 @@ export default function DSAVisualizationPage() {
                               <Button
                                 asChild
                                 size="sm"
-                                className="h-8 text-xs font-semibold gap-1.5 px-3.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs transition-all group/btn cursor-pointer"
+                                className="h-8 text-xs font-medium gap-1.5 px-3.5 rounded-md bg-foreground hover:bg-foreground/90 text-background transition-colors group/btn cursor-pointer"
                               >
                                 <Link
                                   href={item.href}
@@ -475,19 +450,19 @@ export default function DSAVisualizationPage() {
       {/* Interactive 5-Question DSA Assessment Modal */}
       {activeQuizTopic && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-4xl bg-card border border-border/80 rounded-2xl surface-elevated shadow-2xl overflow-hidden my-8">
-            <div className="p-4 border-b border-border/80 bg-muted/30 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Badge className="rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25 gap-1 text-xs">
+          <div className="w-full max-w-4xl bg-card border border-border rounded-lg shadow-xl overflow-hidden my-8">
+            <div className="p-4 border-b border-border bg-muted/40 flex items-center justify-between">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-background text-foreground border border-border text-xs font-mono">
                   <Award className="h-3.5 w-3.5" /> 5-Question Self-Assessment
-                </Badge>
+                </span>
                 <span className="font-bold text-sm text-foreground font-heading">{activeQuizTopic.name}</span>
               </div>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setActiveQuizTopic(null)}
-                className="h-8 w-8 p-0 rounded-full text-muted-foreground hover:text-foreground"
+                className="h-8 w-8 p-0 rounded-md text-muted-foreground hover:text-foreground"
               >
                 ✕
               </Button>

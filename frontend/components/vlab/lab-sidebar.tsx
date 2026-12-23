@@ -119,22 +119,21 @@ export function LabSidebar({
   const displayPercent = Math.min(100, Math.max(0, computedProgress));
 
   return (
-    <aside className={cn("w-full lg:w-64 shrink-0", className)}>
-      {/* Mobile & Tablet Horizontal Scrollable Pill Strip */}
-      <div className="lg:hidden space-y-2.5 pb-3 border-b border-border/70">
-        <div className="flex items-center justify-between text-xs text-muted-foreground px-0.5">
-          <span className="font-medium">Lab Sections</span>
-          <span className="font-mono font-semibold text-primary">{displayPercent}% Complete</span>
+    <aside className={cn("w-full lg:w-56 shrink-0", className)}>
+      {/* Mobile & Tablet Horizontal Underline Tab Strip */}
+      <div className="lg:hidden space-y-2">
+        <div className="flex items-center justify-between text-xs text-muted-foreground">
+          <span className="font-mono uppercase tracking-wider text-[11px]">Sections</span>
+          <span className="font-mono text-foreground">{displayPercent}% complete</span>
         </div>
 
         <div
           role="tablist"
           aria-label="Laboratory sections"
-          className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin"
+          className="flex items-center gap-4 overflow-x-auto border-b border-border scrollbar-thin"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
-            const Icon = tab.icon;
 
             return (
               <button
@@ -144,24 +143,16 @@ export function LabSidebar({
                 aria-selected={isActive}
                 onClick={() => onTabChange(tab.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 rounded-full border transition-all duration-150 cursor-pointer",
+                  "inline-flex items-center gap-1.5 pb-2.5 text-xs whitespace-nowrap shrink-0 border-b-2 -mb-px transition-colors cursor-pointer",
                   isActive
-                    ? "bg-foreground text-background border-foreground font-semibold shadow-xs"
-                    : "bg-card text-muted-foreground border-border/80 hover:text-foreground hover:border-primary/40"
+                    ? "border-foreground text-foreground font-medium"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 )}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
                 <span>{tab.label}</span>
                 {tab.id === "experiments" && (
-                  <span
-                    className={cn(
-                      "px-1.5 py-0.5 rounded-full text-[10px] font-mono",
-                      isActive
-                        ? "bg-background/20 text-background"
-                        : "bg-muted text-muted-foreground"
-                    )}
-                  >
-                    {experimentsCount}
+                  <span className="text-[11px] font-mono text-muted-foreground">
+                    ({experimentsCount})
                   </span>
                 )}
               </button>
@@ -170,9 +161,9 @@ export function LabSidebar({
         </div>
       </div>
 
-      {/* Desktop Sticky Docs-Style Sidebar */}
-      <div className="hidden lg:flex sticky top-20 rounded-2xl bg-card border border-border/80 p-2.5 shadow-xs surface-elevated flex-col justify-between gap-4">
-        <nav aria-label="Laboratory navigation" className="space-y-1">
+      {/* Desktop Quiet Notion / MIT OCW Text Sidebar */}
+      <div className="hidden lg:flex sticky top-20 flex-col gap-5">
+        <nav aria-label="Laboratory navigation" className="space-y-0.5">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const Icon = tab.icon;
@@ -183,31 +174,24 @@ export function LabSidebar({
                 type="button"
                 onClick={() => onTabChange(tab.id)}
                 className={cn(
-                  "w-full text-left py-2.5 px-3 text-sm transition-colors duration-150 flex items-center justify-between gap-2 cursor-pointer rounded-xl",
+                  "w-full text-left text-sm py-1.5 px-2.5 rounded-md transition-colors flex items-center justify-between gap-2 cursor-pointer",
                   isActive
-                    ? "bg-accent text-accent-foreground font-semibold"
-                    : "text-muted-foreground font-medium hover:text-foreground hover:bg-muted/60"
+                    ? "bg-muted text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 )}
               >
-                <div className="flex items-center gap-2.5 truncate">
+                <span className="flex items-center gap-2 truncate">
                   <Icon
                     className={cn(
-                      "h-4 w-4 shrink-0 transition-colors",
-                      isActive ? "text-primary" : "text-muted-foreground/80"
+                      "h-3.5 w-3.5 shrink-0",
+                      isActive ? "text-foreground" : "text-muted-foreground/70"
                     )}
                   />
                   <span className="truncate">{tab.label}</span>
-                </div>
+                </span>
 
                 {tab.id === "experiments" && (
-                  <span
-                    className={cn(
-                      "px-2 py-0.5 rounded-full text-[11px] font-mono shrink-0",
-                      isActive
-                        ? "bg-primary text-primary-foreground font-semibold"
-                        : "bg-muted text-muted-foreground"
-                    )}
-                  >
+                  <span className="text-xs font-mono text-muted-foreground shrink-0">
                     {experimentsCount}
                   </span>
                 )}
@@ -216,16 +200,16 @@ export function LabSidebar({
           })}
         </nav>
 
-        {/* Progress Indicator & Back to Top */}
-        <div className="pt-3 border-t border-border/70 space-y-2.5 px-1">
-          <div className="bg-muted/40 p-3 rounded-xl border border-border/60 space-y-2">
-            <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
-              <span>Lab Progress</span>
-              <span className="font-mono text-primary font-semibold">{displayPercent}%</span>
+        {/* Quiet Progress & Back to Top */}
+        <div className="pt-4 border-t border-border space-y-3 px-2.5">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span>Progress</span>
+              <span className="font-mono text-foreground">{displayPercent}%</span>
             </div>
-            <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-muted h-1 rounded-sm overflow-hidden">
               <div
-                className="bg-primary h-full transition-all duration-300 rounded-full"
+                className="bg-foreground h-full transition-all duration-300"
                 style={{ width: `${displayPercent}%` }}
               />
             </div>
@@ -234,7 +218,7 @@ export function LabSidebar({
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-border/70 transition-colors cursor-pointer rounded-xl"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <ArrowUp className="h-3.5 w-3.5" />
             <span>Back to top</span>

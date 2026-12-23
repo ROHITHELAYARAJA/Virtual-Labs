@@ -12,7 +12,6 @@ import { UserNotesSection } from "@/components/dashboard/user-notes-section";
 import { UserTeamSection } from "@/components/dashboard/user-team-section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Award,
   RotateCcw,
@@ -24,7 +23,6 @@ import {
   CheckCircle2,
   FileQuestion,
   Flame,
-  Sparkles
 } from "lucide-react";
 import Link from "next/link";
 
@@ -79,7 +77,7 @@ export default function StudentDashboardPage() {
         <Navbar />
         <main className="flex-1 flex items-center justify-center pt-24 sm:pt-28 pb-12">
           <div className="text-center space-y-2">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-emerald-600 mx-auto" />
+            <div className="animate-spin rounded-full h-7 w-7 border-2 border-foreground border-t-transparent mx-auto" />
             <p className="text-xs text-muted-foreground">Loading student learning records...</p>
           </div>
         </main>
@@ -94,45 +92,37 @@ export default function StudentDashboardPage() {
       <main className="flex-1 bg-background pt-24 sm:pt-28 pb-16">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 pb-6 border-b border-border/80">
+          <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 pb-6 border-b border-border">
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="rounded-full text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25">
-                  Academic Progress Hub
-                </Badge>
-                <Badge variant="secondary" className="rounded-full text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground">
+                <span className="uppercase tracking-widest">Academic Progress Hub</span>
+                <span>•</span>
+                <span className="text-foreground font-semibold">
                   {studentProfile?.semester || (isSem3 ? "Semester III" : "Semester V")}
-                </Badge>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Live Student Session
                 </span>
+                <span>•</span>
+                <span>Live Student Session</span>
               </div>
 
               {/* Welcome & Student Name */}
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight font-heading flex items-center gap-2 flex-wrap">
-                  <span>Welcome back,</span>
-                  <span className="text-emerald-700 dark:text-emerald-400">
-                    {studentName}
-                  </span>
-                </h1>
-              </div>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight font-heading">
+                Welcome back, {studentName}
+              </h1>
 
               <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono flex-wrap pt-0.5">
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/25 tabular-nums">
+                <span className="px-2 py-0.5 rounded-md bg-muted text-foreground font-semibold border border-border tabular-nums">
                   Reg No: {studentRollNo}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-muted text-foreground font-semibold border border-border/80">
+                <span className="px-2 py-0.5 rounded-md bg-muted text-foreground font-medium border border-border">
                   {studentProfile?.cohort || studentProfile?.className || (isSem3 ? "II AIDS" : "III AIDS")}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                <span className="px-2 py-0.5 rounded-md bg-background text-muted-foreground font-medium border border-border">
                   {studentProfile?.semester || (isSem3 ? "Semester III" : "Semester V")}
                 </span>
                 {studentProfile?.advisor && (
                   <>
                     <span>•</span>
-                    <span className="text-foreground/90 font-medium font-sans">Advisor: {studentProfile.advisor}</span>
+                    <span className="text-foreground font-medium font-sans">Advisor: {studentProfile.advisor}</span>
                   </>
                 )}
                 <span>•</span>
@@ -151,7 +141,7 @@ export default function StudentDashboardPage() {
                     resetProgress();
                   }
                 }}
-                className="rounded-full text-xs gap-1.5 text-muted-foreground hover:text-destructive border-border/80 bg-card"
+                className="rounded-md text-xs gap-1.5 text-muted-foreground hover:text-destructive border-border bg-card"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Reset Demo Data
               </Button>
@@ -160,34 +150,34 @@ export default function StudentDashboardPage() {
                 variant="outline"
                 size="sm"
                 onClick={handleLogout}
-                className="rounded-full text-xs gap-1.5 text-foreground hover:bg-muted border-border/80 bg-card"
+                className="rounded-md text-xs gap-1.5 text-foreground hover:bg-muted border-border bg-card"
               >
                 <LogOut className="h-3.5 w-3.5" /> Sign Out
               </Button>
             </div>
-          </div>
+          </header>
 
           {/* Academic Semester Awareness Banner */}
-          <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-5 rounded-lg bg-card border border-border flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline" className="rounded-full text-[10px] uppercase font-bold tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase font-semibold tracking-wider bg-muted text-foreground border border-border">
                   {isSem3 ? "Semester III Curriculum Active" : "Semester V Curriculum Active"}
-                </Badge>
+                </span>
                 <span className="text-xs font-bold text-foreground">
                   {isSem3 ? "Second Year (II AIDS) Laboratories" : "Third Year (III AIDS) Laboratories"}
                 </span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {isSem3 ? (
-                  <>Your official practical courses are <strong>AD8302 OOP (Java)</strong>, <strong>AD8301 Data Structures Design</strong>, and <strong>AD8303 DBMS</strong>. The <strong>DSA Studio</strong> is universal for all students.</>
+                  <>Your official practical courses are <strong className="text-foreground">AD8302 OOP (Java)</strong>, <strong className="text-foreground">AD8301 Data Structures Design</strong>, and <strong className="text-foreground">AD8303 DBMS</strong>. The <strong className="text-foreground">DSA Studio</strong> is universal for all students.</>
                 ) : (
-                  <>Your official practical courses are <strong>AI3401 Artificial Intelligence Lab</strong>, <strong>CS8711 Big Data Analytics Lab</strong>, and <strong>CS8811 Cloud Service Management Lab</strong>. The <strong>DSA Studio</strong> is universal for all students.</>
+                  <>Your official practical courses are <strong className="text-foreground">AI3401 Artificial Intelligence Lab</strong>, <strong className="text-foreground">CS8711 Big Data Analytics Lab</strong>, and <strong className="text-foreground">CS8811 Cloud Service Management Lab</strong>. The <strong className="text-foreground">DSA Studio</strong> is universal for all students.</>
                 )}
               </p>
             </div>
 
-            <Button asChild size="sm" className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold px-4 gap-1.5 shrink-0">
+            <Button asChild size="sm" className="rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium px-4 gap-1.5 shrink-0">
               <Link href="/labs">
                 <span>View Full Lab Catalogue</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -196,16 +186,16 @@ export default function StudentDashboardPage() {
           </div>
 
           {/* Student Dashboard KPI & Lab Progress Panel */}
-          <section className="rounded-2xl bg-card border border-border/80 surface-elevated p-6 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-border/60">
+          <section className="rounded-lg bg-card border border-border p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-border">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline" className="rounded-full text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                     Department Learner Profile
-                  </Badge>
-                  <Badge variant="secondary" className="rounded-full text-xs font-mono font-bold tabular-nums">
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-muted text-foreground border border-border text-xs font-mono font-semibold tabular-nums">
                     {studentRollNo}
-                  </Badge>
+                  </span>
                 </div>
                 <h2 className="text-xl font-bold font-heading text-foreground">
                   {studentName}
@@ -221,17 +211,17 @@ export default function StudentDashboardPage() {
               />
             </div>
 
-            {/* Emerald Lab Progress Bar */}
+            {/* Monochrome Lab Progress Bar */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold">
+              <div className="flex items-center justify-between text-xs font-medium">
                 <span className="text-foreground">Overall Curriculum Mastery</span>
-                <span className="text-emerald-700 dark:text-emerald-400 font-bold font-mono tabular-nums">
+                <span className="text-foreground font-semibold font-mono tabular-nums">
                   {masteryPercentage}% ({completedCount}/{totalExperiments} Experiments)
                 </span>
               </div>
-              <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden border border-border/60">
+              <div className="h-2 w-full bg-muted rounded-sm overflow-hidden border border-border">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full transition-all duration-500"
+                  className="h-full bg-foreground transition-all duration-500"
                   style={{ width: `${masteryPercentage}%` }}
                 />
               </div>
@@ -239,10 +229,10 @@ export default function StudentDashboardPage() {
 
             {/* 4 Crisp Tabular KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-4 rounded-2xl bg-muted/30 border border-border/80 space-y-2">
+              <div className="p-4 rounded-lg bg-background border border-border space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium text-muted-foreground">Completed Labs</span>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div className="text-2xl font-bold font-mono tabular-nums text-foreground">
                   {completedCount}
@@ -250,30 +240,30 @@ export default function StudentDashboardPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-muted/30 border border-border/80 space-y-2">
+              <div className="p-4 rounded-lg bg-background border border-border space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium text-muted-foreground">Quizzes Attempted</span>
-                  <FileQuestion className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  <FileQuestion className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div className="text-2xl font-bold font-mono tabular-nums text-foreground">
                   {attemptsArray.length}
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-muted/30 border border-border/80 space-y-2">
+              <div className="p-4 rounded-lg bg-background border border-border space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium text-muted-foreground">Quiz Accuracy Avg</span>
-                  <Flame className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                  <Flame className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div className="text-2xl font-bold font-mono tabular-nums text-foreground">
                   {averagePercentage}%
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-muted/30 border border-border/80 space-y-2">
+              <div className="p-4 rounded-lg bg-background border border-border space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium text-muted-foreground">Certification</span>
-                  <Award className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                  <Award className="h-4 w-4 text-muted-foreground" />
                 </div>
                 <div className="text-lg sm:text-xl font-bold font-mono text-foreground">
                   {completedCount >= 3 ? "Unlocked" : "In Progress"}
@@ -284,7 +274,7 @@ export default function StudentDashboardPage() {
 
           {/* Quick Shortcuts: Tailored to Student's Year & Semester + Universal DSA */}
           <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block px-1">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-muted-foreground block">
               {isSem3 ? "Semester III Laboratory Portals" : "Semester V Laboratory Portals"} &amp; Universal Studio
             </span>
 
@@ -292,15 +282,15 @@ export default function StudentDashboardPage() {
               {isSem3 ? (
                 <>
                   {/* Semester 3 Lab 1 */}
-                  <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-lg bg-card border border-border hover:border-foreground/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <Badge variant="outline" className="rounded-full text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25">
+                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
                         AD8302 • Semester III
-                      </Badge>
+                      </span>
                       <h3 className="font-bold text-sm text-foreground font-heading">OOP (Java) Laboratory</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">Classes, Encapsulation, Polymorphism &amp; JDBC.</p>
                     </div>
-                    <Button asChild size="sm" className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5">
+                    <Button asChild size="sm" className="w-full rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium gap-1.5">
                       <Link href="/labs/oops-java">
                         Open Lab <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -308,15 +298,15 @@ export default function StudentDashboardPage() {
                   </div>
 
                   {/* Semester 3 Lab 2 */}
-                  <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-lg bg-card border border-border hover:border-foreground/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <Badge variant="outline" className="rounded-full text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25">
+                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
                         AD8301 • Semester III
-                      </Badge>
+                      </span>
                       <h3 className="font-bold text-sm text-foreground font-heading">Data Structures Design</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">Stacks, Queues, BST, AVL Trees &amp; Dijkstra.</p>
                     </div>
-                    <Button asChild size="sm" className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5">
+                    <Button asChild size="sm" className="w-full rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium gap-1.5">
                       <Link href="/labs/data-structures">
                         Open Lab <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -324,15 +314,15 @@ export default function StudentDashboardPage() {
                   </div>
 
                   {/* Semester 3 Lab 3 */}
-                  <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-lg bg-card border border-border hover:border-foreground/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <Badge variant="outline" className="rounded-full text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25">
+                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
                         AD8303 • Semester III
-                      </Badge>
+                      </span>
                       <h3 className="font-bold text-sm text-foreground font-heading">DBMS Laboratory</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">SQL DDL/DML, Joins, Normalization &amp; PL/SQL.</p>
                     </div>
-                    <Button asChild size="sm" className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5">
+                    <Button asChild size="sm" className="w-full rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium gap-1.5">
                       <Link href="/labs/dbms-lab">
                         Open Lab <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -342,15 +332,15 @@ export default function StudentDashboardPage() {
               ) : (
                 <>
                   {/* Semester 5 Lab 1 */}
-                  <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-lg bg-card border border-border hover:border-foreground/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <Badge variant="outline" className="rounded-full text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25">
+                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
                         AI3401 • Semester V
-                      </Badge>
+                      </span>
                       <h3 className="font-bold text-sm text-foreground font-heading">Artificial Intelligence Lab</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">A* Search, Minimax Alpha-Beta, N-Queens &amp; Logic.</p>
                     </div>
-                    <Button asChild size="sm" className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5">
+                    <Button asChild size="sm" className="w-full rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium gap-1.5">
                       <Link href="/labs/artificial-intelligence">
                         Open Lab <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -358,15 +348,15 @@ export default function StudentDashboardPage() {
                   </div>
 
                   {/* Semester 5 Lab 2 */}
-                  <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-lg bg-card border border-border hover:border-foreground/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <Badge variant="outline" className="rounded-full text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25">
+                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
                         CS8711 • Semester V
-                      </Badge>
+                      </span>
                       <h3 className="font-bold text-sm text-foreground font-heading">Big Data Analytics Lab</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">Hadoop HDFS, MapReduce, Spark &amp; PySpark.</p>
                     </div>
-                    <Button asChild size="sm" className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5">
+                    <Button asChild size="sm" className="w-full rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium gap-1.5">
                       <Link href="/labs/big-data-analytics">
                         Open Lab <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -374,15 +364,15 @@ export default function StudentDashboardPage() {
                   </div>
 
                   {/* Semester 5 Lab 3 */}
-                  <div className="p-5 rounded-2xl bg-card border border-border/80 surface-elevated hover:border-emerald-500/40 transition-all flex flex-col justify-between space-y-4">
+                  <div className="p-5 rounded-lg bg-card border border-border hover:border-foreground/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
-                      <Badge variant="outline" className="rounded-full text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25">
+                      <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
                         CS8811 • Semester V
-                      </Badge>
+                      </span>
                       <h3 className="font-bold text-sm text-foreground font-heading">Cloud Service Management</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">AWS EC2/S3, Docker Compose &amp; Kubernetes.</p>
                     </div>
-                    <Button asChild size="sm" className="w-full rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5">
+                    <Button asChild size="sm" className="w-full rounded-md bg-foreground hover:bg-foreground/90 text-background text-xs font-medium gap-1.5">
                       <Link href="/labs/cloud-service-management">
                         Open Lab <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
@@ -392,15 +382,15 @@ export default function StudentDashboardPage() {
               )}
 
               {/* Universal DSA Visualizer Studio (For All Years) */}
-              <div className="p-5 rounded-2xl bg-card border border-emerald-500/30 surface-elevated hover:border-emerald-500/50 transition-all flex flex-col justify-between space-y-4">
+              <div className="p-5 rounded-lg bg-card border border-foreground/30 hover:border-foreground/60 transition-colors flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
-                  <Badge variant="outline" className="rounded-full text-[10px] font-mono text-amber-700 dark:text-amber-400 bg-amber-500/10 border-amber-500/25 gap-1">
-                    <Sparkles className="h-3 w-3" /> Universal (All Years)
-                  </Badge>
+                  <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono text-foreground bg-muted border border-border">
+                    Universal • All Years
+                  </span>
                   <h3 className="font-bold text-sm text-foreground font-heading">DSA Visualization Studio</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">Interactive Sorting, BST, AVL Trees &amp; 75 Sheets.</p>
                 </div>
-                <Button asChild variant="outline" size="sm" className="w-full rounded-full text-xs font-semibold gap-1.5 border-border/80 hover:bg-foreground hover:text-background transition-colors">
+                <Button asChild variant="outline" size="sm" className="w-full rounded-md text-xs font-medium gap-1.5 border-border text-foreground hover:bg-foreground hover:text-background transition-colors">
                   <Link href="/visualizer">
                     Explore Studio <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -409,22 +399,34 @@ export default function StudentDashboardPage() {
             </div>
           </div>
 
-          {/* Dashboard Tabs for Assessments, Lab Files, Viva Notes, and Lab Team */}
-          <Tabs defaultValue="attempts" className="w-full space-y-4">
-            <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto bg-card border border-border/80 surface-elevated p-1.5 rounded-2xl gap-1">
-              <TabsTrigger value="attempts" className="text-xs font-semibold gap-1.5 py-2 rounded-xl data-[state=active]:bg-foreground data-[state=active]:text-background">
+          {/* Dashboard Tabs — Underline Navigation */}
+          <Tabs defaultValue="attempts" className="w-full space-y-5">
+            <TabsList className="flex w-full justify-start overflow-x-auto h-auto bg-transparent border-b border-border rounded-none p-0 gap-6">
+              <TabsTrigger
+                value="attempts"
+                className="rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground bg-transparent shadow-none data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-foreground data-[state=active]:text-foreground hover:text-foreground gap-1.5 shrink-0"
+              >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>Lab Assessments</span>
               </TabsTrigger>
-              <TabsTrigger value="files" className="text-xs font-semibold gap-1.5 py-2 rounded-xl data-[state=active]:bg-foreground data-[state=active]:text-background">
+              <TabsTrigger
+                value="files"
+                className="rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground bg-transparent shadow-none data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-foreground data-[state=active]:text-foreground hover:text-foreground gap-1.5 shrink-0"
+              >
                 <FolderOpen className="h-3.5 w-3.5" />
                 <span>Lab Files &amp; Manuals</span>
               </TabsTrigger>
-              <TabsTrigger value="notes" className="text-xs font-semibold gap-1.5 py-2 rounded-xl data-[state=active]:bg-foreground data-[state=active]:text-background">
+              <TabsTrigger
+                value="notes"
+                className="rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground bg-transparent shadow-none data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-foreground data-[state=active]:text-foreground hover:text-foreground gap-1.5 shrink-0"
+              >
                 <StickyNote className="h-3.5 w-3.5" />
                 <span>Viva Notes</span>
               </TabsTrigger>
-              <TabsTrigger value="team" className="text-xs font-semibold gap-1.5 py-2 rounded-xl data-[state=active]:bg-foreground data-[state=active]:text-background">
+              <TabsTrigger
+                value="team"
+                className="rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground bg-transparent shadow-none data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-foreground data-[state=active]:text-foreground hover:text-foreground gap-1.5 shrink-0"
+              >
                 <Users className="h-3.5 w-3.5" />
                 <span>Batch Partners</span>
               </TabsTrigger>

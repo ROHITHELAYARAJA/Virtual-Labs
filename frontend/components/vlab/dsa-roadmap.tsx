@@ -97,7 +97,7 @@ export function DSARoadmap({ labId = "data-structures", sidebar }: DSARoadmapPro
       {/* 2. CENTER SECTION: LIVE COMPILER / CODE RUNNER OR ARCHITECTURE WORKBENCH */}
       {activeTopic && (
         <div className="w-full space-y-6">
-          <div className="w-full rounded-2xl overflow-hidden">
+          <div className="w-full rounded-md overflow-hidden">
             {LABS_WITH_CODE_EDITOR.has(labId) ? (
               isSqlTopic ? (
                 <SqlCompiler
