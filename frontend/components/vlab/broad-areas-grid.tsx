@@ -4,17 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  BarChart3,
-  Bot,
-  BrainCircuit,
-  Cloud,
-  Code2,
-  Cpu,
-  Database,
-  FlaskConical,
   Layers,
-  Network,
-  type LucideIcon,
 } from "lucide-react";
 import { LABS_DATA } from "@/data/labs";
 import {
@@ -50,18 +40,6 @@ const SEMESTER_ORDER: Record<string, number> = {
   "Semester 3": 3,
   "Semester 4": 4,
   "Semester 5": 5,
-};
-
-const LAB_ICON_MAP: Record<string, LucideIcon> = {
-  BarChart3,
-  Network,
-  BrainCircuit,
-  Cpu,
-  Code2,
-  Layers,
-  Database,
-  Bot,
-  Cloud,
 };
 
 export function BroadAreasGrid() {
@@ -123,7 +101,6 @@ export function BroadAreasGrid() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto mt-6">
           {filteredLabs.map((lab) => {
-            const LabIcon = LAB_ICON_MAP[lab.iconName] ?? FlaskConical;
             const visibleTags = (lab.tags ?? [])
               .filter((tag) => tag !== "New")
               .slice(0, 4);
@@ -136,8 +113,12 @@ export function BroadAreasGrid() {
                 <div>
                   <CardHeader className="space-y-3.5 pb-3">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="p-2.5 rounded-lg bg-accent text-primary border border-primary/20 shrink-0">
-                        <LabIcon className="h-5 w-5" aria-hidden="true" />
+                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-border/80 bg-white p-0.5 shrink-0 flex items-center justify-center">
+                        <img
+                          src={`/lab-logos/${lab.id}.png`}
+                          alt={`${lab.name} logo`}
+                          className="w-full h-full object-contain rounded-md"
+                        />
                       </div>
                       <span className="bg-accent text-primary border border-primary/15 font-mono text-[13px] font-medium px-2.5 py-1 rounded-md shrink-0">
                         {lab.shortTitle} · {lab.code}

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Terminal, ArrowLeft, Code2, Sparkles } from "lucide-react";
+import { Terminal, ArrowLeft, Code2 } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
 import {
@@ -717,7 +717,7 @@ export default function CompilerPage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
+                <Code2 className="h-3.5 w-3.5 text-primary" />
                 <span>Quick Presets</span>
                 <span className="text-muted-foreground font-normal">
                   (loads runnable code across Java, Python, C++, and C)

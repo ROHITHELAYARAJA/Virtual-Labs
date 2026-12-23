@@ -400,9 +400,18 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   <span aria-hidden="true">·</span>
                   <span>{manual?.institution || lab.institute}</span>
                 </p>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground font-heading tracking-tight">
-                  {lab.name}
-                </h1>
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-border bg-white p-1 shrink-0 flex items-center justify-center shadow-xs">
+                    <img
+                      src={`/lab-logos/${lab.id}.png`}
+                      alt={`${lab.name} logo`}
+                      className="w-full h-full object-contain rounded-lg"
+                    />
+                  </div>
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground font-heading tracking-tight">
+                    {lab.name}
+                  </h1>
+                </div>
                 <p className="text-sm text-muted-foreground">
                   {manual?.department || lab.department}
                   {manual?.academicYear ? ` · ${manual.academicYear}` : ""}

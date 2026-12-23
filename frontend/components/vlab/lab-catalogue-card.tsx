@@ -31,7 +31,15 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
   return (
     <article className="w-full rounded-md border border-border bg-card p-5 transition-colors hover:border-primary/40 flex flex-col md:flex-row md:items-start justify-between gap-5">
       {/* Left Content Area */}
-      <div className="flex-1 space-y-2.5 min-w-0">
+      <div className="flex-1 flex items-start gap-4 min-w-0">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border border-border/80 bg-white p-0.5 shrink-0 flex items-center justify-center">
+          <img
+            src={`/lab-logos/${lab.id}.png`}
+            alt={`${lab.name} logo`}
+            className="w-full h-full object-contain rounded-md"
+          />
+        </div>
+        <div className="flex-1 space-y-2.5 min-w-0">
         {/* Monospace Metadata Line */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
           <span className="font-semibold text-primary">{lab.code}</span>
@@ -124,6 +132,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
             </ul>
           </div>
         )}
+      </div>
       </div>
 
       {/* Right CTA Column */}

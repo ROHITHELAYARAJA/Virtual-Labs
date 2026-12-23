@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-sans: "Roboto", system-ui, -apple-system, sans-serif;
+    --font-heading: "Source Sans 3", "Roboto", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --background: 0 0% 100%;
     --foreground: 210 11% 15%;
     --card: 0 0% 100%;
