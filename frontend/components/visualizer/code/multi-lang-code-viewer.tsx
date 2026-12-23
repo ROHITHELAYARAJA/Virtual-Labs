@@ -58,7 +58,7 @@ export interface MultiLangCodeViewerProps {
   defaultLanguage?: SupportedLang;
 }
 
-export type SupportedLang = "java" | "python" | "cpp";
+export type SupportedLang = "java" | "python" | "cpp" | "c";
 export type ThemeType = "vscode-dark" | "one-dark" | "monokai" | "cyberpunk" | "light";
 export type FontSize = "12px" | "13px" | "14px" | "16px";
 
@@ -254,22 +254,28 @@ const THEMES: Record<ThemeType, ThemeConfig> = {
 
 const LANG_META: Record<SupportedLang, { name: string; file: string; ext: string; iconLabel: string }> = {
   java: {
-    name: "Java",
-    file: "Solution.java",
+    name: "Java (JDK 21)",
+    file: "Main.java",
     ext: "java",
     iconLabel: "Java",
   },
   python: {
-    name: "Python",
+    name: "Python 3.14",
     file: "solution.py",
     ext: "py",
     iconLabel: "Python",
   },
   cpp: {
-    name: "C / C++",
+    name: "C++ (GCC 13)",
+    file: "solution.cpp",
+    ext: "cpp",
+    iconLabel: "C++",
+  },
+  c: {
+    name: "C (GCC 13)",
     file: "main.c",
     ext: "c",
-    iconLabel: "C / C++",
+    iconLabel: "C",
   },
 };
 
@@ -298,6 +304,12 @@ const KEYWORDS_BY_LANG: Record<SupportedLang, Set<string>> = {
     "sizeof", "static", "struct", "switch", "template", "this", "throw", "true", "try",
     "typedef", "typeid", "typename", "union", "unsigned", "using", "virtual", "void", "volatile",
     "while", "std", "vector", "string", "cout", "cin", "endl", "include", "iostream", "pair", "map", "queue", "stack"
+  ]),
+  c: new Set([
+    "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else",
+    "enum", "extern", "float", "for", "goto", "if", "int", "long", "register", "return",
+    "short", "signed", "sizeof", "static", "struct", "switch", "typedef", "union", "unsigned",
+    "void", "volatile", "while", "include", "stdio", "stdlib", "string", "printf", "scanf", "malloc", "free", "NULL"
   ]),
 };
 
@@ -686,12 +698,13 @@ export function MultiLangCodeViewer({
   activeLineMap,
   defaultLanguage,
 }: MultiLangCodeViewerProps) {
-  // Normalize incoming snippets into Java, Python, C++
+  // Normalize incoming snippets into Java, Python, C++, C
   const normalizedSnippets = useMemo(() => {
     const map: Record<SupportedLang, string> = {
-      java: `public class Solution {\n    public static void main(String[] args) {\n        System.out.println("Executing ${title} in Java...");\n    }\n}`,
+      java: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Executing ${title} in Java...");\n    }\n}`,
       python: `# ${title} Implementation\ndef solution():\n    print("Executing ${title} in Python...")\n\nif __name__ == "__main__":\n    solution()`,
-      cpp: `#include <stdio.h>\n\nint main() {\n    printf("Executing ${title} in C...\\n");\n    return 0;\n}`,
+      cpp: `#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Executing ${title} in C++..." << endl;\n    return 0;\n}`,
+      c: `#include <stdio.h>\n\nint main() {\n    printf("Executing ${title} in C...\\n");\n    return 0;\n}`,
     };
 
     if (Array.isArray(snippets)) {
@@ -699,7 +712,8 @@ export function MultiLangCodeViewer({
         const langKey = s.language?.toLowerCase().trim() || "";
         if (langKey === "java") map.java = s.code;
         else if (langKey === "python" || langKey === "py") map.python = s.code;
-        else if (langKey === "cpp" || langKey === "c++" || langKey === "c") map.cpp = s.code;
+        else if (langKey === "cpp" || langKey === "c++") map.cpp = s.code;
+        else if (langKey === "c") map.c = s.code;
       });
     } else if (typeof snippets === "object" && snippets !== null) {
       Object.entries(snippets).forEach(([k, v]) => {
@@ -707,7 +721,8 @@ export function MultiLangCodeViewer({
           const langKey = k.toLowerCase().trim();
           if (langKey === "java") map.java = v;
           else if (langKey === "python" || langKey === "py") map.python = v;
-          else if (langKey === "cpp" || langKey === "c++" || langKey === "c") map.cpp = v;
+          else if (langKey === "cpp" || langKey === "c++") map.cpp = v;
+          else if (langKey === "c") map.c = v;
         }
       });
     }
@@ -718,9 +733,11 @@ export function MultiLangCodeViewer({
   const preferredLang = useMemo<SupportedLang>(() => {
     if (defaultLanguage) return defaultLanguage;
     if (Array.isArray(snippets)) {
-      const hasCpp = snippets.some((s) => ["c", "cpp", "c++"].includes(s.language?.toLowerCase().trim() || ""));
+      const hasC = snippets.some((s) => s.language?.toLowerCase().trim() === "c");
+      const hasCpp = snippets.some((s) => ["cpp", "c++"].includes(s.language?.toLowerCase().trim() || ""));
       const hasPy = snippets.some((s) => ["python", "py"].includes(s.language?.toLowerCase().trim() || ""));
       const hasJava = snippets.some((s) => s.language?.toLowerCase().trim() === "java");
+      if (hasC && !hasJava && !hasPy && !hasCpp) return "c";
       if (hasCpp && !hasJava && !hasPy) return "cpp";
       if (hasPy && !hasJava) return "python";
     }
@@ -733,7 +750,7 @@ export function MultiLangCodeViewer({
     setActiveLang(preferredLang);
   }, [preferredLang]);
   const [editedCodeMap, setEditedCodeMap] = useState<Record<string, string>>({});
-  const [isEditMode, setIsEditMode] = useState<boolean>(false);
+  const [isEditMode, setIsEditMode] = useState<boolean>(true);
   const [showTopInput, setShowTopInput] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
@@ -765,9 +782,10 @@ export function MultiLangCodeViewer({
     { id: "tc-3", name: "Sample 3 (Edge Case)", input: "arr = [1, 3, 5, 7], target = 9", expected: "Result: -1", actual: "Result: -1", passed: true },
   ]);
 
-  const [execMetrics, setExecMetrics] = useState<{ runtimeMs: number; memoryMb: number }>({
-    runtimeMs: 3.2,
-    memoryMb: 34.5,
+  const [execMetrics, setExecMetrics] = useState<{ runtimeMs: number; exitCode: number; engine: string }>({
+    runtimeMs: 0,
+    exitCode: 0,
+    engine: "Ready",
   });
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -923,16 +941,20 @@ export function MultiLangCodeViewer({
         const compilerErrLines = (data.compilerError || "Unknown error").split("\n");
 
         setTerminalLogs([
-          `[Compiler] Running ${LANG_META[activeLang].file} (${LANG_META[activeLang].name}) at ${timestamp}`,
+          `[Compiler] Running ${LANG_META[activeLang].file} (${data.engine || LANG_META[activeLang].name}) at ${timestamp}`,
           `--------------------------------------------------------------------------------`,
           `[${errLabel}] Exit Code: ${data.exitCode ?? 1}`,
           `--------------------------------------------------------------------------------`,
           ...compilerErrLines,
           `--------------------------------------------------------------------------------`,
-          `[Process Failed] Build: ${elapsed}ms | Exit Code: ${data.exitCode ?? 1}`,
+          `[Process Failed] Build: ${data.durationMs || elapsed}ms | Exit Code: ${data.exitCode ?? 1}`,
         ]);
 
-        setExecMetrics({ runtimeMs: elapsed, memoryMb: 0 });
+        setExecMetrics({
+          runtimeMs: data.durationMs || elapsed,
+          exitCode: Number(data.exitCode ?? 1),
+          engine: data.engine || LANG_META[activeLang].name,
+        });
 
         // Mark all test cases as failed
         setTestCases((prev) =>
@@ -947,14 +969,18 @@ export function MultiLangCodeViewer({
         const outputLines = (data.stdout || "(Program completed with no console output)").split("\n").filter((l: string) => l !== "");
 
         setTerminalLogs([
-          `[Compiler] Running ${LANG_META[activeLang].file} (${LANG_META[activeLang].name}) at ${timestamp}`,
+          `[Compiler] Running ${LANG_META[activeLang].file} (${data.engine || LANG_META[activeLang].name}) at ${timestamp}`,
           `--------------------------------------------------------------------------------`,
           ...outputLines,
           `--------------------------------------------------------------------------------`,
-          `[Process Completed] Runtime: ${elapsed}ms | Exit Code: 0`,
+          `[Process Completed] Runtime: ${data.durationMs || elapsed}ms | Exit Code: 0`,
         ]);
 
-        setExecMetrics({ runtimeMs: elapsed, memoryMb: Math.round(Math.random() * 10 + 28) });
+        setExecMetrics({
+          runtimeMs: data.durationMs || elapsed,
+          exitCode: 0,
+          engine: data.engine || LANG_META[activeLang].name,
+        });
 
         // Reset test cases to their default pending state
         setTestCases((prev) =>
@@ -970,12 +996,12 @@ export function MultiLangCodeViewer({
       setTerminalLogs([
         `[Compiler] Running ${LANG_META[activeLang].file} (${LANG_META[activeLang].name}) at ${timestamp}`,
         `--------------------------------------------------------------------------------`,
-        `[INTERNAL ERROR] Compiler service unreachable. Please check the dev server is running.`,
+        `[INTERNAL ERROR] Compiler service unreachable. Please check the server is running.`,
         `Details: ${fetchErr?.message || String(fetchErr)}`,
         `--------------------------------------------------------------------------------`,
         `[Process Failed] ${elapsed}ms | Exit Code: 1`,
       ]);
-      setExecMetrics({ runtimeMs: elapsed, memoryMb: 0 });
+      setExecMetrics({ runtimeMs: elapsed, exitCode: 1, engine: "Unavailable" });
     } finally {
       setIsRunning(false);
     }
@@ -997,7 +1023,7 @@ export function MultiLangCodeViewer({
     ]);
   };
 
-  const availableLangs: SupportedLang[] = ["java", "python", "cpp"];
+  const availableLangs: SupportedLang[] = ["java", "python", "cpp", "c"];
 
   return (
     <div
@@ -1484,8 +1510,8 @@ export function MultiLangCodeViewer({
               <Clock className="h-3 w-3" /> {execMetrics.runtimeMs}ms
             </span>
             <span>•</span>
-            <span className="flex items-center gap-1 text-purple-400">
-              <Cpu className="h-3 w-3" /> {execMetrics.memoryMb}MB
+            <span className="flex items-center gap-1 text-amber-400">
+              <Cpu className="h-3 w-3" /> {execMetrics.engine}
             </span>
           </div>
         </div>
@@ -1635,7 +1661,7 @@ export function MultiLangCodeViewer({
           </div>
         )}
 
-        {/* Tab 4: Complexity Benchmark */}
+        {/* Tab 4: Execution Metrics */}
         {terminalTab === "complexity" && (
           <div
             className="h-36 overflow-y-auto grid grid-cols-1 sm:grid-cols-3 gap-2 p-3 rounded-xl border font-sans text-xs"
@@ -1655,15 +1681,19 @@ export function MultiLangCodeViewer({
               className="p-2.5 rounded-lg border flex flex-col justify-between"
               style={{ backgroundColor: currentTheme.bg, borderColor: currentTheme.borderColor }}
             >
-              <span className="text-[10px]" style={{ color: currentTheme.gutterColor }}>Peak Heap Memory:</span>
-              <span className="text-base font-bold font-mono text-purple-400">{execMetrics.memoryMb} MB</span>
+              <span className="text-[10px]" style={{ color: currentTheme.gutterColor }}>Exit Code:</span>
+              <span className={`text-base font-bold font-mono ${execMetrics.exitCode === 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                {execMetrics.exitCode}
+              </span>
             </div>
             <div
               className="p-2.5 rounded-lg border flex flex-col justify-between"
               style={{ backgroundColor: currentTheme.bg, borderColor: currentTheme.borderColor }}
             >
-              <span className="text-[10px]" style={{ color: currentTheme.gutterColor }}>Asymptotic Complexity:</span>
-              <span className="text-base font-bold font-mono text-amber-400">O(N) Time / O(1) Space</span>
+              <span className="text-[10px]" style={{ color: currentTheme.gutterColor }}>Compiler Engine:</span>
+              <span className="text-xs font-bold font-mono text-amber-400 truncate" title={execMetrics.engine}>
+                {execMetrics.engine}
+              </span>
             </div>
           </div>
         )}

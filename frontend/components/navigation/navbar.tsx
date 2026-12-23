@@ -154,12 +154,12 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-background border-b border-border">
+      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-card border-b border-border">
         <div className="max-w-5xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           {/* Left: Circular VSB Seal + Plain Institutional Lockup */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 select-none min-w-0 shrink-0"
+            className="flex items-center gap-2.5 select-none min-w-0 shrink-0 group"
           >
             <img
               src="/vsb-seal.png"
@@ -167,7 +167,7 @@ export function Navbar() {
               className="w-8 h-8 rounded-full object-contain border border-border bg-white p-0.5 shrink-0"
             />
             <div className="flex items-center gap-1.5 min-w-0 text-sm tracking-tight whitespace-nowrap">
-              <span className="font-semibold text-foreground">
+              <span className="font-semibold text-foreground group-hover:text-primary transition-colors">
                 V.S.B. Engineering College
               </span>
               <span className="hidden lg:inline text-muted-foreground font-normal">
@@ -189,8 +189,8 @@ export function Navbar() {
                   href={item.href}
                   className={`inline-flex items-center h-full border-b-2 text-[13px] transition-colors whitespace-nowrap ${
                     active
-                      ? "border-foreground text-foreground font-medium"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "border-primary text-primary font-semibold"
+                      : "border-transparent text-muted-foreground hover:text-primary"
                   }`}
                 >
                   {item.name}
@@ -205,7 +205,7 @@ export function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search labs and experiments"
-              className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-border bg-background text-xs text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-border bg-background text-xs text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors cursor-pointer"
             >
               <Search className="h-3.5 w-3.5 shrink-0" />
               <span className="inline md:hidden lg:inline">Search</span>
@@ -218,7 +218,7 @@ export function Navbar() {
               type="button"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
               aria-label="Toggle color theme"
-              className="relative h-8 w-8 inline-flex items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="relative h-8 w-8 inline-flex items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-primary hover:bg-accent transition-colors cursor-pointer"
             >
               <Sun className="h-3.5 w-3.5 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-3.5 w-3.5 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
@@ -230,9 +230,9 @@ export function Navbar() {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="hidden md:inline-flex items-center gap-2 h-8 px-2 rounded-md border border-border bg-background hover:bg-muted transition-colors cursor-pointer"
+                    className="hidden md:inline-flex items-center gap-2 h-8 px-2 rounded-md border border-border bg-background hover:border-primary/40 hover:bg-accent/50 transition-colors cursor-pointer"
                   >
-                    <span className="w-5 h-5 rounded bg-secondary text-foreground flex items-center justify-center text-[11px] font-medium shrink-0">
+                    <span className="w-5 h-5 rounded bg-accent text-accent-foreground flex items-center justify-center text-[11px] font-semibold shrink-0">
                       {activeStudentName[0]?.toUpperCase() || "S"}
                     </span>
                     <span className="text-xs font-medium text-foreground max-w-[96px] truncate">
@@ -286,7 +286,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="hidden md:inline-flex items-center justify-center h-8 px-3 rounded-md bg-foreground text-background hover:opacity-90 text-xs font-medium transition-opacity whitespace-nowrap cursor-pointer"
+                className="hidden md:inline-flex items-center justify-center h-8 px-3 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
               >
                 Sign In
               </button>
@@ -298,7 +298,7 @@ export function Navbar() {
                 type="button"
                 aria-label="Search labs and topics"
                 onClick={() => setSearchOpen(true)}
-                className="sm:hidden h-8 w-8 inline-flex items-center justify-center rounded-md border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                className="sm:hidden h-8 w-8 inline-flex items-center justify-center rounded-md border border-border text-muted-foreground hover:text-primary hover:bg-accent transition-colors"
               >
                 <Search className="h-3.5 w-3.5" />
               </button>
@@ -307,7 +307,7 @@ export function Navbar() {
                 aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-border text-foreground hover:bg-muted transition-colors"
+                className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-border text-foreground hover:text-primary hover:bg-accent transition-colors"
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
@@ -317,7 +317,7 @@ export function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full inset-x-0 z-50 bg-background border-b border-border">
+          <div className="md:hidden absolute top-full inset-x-0 z-50 bg-card border-b border-border">
             <div className="max-w-5xl mx-auto px-4 py-3 space-y-1">
               {NAV_ITEMS.map((item) => {
                 const active = isItemActive(item.href);
@@ -328,8 +328,8 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`min-h-[40px] w-full flex items-center px-3 rounded-md text-sm transition-colors ${
                       active
-                        ? "border-l-2 border-foreground bg-muted text-foreground font-medium"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                        ? "border-l-2 border-primary bg-accent text-primary font-semibold"
+                        : "text-muted-foreground hover:text-primary hover:bg-accent/60"
                     }`}
                   >
                     {item.name}
@@ -343,7 +343,7 @@ export function Navbar() {
                     <Link
                       href="/dashboard"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="min-h-[40px] w-full flex items-center gap-2.5 px-3 rounded-md text-sm font-medium text-foreground hover:bg-muted transition-colors"
+                      className="min-h-[40px] w-full flex items-center gap-2.5 px-3 rounded-md text-sm font-medium text-foreground hover:text-primary hover:bg-accent/60 transition-colors"
                     >
                       <LayoutDashboard className="h-4 w-4 text-muted-foreground" />
                       <span className="truncate">Dashboard ({activeStudentName})</span>
@@ -354,7 +354,7 @@ export function Navbar() {
                         setMobileMenuOpen(false);
                         setAuthOpen(true);
                       }}
-                      className="min-h-[40px] w-full flex items-center gap-2.5 px-3 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                      className="min-h-[40px] w-full flex items-center gap-2.5 px-3 rounded-md text-sm text-muted-foreground hover:text-primary hover:bg-accent/60 transition-colors cursor-pointer"
                     >
                       <UserIcon className="h-4 w-4" />
                       <span>Account &amp; Profile</span>
@@ -362,7 +362,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="min-h-[40px] w-full flex items-center gap-2.5 px-3 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                      className="min-h-[40px] w-full flex items-center gap-2.5 px-3 rounded-md text-sm text-muted-foreground hover:text-primary hover:bg-accent/60 transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       <span>Sign Out</span>
@@ -375,7 +375,7 @@ export function Navbar() {
                       setMobileMenuOpen(false);
                       setAuthOpen(true);
                     }}
-                    className="min-h-[40px] w-full flex items-center justify-center px-4 rounded-md bg-foreground text-background hover:opacity-90 text-sm font-medium transition-opacity cursor-pointer"
+                    className="min-h-[40px] w-full flex items-center justify-center px-4 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium transition-colors cursor-pointer"
                   >
                     Sign In
                   </button>
@@ -388,7 +388,7 @@ export function Navbar() {
 
       {/* Global Search Dialog Modal (Ctrl+K / ⌘K) */}
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
-        <DialogContent className="max-w-xl p-0 overflow-hidden bg-background border border-border shadow-none rounded-md">
+        <DialogContent className="max-w-xl p-0 overflow-hidden bg-card border border-border shadow-none rounded-md">
           <DialogHeader className="p-3 pb-0">
             <DialogTitle className="sr-only">Search Virtual Labs and Experiments</DialogTitle>
             <div className="flex items-center gap-2.5 px-3 py-2 rounded-md bg-background border border-border">
@@ -405,7 +405,7 @@ export function Navbar() {
                   type="button"
                   aria-label="Clear search"
                   onClick={() => setSearchQuery("")}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -421,11 +421,11 @@ export function Navbar() {
                   setSearchOpen(false);
                   router.push(item.url);
                 }}
-                className="p-2.5 rounded-md hover:bg-muted transition-colors cursor-pointer flex items-start justify-between gap-3 group"
+                className="p-2.5 rounded-md hover:bg-accent/60 transition-colors cursor-pointer flex items-start justify-between gap-3 group"
               >
                 <div className="space-y-0.5 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-medium text-foreground">
+                    <span className="text-xs font-medium text-foreground group-hover:text-primary transition-colors">
                       {item.title}
                     </span>
                     <Badge variant="outline" className="text-[10px] font-sans font-normal text-muted-foreground">
@@ -436,7 +436,7 @@ export function Navbar() {
                     {item.desc}
                   </p>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors mt-1 shrink-0" />
+                <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors mt-1 shrink-0" />
               </div>
             ))}
 

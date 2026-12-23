@@ -223,7 +223,7 @@ function ResourcesPageContent() {
       <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16">
         {/* Editorial Header */}
         <header className="mb-8 pb-6 border-b border-border space-y-2.5 max-w-4xl">
-          <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
             Curated In-App Academic Vault
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-heading">
@@ -243,7 +243,7 @@ function ResourcesPageContent() {
               placeholder="Search by subject, topic (e.g. Stack, Semaphores, SQL Joins, A* Search, AWS, Python)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-card border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-foreground focus:border-foreground text-foreground placeholder:text-muted-foreground transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-card border border-border rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-foreground placeholder:text-muted-foreground transition-colors"
             />
           </div>
 
@@ -259,7 +259,7 @@ function ResourcesPageContent() {
                     onClick={() => setSelectedType(type.key)}
                     className={`inline-flex items-center gap-1.5 pb-2.5 pt-1 text-xs sm:text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? "border-foreground text-foreground"
+                        ? "border-primary text-primary"
                         : "border-transparent text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -286,12 +286,12 @@ function ResourcesPageContent() {
             return (
               <Card
                 key={idx}
-                className="flex flex-col h-full rounded-lg bg-card border border-border shadow-none hover:border-foreground/40 transition-colors group overflow-hidden"
+                className="flex flex-col h-full rounded-lg bg-card border border-border shadow-none hover:border-primary/40 transition-colors group overflow-hidden"
               >
                 <CardHeader className="p-5 pb-3 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1.5 min-w-0">
-                      <span className="block text-[11px] font-semibold text-muted-foreground tracking-wider uppercase font-mono truncate">
+                      <span className="block text-[11px] font-semibold text-primary tracking-wider uppercase font-mono truncate">
                         {res.subject}
                       </span>
                       <div className="flex items-center gap-2 pt-0.5">
@@ -304,7 +304,7 @@ function ResourcesPageContent() {
                   </div>
 
                   <CardTitle className="text-sm sm:text-base font-bold text-foreground font-heading leading-snug line-clamp-2">
-                    <Link href={targetUrl} className="hover:underline underline-offset-4">
+                    <Link href={targetUrl} className="hover:text-primary hover:underline underline-offset-4 transition-colors">
                       {res.title}
                     </Link>
                   </CardTitle>
@@ -349,7 +349,7 @@ function ResourcesPageContent() {
                     {res.type === "Virtual Lab" ? (
                       <Button
                         size="sm"
-                        className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-foreground text-background hover:bg-foreground/90"
+                        className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-primary text-primary-foreground hover:bg-primary/90"
                         asChild
                       >
                         <Link href={res.fileUrl}>
@@ -382,7 +382,7 @@ function ResourcesPageContent() {
                     ) : (
                       <Button
                         size="sm"
-                        className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-foreground text-background hover:bg-foreground/90"
+                        className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-primary text-primary-foreground hover:bg-primary/90"
                         asChild
                       >
                         <Link href={targetUrl}>
@@ -463,7 +463,7 @@ function ResourcesPageContent() {
 
                     <Button
                       size="sm"
-                      className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-foreground text-background hover:bg-foreground/90"
+                      className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-primary text-primary-foreground hover:bg-primary/90"
                       asChild
                     >
                       <Link
@@ -495,7 +495,7 @@ export default function ResourcesPage() {
         <div className="flex flex-col min-h-screen bg-background">
           <Navbar />
           <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 flex items-center justify-center">
-            <div className="h-7 w-7 rounded-full border-2 border-foreground border-t-transparent animate-spin" />
+            <div className="h-7 w-7 rounded-full border-2 border-primary border-t-transparent animate-spin" />
           </main>
           <Footer />
         </div>

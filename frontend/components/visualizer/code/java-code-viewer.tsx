@@ -336,73 +336,50 @@ export function JavaCodeViewer({
 
     let executedSuccessfully = false;
 
-    // 1. Try real Java execution via Piston API (supports OpenJDK 15+)
+    // 1. Try real Java execution via /api/compile (OpenJDK 21+)
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2000);
-
-      const response = await fetch("https://emkc.org/api/v2/piston/execute", {
+      const response = await fetch("/api/compile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
         body: JSON.stringify({
+          code: editableCode,
           language: "java",
-          version: "15.0.2",
-          files: [
-            {
-              name: mainFileName,
-              content: editableCode,
-            },
-          ],
           stdin: stdinInput || testInput,
-          compile_timeout: 10000,
-          run_timeout: 6000,
         }),
       });
 
-      clearTimeout(timeoutId);
-
       if (response.ok) {
         const data = await response.json();
-        const duration = Math.max(Number((performance.now() - startTime).toFixed(2)), 1);
+        const duration = Math.max(Number((data.durationMs || (performance.now() - startTime)).toFixed(2)), 1);
 
-        if (data.compile && data.compile.stderr) {
-          // Compilation error from javac
-          logs.push("--- COMPILATION ERROR ---");
-          logs.push(data.compile.stderr);
+        if (data.status === "compile_error" || data.status === "runtime_error") {
+          logs.push(data.status === "compile_error" ? "--- COMPILATION ERROR ---" : "--- RUNTIME EXCEPTION ---");
+          logs.push(data.compilerError || data.stderr || "Execution failed.");
           setExecutionStatus("error");
-          setStats({ durationMs: duration, engine: "Java OpenJDK 15.0.2 (Piston)" });
-        } else if (data.run) {
-          if (data.run.stderr && !data.run.stdout) {
-            // Runtime Exception
-            logs.push("--- RUNTIME EXCEPTION ---");
-            logs.push(data.run.stderr);
-            setExecutionStatus("error");
-          } else {
-            // Standard execution output
-            const outputText = data.run.stdout || data.run.output || "(Program completed with no console output)";
-            logs.push("--- PROGRAM OUTPUT ---");
-            logs.push(outputText);
+          setStats({ durationMs: duration, engine: data.engine || "Java OpenJDK 21 (Cloud Compiler)" });
+        } else {
+          const outputText = data.stdout || "(Program completed with no console output)";
+          logs.push("--- PROGRAM OUTPUT ---");
+          logs.push(outputText);
 
-            if (data.run.stderr) {
-              logs.push("--- STDERR ---");
-              logs.push(data.run.stderr);
-            }
-
-            // Detect any sorted array in output for visualizer sync
-            const arrayMatch = outputText.match(/\[([0-9,\s\-]+)\]/);
-            if (arrayMatch && arrayMatch[1]) {
-              const parsed = arrayMatch[1].split(/[,\s]+/).map(Number).filter((n: number) => !isNaN(n));
-              if (parsed.length > 0) {
-                setDetectedSortedArray(parsed);
-              }
-            }
-
-            setExecutionStatus("success");
+          if (data.stderr) {
+            logs.push("--- STDERR ---");
+            logs.push(data.stderr);
           }
+
+          // Detect any sorted array in output for visualizer sync
+          const arrayMatch = outputText.match(/\[([0-9,\s\-]+)\]/);
+          if (arrayMatch && arrayMatch[1]) {
+            const parsed = arrayMatch[1].split(/[,\s]+/).map(Number).filter((n: number) => !isNaN(n));
+            if (parsed.length > 0) {
+              setDetectedSortedArray(parsed);
+            }
+          }
+
+          setExecutionStatus("success");
           setStats({
             durationMs: duration,
-            engine: "Java OpenJDK 15.0.2 (Cloud Compiler)",
+            engine: data.engine || "Java OpenJDK 21 (Cloud Compiler)",
           });
         }
         executedSuccessfully = true;

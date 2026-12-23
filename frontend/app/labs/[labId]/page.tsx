@@ -386,7 +386,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
               <div className="space-y-2">
                 <p className="text-xs font-mono text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-foreground">
+                  <span className="font-semibold text-primary">
                     {manual?.courseCode || lab.code}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -414,7 +414,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   <Button
                     size="sm"
                     onClick={() => setActiveTab("c-study-plan")}
-                    className="bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 font-medium text-xs gap-1.5 cursor-pointer rounded-md px-3.5 h-8"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium text-xs gap-1.5 cursor-pointer rounded-md px-3.5 h-8"
                   >
                     <BookOpen className="h-3.5 w-3.5" />
                     <span>8-Week Study Plan</span>
@@ -427,7 +427,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
             {lab.id === "c-programming" && (
               <div className="pt-4 border-t border-border space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-foreground">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-primary">
                     Weekly Learning Pattern
                   </span>
                   <span className="text-xs text-muted-foreground">
@@ -589,7 +589,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                   <span
                                     className={`inline-flex items-center justify-center h-7 w-9 rounded-md font-mono text-xs font-semibold shrink-0 border ${
                                       isExpanded
-                                        ? "bg-[#0A0A0A] text-white border-[#0A0A0A] dark:bg-foreground dark:text-background dark:border-foreground"
+                                        ? "bg-primary text-primary-foreground border-primary"
                                         : "bg-muted/50 text-foreground border-border"
                                     }`}
                                   >
@@ -607,7 +607,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                                 <ChevronRight
                                   className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform duration-150 ${
-                                    isExpanded ? "rotate-90 text-foreground" : ""
+                                    isExpanded ? "rotate-90 text-primary" : ""
                                   }`}
                                 />
                               </button>
@@ -693,7 +693,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                       <Button
                                         asChild
                                         size="sm"
-                                        className="h-8 px-3.5 bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 text-xs font-medium rounded-md gap-1.5"
+                                        className="h-8 px-3.5 bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-medium rounded-md gap-1.5"
                                       >
                                         <Link href={`/experiments/${w.slug}`}>
                                           <PlayCircle className="h-3.5 w-3.5" />
@@ -735,7 +735,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <tbody className="divide-y divide-border text-foreground">
                             {C_WEEKS_DATA.map((w) => (
                               <tr key={w.week} className="hover:bg-muted/30 transition-colors">
-                                <td className="p-3 font-mono font-semibold">Week {w.week}</td>
+                                <td className="p-3 font-mono font-semibold text-primary">Week {w.week}</td>
                                 <td className="p-3 font-medium">{w.assessment}</td>
                                 <td className="p-3 text-muted-foreground">{w.title}</td>
                                 <td className="p-3 font-mono text-muted-foreground">5 Questions</td>
@@ -766,7 +766,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   <div className="space-y-8">
                     <section className="space-y-4">
                       <div className="pb-3 border-b border-border space-y-1">
-                        <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                           Hands-on Engineering · C Applications in AI&amp;DS
                         </p>
                         <h2 className="text-xl font-bold text-foreground font-heading">
@@ -784,7 +784,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             className="p-5 rounded-md border border-border bg-card flex flex-col justify-between space-y-4"
                           >
                             <div className="space-y-2">
-                              <span className="text-[11px] font-mono text-muted-foreground block">
+                              <span className="text-[11px] font-mono text-primary font-semibold block">
                                 {proj.highlight}
                               </span>
                               <h3 className="text-sm font-semibold text-foreground leading-snug">
@@ -928,7 +928,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             onClick={() => setVideoLanguageTab("english")}
                             className={`pb-2.5 text-xs sm:text-sm border-b-2 -mb-px transition-colors cursor-pointer ${
                               videoLanguageTab === "english"
-                                ? "border-foreground text-foreground font-medium"
+                                ? "border-primary text-primary font-medium"
                                 : "border-transparent text-muted-foreground hover:text-foreground"
                             }`}
                           >
@@ -946,7 +946,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               onClick={() => setVideoLanguageTab("tamil")}
                               className={`pb-2.5 text-xs sm:text-sm border-b-2 -mb-px transition-colors cursor-pointer ${
                                 videoLanguageTab === "tamil"
-                                  ? "border-foreground text-foreground font-medium"
+                                  ? "border-primary text-primary font-medium"
                                   : "border-transparent text-muted-foreground hover:text-foreground"
                               }`}
                             >
@@ -1119,7 +1119,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   <div className="space-y-6">
                     <div className="pb-4 border-b border-border flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                       <div className="space-y-1">
-                        <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                           Video Lectures · 2 Language Tracks
                         </p>
                         <h2 className="text-xl font-bold text-foreground font-heading">
@@ -1136,7 +1136,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           onClick={() => setVideoLanguageTab("english")}
                           className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                             videoLanguageTab === "english"
-                              ? "bg-[#0A0A0A] text-white dark:bg-foreground dark:text-background"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -1148,7 +1148,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             onClick={() => setVideoLanguageTab("tamil")}
                             className={`px-3 py-1.5 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                               videoLanguageTab === "tamil"
-                                ? "bg-[#0A0A0A] text-white dark:bg-foreground dark:text-background"
+                                ? "bg-primary text-primary-foreground"
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
@@ -1222,7 +1222,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <Button
                                 onClick={() => setActiveTab("experiments")}
                                 size="sm"
-                                className="h-8 px-3.5 text-xs font-medium gap-1 bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 rounded-md cursor-pointer"
+                                className="h-8 px-3.5 text-xs font-medium gap-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-md cursor-pointer"
                               >
                                 <span>Experiments</span>
                                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1303,7 +1303,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <Button
                                 onClick={() => setActiveTab("experiments")}
                                 size="sm"
-                                className="h-8 px-3.5 text-xs font-medium gap-1 bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 rounded-md cursor-pointer"
+                                className="h-8 px-3.5 text-xs font-medium gap-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-md cursor-pointer"
                               >
                                 <span>Experiments</span>
                                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1378,7 +1378,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <tbody className="divide-y divide-border">
                                 {manual.courseOutcomes.map((co) => (
                                   <tr key={co.code} className="hover:bg-muted/25 transition-colors">
-                                    <td className="p-3 font-mono font-semibold text-foreground align-top">
+                                    <td className="p-3 font-mono font-semibold text-primary align-top">
                                       {co.code}
                                     </td>
                                     <td className="p-3 text-sm text-foreground/90 leading-relaxed">
@@ -1442,7 +1442,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <tbody className="divide-y divide-border">
                                 {manual.coPoMapping.rows.map((row) => (
                                   <tr key={row.coCode} className="hover:bg-muted/25 transition-colors">
-                                    <td className="p-2.5 text-left font-semibold text-foreground border-r border-border">
+                                    <td className="p-2.5 text-left font-semibold text-primary border-r border-border">
                                       {row.coCode}
                                     </td>
                                     {row.po.map((val, pIdx) => (
@@ -1450,7 +1450,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                         key={`po-${pIdx}`}
                                         className={`p-2 border-r border-border/60 ${
                                           val === 3
-                                            ? "font-semibold text-foreground bg-muted/40"
+                                            ? "font-semibold text-primary bg-accent/50"
                                             : val === 2
                                             ? "text-foreground/90"
                                             : val === 1
@@ -1470,7 +1470,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                             : ""
                                         } ${
                                           val === 3
-                                            ? "font-semibold text-foreground bg-muted/50"
+                                            ? "font-semibold text-primary bg-accent/60"
                                             : val === 2
                                             ? "text-foreground/90 bg-muted/20"
                                             : val === 1
@@ -1523,7 +1523,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             <div className="space-y-3">
                               {manual.peos.map((peo) => (
                                 <div key={peo.code} className="text-xs space-y-0.5">
-                                  <span className="font-semibold text-foreground font-mono">
+                                  <span className="font-semibold text-primary font-mono">
                                     {peo.code}
                                   </span>
                                   <p className="text-muted-foreground leading-relaxed">
@@ -1541,7 +1541,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             <div className="space-y-3">
                               {manual.psos.map((pso) => (
                                 <div key={pso.code} className="text-xs space-y-0.5">
-                                  <span className="font-semibold text-foreground font-mono">
+                                  <span className="font-semibold text-primary font-mono">
                                     {pso.code}
                                   </span>
                                   <p className="text-muted-foreground leading-relaxed">
@@ -1748,13 +1748,13 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           <tbody className="divide-y divide-border">
                             {experiments.map((exp, idx) => (
                               <tr key={exp.id} className="hover:bg-muted/25 transition-colors">
-                                <td className="p-3 font-mono text-xs text-muted-foreground align-middle">
+                                <td className="p-3 font-mono text-xs text-primary font-semibold align-middle">
                                   {String(idx + 1).padStart(2, "0")}
                                 </td>
                                 <td className="p-3 align-middle">
                                   <Link
                                     href={`/experiments/${exp.slug}`}
-                                    className="font-medium text-foreground hover:underline underline-offset-4 block"
+                                    className="font-medium text-foreground hover:text-primary hover:underline underline-offset-4 block transition-colors"
                                   >
                                     {exp.title}
                                   </Link>
@@ -1775,7 +1775,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                     <Button
                                       asChild
                                       size="sm"
-                                      className="bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 text-xs h-7 px-3 font-medium rounded-md"
+                                      className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-7 px-3 font-medium rounded-md"
                                     >
                                       <Link href={`/experiments/${exp.slug}`}>
                                         Start
@@ -1808,7 +1808,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 Official evaluation criteria defined in the laboratory manual for continuous internal assessment (CIA).
                               </p>
                             </div>
-                            <span className="text-xs font-mono font-semibold text-foreground">
+                            <span className="text-xs font-mono font-semibold text-primary">
                               Total: {manual.marksRubric.total} Marks
                             </span>
                           </div>
@@ -1819,7 +1819,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                                 Performance / Execution
                               </span>
-                              <div className="text-2xl font-bold font-mono text-foreground">
+                              <div className="text-2xl font-bold font-mono text-primary">
                                 {manual.marksRubric.performance}
                               </div>
                               <span className="text-xs text-muted-foreground block">
@@ -1831,7 +1831,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                                 Viva-Voce
                               </span>
-                              <div className="text-2xl font-bold font-mono text-foreground">
+                              <div className="text-2xl font-bold font-mono text-primary">
                                 {manual.marksRubric.viva}
                               </div>
                               <span className="text-xs text-muted-foreground block">
@@ -1843,7 +1843,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                                 Lab Record / Observation
                               </span>
-                              <div className="text-2xl font-bold font-mono text-foreground">
+                              <div className="text-2xl font-bold font-mono text-primary">
                                 {manual.marksRubric.record}
                               </div>
                               <span className="text-xs text-muted-foreground block">
@@ -1941,7 +1941,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                     {manual ? (
                       <>
                         <div className="pb-4 border-b border-border space-y-1.5">
-                          <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                          <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                             {manual.caseStudy.domain} · {manual.courseCode} Capstone Manual
                           </p>
                           <h2 className="text-xl font-bold text-foreground font-heading">
@@ -2034,7 +2034,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   return (
                     <section className="space-y-6">
                       <div className="pb-4 border-b border-border space-y-1">
-                        <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                           {lab.id === "c-programming"
                             ? "Weekly Evaluation Assessment"
                             : "5-Question Assessment"}{" "}
@@ -2064,7 +2064,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 onClick={() => setSelectedQuizExpId(exp.id)}
                                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors border flex items-center gap-1.5 cursor-pointer ${
                                   isSelected
-                                    ? "bg-[#0A0A0A] text-white border-[#0A0A0A] dark:bg-foreground dark:text-background dark:border-foreground"
+                                    ? "bg-primary text-primary-foreground border-primary"
                                     : "bg-card hover:bg-muted/60 text-muted-foreground hover:text-foreground border-border"
                                 }`}
                               >
@@ -2189,7 +2189,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                   <section className="space-y-6">
                     <div className="pb-4 border-b border-border flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                       <div className="space-y-1">
-                        <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                        <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                           In-App Study Material · GeeksforGeeks · W3Schools
                         </p>
                         <h2 className="text-xl font-bold text-foreground font-heading">
@@ -2207,7 +2207,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           onClick={() => setResourceSourceFilter("ALL")}
                           className={`px-3 py-1 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                             resourceSourceFilter === "ALL"
-                              ? "bg-[#0A0A0A] text-white dark:bg-foreground dark:text-background"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -2218,7 +2218,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           onClick={() => setResourceSourceFilter("GeeksforGeeks")}
                           className={`px-3 py-1 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                             resourceSourceFilter === "GeeksforGeeks"
-                              ? "bg-[#0A0A0A] text-white dark:bg-foreground dark:text-background"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -2229,7 +2229,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           onClick={() => setResourceSourceFilter("W3Schools")}
                           className={`px-3 py-1 text-xs font-medium rounded-sm transition-colors cursor-pointer ${
                             resourceSourceFilter === "W3Schools"
-                              ? "bg-[#0A0A0A] text-white dark:bg-foreground dark:text-background"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted-foreground hover:text-foreground"
                           }`}
                         >
@@ -2266,11 +2266,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               key={rIdx}
                               type="button"
                               onClick={() => setSelectedMaterialResource(resourceItem)}
-                              className="group w-full text-left p-4 rounded-md bg-card hover:border-foreground/40 border border-border transition-colors flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+                              className="group w-full text-left p-4 rounded-md bg-card hover:border-primary/40 border border-border transition-colors flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                             >
                               <div className="space-y-2 w-full">
                                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-muted-foreground">
-                                  <span className="font-semibold text-foreground">
+                                  <span className="font-semibold text-primary">
                                     {isOfficial
                                       ? "Official Manual"
                                       : isGfg
@@ -2280,7 +2280,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                   <span>{res.category}</span>
                                 </div>
 
-                                <h3 className="text-sm font-semibold text-foreground group-hover:underline underline-offset-4 leading-snug">
+                                <h3 className="text-sm font-semibold text-foreground group-hover:text-primary group-hover:underline underline-offset-4 leading-snug transition-colors">
                                   {res.title}
                                 </h3>
 
@@ -2289,7 +2289,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                 </p>
                               </div>
 
-                              <div className="pt-3 mt-3 w-full border-t border-border flex items-center justify-between text-xs text-muted-foreground group-hover:text-foreground">
+                              <div className="pt-3 mt-3 w-full border-t border-border flex items-center justify-between text-xs text-muted-foreground group-hover:text-primary transition-colors">
                                 <span>Open In-App Reader</span>
                                 <ChevronRight className="h-3.5 w-3.5" />
                               </div>
@@ -2334,10 +2334,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             });
                           }
                         }}
-                        className="p-4 rounded-md bg-card hover:border-foreground/40 border border-border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+                        className="p-4 rounded-md bg-card hover:border-primary/40 border border-border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
                       >
                         <div className="space-y-0.5">
-                          <span className="text-xs font-mono font-semibold text-foreground block">
+                          <span className="text-xs font-mono font-semibold text-primary block">
                             GeeksforGeeks Guides
                           </span>
                           <p className="text-[11px] text-muted-foreground">
@@ -2383,10 +2383,10 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             });
                           }
                         }}
-                        className="p-4 rounded-md bg-card hover:border-foreground/40 border border-border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+                        className="p-4 rounded-md bg-card hover:border-primary/40 border border-border flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
                       >
                         <div className="space-y-0.5">
-                          <span className="text-xs font-mono font-semibold text-foreground block">
+                          <span className="text-xs font-mono font-semibold text-primary block">
                             W3Schools Guides
                           </span>
                           <p className="text-[11px] text-muted-foreground">
@@ -2400,7 +2400,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                       <div className="p-4 rounded-md bg-card border border-border flex items-center justify-between gap-3 sm:col-span-2 lg:col-span-1">
                         <div className="space-y-0.5">
-                          <span className="text-xs font-mono font-semibold text-foreground block">
+                          <span className="text-xs font-mono font-semibold text-primary block">
                             Resource Vault
                           </span>
                           <p className="text-[11px] text-muted-foreground">
@@ -2465,7 +2465,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
 
                         {feedbackSent ? (
                           <div className="py-6 text-center space-y-2 text-foreground">
-                            <CheckCircle2 className="h-8 w-8 mx-auto text-foreground" />
+                            <CheckCircle2 className="h-8 w-8 mx-auto text-primary" />
                             <p className="font-medium text-sm">Thank you for your feedback.</p>
                             <p className="text-xs text-muted-foreground">— The Virtual Labs Team</p>
                           </div>
@@ -2489,7 +2489,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                                     onClick={() => setFeedbackRating(s)}
                                     className={`h-8 w-8 rounded-md text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                                       s === feedbackRating
-                                        ? "bg-[#0A0A0A] text-white border-[#0A0A0A] dark:bg-foreground dark:text-background dark:border-foreground"
+                                        ? "bg-primary text-primary-foreground border-primary"
                                         : "bg-card hover:bg-muted text-muted-foreground border-border"
                                     }`}
                                   >
@@ -2530,7 +2530,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                               <Button
                                 type="submit"
                                 size="sm"
-                                className="bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 text-xs font-medium gap-1.5 rounded-md px-3.5 cursor-pointer"
+                                className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-medium gap-1.5 rounded-md px-3.5 cursor-pointer"
                               >
                                 <Send className="h-3.5 w-3.5" /> Submit Experience
                               </Button>

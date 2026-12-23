@@ -239,7 +239,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <Badge
                 variant="outline"
-                className="text-[11px] font-mono bg-muted text-foreground border-border rounded-md px-2.5"
+                className="text-[11px] font-mono bg-accent text-accent-foreground border-primary/20 rounded-md px-2.5"
               >
                 {experiment.category}
               </Badge>
@@ -252,7 +252,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 {experiment.difficulty}
               </Badge>
               {isCompleted && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-background bg-foreground px-2.5 py-0.5 rounded-md border border-foreground">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary-foreground bg-primary px-2.5 py-0.5 rounded-md border border-primary">
                   <CheckCircle2 className="h-3 w-3" /> Completed
                 </span>
               )}
@@ -304,7 +304,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 </h2>
 
                 <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Estimated Time
                   </h3>
                   <p className="text-foreground/90 font-sans tabular-nums">
@@ -313,7 +313,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Learning Objective of the Experiment
                   </h3>
                   <div className="text-foreground/90 font-sans leading-relaxed space-y-2 max-w-prose">
@@ -403,7 +403,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("theory")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Theory <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -421,7 +421,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 </h2>
 
                 <div className="space-y-3">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
                     Theoretical Foundation
                   </h3>
                   <p className="text-foreground/90 font-sans leading-relaxed max-w-prose">
@@ -442,7 +442,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                             key={cIdx}
                             className="p-4 rounded-md border border-border bg-background space-y-1.5"
                           >
-                            <h4 className="font-bold text-xs uppercase tracking-wider text-foreground font-mono">
+                            <h4 className="font-bold text-xs uppercase tracking-wider text-primary font-mono">
                               {cIdx + 1}. {concept.title}
                             </h4>
                             <p className="text-xs sm:text-sm text-foreground/85 leading-relaxed font-sans">
@@ -604,7 +604,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("pretest")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Pretest <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -640,7 +640,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("procedure")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Procedure <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -658,8 +658,8 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                 </h2>
 
                 <div className="space-y-3">
-                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-border underline-offset-4 font-heading flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-foreground" />
+                  <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading flex items-center gap-2">
+                    <BookOpen className="h-4 w-4 text-primary" />
                     <span>Simulation Instructions</span>
                   </h3>
                   <p className="text-foreground/90 font-sans max-w-prose">
@@ -675,7 +675,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                         className="p-4 rounded-md bg-background border border-border space-y-1.5"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-muted text-foreground text-xs font-mono font-bold shrink-0 border border-border">
+                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-accent text-primary text-xs font-mono font-bold shrink-0 border border-primary/20">
                             {sIdx + 1}
                           </span>
                           <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
@@ -691,7 +691,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                     <>
                       <div className="p-4 rounded-md bg-background border border-border space-y-1.5">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-muted text-foreground text-xs font-mono font-bold shrink-0 border border-border">
+                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-accent text-primary text-xs font-mono font-bold shrink-0 border border-primary/20">
                             1
                           </span>
                           <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
@@ -705,7 +705,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                       <div className="p-4 rounded-md bg-background border border-border space-y-1.5">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-muted text-foreground text-xs font-mono font-bold shrink-0 border border-border">
+                          <span className="flex items-center justify-center h-6 w-6 rounded-md bg-accent text-primary text-xs font-mono font-bold shrink-0 border border-primary/20">
                             2
                           </span>
                           <h4 className="text-xs font-bold text-foreground uppercase tracking-wider font-mono">
@@ -736,8 +736,8 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                       >
                         {copiedSampleCode ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-foreground" />
-                            <span className="text-foreground">Copied</span>
+                            <Check className="h-3.5 w-3.5 text-primary" />
+                            <span className="text-primary">Copied</span>
                           </>
                         ) : (
                           <>
@@ -766,7 +766,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("simulation")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Enter Simulation <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -792,7 +792,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   </div>
                   <Badge
                     variant="outline"
-                    className="font-mono text-xs rounded-md px-2.5 py-0.5 self-start sm:self-auto bg-muted text-foreground border-border"
+                    className="font-mono text-xs rounded-md px-2.5 py-0.5 self-start sm:self-auto bg-accent text-accent-foreground border-primary/20"
                   >
                     {LABS_WITH_CODE_EDITOR.has(experiment.labId)
                       ? "CODE EDITOR ACTIVE"
@@ -960,7 +960,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                               <Button
                                 type="button"
                                 onClick={handleAddPipelineInstruction}
-                                className="w-full h-9 bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1 rounded-md cursor-pointer"
+                                className="w-full h-9 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1 rounded-md cursor-pointer"
                               >
                                 <Plus className="h-3.5 w-3.5" />
                                 <span>Add Instruction</span>
@@ -981,7 +981,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                                     type="checkbox"
                                     checked={dataForwarding}
                                     onChange={(e) => setDataForwarding(e.target.checked)}
-                                    className="accent-foreground rounded-sm cursor-pointer"
+                                    className="accent-primary rounded-sm cursor-pointer"
                                   />
                                   <span>⇄ Data Forwarding</span>
                                 </label>
@@ -1017,7 +1017,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                             {/* Right Column: Instruction Latencies Inputs */}
                             <div className="space-y-3">
                               <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-sans inline-flex items-center gap-1.5">
-                                <Settings2 className="h-3.5 w-3.5 text-foreground" />
+                                <Settings2 className="h-3.5 w-3.5 text-primary" />
                                 <span>Instruction Latencies (Cycles)</span>
                               </h4>
                               <div className="border border-border rounded-md bg-background p-3.5">
@@ -1061,7 +1061,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                                 type="button"
                                 onClick={handleRunPipeline}
                                 disabled={isPipelineRunning || pipelineInstructions.length === 0}
-                                className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 h-8 px-4 rounded-md cursor-pointer"
+                                className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 h-8 px-4 rounded-md cursor-pointer"
                               >
                                 <PlayCircle className="h-3.5 w-3.5" />
                                 <span>
@@ -1095,7 +1095,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                             <Badge
                               variant="outline"
-                              className="text-xs font-mono tabular-nums rounded-md px-2.5 bg-muted text-foreground border-border"
+                              className="text-xs font-mono tabular-nums rounded-md px-2.5 bg-accent text-accent-foreground border-primary/20"
                             >
                               Clock Cycle: CC{pipelineClockCycle}
                             </Badge>
@@ -1117,7 +1117,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                                           key={c}
                                           className={`py-2.5 px-2.5 ${
                                             pipelineClockCycle === c
-                                              ? "bg-foreground text-background"
+                                              ? "bg-primary text-primary-foreground"
                                               : ""
                                           }`}
                                         >
@@ -1152,10 +1152,10 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                                                         : stage === "ID"
                                                         ? "bg-muted text-foreground border-border"
                                                         : stage === "EX"
-                                                        ? "bg-foreground/15 text-foreground border-foreground/30"
+                                                        ? "bg-accent text-accent-foreground border-primary/30"
                                                         : stage === "MEM"
-                                                        ? "bg-foreground/80 text-background border-foreground"
-                                                        : "bg-foreground text-background border-foreground"
+                                                        ? "bg-primary/80 text-primary-foreground border-primary"
+                                                        : "bg-primary text-primary-foreground border-primary"
                                                     }`}
                                                   >
                                                     {stage}
@@ -1318,7 +1318,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                           <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-border">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <span className="h-8 w-8 rounded-md bg-muted text-foreground flex items-center justify-center border border-border shrink-0">
+                                <span className="h-8 w-8 rounded-md bg-accent text-primary flex items-center justify-center border border-primary/20 shrink-0">
                                   <Terminal className="h-4 w-4" />
                                 </span>
                                 <h3 className="font-bold text-base text-foreground font-heading">
@@ -1333,11 +1333,11 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                               type="button"
                               onClick={handleRunSimulation}
                               disabled={isSimulating}
-                              className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-2 px-4 rounded-md cursor-pointer"
+                              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-2 px-4 rounded-md cursor-pointer"
                             >
                               {isSimulating ? (
                                 <>
-                                  <span className="w-3 h-3 rounded-full border-2 border-background/30 border-t-background animate-spin" />
+                                  <span className="w-3 h-3 rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground animate-spin" />
                                   <span>Simulating Execution...</span>
                                 </>
                               ) : (
@@ -1353,7 +1353,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-3 p-4 rounded-md bg-background border border-border">
                               <h4 className="text-xs font-bold uppercase tracking-wider text-foreground font-mono flex items-center gap-1.5">
-                                <CheckCircle2 className="h-4 w-4" /> Execution Procedure Steps
+                                <CheckCircle2 className="h-4 w-4 text-primary" /> Execution Procedure Steps
                               </h4>
                               <div className="space-y-2">
                                 {experiment.sections.procedure.map((step, sIdx) => (
@@ -1361,7 +1361,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                                     key={sIdx}
                                     className="p-2.5 rounded-md bg-card border border-border text-xs text-muted-foreground flex items-start gap-2"
                                   >
-                                    <span className="flex items-center justify-center h-4 w-4 rounded-sm bg-muted text-foreground border border-border text-[10px] font-bold shrink-0 mt-0.5 font-mono">
+                                    <span className="flex items-center justify-center h-4 w-4 rounded-sm bg-accent text-primary border border-primary/20 text-[10px] font-bold shrink-0 mt-0.5 font-mono">
                                       {sIdx + 1}
                                     </span>
                                     <span className="leading-snug text-foreground/90">
@@ -1408,7 +1408,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                     {experiment.sections.recursionPreset && (
                       <div className="pt-4 border-t border-border">
                         <h3 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
-                          <Code2 className="h-4 w-4 text-foreground" />
+                          <Code2 className="h-4 w-4 text-primary" />
                           <span>Call Stack &amp; Recursion Tree Inspector</span>
                         </h3>
                         <RecursionVisualizerPanel
@@ -1443,7 +1443,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("posttest")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Posttest <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -1484,7 +1484,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("references")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: References <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -1545,7 +1545,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("contributors")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Contributors <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -1583,7 +1583,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                   <Button
                     type="button"
                     onClick={() => setActiveTab("feedback")}
-                    className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                   >
                     Next: Feedback <ChevronRight className="h-4 w-4" />
                   </Button>
@@ -1642,7 +1642,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
 
                     {feedbackSubmitted ? (
                       <div className="py-6 text-center space-y-2 text-foreground">
-                        <CheckCircle2 className="h-10 w-10 mx-auto" />
+                        <CheckCircle2 className="h-10 w-10 mx-auto text-primary" />
                         <p className="font-bold text-sm">Thank you for your feedback!</p>
                         <p className="text-xs text-muted-foreground">— The Virtual Labs Team</p>
                       </div>
@@ -1666,7 +1666,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                                 onClick={() => setUserRating(s)}
                                 className={`h-8 w-8 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
                                   s === userRating
-                                    ? "bg-foreground text-background border-foreground"
+                                    ? "bg-primary text-primary-foreground border-primary"
                                     : "bg-background hover:bg-muted hover:text-foreground text-muted-foreground border-border"
                                 }`}
                               >
@@ -1704,7 +1704,7 @@ export function ExperimentWorkspace({ experiment }: ExperimentWorkspaceProps) {
                           <Button
                             type="submit"
                             size="sm"
-                            className="bg-foreground hover:bg-foreground/90 text-background text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-1.5 px-4 rounded-md cursor-pointer"
                           >
                             <Send className="h-3.5 w-3.5" /> Submit Experience
                           </Button>

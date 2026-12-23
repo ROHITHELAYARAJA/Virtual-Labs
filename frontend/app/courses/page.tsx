@@ -36,7 +36,7 @@ export default function CoursesPage() {
         {/* Plain Editorial Header with Hairline Bottom Border */}
         <header className="pb-8 border-b border-border space-y-5">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
               Anna University Regulation 2021 / 2026
             </p>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-heading">
@@ -87,7 +87,7 @@ export default function CoursesPage() {
               onClick={() => setSelectedSem("all")}
               className={`pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 -mb-px transition-colors cursor-pointer ${
                 selectedSem === "all"
-                  ? "border-foreground text-foreground font-medium"
+                  ? "border-primary text-primary font-medium"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -104,7 +104,7 @@ export default function CoursesPage() {
                   onClick={() => setSelectedSem(sem.toString())}
                   className={`pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 -mb-px transition-colors cursor-pointer ${
                     isActive
-                      ? "border-foreground text-foreground font-medium"
+                      ? "border-primary text-primary font-medium"
                       : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -122,7 +122,7 @@ export default function CoursesPage() {
                 placeholder="Search by course code, name, or keywords (e.g., CS301)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 pr-3 h-9 text-sm bg-background border-border rounded-md text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-foreground"
+                className="pl-9 pr-3 h-9 text-sm bg-background border-border rounded-md text-foreground placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-primary"
               />
             </div>
 
@@ -142,7 +142,7 @@ export default function CoursesPage() {
               >
                 {/* Left Code & Semester */}
                 <div className="sm:w-32 shrink-0 space-y-1">
-                  <div className="text-xs font-mono font-semibold text-foreground">
+                  <div className="text-xs font-mono font-semibold text-primary">
                     {course.code}
                   </div>
                   <div className="text-[11px] font-mono text-muted-foreground">
@@ -160,7 +160,7 @@ export default function CoursesPage() {
                       {course.type}
                     </span>
                     {course.isLab && (
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider border border-foreground/30 text-foreground">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider border border-primary/25 bg-accent text-accent-foreground">
                         Lab
                       </span>
                     )}
@@ -180,7 +180,7 @@ export default function CoursesPage() {
                     <Button
                       asChild
                       size="sm"
-                      className="h-8 px-3.5 text-xs font-medium rounded-md bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 gap-1"
+                      className="h-8 px-3.5 text-xs font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 gap-1"
                     >
                       <Link href={course.labUrl || "/labs"}>
                         <span>Open Lab</span>
@@ -223,7 +223,7 @@ export default function CoursesPage() {
                 setSelectedSem("all");
                 setSearchQuery("");
               }}
-              className="mt-2 rounded-md px-4 text-xs bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 cursor-pointer"
+              className="mt-2 rounded-md px-4 text-xs bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer"
             >
               Explore Semesters 1 – 5 Courses
             </Button>

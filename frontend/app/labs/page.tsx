@@ -110,11 +110,11 @@ export default function LabsCataloguePage() {
                 <span aria-hidden="true" className="text-muted-foreground/50">/</span>
                 <span className="text-foreground font-medium">Virtual Laboratories</span>
                 <span aria-hidden="true" className="text-muted-foreground/50">/</span>
-                <span className="font-mono text-foreground">{activeSemesterLabel}</span>
+                <span className="font-mono text-primary font-medium">{activeSemesterLabel}</span>
               </div>
 
               {studentProfile && (
-                <span className="text-xs font-mono text-muted-foreground border border-border rounded-md px-2.5 py-1 bg-muted/40">
+                <span className="text-xs font-mono text-accent-foreground border border-primary/20 rounded-md px-2.5 py-1 bg-accent">
                   {studentProfile.name} ({studentProfile.year || studentProfile.className})
                 </span>
               )}
@@ -123,7 +123,7 @@ export default function LabsCataloguePage() {
             {/* Title, Subtitle & Search */}
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                   V.S.B. Engineering College · AI &amp; Data Science
                 </p>
                 <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight font-heading">
@@ -142,7 +142,7 @@ export default function LabsCataloguePage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search labs by name, code, or topic..."
-                  className="pl-9 pr-3 h-9 text-sm bg-background text-foreground placeholder:text-muted-foreground border-border rounded-md focus-visible:ring-1 focus-visible:ring-foreground"
+                  className="pl-9 pr-3 h-9 text-sm bg-background text-foreground placeholder:text-muted-foreground border-border rounded-md focus-visible:ring-1 focus-visible:ring-primary"
                 />
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function LabsCataloguePage() {
                       onClick={() => setSelectedSemester(option.id)}
                       className={`pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 -mb-px transition-colors cursor-pointer ${
                         isActive
-                          ? "border-foreground text-foreground font-medium"
+                          ? "border-primary text-primary font-medium"
                           : "border-transparent text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -199,7 +199,7 @@ export default function LabsCataloguePage() {
             {/* Collapsible Reference Books Panel */}
             {isDisciplineBooksOpen && (
               <div className="p-4 bg-muted/30 border border-border rounded-md text-xs space-y-2 text-foreground">
-                <h4 className="font-semibold text-foreground uppercase tracking-wider text-[11px] font-mono">
+                <h4 className="font-semibold text-primary uppercase tracking-wider text-[11px] font-mono">
                   Recommended Core Textbooks · Artificial Intelligence &amp; Data Science
                 </h4>
                 <ul className="list-disc list-inside space-y-1 pl-1 text-muted-foreground">
@@ -215,7 +215,7 @@ export default function LabsCataloguePage() {
             {/* Collapsible Syllabus Mapping Panel */}
             {isDisciplineSyllabusOpen && (
               <div className="p-4 bg-muted/30 border border-border rounded-md text-xs space-y-2 text-foreground">
-                <h4 className="font-semibold text-foreground uppercase tracking-wider text-[11px] font-mono">
+                <h4 className="font-semibold text-primary uppercase tracking-wider text-[11px] font-mono">
                   Anna University &amp; Autonomous Regulation Laboratory Mapping (AI &amp; DS)
                 </h4>
                 <ul className="list-disc list-inside space-y-1 pl-1 text-muted-foreground">
@@ -290,7 +290,7 @@ export default function LabsCataloguePage() {
                   <h2 className="text-sm font-semibold text-foreground font-heading">
                     Academic Lab Mapping
                   </h2>
-                  <span className="text-[11px] font-mono text-muted-foreground">
+                  <span className="text-[11px] font-mono text-primary font-semibold">
                     AI &amp; DS
                   </span>
                 </div>
@@ -299,7 +299,7 @@ export default function LabsCataloguePage() {
                   {/* III Year AIDS - Sem V */}
                   <div
                     className={`p-4 space-y-1.5 ${
-                      selectedSemester === "sem5" ? "bg-muted/60" : "bg-card"
+                      selectedSemester === "sem5" ? "bg-accent/60" : "bg-card"
                     }`}
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
@@ -307,16 +307,16 @@ export default function LabsCataloguePage() {
                       <span className="font-mono text-[11px] text-muted-foreground">2024–2028</span>
                     </div>
                     <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
-                      <li><strong className="text-foreground">AI3401</strong> Artificial Intelligence Lab</li>
-                      <li><strong className="text-foreground">CS8711</strong> Big Data Analytics Lab</li>
-                      <li><strong className="text-foreground">CS8811</strong> Cloud Service Management Lab</li>
+                      <li><strong className="text-primary">AI3401</strong> Artificial Intelligence Lab</li>
+                      <li><strong className="text-primary">CS8711</strong> Big Data Analytics Lab</li>
+                      <li><strong className="text-primary">CS8811</strong> Cloud Service Management Lab</li>
                     </ul>
                   </div>
 
                   {/* II Year AIDS - Sem IV */}
                   <div
                     className={`p-4 space-y-1.5 ${
-                      selectedSemester === "sem4" ? "bg-muted/60" : "bg-card"
+                      selectedSemester === "sem4" ? "bg-accent/60" : "bg-card"
                     }`}
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
@@ -324,17 +324,17 @@ export default function LabsCataloguePage() {
                       <span className="font-mono text-[11px] text-muted-foreground">2025–2029</span>
                     </div>
                     <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
-                      <li><strong className="text-foreground">CS3461</strong> Operating Systems Lab</li>
-                      <li><strong className="text-foreground">AD8482</strong> Business Analytics Lab</li>
-                      <li><strong className="text-foreground">AD8581</strong> Computer Networks Lab</li>
-                      <li><strong className="text-foreground">AD8481</strong> Deep Learning Lab</li>
+                      <li><strong className="text-primary">CS3461</strong> Operating Systems Lab</li>
+                      <li><strong className="text-primary">AD8482</strong> Business Analytics Lab</li>
+                      <li><strong className="text-primary">AD8581</strong> Computer Networks Lab</li>
+                      <li><strong className="text-primary">AD8481</strong> Deep Learning Lab</li>
                     </ul>
                   </div>
 
                   {/* II Year AIDS - Sem III */}
                   <div
                     className={`p-4 space-y-1.5 ${
-                      selectedSemester === "sem3" ? "bg-muted/60" : "bg-card"
+                      selectedSemester === "sem3" ? "bg-accent/60" : "bg-card"
                     }`}
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
@@ -342,9 +342,9 @@ export default function LabsCataloguePage() {
                       <span className="font-mono text-[11px] text-muted-foreground">2025–2029</span>
                     </div>
                     <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
-                      <li><strong className="text-foreground">AD8302</strong> Object Oriented Programming (Java)</li>
-                      <li><strong className="text-foreground">AD8301</strong> Data Structures Design Lab</li>
-                      <li><strong className="text-foreground">AD8303</strong> Database Management Systems</li>
+                      <li><strong className="text-primary">AD8302</strong> Object Oriented Programming (Java)</li>
+                      <li><strong className="text-primary">AD8301</strong> Data Structures Design Lab</li>
+                      <li><strong className="text-primary">AD8303</strong> Database Management Systems</li>
                     </ul>
                   </div>
 
@@ -352,7 +352,7 @@ export default function LabsCataloguePage() {
                   <div
                     className={`p-4 space-y-1.5 ${
                       selectedSemester === "sem1" || selectedSemester === "sem2"
-                        ? "bg-muted/60"
+                        ? "bg-accent/60"
                         : "bg-card"
                     }`}
                   >
@@ -361,8 +361,8 @@ export default function LabsCataloguePage() {
                       <span className="font-mono text-[11px] text-muted-foreground">Foundation</span>
                     </div>
                     <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
-                      <li><strong className="text-foreground">GE3171</strong> C Programming Lab (Sem I)</li>
-                      <li><strong className="text-foreground">GE3271</strong> Python Programming Lab (Sem II)</li>
+                      <li><strong className="text-primary">GE3171</strong> C Programming Lab (Sem I)</li>
+                      <li><strong className="text-primary">GE3271</strong> Python Programming Lab (Sem II)</li>
                     </ul>
                   </div>
 
@@ -434,7 +434,7 @@ export default function LabsCataloguePage() {
 
               {/* Academic Credit Mapping */}
               <section className="border border-border rounded-md bg-card p-4 space-y-3">
-                <h2 className="text-xs font-mono uppercase tracking-wider text-foreground font-semibold">
+                <h2 className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                   Academic Credit Mapping
                 </h2>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -446,7 +446,7 @@ export default function LabsCataloguePage() {
                   type="button"
                   onClick={() => setIsCreditSyllabusOpen((prev) => !prev)}
                   aria-expanded={isCreditSyllabusOpen}
-                  className="w-full pt-3 border-t border-border flex items-center justify-between text-xs font-medium text-foreground hover:underline underline-offset-4 cursor-pointer"
+                  className="w-full pt-3 border-t border-border flex items-center justify-between text-xs font-medium text-primary hover:underline underline-offset-4 cursor-pointer"
                 >
                   <span>{isCreditSyllabusOpen ? "Hide Syllabus Mapping" : "View Syllabus Mapping"}</span>
                   {isCreditSyllabusOpen ? (
@@ -466,7 +466,7 @@ export default function LabsCataloguePage() {
                     </ul>
                     <Link
                       href="/courses"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:underline underline-offset-4 pt-1"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4 pt-1"
                     >
                       <span>Open Full Semester Curriculum</span>
                       <ChevronRight className="h-3.5 w-3.5" />

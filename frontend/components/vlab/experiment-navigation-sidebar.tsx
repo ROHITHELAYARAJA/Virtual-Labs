@@ -41,7 +41,7 @@ export function ExperimentNavigationSidebar({
     <aside className={cn("w-full lg:w-60 shrink-0", className)} aria-label="Experiment sections">
       <div className="sticky top-20 rounded-md bg-card border border-border p-3 space-y-1">
         <div className="px-3 pt-1 pb-2 mb-1 border-b border-border">
-          <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-primary">
             Lab Procedure
           </p>
         </div>
@@ -57,7 +57,7 @@ export function ExperimentNavigationSidebar({
               className={cn(
                 "w-full text-left py-2 px-3 text-sm rounded-md transition-colors flex items-center justify-between gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isActive
-                  ? "bg-muted text-foreground font-semibold border border-border"
+                  ? "bg-accent text-accent-foreground font-medium border border-primary/20"
                   : "text-muted-foreground font-medium hover:text-foreground hover:bg-muted/50 border border-transparent"
               )}
             >
@@ -66,7 +66,7 @@ export function ExperimentNavigationSidebar({
                   className={cn(
                     "text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md tabular-nums shrink-0",
                     isActive
-                      ? "bg-foreground text-background"
+                      ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground"
                   )}
                 >

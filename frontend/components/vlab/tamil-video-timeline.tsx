@@ -90,7 +90,7 @@ export function VideoTimeline({
     "border-border hover:bg-muted hover:text-foreground rounded-md cursor-pointer";
 
   const categoryPillSelected =
-    "bg-foreground text-background border-foreground font-semibold";
+    "bg-primary text-primary-foreground border-primary font-semibold";
 
   const categoryPillUnselected =
     "bg-background hover:bg-muted hover:text-foreground text-muted-foreground border-border";
@@ -100,7 +100,7 @@ export function VideoTimeline({
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3.5 border-b border-border">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-md border border-border bg-muted text-foreground flex items-center justify-center shrink-0">
+          <div className="h-9 w-9 rounded-md border border-primary/20 bg-accent text-primary flex items-center justify-center shrink-0">
             <Clock className="h-4 w-4" />
           </div>
           <div>
@@ -108,7 +108,7 @@ export function VideoTimeline({
               <span>Interactive Course Chapters &amp; Timestamps</span>
               <Badge
                 variant="outline"
-                className="text-[10px] font-mono font-bold rounded-md px-2 py-0.5 bg-muted text-foreground border-border"
+                className="text-[10px] font-mono font-bold rounded-md px-2 py-0.5 bg-accent text-accent-foreground border-primary/20"
               >
                 {timestamps.length} Chapters
               </Badge>
@@ -160,10 +160,10 @@ export function VideoTimeline({
 
       {/* Active Chapter Highlight Banner */}
       {activeTimestamp && (
-        <div className="p-3 sm:px-4 rounded-md border border-border bg-muted text-foreground flex items-center justify-between gap-3 text-xs">
+        <div className="p-3 sm:px-4 rounded-md border border-primary/30 bg-accent/60 text-accent-foreground flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex h-2 w-2 rounded-full bg-foreground shrink-0" />
-            <span className="font-bold shrink-0 font-mono">
+            <span className="inline-flex h-2 w-2 rounded-full bg-primary shrink-0" />
+            <span className="font-bold shrink-0 font-mono text-primary">
               Playing #{String((activeTimestampIdx ?? 0) + 1).padStart(2, "0")}:
             </span>
             <span className="font-semibold text-foreground truncate">
@@ -179,7 +179,7 @@ export function VideoTimeline({
             )}
             <Badge
               variant="outline"
-              className="font-mono text-[10px] shrink-0 bg-background border-border text-foreground rounded-md px-2"
+              className="font-mono text-[10px] shrink-0 bg-background border-primary/30 text-primary rounded-md px-2"
             >
               {activeTimestamp.time}
             </Badge>
@@ -189,7 +189,7 @@ export function VideoTimeline({
             href={activeTimestamp.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 text-[11px] font-semibold hover:underline flex items-center gap-1"
+            className="shrink-0 text-[11px] font-semibold text-primary hover:underline flex items-center gap-1"
           >
             <span>YouTube</span>
             <ExternalLink className="h-3 w-3" />
@@ -207,7 +207,7 @@ export function VideoTimeline({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search topic or algorithm..."
-              className="w-full pl-9 pr-3.5 py-2 text-xs rounded-md bg-background border border-border focus:border-foreground focus:ring-1 focus:ring-foreground outline-none transition-colors text-foreground placeholder:text-muted-foreground"
+              className="w-full pl-9 pr-3.5 py-2 text-xs rounded-md bg-background border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors text-foreground placeholder:text-muted-foreground"
             />
           </div>
 
@@ -228,7 +228,7 @@ export function VideoTimeline({
         {!compact && categories.length > 2 && (
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs scrollbar-thin">
             <span className="text-[11px] font-mono font-bold text-muted-foreground shrink-0 flex items-center gap-1.5 pr-1">
-              <Layers className="h-3.5 w-3.5 text-foreground" /> Track:
+              <Layers className="h-3.5 w-3.5 text-primary" /> Track:
             </span>
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat;
@@ -267,8 +267,8 @@ export function VideoTimeline({
               onClick={() => onSelectTimestamp(item.seconds, originalIdx, item)}
               className={`group p-3.5 rounded-md border text-left cursor-pointer transition-colors flex flex-col justify-between relative ${
                 isSelected
-                  ? "bg-muted border-foreground/30 text-foreground"
-                  : "bg-background hover:bg-muted/50 border-border"
+                  ? "bg-accent/50 border-primary/40 text-foreground"
+                  : "bg-background hover:bg-muted/50 hover:border-primary/30 border-border"
               }`}
             >
               {/* Card Top Row */}
@@ -277,7 +277,7 @@ export function VideoTimeline({
                   <span
                     className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md shrink-0 ${
                       isSelected
-                        ? "bg-foreground text-background"
+                        ? "bg-primary text-primary-foreground"
                         : "bg-muted text-foreground"
                     }`}
                   >
@@ -294,7 +294,7 @@ export function VideoTimeline({
                   variant="outline"
                   className={`text-[10px] font-mono shrink-0 px-2 py-0.5 rounded-md ${
                     isSelected
-                      ? "bg-background text-foreground border-border font-bold"
+                      ? "bg-background text-primary border-primary/30 font-bold"
                       : "bg-card text-muted-foreground border-border"
                   }`}
                 >
@@ -319,12 +319,12 @@ export function VideoTimeline({
               <div className="pt-2 border-t border-border flex items-center justify-between">
                 <span
                   className={`text-[10px] font-semibold flex items-center gap-1 ${
-                    isSelected ? "text-foreground font-bold" : "text-muted-foreground group-hover:text-foreground"
+                    isSelected ? "text-primary font-bold" : "text-muted-foreground group-hover:text-primary"
                   }`}
                 >
                   <PlayCircle
                     className={`h-3.5 w-3.5 ${
-                      isSelected ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
+                      isSelected ? "text-primary" : "text-muted-foreground group-hover:text-primary"
                     }`}
                   />
                   <span>{isSelected ? "Now Playing" : "Play Tutorial"}</span>

@@ -123,8 +123,8 @@ export function LabSidebar({
       {/* Mobile & Tablet Horizontal Underline Tab Strip */}
       <div className="lg:hidden space-y-2">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span className="font-mono uppercase tracking-wider text-[11px]">Sections</span>
-          <span className="font-mono text-foreground">{displayPercent}% complete</span>
+          <span className="font-mono uppercase tracking-wider text-[11px] text-primary">Sections</span>
+          <span className="font-mono text-primary font-semibold">{displayPercent}% complete</span>
         </div>
 
         <div
@@ -145,13 +145,13 @@ export function LabSidebar({
                 className={cn(
                   "inline-flex items-center gap-1.5 pb-2.5 text-xs whitespace-nowrap shrink-0 border-b-2 -mb-px transition-colors cursor-pointer",
                   isActive
-                    ? "border-foreground text-foreground font-medium"
+                    ? "border-primary text-primary font-medium"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 )}
               >
                 <span>{tab.label}</span>
                 {tab.id === "experiments" && (
-                  <span className="text-[11px] font-mono text-muted-foreground">
+                  <span className={cn("text-[11px] font-mono", isActive ? "text-primary/80" : "text-muted-foreground")}>
                     ({experimentsCount})
                   </span>
                 )}
@@ -176,7 +176,7 @@ export function LabSidebar({
                 className={cn(
                   "w-full text-left text-sm py-1.5 px-2.5 rounded-md transition-colors flex items-center justify-between gap-2 cursor-pointer",
                   isActive
-                    ? "bg-muted text-foreground font-medium"
+                    ? "bg-accent text-accent-foreground font-medium"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 )}
               >
@@ -184,14 +184,19 @@ export function LabSidebar({
                   <Icon
                     className={cn(
                       "h-3.5 w-3.5 shrink-0",
-                      isActive ? "text-foreground" : "text-muted-foreground/70"
+                      isActive ? "text-primary" : "text-muted-foreground/70"
                     )}
                   />
                   <span className="truncate">{tab.label}</span>
                 </span>
 
                 {tab.id === "experiments" && (
-                  <span className="text-xs font-mono text-muted-foreground shrink-0">
+                  <span
+                    className={cn(
+                      "text-xs font-mono shrink-0",
+                      isActive ? "text-accent-foreground" : "text-muted-foreground"
+                    )}
+                  >
                     {experimentsCount}
                   </span>
                 )}
@@ -205,11 +210,11 @@ export function LabSidebar({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
               <span>Progress</span>
-              <span className="font-mono text-foreground">{displayPercent}%</span>
+              <span className="font-mono text-primary font-semibold">{displayPercent}%</span>
             </div>
-            <div className="w-full bg-muted h-1 rounded-sm overflow-hidden">
+            <div className="w-full bg-muted h-1.5 rounded-sm overflow-hidden">
               <div
-                className="bg-foreground h-full transition-all duration-300"
+                className="bg-primary h-full transition-all duration-300"
                 style={{ width: `${displayPercent}%` }}
               />
             </div>

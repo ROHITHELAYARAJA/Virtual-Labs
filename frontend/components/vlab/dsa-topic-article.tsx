@@ -60,8 +60,8 @@ export function TopicDiagramBox({
         >
           {copied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-foreground" />
-              <span className="text-foreground">Copied</span>
+              <Check className="h-3.5 w-3.5 text-primary" />
+              <span className="text-primary">Copied</span>
             </>
           ) : (
             <>
@@ -170,7 +170,7 @@ export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-border">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="h-7 w-7 rounded-md bg-muted text-foreground flex items-center justify-center shrink-0 border border-border">
+            <span className="h-7 w-7 rounded-md bg-accent text-primary flex items-center justify-center shrink-0 border border-primary/20">
               <Terminal className="h-3.5 w-3.5" />
             </span>
             <h3 className="font-bold text-base text-foreground font-heading">
@@ -183,7 +183,7 @@ export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
         </div>
         <Badge
           variant="outline"
-          className="font-mono text-xs rounded-md px-2.5 py-0.5 bg-muted text-foreground border-border"
+          className="font-mono text-xs rounded-md px-2.5 py-0.5 bg-accent text-accent-foreground border-primary/20"
         >
           Concept Workbench
         </Badge>
@@ -205,7 +205,7 @@ export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
 
       {topic.keyPoints && topic.keyPoints.length > 0 && (
         <div className="space-y-2.5">
-          <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-muted-foreground">
+          <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-primary">
             Key Engineering Concepts
           </h4>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-foreground/90">
@@ -214,7 +214,7 @@ export function TopicConceptWorkbench({ topic }: { topic: DSATopic }) {
                 key={kIdx}
                 className="p-3.5 rounded-md bg-background border border-border flex items-start gap-2.5 leading-relaxed"
               >
-                <CheckCircle2 className="h-3.5 w-3.5 text-foreground shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
                 <span>{kp}</span>
               </li>
             ))}
@@ -269,7 +269,7 @@ export function DSATopicOverview({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
-            <span className="text-foreground font-semibold truncate">{topic.categoryName}</span>
+            <span className="text-primary font-semibold truncate">{topic.categoryName}</span>
             <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/50 shrink-0" />
             <span className="text-muted-foreground font-medium truncate max-w-xs">{topic.title}</span>
           </div>
@@ -296,7 +296,7 @@ export function DSATopicOverview({
               onClick={() => onToggleCompleted(topic.id)}
               className={
                 isCompleted
-                  ? "bg-foreground hover:bg-foreground/90 text-background text-xs gap-1.5 font-semibold h-8 px-3 cursor-pointer rounded-md transition-colors"
+                  ? "bg-primary hover:bg-primary/90 text-primary-foreground text-xs gap-1.5 font-semibold h-8 px-3 cursor-pointer rounded-md transition-colors"
                   : "text-xs gap-1.5 h-8 px-3 cursor-pointer text-foreground hover:bg-muted rounded-md border-border transition-colors"
               }
             >
@@ -316,7 +316,7 @@ export function DSATopicOverview({
 
       {/* 2. Learning Objective / Overview Section */}
       <div className="space-y-2 pt-3 border-t border-border">
-        <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+        <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
           Learning Objective &amp; Overview
         </h3>
         <p className="text-sm text-foreground/90 font-sans leading-relaxed max-w-prose">
@@ -327,7 +327,7 @@ export function DSATopicOverview({
       {/* 3. Key Concepts & Principles Section */}
       {topic.keyPoints && topic.keyPoints.length > 0 && (
         <div className="space-y-2">
-          <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+          <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
             Key Concepts &amp; Principles
           </h3>
           <ol className="list-decimal list-outside pl-5 space-y-1.5 text-sm text-foreground/90 font-sans leading-relaxed max-w-prose">
@@ -352,7 +352,7 @@ export function DSATopicOverview({
       {/* 4. Subject-Relevant Table: Tools, Protocols & Environment OR Time & Space Complexity Summary (never forced!) */}
       {hasTools ? (
         <div className="space-y-2.5">
-          <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+          <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
             Tools, Protocols &amp; Environment
           </h3>
           <div className="overflow-x-auto rounded-md border border-border">
@@ -367,7 +367,7 @@ export function DSATopicOverview({
               <tbody className="divide-y divide-border text-foreground font-sans">
                 {topic.tools!.map((item, tIdx) => (
                   <tr key={tIdx} className="hover:bg-muted/40 transition-colors">
-                    <td className="p-3 font-semibold text-foreground font-mono">{item.tool}</td>
+                    <td className="p-3 font-semibold text-primary font-mono">{item.tool}</td>
                     <td className="p-3 text-foreground">{item.purpose}</td>
                     <td className="p-3 text-muted-foreground">{item.notes || "—"}</td>
                   </tr>
@@ -378,7 +378,7 @@ export function DSATopicOverview({
         </div>
       ) : hasComplexities ? (
         <div className="space-y-2.5">
-          <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+          <h3 className="text-sm sm:text-base font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
             Time &amp; Space Complexity Summary
           </h3>
           <div className="overflow-x-auto rounded-md border border-border">
@@ -494,7 +494,7 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
   return (
     <div className="rounded-md bg-card border border-border p-5 sm:p-6 space-y-4 font-sans">
       <div className="space-y-1">
-        <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-border underline-offset-4 font-heading">
+        <h3 className="text-base sm:text-lg font-bold text-foreground underline decoration-primary/40 underline-offset-4 font-heading">
           References &amp; In-App Practice Guides
         </h3>
         <p className="text-xs text-muted-foreground">
@@ -507,17 +507,17 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
           <button
             type="button"
             onClick={handleOpenHandbook}
-            className="flex items-center justify-between p-3.5 rounded-md border border-border bg-background hover:bg-muted transition-colors text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center justify-between p-3.5 rounded-md border border-border bg-background hover:border-primary/40 hover:bg-accent/40 transition-colors text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="space-y-1 min-w-0 pr-2">
-              <span className="font-semibold text-xs sm:text-sm text-foreground truncate block">
+              <span className="font-semibold text-xs sm:text-sm text-foreground group-hover:text-primary truncate block transition-colors">
                 {topic.title} Handbook
               </span>
               <span className="text-[11px] text-muted-foreground font-medium block">
                 {handbookProvider} In-App Guide
               </span>
             </div>
-            <BookOpen className="h-4 w-4 text-muted-foreground group-hover:text-foreground shrink-0 transition-colors" />
+            <BookOpen className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0 transition-colors" />
           </button>
         )}
 
@@ -531,10 +531,10 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
               key={idx}
               type="button"
               onClick={() => handleOpenPractice(prob, idx)}
-              className="flex items-center justify-between p-3.5 rounded-md border border-border bg-background hover:bg-muted transition-colors group text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center justify-between p-3.5 rounded-md border border-border bg-background hover:border-primary/40 hover:bg-accent/40 transition-colors group text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div className="space-y-1 min-w-0 pr-2">
-                <span className="font-semibold text-xs sm:text-sm text-foreground truncate block">
+                <span className="font-semibold text-xs sm:text-sm text-foreground group-hover:text-primary truncate block transition-colors">
                   {prob.title}
                 </span>
                 <span className="text-[11px] text-muted-foreground block">
@@ -545,7 +545,7 @@ export function DSATopicResources({ topic }: DSATopicResourcesProps) {
                 <span className="text-[10px] text-muted-foreground font-mono font-medium px-2 py-0.5 rounded-md bg-muted border border-border">
                   {prob.difficulty}
                 </span>
-                <BookOpen className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors" />
+                <BookOpen className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
               </div>
             </button>
           );
@@ -596,7 +596,7 @@ export function DSATopicNavigation({
           type="button"
           size="sm"
           onClick={() => onSelectTopic(nextTopic)}
-          className="bg-foreground hover:bg-foreground/90 text-background text-xs sm:text-sm gap-1.5 font-semibold h-9 px-4 cursor-pointer rounded-md transition-colors"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm gap-1.5 font-semibold h-9 px-4 cursor-pointer rounded-md transition-colors"
         >
           <span className="truncate max-w-[160px] sm:max-w-none">
             Next: {nextTopic.title}

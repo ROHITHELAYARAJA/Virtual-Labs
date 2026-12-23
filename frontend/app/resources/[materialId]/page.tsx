@@ -146,7 +146,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
         <Navbar />
         <div className="flex-1 flex items-center justify-center p-12">
           <div className="text-center space-y-3">
-            <div className="h-7 w-7 rounded-full border-2 border-foreground border-t-transparent animate-spin mx-auto" />
+            <div className="h-7 w-7 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto" />
             <p className="text-muted-foreground text-sm font-medium">Loading academic material...</p>
           </div>
         </div>
@@ -198,7 +198,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
       <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Hero Title Section */}
         <header className="mb-8 space-y-4 pb-6 border-b border-border">
-          <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
             {resource.subject} • {resource.type}
           </p>
           <h1 className="text-2xl sm:text-4xl font-bold text-foreground font-heading tracking-tight leading-tight">
@@ -212,7 +212,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
             <div className="flex flex-wrap items-center gap-2.5">
               {material.simulatorUrl && (
-                <Button size="sm" className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md bg-foreground hover:bg-foreground/90 text-background gap-2" asChild>
+                <Button size="sm" className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-2" asChild>
                   <Link href={material.simulatorUrl}>
                     <Play className="h-4 w-4" />
                     <span>Launch {material.simulatorName || "Virtual Lab Simulator"}</span>
@@ -220,7 +220,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                 </Button>
               )}
               <Button size="sm" variant="outline" onClick={handleCopyCompleteGuide} className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md border-border gap-2 text-foreground hover:bg-muted">
-                {copiedAll ? <Check className="h-4 w-4 text-foreground" /> : <Copy className="h-4 w-4" />}
+                {copiedAll ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
                 <span>{copiedAll ? "Study Notes Copied!" : "Copy Full Study Guide"}</span>
               </Button>
             </div>
@@ -232,7 +232,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
           <div id="video-tutorial-player" className="mb-10 rounded-lg overflow-hidden border border-border bg-card">
             <div className="p-4 sm:p-5 bg-muted/40 border-b border-border flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="p-2 rounded-md bg-background text-foreground border border-border">
+                <span className="p-2 rounded-md bg-accent text-primary border border-primary/20">
                   <Video className="h-4 w-4" />
                 </span>
                 <div>
@@ -291,71 +291,71 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
           {/* LEFT SIDEBAR: Table of Contents & Navigation */}
           <aside className="lg:col-span-3 space-y-5 lg:sticky lg:top-24 hidden lg:block">
             <div className="rounded-lg bg-card border border-border p-4">
-              <h3 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-muted-foreground mb-3 px-2">
+              <h3 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-primary mb-3 px-2">
                 Contents
               </h3>
               <nav className="space-y-0.5 text-xs font-medium">
                 {resource.type === "Video Tutorial" && (
                   <a
                     href="#video-tutorial-player"
-                    className="flex items-center px-2.5 py-1.5 rounded-md text-foreground hover:bg-muted transition-colors font-semibold"
+                    className="flex items-center px-2.5 py-1.5 rounded-md text-primary hover:bg-accent transition-colors font-semibold"
                   >
                     <span>Watch Video Stream</span>
                   </a>
                 )}
                 <a
                   href="#overview"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>1. Overview &amp; Alignment</span>
                 </a>
                 <a
                   href="#outcomes"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>2. Learning Outcomes</span>
                 </a>
                 <a
                   href="#theory"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>3. Theory &amp; Concepts</span>
                 </a>
                 {material.algorithmSteps && material.algorithmSteps.length > 0 && (
                   <a
                     href="#algorithm"
-                    className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                    className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                   >
                     <span>4. Step-by-Step Algorithm</span>
                   </a>
                 )}
                 <a
                   href="#complexity"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>5. Big-O Complexity</span>
                 </a>
                 <a
                   href="#code-lab"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>6. Multi-Language Code</span>
                 </a>
                 <a
                   href="#viva-bank"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>7. Viva Voce Q&amp;A Bank</span>
                 </a>
                 <a
                   href="#applications"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>8. Industry Applications</span>
                 </a>
                 <a
                   href="#scratchpad"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                 >
                   <span>9. My Study Scratchpad</span>
                 </a>
@@ -366,7 +366,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
             {material.simulatorUrl && (
               <div className="rounded-lg bg-card border border-border p-5 space-y-3">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono uppercase font-semibold text-muted-foreground tracking-widest">
+                  <span className="text-[10px] font-mono uppercase font-semibold text-primary tracking-widest">
                     Interactive Lab Studio
                   </span>
                   <h4 className="text-sm font-bold text-foreground font-heading">
@@ -376,7 +376,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                     Simulate real-time node operations, step through pointers, and run testcases.
                   </p>
                 </div>
-                <Button size="sm" className="w-full h-8 text-xs font-medium rounded-md bg-foreground hover:bg-foreground/90 text-background gap-1.5" asChild>
+                <Button size="sm" className="w-full h-8 text-xs font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5" asChild>
                   <Link href={material.simulatorUrl}>
                     <Play className="h-3.5 w-3.5" />
                     <span>Open Live Simulator</span>
@@ -415,7 +415,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                         key={i}
                         className="flex items-start gap-3 p-3.5 rounded-md bg-muted/40 border border-border"
                       >
-                        <span className="font-mono text-xs font-semibold text-muted-foreground mt-0.5 shrink-0 tabular-nums">
+                        <span className="font-mono text-xs font-semibold text-primary mt-0.5 shrink-0 tabular-nums">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-foreground font-medium text-xs sm:text-sm leading-relaxed">{obj}</span>
@@ -445,7 +445,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       <div className="bg-muted/40 rounded-md p-4 border border-border space-y-2">
                         {concept.points.map((pt, pIdx) => (
                           <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
-                            <span className="text-foreground font-bold font-mono shrink-0">—</span>
+                            <span className="text-primary font-bold font-mono shrink-0">—</span>
                             <span className="leading-relaxed">{pt}</span>
                           </div>
                         ))}
@@ -469,7 +469,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       key={alg.step}
                       className="flex items-start gap-4 p-5 rounded-lg bg-card border border-border"
                     >
-                      <div className="h-7 w-7 rounded-md bg-muted text-foreground font-bold font-mono tabular-nums text-xs flex items-center justify-center shrink-0 border border-border">
+                      <div className="h-7 w-7 rounded-md bg-accent text-primary font-bold font-mono tabular-nums text-xs flex items-center justify-center shrink-0 border border-primary/20">
                         0{alg.step}
                       </div>
                       <div className="space-y-1 flex-1">
@@ -496,11 +496,11 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-mono">
                   <div className="p-4 bg-muted/40 rounded-md border border-border space-y-1">
                     <span className="text-muted-foreground block text-xs font-sans">Time Complexity Profile</span>
-                    <span className="font-bold text-foreground text-sm sm:text-base">{material.complexityAnalysis.timeComplexity}</span>
+                    <span className="font-bold text-primary text-sm sm:text-base">{material.complexityAnalysis.timeComplexity}</span>
                   </div>
                   <div className="p-4 bg-muted/40 rounded-md border border-border space-y-1">
                     <span className="text-muted-foreground block text-xs font-sans">Space Complexity Profile</span>
-                    <span className="font-bold text-foreground text-sm sm:text-base">
+                    <span className="font-bold text-primary text-sm sm:text-base">
                       {material.complexityAnalysis.spaceComplexity}
                     </span>
                   </div>
@@ -527,7 +527,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       onClick={() => setActiveCodeLang(lang)}
                       className={`pb-2 text-xs font-mono font-semibold uppercase border-b-2 transition-colors cursor-pointer ${
                         currentLang === lang
-                          ? "border-foreground text-foreground"
+                          ? "border-primary text-primary"
                           : "border-transparent text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -582,12 +582,12 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                   return (
                     <Card
                       key={qIdx}
-                      className="rounded-lg bg-card border border-border shadow-none transition-colors cursor-pointer hover:border-foreground/40 overflow-hidden"
+                      className="rounded-lg bg-card border border-border shadow-none transition-colors cursor-pointer hover:border-primary/40 overflow-hidden"
                       onClick={() => setExpandedVivaIdx(isExpanded ? null : qIdx)}
                     >
                       <CardHeader className="p-5 flex flex-row items-start justify-between gap-4">
                         <div className="space-y-1 flex-1">
-                          <span className="text-xs font-mono tabular-nums text-muted-foreground font-semibold">
+                          <span className="text-xs font-mono tabular-nums text-primary font-semibold">
                             Question 0{qIdx + 1}
                           </span>
                           <CardTitle className="text-sm sm:text-base font-bold text-foreground font-heading leading-snug">
@@ -595,13 +595,13 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                           </CardTitle>
                         </div>
                         <Button variant="ghost" size="sm" className="h-7 w-7 p-0 rounded-md shrink-0">
-                          <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90 text-foreground" : "text-muted-foreground"}`} />
+                          <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90 text-primary" : "text-muted-foreground"}`} />
                         </Button>
                       </CardHeader>
                       {isExpanded && (
                         <CardContent className="p-5 pt-0 border-t border-border bg-muted/30">
                           <div className="pt-3 text-xs sm:text-sm text-foreground/90 leading-relaxed font-sans space-y-1">
-                            <span className="font-semibold text-foreground block text-[11px] font-mono uppercase tracking-wider">
+                            <span className="font-semibold text-primary block text-[11px] font-mono uppercase tracking-wider">
                               Verified Academic Answer
                             </span>
                             <p className="leading-relaxed">{viva.answer}</p>
@@ -626,7 +626,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                     key={aIdx}
                     className="p-4 rounded-lg bg-card border border-border text-xs sm:text-sm text-foreground font-medium flex items-start gap-3"
                   >
-                    <span className="font-mono text-xs text-muted-foreground mt-0.5 shrink-0">—</span>
+                    <span className="font-mono text-xs text-primary mt-0.5 shrink-0">—</span>
                     <span>{app}</span>
                   </div>
                 ))}
@@ -654,7 +654,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                   value={studentNotes}
                   onChange={(e) => setStudentNotes(e.target.value)}
                   placeholder="Write your personal study summary, notes, or examination pointers here..."
-                  className="w-full text-sm font-sans p-4 rounded-md bg-background border-border focus:ring-1 focus:ring-foreground focus:border-foreground leading-relaxed"
+                  className="w-full text-sm font-sans p-4 rounded-md bg-background border-border focus:ring-1 focus:ring-primary focus:border-primary leading-relaxed"
                 />
 
                 <div className="flex items-center justify-between">
@@ -663,14 +663,14 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                   </span>
                   <div className="flex items-center gap-2">
                     {savedNoteMsg && (
-                      <span className="text-xs text-foreground font-medium flex items-center gap-1">
+                      <span className="text-xs text-primary font-medium flex items-center gap-1">
                         <Check className="h-3.5 w-3.5" /> Notes Saved
                       </span>
                     )}
                     <Button
                       size="sm"
                       onClick={handleSaveNotes}
-                      className="h-8 px-4 text-xs font-medium rounded-md bg-foreground hover:bg-foreground/90 text-background"
+                      className="h-8 px-4 text-xs font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground"
                     >
                       Save Notes
                     </Button>
@@ -682,7 +682,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
             {/* BOTTOM CALLOUT: SIMULATOR & RELATED */}
             <div className="p-6 sm:p-8 rounded-lg bg-card border border-border flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="space-y-2 text-center sm:text-left">
-                <span className="text-xs font-mono uppercase font-semibold text-muted-foreground tracking-widest">
+                <span className="text-xs font-mono uppercase font-semibold text-primary tracking-widest">
                   Hands-On Interactive Practice
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground font-heading">
@@ -695,7 +695,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
 
               <div className="flex items-center gap-3 shrink-0">
                 {material.simulatorUrl && (
-                  <Button size="lg" className="h-10 px-5 font-medium rounded-md bg-foreground hover:bg-foreground/90 text-background gap-2" asChild>
+                  <Button size="lg" className="h-10 px-5 font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-2" asChild>
                     <Link href={material.simulatorUrl}>
                       <Play className="h-4 w-4" />
                       <span>Open Virtual Lab</span>

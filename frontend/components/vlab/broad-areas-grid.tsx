@@ -2,7 +2,30 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import {
+  ArrowRight,
+  BarChart3,
+  Bot,
+  BrainCircuit,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  FlaskConical,
+  Layers,
+  Network,
+  type LucideIcon,
+} from "lucide-react";
 import { LABS_DATA } from "@/data/labs";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 type SemesterFilter =
   | "All"
@@ -29,22 +52,17 @@ const SEMESTER_ORDER: Record<string, number> = {
   "Semester 5": 5,
 };
 
-function formatSemesterShort(semester: string): string {
-  switch (semester) {
-    case "Semester 1":
-      return "Sem I";
-    case "Semester 2":
-      return "Sem II";
-    case "Semester 3":
-      return "Sem III";
-    case "Semester 4":
-      return "Sem IV";
-    case "Semester 5":
-      return "Sem V";
-    default:
-      return semester;
-  }
-}
+const LAB_ICON_MAP: Record<string, LucideIcon> = {
+  BarChart3,
+  Network,
+  BrainCircuit,
+  Cpu,
+  Code2,
+  Layers,
+  Database,
+  Bot,
+  Cloud,
+};
 
 export function BroadAreasGrid() {
   const [selectedSemester, setSelectedSemester] =
@@ -87,7 +105,7 @@ export function BroadAreasGrid() {
                 onClick={() => setSelectedSemester(tab.value)}
                 className={
                   isActive
-                    ? "text-sm border-b-2 border-foreground text-foreground font-medium pb-3 transition-colors cursor-pointer whitespace-nowrap"
+                    ? "text-sm border-b-2 border-primary text-primary font-semibold pb-3 transition-colors cursor-pointer whitespace-nowrap"
                     : "text-sm border-b-2 border-transparent text-muted-foreground hover:text-foreground pb-3 transition-colors cursor-pointer whitespace-nowrap"
                 }
               >
@@ -98,46 +116,95 @@ export function BroadAreasGrid() {
         </div>
       </div>
 
-      <div className="divide-y divide-border mt-1">
-        {filteredLabs.length === 0 ? (
-          <p className="py-8 text-sm text-muted-foreground">
-            No laboratories listed for this semester.
-          </p>
-        ) : (
-          filteredLabs.map((lab) => (
-            <Link
-              key={lab.id}
-              href={`/labs/${lab.id}`}
-              prefetch={true}
-              className="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-muted/40 -mx-3 px-3 rounded-md transition-colors"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
-                <span className="font-mono text-xs text-muted-foreground w-24 shrink-0">
-                  {lab.code}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-[15px] font-medium text-foreground group-hover:underline underline-offset-4">
-                    {lab.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mt-0.5 line-clamp-1">
-                    {lab.shortDesc}
-                  </p>
-                </div>
-              </div>
+      {filteredLabs.length === 0 ? (
+        <p className="py-10 text-sm text-muted-foreground">
+          No laboratories listed for this semester.
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mt-6">
+          {filteredLabs.map((lab) => {
+            const LabIcon = LAB_ICON_MAP[lab.iconName] ?? FlaskConical;
+            const visibleTags = (lab.tags ?? [])
+              .filter((tag) => tag !== "New")
+              .slice(0, 4);
 
-              <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0 sm:pl-4">
-                <span className="text-xs text-muted-foreground whitespace-nowrap tabular-nums">
-                  {formatSemesterShort(lab.semester)} · {lab.experimentsCount}{" "}
-                  Experiments
-                </span>
-                <span className="text-sm font-medium text-foreground whitespace-nowrap">
-                  Open →
-                </span>
-              </div>
-            </Link>
-          ))
-        )}
-      </div>
+            return (
+              <Card
+                key={lab.id}
+                className="rounded-lg border border-border bg-card hover:border-primary/40 shadow-xs flex flex-col justify-between group transition-colors"
+              >
+                <div>
+                  <CardHeader className="space-y-3.5 pb-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="p-2.5 rounded-lg bg-accent text-primary border border-primary/15 shrink-0">
+                        <LabIcon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <span className="bg-accent text-accent-foreground font-mono text-xs px-2.5 py-1 rounded-md shrink-0">
+                        {lab.shortTitle} · {lab.code}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1">
+                      <CardTitle className="text-lg font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+                        <Link
+                          href={`/labs/${lab.id}`}
+                          prefetch={true}
+                          className="focus-visible:outline-none focus-visible:underline"
+                        >
+                          {lab.name}
+                        </Link>
+                      </CardTitle>
+                      <p className="text-xs text-muted-foreground">
+                        {lab.semester} · {lab.department}
+                      </p>
+                    </div>
+                  </CardHeader>
+
+                  <CardContent className="space-y-4 pb-5">
+                    <CardDescription className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                      {lab.shortDesc}
+                    </CardDescription>
+
+                    {visibleTags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {visibleTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="bg-muted text-muted-foreground text-xs px-2.5 py-0.5 rounded-md"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </div>
+
+                <CardFooter className="pt-4 border-t border-border/70 flex items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground tabular-nums">
+                    <Layers
+                      className="h-4 w-4 text-primary/80 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{lab.experimentsCount} Experiments</span>
+                  </div>
+
+                  <Button
+                    asChild
+                    size="sm"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md px-3.5 h-8 text-xs font-medium gap-1.5"
+                  >
+                    <Link href={`/labs/${lab.id}`} prefetch={true}>
+                      <span>Open Lab</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

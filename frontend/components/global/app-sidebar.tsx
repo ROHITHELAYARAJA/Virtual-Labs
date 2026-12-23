@@ -1,45 +1,50 @@
 "use client";
 
-import React from "react";
+import React, { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
-  Binary,
-  Home,
-  Database,
-  BrainCircuit,
-  TreePine,
-  List,
-  SquareStack,
-  SquareChevronLeft,
-  Equal,
-  MessageSquare,
-  X,
-  Hash,
-  ArrowRightLeft,
-  ArrowDownUp,
-  Search,
-  Layers,
-  TrendingUp,
-  Flag,
-  Vote,
-  Code2,
-  GitBranch,
-  Cpu,
-  Zap,
-  Crown,
-  BarChart3,
-  Network,
-  GitMerge,
-  Table,
-  HardDrive,
-  Sliders,
-  Server,
-  Workflow,
-  Compass,
-  Repeat,
-  Share2,
-  Boxes,
   Activity,
-  FileText
+  ArrowDownUp,
+  ArrowRightLeft,
+  BarChart3,
+  Binary,
+  Boxes,
+  BrainCircuit,
+  ChevronDown,
+  ChevronRight,
+  Code2,
+  Compass,
+  Cpu,
+  Crown,
+  Database,
+  Equal,
+  FileText,
+  Flag,
+  GitBranch,
+  GitMerge,
+  HardDrive,
+  Hash,
+  Home,
+  Layers,
+  List,
+  MessageSquare,
+  Network,
+  Repeat,
+  Search,
+  Server,
+  Share2,
+  Sliders,
+  SquareChevronLeft,
+  SquareStack,
+  Table,
+  TreePine,
+  TrendingUp,
+  Vote,
+  Workflow,
+  X,
+  Zap,
+  type LucideIcon,
 } from "lucide-react";
 import {
   Sidebar,
@@ -47,10 +52,27 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { NavMain } from "@/components/navigation/nav-main";
-import { NavProjects } from "@/components/navigation/nav-projects";
 
-const navItems = [
+interface PrimaryNavItem {
+  title: string;
+  url: string;
+  icon: LucideIcon;
+  badge?: string;
+}
+
+interface SidebarTopicItem {
+  name: string;
+  url: string;
+  icon: LucideIcon;
+  description?: string;
+}
+
+interface SidebarCategory {
+  title: string;
+  items: SidebarTopicItem[];
+}
+
+const navItems: PrimaryNavItem[] = [
   {
     title: "Virtual Lab",
     url: "/",
@@ -61,7 +83,6 @@ const navItems = [
     url: "/dsa-visualization",
     icon: BrainCircuit,
     badge: "Core",
-    badgeColor: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
   },
   {
     title: "DSA Practice Sheets",
@@ -75,13 +96,13 @@ const navItems = [
   },
 ];
 
-const complexityAnalysis = [
+const complexityAnalysis: SidebarTopicItem[] = [
   { name: "Complexity & DS Matrix", url: "/visualizer/complexity-matrix", icon: BarChart3, description: "Big-O, Omega, Theta matrix" },
   { name: "Amortized Analysis", url: "/visualizer/amortized-analysis", icon: TrendingUp, description: "Dynamic array capacity doubling" },
   { name: "Space Complexity Analyzer", url: "/visualizer/space-complexity", icon: Layers, description: "Auxiliary vs total call stack RAM" },
 ];
 
-const dataStructures = [
+const dataStructures: SidebarTopicItem[] = [
   { name: "Arrays & Strings", url: "/visualizer/arrays-strings", icon: Table, description: "1D/2D matrix & String Buffer" },
   { name: "Linked List", url: "/visualizer/linked-list", icon: List, description: "Singly, doubly, circular & skip lists" },
   { name: "Stack", url: "/visualizer/stack", icon: SquareStack, description: "LIFO stack & monotonic stacks" },
@@ -95,7 +116,7 @@ const dataStructures = [
   { name: "Segment & Fenwick Tree", url: "/visualizer/segment-tree", icon: Workflow, description: "Range queries & point updates" },
 ];
 
-const sortingAlgorithms = [
+const sortingAlgorithms: SidebarTopicItem[] = [
   { name: "Bubble Sort", url: "/visualizer/bubble-sort", icon: ArrowDownUp, description: "Adjacent comparisons & swaps" },
   { name: "Selection Sort", url: "/visualizer/selection-sort", icon: ArrowDownUp, description: "Minimum element selection" },
   { name: "Insertion Sort", url: "/visualizer/insertion-sort", icon: ArrowDownUp, description: "Adaptive backward shifting" },
@@ -107,7 +128,7 @@ const sortingAlgorithms = [
   { name: "Cyclic Sort", url: "/visualizer/cyclic-sort", icon: Repeat, description: "1 to N in-place placement" },
 ];
 
-const algorithmicPatterns = [
+const algorithmicPatterns: SidebarTopicItem[] = [
   { name: "Binary Search", url: "/visualizer/binary-search", icon: Search, description: "Logarithmic O(log n) search" },
   { name: "Linear Search", url: "/visualizer/linear-search", icon: Search, description: "Sequential scan" },
   { name: "Two Pointers", url: "/visualizer/two-pointers", icon: ArrowRightLeft, description: "Two Sum II & Most Water" },
@@ -121,14 +142,14 @@ const algorithmicPatterns = [
   { name: "Bit Manipulation Studio", url: "/visualizer/bit-manipulation", icon: Sliders, description: "Bitwise tricks, masks & subsets" },
 ];
 
-const recursionAndBacktracking = [
+const recursionAndBacktracking: SidebarTopicItem[] = [
   { name: "Custom Recursion Studio", url: "/visualizer/custom-recursion", icon: BrainCircuit, description: "SVG tree, call stack & runner" },
   { name: "Subsets & Permutations", url: "/visualizer/subsets-permutations", icon: GitMerge, description: "Include/exclude decision tree" },
   { name: "N-Queens Backtracking", url: "/visualizer/n-queens", icon: Crown, description: "Chessboard constraint tree" },
   { name: "Grid & Matrix Backtrack", url: "/visualizer/grid-backtracking", icon: Compass, description: "Rat in Maze & Sudoku solver" },
 ];
 
-const graphAlgorithms = [
+const graphAlgorithms: SidebarTopicItem[] = [
   { name: "Graph Traversals (BFS/DFS)", url: "/visualizer/graph-traversal", icon: GitBranch, description: "BFS & DFS graph search" },
   { name: "Dijkstra's Algorithm", url: "/visualizer/dijkstra", icon: ArrowRightLeft, description: "Shortest path relaxation" },
   { name: "Bellman-Ford & Floyd", url: "/visualizer/bellman-floyd", icon: Network, description: "Negative edges & all-pairs" },
@@ -138,7 +159,7 @@ const graphAlgorithms = [
   { name: "Advanced Graph Concepts", url: "/visualizer/advanced-graphs", icon: Network, description: "Bipartite coloring & max flow" },
 ];
 
-const dynamicProgrammingGreedy = [
+const dynamicProgrammingGreedy: SidebarTopicItem[] = [
   { name: "0/1 & Unbounded Knapsack", url: "/visualizer/knapsack", icon: Cpu, description: "2D DP capacity matrix" },
   { name: "String DP (LCS & Edit)", url: "/visualizer/string-dp", icon: Code2, description: "LCS & Levenshtein distance" },
   { name: "Advanced DP Patterns", url: "/visualizer/advanced-dp", icon: Layers, description: "Tree DP & bitmask TSP" },
@@ -146,7 +167,7 @@ const dynamicProgrammingGreedy = [
   { name: "Advanced Greedy Patterns", url: "/visualizer/advanced-greedy", icon: TrendingUp, description: "Merge intervals & jump game" },
 ];
 
-const appliedSystemsAndLld = [
+const appliedSystemsAndLld: SidebarTopicItem[] = [
   { name: "Infix to Postfix", url: "/visualizer/stack-applications", icon: Equal, description: "Shunting-yard operator parser" },
   { name: "Message Queue", url: "/visualizer/queue-applications", icon: MessageSquare, description: "Producer-consumer simulation" },
   { name: "Polynomial Multiplication", url: "/visualizer/polynomial", icon: X, description: "Linked list polynomial math" },
@@ -156,73 +177,202 @@ const appliedSystemsAndLld = [
   { name: "DBMS & SQL Visualizer", url: "/visualizer/dbms-sql", icon: HardDrive, description: "B-Tree index & ACID engine" },
 ];
 
+const sidebarCategories: SidebarCategory[] = [
+  { title: "Complexity & Analysis", items: complexityAnalysis },
+  { title: "Data Structures", items: dataStructures },
+  { title: "Sorting Simulators", items: sortingAlgorithms },
+  { title: "Searching & Patterns", items: algorithmicPatterns },
+  { title: "Recursion Studio", items: recursionAndBacktracking },
+  { title: "Graph Algorithms", items: graphAlgorithms },
+  { title: "DP & Greedy", items: dynamicProgrammingGreedy },
+  { title: "Applied Systems & LLD", items: appliedSystemsAndLld },
+];
+
+function PrimaryNavSection({ tabParam }: { tabParam: string | null }) {
+  const pathname = usePathname();
+
+  const isNavItemActive = (url: string) => {
+    if (url === "/dsa-visualization?tab=sheets") {
+      return pathname === "/dsa-visualization" && tabParam === "sheets";
+    }
+    if (url === "/dsa-visualization") {
+      return pathname === "/dsa-visualization" && tabParam !== "sheets";
+    }
+    return pathname === url;
+  };
+
+  return (
+    <div className="space-y-1.5 px-2.5 py-3 border-b border-sidebar-border">
+      <div className="px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+        Navigation
+      </div>
+      <nav aria-label="Primary navigation" className="space-y-0.5">
+        {navItems.map((item) => {
+          const isActive = isNavItemActive(item.url);
+          const Icon = item.icon;
+
+          return (
+            <Link
+              key={item.url}
+              href={item.url}
+              prefetch={true}
+              className={`group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-xs font-medium border transition-colors ${
+                isActive
+                  ? "bg-accent text-accent-foreground border-primary/20 font-semibold"
+                  : "border-transparent text-sidebar-foreground/80 hover:bg-accent/60 hover:text-accent-foreground"
+              }`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Icon
+                  className={`h-4 w-4 shrink-0 transition-colors ${
+                    isActive
+                      ? "text-primary"
+                      : "text-muted-foreground group-hover:text-primary"
+                  }`}
+                />
+                <span className="truncate font-heading">{item.title}</span>
+              </div>
+
+              {item.badge ? (
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-accent text-primary border border-primary/20 shrink-0">
+                  {item.badge}
+                </span>
+              ) : isActive ? (
+                <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+              ) : null}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
+
+function PrimaryNavWithParams() {
+  const searchParams = useSearchParams();
+  return <PrimaryNavSection tabParam={searchParams.get("tab")} />;
+}
+
+function SidebarCategorySection({ category }: { category: SidebarCategory }) {
+  const pathname = usePathname();
+  const hasActiveItem = category.items.some((item) => pathname === item.url);
+  const [isOpen, setIsOpen] = useState(hasActiveItem);
+
+  useEffect(() => {
+    if (hasActiveItem) {
+      setIsOpen(true);
+    }
+  }, [hasActiveItem]);
+
+  return (
+    <div className="px-2.5 py-0.5">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        className={`group flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+          hasActiveItem
+            ? "bg-accent/60 text-accent-foreground font-semibold"
+            : "text-sidebar-foreground/80 hover:bg-accent/60 hover:text-accent-foreground"
+        }`}
+      >
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="truncate font-heading">{category.title}</span>
+          <span
+            className={`inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[10px] font-mono tabular-nums border shrink-0 ${
+              hasActiveItem
+                ? "bg-accent text-primary border-primary/25"
+                : "bg-muted text-muted-foreground border-border"
+            }`}
+          >
+            {category.items.length}
+          </span>
+        </div>
+        <span className="text-muted-foreground group-hover:text-foreground transition-colors shrink-0">
+          {isOpen ? (
+            <ChevronDown className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronRight className="h-3.5 w-3.5" />
+          )}
+        </span>
+      </button>
+
+      {isOpen && (
+        <div className="mt-1 space-y-0.5 pl-2.5 ml-2.5 border-l border-sidebar-border">
+          {category.items.map((item) => {
+            const isActive = pathname === item.url;
+            const Icon = item.icon;
+
+            return (
+              <Link
+                key={item.url}
+                href={item.url}
+                prefetch={true}
+                title={item.description || item.name}
+                className={`group flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-xs border transition-colors ${
+                  isActive
+                    ? "bg-accent text-accent-foreground border-primary/20 font-medium"
+                    : "border-transparent text-sidebar-foreground/75 hover:bg-accent/60 hover:text-accent-foreground"
+                }`}
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  <Icon
+                    className={`h-3.5 w-3.5 shrink-0 transition-colors ${
+                      isActive
+                        ? "text-primary"
+                        : "text-muted-foreground group-hover:text-primary"
+                    }`}
+                  />
+                  <span className="truncate">{item.name}</span>
+                </div>
+
+                {isActive && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AppSidebar() {
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <div className="px-6 py-4 border-b flex items-center gap-2">
-          <BrainCircuit className="h-6 w-6 text-primary" />
-          <h1 className="text-sm font-semibold tracking-tight font-heading">Data Structure Visualizer</h1>
-        </div>
+    <Sidebar className="border-r border-sidebar-border bg-sidebar">
+      <SidebarHeader className="p-0">
+        <Link
+          href="/dsa-visualization"
+          className="flex items-center gap-2.5 px-4 py-3.5 border-b border-sidebar-border hover:bg-accent/50 transition-colors"
+        >
+          <div className="p-1.5 rounded-md bg-accent text-primary border border-primary/20 shrink-0">
+            <BrainCircuit className="h-4 w-4" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold tracking-tight text-sidebar-foreground font-heading truncate">
+              DSA Studio
+            </div>
+            <div className="text-[11px] text-muted-foreground truncate">
+              Algorithm Visualizer
+            </div>
+          </div>
+        </Link>
       </SidebarHeader>
-      <SidebarContent>
-        <NavMain items={navItems} />
 
-        <NavProjects
-          title="Complexity & Analysis"
-          projects={complexityAnalysis}
-          accentColor="text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
-          iconColor="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-500/20 dark:text-emerald-400"
-        />
+      <SidebarContent className="gap-0 pb-4">
+        <Suspense fallback={<PrimaryNavSection tabParam={null} />}>
+          <PrimaryNavWithParams />
+        </Suspense>
 
-        <NavProjects
-          title="Data Structures"
-          projects={dataStructures}
-          accentColor="text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/30"
-          iconColor="bg-blue-500/10 text-blue-600 border-blue-500/20 dark:bg-blue-500/20 dark:text-blue-400"
-        />
-
-        <NavProjects
-          title="Sorting Simulators"
-          projects={sortingAlgorithms}
-          accentColor="text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/30"
-          iconColor="bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-500/20 dark:text-amber-400"
-        />
-
-        <NavProjects
-          title="Searching & Patterns"
-          projects={algorithmicPatterns}
-          accentColor="text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/30"
-          iconColor="bg-purple-500/10 text-purple-600 border-purple-500/20 dark:bg-purple-500/20 dark:text-purple-400"
-        />
-
-        <NavProjects
-          title="Recursion Studio"
-          projects={recursionAndBacktracking}
-          accentColor="text-pink-600 dark:text-pink-400 bg-pink-500/10 border-pink-500/30"
-          iconColor="bg-pink-500/10 text-pink-600 border-pink-500/20 dark:bg-pink-500/20 dark:text-pink-400"
-        />
-
-        <NavProjects
-          title="Graph Algorithms"
-          projects={graphAlgorithms}
-          accentColor="text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/30"
-          iconColor="bg-rose-500/10 text-rose-600 border-rose-500/20 dark:bg-rose-500/20 dark:text-rose-400"
-        />
-
-        <NavProjects
-          title="DP & Greedy"
-          projects={dynamicProgrammingGreedy}
-          accentColor="text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 border-indigo-500/30"
-          iconColor="bg-indigo-500/10 text-indigo-600 border-indigo-500/20 dark:bg-indigo-500/20 dark:text-indigo-400"
-        />
-
-        <NavProjects
-          title="Applied Systems & LLD"
-          projects={appliedSystemsAndLld}
-          accentColor="text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/30"
-          iconColor="bg-cyan-500/10 text-cyan-600 border-cyan-500/20 dark:bg-cyan-500/20 dark:text-cyan-400"
-        />
+        <div className="pt-3 space-y-0.5">
+          <div className="px-4 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+            Visualizers
+          </div>
+          {sidebarCategories.map((category) => (
+            <SidebarCategorySection key={category.title} category={category} />
+          ))}
+        </div>
       </SidebarContent>
       <SidebarRail />
     </Sidebar>

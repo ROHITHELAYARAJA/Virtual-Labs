@@ -29,12 +29,12 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
   const visibleTags = (lab.tags || []).filter((t) => t !== "New").slice(0, 3);
 
   return (
-    <article className="w-full rounded-md border border-border bg-card p-5 transition-colors hover:border-foreground/30 flex flex-col md:flex-row md:items-start justify-between gap-5">
+    <article className="w-full rounded-md border border-border bg-card p-5 transition-colors hover:border-primary/40 flex flex-col md:flex-row md:items-start justify-between gap-5">
       {/* Left Content Area */}
       <div className="flex-1 space-y-2.5 min-w-0">
         {/* Monospace Metadata Line */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-muted-foreground">
-          <span className="font-semibold text-foreground">{lab.code}</span>
+          <span className="font-semibold text-primary">{lab.code}</span>
           <span aria-hidden="true">·</span>
           <span>{lab.semester}</span>
           <span aria-hidden="true">·</span>
@@ -42,7 +42,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
           {lab.tags?.includes("New") && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                 New
               </span>
             </>
@@ -53,7 +53,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
         <div className="space-y-1">
           <Link
             href={`/labs/${lab.id}`}
-            className="text-base sm:text-lg font-bold text-foreground hover:underline underline-offset-4 block font-heading tracking-tight"
+            className="text-base sm:text-lg font-bold text-foreground hover:text-primary hover:underline underline-offset-4 block font-heading tracking-tight transition-colors"
           >
             {lab.name}
           </Link>
@@ -100,7 +100,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
         {/* Expanded Reference Books Drawer */}
         {isBooksOpen && (
           <div className="pt-2.5 mt-1 border-t border-border text-xs space-y-1.5 text-muted-foreground">
-            <p className="font-mono font-semibold text-foreground text-[11px] uppercase tracking-wider">
+            <p className="font-mono font-semibold text-primary text-[11px] uppercase tracking-wider">
               Recommended Textbooks
             </p>
             <ul className="list-disc list-inside space-y-1 pl-1">
@@ -114,7 +114,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
         {/* Expanded Syllabus Mapping Drawer */}
         {isSyllabusOpen && (
           <div className="pt-2.5 mt-1 border-t border-border text-xs space-y-1.5 text-muted-foreground">
-            <p className="font-mono font-semibold text-foreground text-[11px] uppercase tracking-wider">
+            <p className="font-mono font-semibold text-primary text-[11px] uppercase tracking-wider">
               Curriculum Mapping
             </p>
             <ul className="list-disc list-inside space-y-1 pl-1">
@@ -140,7 +140,7 @@ export function LabCatalogueCard({ lab }: LabCatalogueCardProps) {
         <Button
           asChild
           size="sm"
-          className="md:w-full h-8 px-4 bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 rounded-md font-medium text-xs gap-1.5 transition-colors"
+          className="md:w-full h-8 px-4 bg-primary text-primary-foreground hover:bg-primary/90 rounded-md font-medium text-xs gap-1.5 transition-colors"
         >
           <Link href={`/labs/${lab.id}`}>
             <span>Open Lab</span>
