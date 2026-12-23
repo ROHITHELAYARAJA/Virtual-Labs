@@ -57,16 +57,16 @@ export function LabHeaderBanner({
   };
 
   return (
-    <div className="w-full border-b border-border bg-background py-2.5 font-sans">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2.5">
-        {/* Quiet Monochrome Breadcrumb */}
+    <div className="w-full border-b border-border bg-[#F8F9FA] dark:bg-card py-3 font-sans">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+        {/* Virtual Labs Institutional Breadcrumb */}
         <nav
           aria-label="Laboratory Breadcrumb"
-          className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground min-w-0"
+          className="flex items-center gap-2 text-sm text-muted-foreground min-w-0"
         >
           <Link
             href="/labs"
-            className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
+            className="text-primary hover:underline underline-offset-4 font-medium transition-colors shrink-0"
           >
             Labs
           </Link>
@@ -79,12 +79,12 @@ export function LabHeaderBanner({
               {labId && experimentTitle ? (
                 <Link
                   href={`/labs/${labId}`}
-                  className="text-muted-foreground hover:text-foreground transition-colors truncate max-w-[180px] sm:max-w-[260px]"
+                  className="text-primary hover:underline underline-offset-4 font-medium transition-colors truncate max-w-[180px] sm:max-w-[280px]"
                 >
                   {labName}
                 </Link>
               ) : (
-                <span className="text-foreground font-medium truncate max-w-[220px] sm:max-w-[420px]">
+                <span className="text-foreground font-semibold truncate max-w-[220px] sm:max-w-[440px]">
                   {labName}
                 </span>
               )}
@@ -96,51 +96,51 @@ export function LabHeaderBanner({
               <span aria-hidden="true" className="text-muted-foreground/50 shrink-0 hidden sm:inline">
                 /
               </span>
-              <span className="text-foreground font-medium truncate max-w-[240px] hidden sm:inline">
+              <span className="text-foreground font-semibold truncate max-w-[260px] hidden sm:inline">
                 {experimentTitle}
               </span>
             </>
           )}
         </nav>
 
-        {/* Plain Bordered Monochrome Actions */}
+        {/* Institutional Feedback Actions */}
         <div className="flex items-center gap-2 shrink-0">
           <Button
             size="sm"
             variant="outline"
             onClick={() => setIsRateModalOpen(true)}
-            className="h-7 px-2.5 rounded-md text-xs font-medium bg-background border-border text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+            className="h-8 px-3 rounded-md text-sm font-medium bg-background border-primary/35 text-primary hover:bg-accent hover:border-primary/50 transition-colors cursor-pointer"
           >
-            Rate
+            Rate Lab
           </Button>
 
           <Button
             size="sm"
             variant="outline"
             onClick={() => setIsBugModalOpen(true)}
-            className="h-7 px-2.5 rounded-md text-xs font-medium bg-background border-border text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
+            className="h-8 px-3 rounded-md text-sm font-medium bg-background border-border text-foreground hover:text-primary hover:border-primary/40 hover:bg-accent transition-colors cursor-pointer"
           >
-            Report
+            Report Issue
           </Button>
         </div>
       </div>
 
       {/* Rate Lab Modal */}
       <Dialog open={isRateModalOpen} onOpenChange={setIsRateModalOpen}>
-        <DialogContent className="max-w-md rounded-md p-6 border-border bg-background">
+        <DialogContent className="max-w-md rounded-md p-6 border-border bg-card">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold font-heading text-foreground">
+            <DialogTitle className="text-lg font-semibold font-heading text-foreground">
               Rate This Laboratory Experience
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-sm text-muted-foreground">
               Your feedback helps our department improve interactive simulations and lab manuals.
             </DialogDescription>
           </DialogHeader>
 
           {rateSuccess ? (
             <div className="py-6 text-center space-y-2 text-foreground">
-              <CheckCircle2 className="h-8 w-8 mx-auto text-foreground" />
-              <p className="font-medium text-sm">Thank you for rating Virtual Labs.</p>
+              <CheckCircle2 className="h-8 w-8 mx-auto text-primary" />
+              <p className="font-medium text-[15px]">Thank you for rating Virtual Labs.</p>
             </div>
           ) : (
             <form onSubmit={handleRateSubmit} className="space-y-4 pt-2">
@@ -155,7 +155,7 @@ export function LabHeaderBanner({
                   >
                     <Star
                       className={`h-6 w-6 ${
-                        s <= rating ? "fill-foreground text-foreground" : "text-muted-foreground/30"
+                        s <= rating ? "fill-primary text-primary" : "text-muted-foreground/30"
                       }`}
                     />
                   </button>
@@ -163,14 +163,14 @@ export function LabHeaderBanner({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-foreground">
+                <Label className="text-sm font-medium text-foreground">
                   Your Review &amp; Suggestions
                 </Label>
                 <Textarea
                   placeholder="What did you learn? How can we make the simulation smoother?"
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
-                  className="text-xs min-h-[90px] rounded-md border-border"
+                  className="text-sm min-h-[90px] rounded-md border-border"
                   required
                 />
               </div>
@@ -180,7 +180,7 @@ export function LabHeaderBanner({
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="rounded-md px-3.5 text-xs border-border cursor-pointer"
+                  className="rounded-md px-3.5 h-9 text-sm border-border cursor-pointer"
                   onClick={() => setIsRateModalOpen(false)}
                 >
                   Cancel
@@ -188,7 +188,7 @@ export function LabHeaderBanner({
                 <Button
                   type="submit"
                   size="sm"
-                  className="bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 rounded-md px-3.5 text-xs cursor-pointer"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 h-9 text-sm cursor-pointer"
                 >
                   Submit Rating
                 </Button>
@@ -200,38 +200,38 @@ export function LabHeaderBanner({
 
       {/* Report Issue Modal */}
       <Dialog open={isBugModalOpen} onOpenChange={setIsBugModalOpen}>
-        <DialogContent className="max-w-md rounded-md p-6 border-border bg-background">
+        <DialogContent className="max-w-md rounded-md p-6 border-border bg-card">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold font-heading text-foreground">
+            <DialogTitle className="text-lg font-semibold font-heading text-foreground">
               Report a Simulation or Content Issue
             </DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground">
+            <DialogDescription className="text-sm text-muted-foreground">
               Help our development team fix issues in this experiment.
             </DialogDescription>
           </DialogHeader>
 
           {bugSuccess ? (
             <div className="py-6 text-center space-y-2 text-foreground">
-              <CheckCircle2 className="h-8 w-8 mx-auto text-foreground" />
-              <p className="font-medium text-sm">
+              <CheckCircle2 className="h-8 w-8 mx-auto text-primary" />
+              <p className="font-medium text-[15px]">
                 Issue logged. Our developer team has been notified.
               </p>
             </div>
           ) : (
             <form onSubmit={handleBugSubmit} className="space-y-3.5 pt-2">
               <div className="space-y-1">
-                <Label className="text-xs font-medium text-foreground">Issue Title</Label>
+                <Label className="text-sm font-medium text-foreground">Issue Title</Label>
                 <Input
                   placeholder="e.g., Step visualizer stall or broken diagram"
                   value={bugReport.title}
                   onChange={(e) => setBugReport({ ...bugReport, title: e.target.value })}
                   required
-                  className="text-xs h-9 rounded-md border-border"
+                  className="text-sm h-9 rounded-md border-border"
                 />
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs font-medium text-foreground">
+                <Label className="text-sm font-medium text-foreground">
                   Your Student / Academic Email
                 </Label>
                 <Input
@@ -240,18 +240,18 @@ export function LabHeaderBanner({
                   value={bugReport.email}
                   onChange={(e) => setBugReport({ ...bugReport, email: e.target.value })}
                   required
-                  className="text-xs h-9 rounded-md border-border"
+                  className="text-sm h-9 rounded-md border-border"
                 />
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs font-medium text-foreground">Detailed Description</Label>
+                <Label className="text-sm font-medium text-foreground">Detailed Description</Label>
                 <Textarea
                   placeholder="Describe the steps to reproduce the issue..."
                   value={bugReport.description}
                   onChange={(e) => setBugReport({ ...bugReport, description: e.target.value })}
                   required
-                  className="text-xs min-h-[90px] rounded-md border-border"
+                  className="text-sm min-h-[90px] rounded-md border-border"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export function LabHeaderBanner({
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="rounded-md px-3.5 text-xs border-border cursor-pointer"
+                  className="rounded-md px-3.5 h-9 text-sm border-border cursor-pointer"
                   onClick={() => setIsBugModalOpen(false)}
                 >
                   Cancel
@@ -268,7 +268,7 @@ export function LabHeaderBanner({
                 <Button
                   type="submit"
                   size="sm"
-                  className="bg-[#0A0A0A] text-white hover:bg-[#0A0A0A]/90 dark:bg-foreground dark:text-background dark:hover:bg-foreground/90 rounded-md px-3.5 text-xs cursor-pointer"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 h-9 text-sm cursor-pointer"
                 >
                   Send Report
                 </Button>

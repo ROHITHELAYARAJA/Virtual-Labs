@@ -75,6 +75,21 @@ public class SinglyLinkedList {
         }
         System.out.println("null");
     }
+
+    public static void main(String[] args) {
+        SinglyLinkedList list = new SinglyLinkedList();
+        list.insertHead(10);
+        list.insertHead(20);
+        list.insertHead(30);
+        list.insertHead(40);
+        System.out.print("List: ");
+        list.display();
+        System.out.println("Search 20: " + list.search(20));
+        System.out.println("Search 99: " + list.search(99));
+        list.deleteValue(20);
+        System.out.print("After Deleting 20: ");
+        list.display();
+    }
 }`
           }
         ],
@@ -135,6 +150,24 @@ public class DoublyLinkedList {
             tail = newNode;
         }
     }
+
+    public static void main(String[] args) {
+        DoublyLinkedList dll = new DoublyLinkedList();
+        dll.insertEnd(10);
+        dll.insertEnd(20);
+        dll.insertEnd(30);
+        dll.insertEnd(40);
+        System.out.print("Forward:  ");
+        for (DLLNode curr = dll.head; curr != null; curr = curr.next) {
+            System.out.print(curr.val + " <-> ");
+        }
+        System.out.println("null");
+        System.out.print("Backward: ");
+        for (DLLNode curr = dll.tail; curr != null; curr = curr.prev) {
+            System.out.print(curr.val + " <-> ");
+        }
+        System.out.println("null");
+    }
 }`
           }
         ],
@@ -175,7 +208,13 @@ public class DoublyLinkedList {
           {
             language: "java",
             label: "Java (Reverse & Floyd's Cycle)",
-            code: `public class LinkedListApplications {
+            code: `class ListNode {
+    int val;
+    ListNode next;
+    ListNode(int v) { this.val = v; }
+}
+
+public class LinkedListApplications {
     public static ListNode reverseList(ListNode head) {
         ListNode prev = null, curr = head;
         while (curr != null) {
@@ -196,6 +235,25 @@ public class DoublyLinkedList {
             if (slow == fast) return true;
         }
         return false;
+    }
+
+    public static void main(String[] args) {
+        ListNode n1 = new ListNode(1);
+        ListNode n2 = new ListNode(2);
+        ListNode n3 = new ListNode(3);
+        ListNode n4 = new ListNode(4);
+        n1.next = n2; n2.next = n3; n3.next = n4;
+
+        ListNode rev = reverseList(n1);
+        System.out.print("Reversed: ");
+        for (ListNode curr = rev; curr != null; curr = curr.next) {
+            System.out.print(curr.val + " -> ");
+        }
+        System.out.println("null");
+        System.out.println("Has cycle (acyclic): " + hasCycle(rev));
+
+        n1.next = rev; // create cycle back to head
+        System.out.println("Has cycle (cyclic): " + hasCycle(rev));
     }
 }`
           }
@@ -283,6 +341,16 @@ public class DoublyLinkedList {
         if (top == -1) throw new RuntimeException("Stack Empty");
         return arr[top];
     }
+
+    public static void main(String[] args) {
+        ArrayStack stack = new ArrayStack(5);
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        System.out.println("Peek: " + stack.peek());
+        System.out.println("Popped: " + stack.pop());
+        System.out.println("New Peek: " + stack.peek());
+    }
 }`
           }
         ],
@@ -338,6 +406,13 @@ public class ExpressionStack {
             }
         }
         return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        String[] tests = {"({[]})", "(]", "{[()]()}"};
+        for (String expr : tests) {
+            System.out.println(expr + " -> " + isValidParentheses(expr));
+        }
     }
 }`
           }
@@ -404,6 +479,17 @@ public class ExpressionStack {
         front = (front + 1) % capacity;
         size--;
         return true;
+    }
+
+    public static void main(String[] args) {
+        CircularQueue q = new CircularQueue(3);
+        System.out.println("enQueue(10): " + q.enQueue(10));
+        System.out.println("enQueue(20): " + q.enQueue(20));
+        System.out.println("enQueue(30): " + q.enQueue(30));
+        System.out.println("enQueue(40) when full: " + q.enQueue(40));
+        System.out.println("deQueue(): " + q.deQueue());
+        System.out.println("enQueue(40) after wrap: " + q.enQueue(40));
+        System.out.println("Front: " + q.arr[q.front] + ", Rear: " + q.arr[q.rear] + ", Size: " + q.size);
     }
 }`
           }
@@ -479,6 +565,16 @@ public class BinarySearchTree {
             inorder(root.right);
         }
     }
+
+    public static void main(String[] args) {
+        BinarySearchTree bst = new BinarySearchTree();
+        TreeNode root = null;
+        int[] values = {50, 30, 20, 40, 70, 60, 80};
+        for (int v : values) root = bst.insert(root, v);
+        System.out.print("In-order traversal: ");
+        bst.inorder(root);
+        System.out.println();
+    }
 }`
           }
         ],
@@ -539,6 +635,18 @@ public class AVLTree {
         y.height = Math.max(height(y.left), height(y.right)) + 1;
         x.height = Math.max(height(x.left), height(x.right)) + 1;
         return x;
+    }
+
+    public static void main(String[] args) {
+        AVLTree tree = new AVLTree();
+        AVLNode root = new AVLNode(30);
+        root.left = new AVLNode(20);
+        root.left.left = new AVLNode(10);
+        root.left.height = 2;
+        root.height = 3;
+        System.out.println("Before rightRotate -> root: " + root.key + ", balance: " + tree.getBalance(root));
+        AVLNode balanced = tree.rightRotate(root);
+        System.out.println("After rightRotate  -> root: " + balanced.key + ", left: " + balanced.left.key + ", right: " + balanced.right.key + ", balance: " + tree.getBalance(balanced));
     }
 }`
           }
@@ -615,6 +723,18 @@ public class Trie {
         }
         return curr.isEndOfWord;
     }
+
+    public static void main(String[] args) {
+        Trie trie = new Trie();
+        trie.insert("apple");
+        trie.insert("app");
+        trie.insert("cat");
+        System.out.println("search(\"apple\"): " + trie.search("apple"));
+        System.out.println("search(\"app\"): " + trie.search("app"));
+        System.out.println("search(\"ap\"): " + trie.search("ap"));
+        System.out.println("search(\"cat\"): " + trie.search("cat"));
+        System.out.println("search(\"car\"): " + trie.search("car"));
+    }
 }`
           }
         ],
@@ -671,6 +791,19 @@ public class Trie {
         this.keys = new int[2 * t - 1];
         this.C = new BTreeNode[2 * t];
         this.n = 0;
+    }
+
+    public static void main(String[] args) {
+        BTreeNode root = new BTreeNode(3, true);
+        int[] sampleKeys = {10, 20, 30};
+        for (int k : sampleKeys) {
+            root.keys[root.n++] = k;
+        }
+        System.out.print("B-Tree leaf node (t=" + root.t + ", maxKeys=" + (2 * root.t - 1) + "): ");
+        for (int i = 0; i < root.n; i++) {
+            System.out.print(root.keys[i] + (i + 1 < root.n ? ", " : ""));
+        }
+        System.out.println();
     }
 }`
           }
@@ -753,6 +886,15 @@ public class GraphTraversals {
         }
         System.out.println();
     }
+
+    public static void main(String[] args) {
+        GraphTraversals g = new GraphTraversals();
+        g.addEdge(0, 1);
+        g.addEdge(0, 2);
+        g.addEdge(1, 3);
+        g.addEdge(2, 4);
+        g.bfs(0);
+    }
 }`
           }
         ],
@@ -819,6 +961,19 @@ public class DijkstraAlgorithm {
         }
         return dist;
     }
+
+    public static void main(String[] args) {
+        int n = 5;
+        List<List<Edge>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        adj.get(0).add(new Edge(1, 4));
+        adj.get(0).add(new Edge(2, 2));
+        adj.get(1).add(new Edge(3, 1));
+        adj.get(2).add(new Edge(3, 5));
+        adj.get(3).add(new Edge(4, 3));
+        int[] dist = dijkstra(n, adj, 0);
+        System.out.println("Shortest distances from node 0: " + Arrays.toString(dist));
+    }
 }`
           }
         ],
@@ -880,6 +1035,12 @@ public class DijkstraAlgorithm {
         }
         return -1;
     }
+
+    public static void main(String[] args) {
+        int[] arr = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+        System.out.println("Index of 23: " + binarySearch(arr, 23));
+        System.out.println("Index of 99: " + binarySearch(arr, 99));
+    }
 }`
           }
         ],
@@ -925,7 +1086,9 @@ public class DijkstraAlgorithm {
           {
             language: "java",
             label: "Java (Quick Sort)",
-            code: `public class QuickSortAlgorithm {
+            code: `import java.util.Arrays;
+
+public class QuickSortAlgorithm {
     public static void quickSort(int[] arr, int low, int high) {
         if (low < high) {
             int pi = partition(arr, low, high);
@@ -944,6 +1107,13 @@ public class DijkstraAlgorithm {
         }
         int temp = arr[i + 1]; arr[i + 1] = arr[high]; arr[high] = temp;
         return i + 1;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {38, 27, 43, 3, 9, 82, 10};
+        System.out.println("Before: " + Arrays.toString(arr));
+        quickSort(arr, 0, arr.length - 1);
+        System.out.println("After:  " + Arrays.toString(arr));
     }
 }`
           }
@@ -1018,6 +1188,22 @@ public class HashTable<K, V> {
         HashNode<K, V> newNode = new HashNode<>(key, value);
         newNode.next = buckets[idx];
         buckets[idx] = newNode;
+    }
+
+    public static void main(String[] args) {
+        HashTable<String, Integer> table = new HashTable<>(5);
+        table.put("alpha", 1);
+        table.put("beta", 2);
+        table.put("gamma", 3);
+        table.put("beta", 20);
+        System.out.println("Total entries: " + table.size);
+        for (int i = 0; i < table.capacity; i++) {
+            System.out.print("Bucket " + i + ": ");
+            for (HashNode<String, Integer> curr = table.buckets[i]; curr != null; curr = curr.next) {
+                System.out.print("[" + curr.key + "=" + curr.value + "] -> ");
+            }
+            System.out.println("null");
+        }
     }
 }`
           }

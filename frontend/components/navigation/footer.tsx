@@ -12,15 +12,16 @@ const LABORATORY_LINKS = [
   { name: "Cloud Services (AWS)", href: "/labs/cloud-service-management" },
 ];
 
-const RESOURCE_LINKS = [
-  { name: "Virtual Labs", href: "/labs" },
+const PLATFORM_LINKS = [
+  { name: "Virtual Labs Directory", href: "/labs" },
+  { name: "Online Compiler", href: "/compiler" },
   { name: "DSA Visualizer", href: "/dsa-visualization" },
   { name: "Curriculum & Syllabus", href: "/courses" },
   { name: "Resource Vault", href: "/resources" },
 ];
 
-const PORTAL_LINKS = [
-  { name: "Home", href: "/" },
+const INSTITUTION_LINKS = [
+  { name: "Portal Home", href: "/" },
   { name: "Student Dashboard", href: "/dashboard" },
   { name: "Student Sign In", href: "/auth/login" },
   { name: "Admin Portal", href: "/admin" },
@@ -28,46 +29,48 @@ const PORTAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="bg-muted/50 text-foreground border-t border-border py-10">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+    <footer className="bg-[#003A68] text-white dark:bg-[#081018] border-t border-white/10 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Top Row: Circular VSB Seal + Institution Name & Address */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-border">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/15">
+          <div className="flex items-center gap-3.5 min-w-0">
             <img
               src="/vsb-seal.png"
               alt="V.S.B. Engineering College Seal"
-              className="w-8 h-8 rounded-full object-contain bg-white p-0.5 border border-border shrink-0 select-none"
+              className="w-10 h-10 rounded-full object-contain bg-white p-0.5 border border-white/20 shrink-0 select-none"
             />
-            <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed tracking-tight">
-              <span className="font-semibold text-foreground">
+            <div className="min-w-0">
+              <p className="font-heading text-sm sm:text-base font-bold text-white tracking-tight">
                 V.S.B. Engineering College
-              </span>
-              {", NH-67, Karur \u2013 639 111 \u00b7 "}
-              <a
-                href="mailto:aids@vsb.ac.in"
-                className="hover:text-primary underline-offset-4 hover:underline transition-colors"
-              >
-                aids@vsb.ac.in
-              </a>
-            </p>
+              </p>
+              <p className="text-xs sm:text-[13px] text-white/80 leading-relaxed">
+                NH-67, Covai Road, Karudayampalayam Post, Karur &ndash; 639 111, Tamil Nadu &middot;{" "}
+                <a
+                  href="mailto:aids@vsb.ac.in"
+                  className="text-white hover:text-[#FF8A00] underline-offset-4 hover:underline transition-colors"
+                >
+                  aids@vsb.ac.in
+                </a>
+              </p>
+            </div>
           </div>
-          <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-            Dept. of AI &amp; DS
+          <span className="inline-flex items-center self-start sm:self-center px-3 py-1 rounded bg-white/10 border border-white/15 text-xs font-medium text-white/90 whitespace-nowrap">
+            Department of AI &amp; DS
           </span>
         </div>
 
-        {/* Compact Plain Link Columns */}
+        {/* 3 Clean Link Columns */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-semibold tracking-tight text-foreground">
+          <div className="space-y-3">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white/90">
               Laboratories
             </h3>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-xs sm:text-[13px]">
               {LABORATORY_LINKS.map((lab) => (
                 <li key={lab.href}>
                   <Link
                     href={lab.href}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="text-white/75 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {lab.name}
                   </Link>
@@ -76,16 +79,16 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-semibold tracking-tight text-foreground">
-              Resources
+          <div className="space-y-3">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white/90">
+              Platform
             </h3>
-            <ul className="space-y-2 text-xs">
-              {RESOURCE_LINKS.map((link) => (
+            <ul className="space-y-2 text-xs sm:text-[13px]">
+              {PLATFORM_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="text-white/75 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -94,16 +97,16 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-2.5 col-span-2 sm:col-span-1">
-            <h3 className="text-xs font-semibold tracking-tight text-foreground">
-              Portal
+          <div className="space-y-3 col-span-2 sm:col-span-1">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-white/90">
+              Institution
             </h3>
-            <ul className="space-y-2 text-xs">
-              {PORTAL_LINKS.map((link) => (
+            <ul className="space-y-2 text-xs sm:text-[13px]">
+              {INSTITUTION_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="text-white/75 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -114,11 +117,11 @@ export function Footer() {
         </div>
 
         {/* Understated Single-Line Copyright */}
-        <div className="pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted-foreground">
+        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/75">
           <p>
-            &copy; {new Date().getFullYear()} V.S.B. Engineering College &middot; Department of AI &amp; DS Virtual Laboratories.
+            &copy; {new Date().getFullYear()} V.S.B. Engineering College &middot; Department of Artificial Intelligence &amp; Data Science Virtual Laboratories.
           </p>
-          <p className="font-medium text-foreground/80">Rohith E &amp; Nishanth A</p>
+          <p className="font-medium text-white/90">Rohith E &amp; Nishanth A</p>
         </div>
       </div>
     </footer>

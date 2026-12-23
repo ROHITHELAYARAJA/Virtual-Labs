@@ -83,9 +83,9 @@ export function BroadAreasGrid() {
   }, [selectedSemester]);
 
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-3">
-        <h2 className="text-xl font-semibold text-foreground">
+        <h2 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-foreground">
           Laboratories by Semester
         </h2>
 
@@ -105,8 +105,8 @@ export function BroadAreasGrid() {
                 onClick={() => setSelectedSemester(tab.value)}
                 className={
                   isActive
-                    ? "text-sm border-b-2 border-primary text-primary font-semibold pb-3 transition-colors cursor-pointer whitespace-nowrap"
-                    : "text-sm border-b-2 border-transparent text-muted-foreground hover:text-foreground pb-3 transition-colors cursor-pointer whitespace-nowrap"
+                    ? "text-[14px] sm:text-[15px] border-b-2 border-primary text-primary font-semibold pb-3 transition-colors cursor-pointer whitespace-nowrap"
+                    : "text-[14px] sm:text-[15px] border-b-2 border-transparent text-muted-foreground hover:text-foreground pb-3 transition-colors cursor-pointer whitespace-nowrap"
                 }
               >
                 {tab.label}
@@ -117,11 +117,11 @@ export function BroadAreasGrid() {
       </div>
 
       {filteredLabs.length === 0 ? (
-        <p className="py-10 text-sm text-muted-foreground">
+        <p className="py-10 text-[15px] text-muted-foreground">
           No laboratories listed for this semester.
         </p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mt-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto mt-6">
           {filteredLabs.map((lab) => {
             const LabIcon = LAB_ICON_MAP[lab.iconName] ?? FlaskConical;
             const visibleTags = (lab.tags ?? [])
@@ -131,21 +131,21 @@ export function BroadAreasGrid() {
             return (
               <Card
                 key={lab.id}
-                className="rounded-lg border border-border bg-card hover:border-primary/40 shadow-xs flex flex-col justify-between group transition-colors"
+                className="rounded-lg border border-border bg-card hover:border-primary/50 shadow-xs flex flex-col justify-between group transition-colors"
               >
                 <div>
                   <CardHeader className="space-y-3.5 pb-3">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="p-2.5 rounded-lg bg-accent text-primary border border-primary/15 shrink-0">
+                      <div className="p-2.5 rounded-lg bg-accent text-primary border border-primary/20 shrink-0">
                         <LabIcon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <span className="bg-accent text-accent-foreground font-mono text-xs px-2.5 py-1 rounded-md shrink-0">
+                      <span className="bg-accent text-primary border border-primary/15 font-mono text-[13px] font-medium px-2.5 py-1 rounded-md shrink-0">
                         {lab.shortTitle} · {lab.code}
                       </span>
                     </div>
 
                     <div className="space-y-1">
-                      <CardTitle className="text-lg font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+                      <CardTitle className="text-lg sm:text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
                         <Link
                           href={`/labs/${lab.id}`}
                           prefetch={true}
@@ -154,14 +154,14 @@ export function BroadAreasGrid() {
                           {lab.name}
                         </Link>
                       </CardTitle>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {lab.semester} · {lab.department}
                       </p>
                     </div>
                   </CardHeader>
 
                   <CardContent className="space-y-4 pb-5">
-                    <CardDescription className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                    <CardDescription className="text-[14px] sm:text-[15px] text-muted-foreground leading-relaxed line-clamp-2">
                       {lab.shortDesc}
                     </CardDescription>
 
@@ -170,7 +170,7 @@ export function BroadAreasGrid() {
                         {visibleTags.map((tag) => (
                           <span
                             key={tag}
-                            className="bg-muted text-muted-foreground text-xs px-2.5 py-0.5 rounded-md"
+                            className="bg-muted text-muted-foreground text-[13px] px-2.5 py-0.5 rounded-md"
                           >
                             {tag}
                           </span>
@@ -181,9 +181,9 @@ export function BroadAreasGrid() {
                 </div>
 
                 <CardFooter className="pt-4 border-t border-border/70 flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground tabular-nums">
+                  <div className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground tabular-nums">
                     <Layers
-                      className="h-4 w-4 text-primary/80 shrink-0"
+                      className="h-4 w-4 text-primary shrink-0"
                       aria-hidden="true"
                     />
                     <span>{lab.experimentsCount} Experiments</span>
@@ -192,11 +192,11 @@ export function BroadAreasGrid() {
                   <Button
                     asChild
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md px-3.5 h-8 text-xs font-medium gap-1.5"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md px-4 h-9 text-sm font-medium gap-1.5"
                   >
                     <Link href={`/labs/${lab.id}`} prefetch={true}>
                       <span>Open Lab</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </Button>
                 </CardFooter>

@@ -75,7 +75,7 @@ export default function StudentDashboardPage() {
     return (
       <div className="flex flex-col min-h-screen bg-background">
         <Navbar />
-        <main className="flex-1 flex items-center justify-center pt-24 sm:pt-28 pb-12">
+        <main className="flex-1 flex items-center justify-center pt-32 sm:pt-36 pb-12">
           <div className="text-center space-y-2">
             <div className="animate-spin rounded-full h-7 w-7 border-2 border-primary border-t-transparent mx-auto" />
             <p className="text-xs text-muted-foreground">Loading student learning records...</p>
@@ -89,7 +89,7 @@ export default function StudentDashboardPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
-      <main className="flex-1 bg-background pt-24 sm:pt-28 pb-16">
+      <main className="flex-1 bg-background pt-32 sm:pt-36 pb-16">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           {/* Header */}
           <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 pb-6 border-b border-border">

@@ -165,7 +165,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
       <Navbar />
 
       {/* Top Breadcrumbs Bar */}
-      <div className="border-b border-border bg-background pt-24 sm:pt-28 pb-3">
+      <div className="border-b border-border bg-background pt-32 sm:pt-36 pb-3">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground truncate">
             <Button variant="ghost" size="sm" className="h-7 px-2.5 text-xs font-medium gap-1.5 rounded-md text-muted-foreground hover:text-foreground" asChild>

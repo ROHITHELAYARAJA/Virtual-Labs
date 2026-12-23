@@ -37,6 +37,7 @@ import { StudentAuthDialog } from "@/components/auth/student-auth-dialog";
 const NAV_ITEMS = [
   { name: "Home", href: "/" },
   { name: "Labs", href: "/labs" },
+  { name: "Compiler", href: "/compiler" },
   { name: "DSA Visualizer", href: "/dsa-visualization" },
   { name: "Curriculum", href: "/courses" },
   { name: "Resources", href: "/resources" },
@@ -57,6 +58,7 @@ const SEARCH_ITEMS = [
   { title: "Artificial Intelligence Lab", category: "Virtual Labs", url: "/labs/artificial-intelligence", desc: "A* Search, Minimax Alpha-Beta Pruning & N-Queens" },
   { title: "Big Data Analytics Lab", category: "Virtual Labs", url: "/labs/big-data-analytics", desc: "Hadoop HDFS cluster, Distributed MapReduce & PySpark" },
   { title: "Cloud Service Management Lab", category: "Virtual Labs", url: "/labs/cloud-service-management", desc: "AWS EC2/S3, Docker Compose & Kubernetes" },
+  { title: "Online Compiler Workspace", category: "Simulators", url: "/compiler", desc: "Multi-language code execution sandbox for C, Python, Java & SQL" },
   { title: "DSA Visualization Studio", category: "Simulators", url: "/visualizer", desc: "Interactive sandbox for 11+ algorithms and trees" },
   { title: "Student Progress & Certificate", category: "Dashboard", url: "/dashboard", desc: "Track completed labs and view achievements" },
 ];
@@ -154,32 +156,152 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 h-16 bg-card border-b border-border">
-        <div className="max-w-5xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Left: Circular VSB Seal + Plain Institutional Lockup */}
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 select-none min-w-0 shrink-0 group"
-          >
-            <img
-              src="/vsb-seal.png"
-              alt="V.S.B. Engineering College Seal"
-              className="w-8 h-8 rounded-full object-contain border border-border bg-white p-0.5 shrink-0"
-            />
-            <div className="flex items-center gap-1.5 min-w-0 text-sm tracking-tight whitespace-nowrap">
-              <span className="font-semibold text-foreground group-hover:text-primary transition-colors">
-                V.S.B. Engineering College
-              </span>
-              <span className="hidden lg:inline text-muted-foreground font-normal">
-                / Virtual Labs
-              </span>
-            </div>
-          </Link>
+      <header className="fixed top-0 inset-x-0 z-50">
+        {/* Top Institutional Bar */}
+        <div className="h-16 bg-card border-b border-border">
+          <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+            {/* Left: Circular VSB Seal + Institutional Lockup */}
+            <Link
+              href="/"
+              className="flex items-center gap-3 select-none min-w-0 group"
+            >
+              <img
+                src="/vsb-seal.png"
+                alt="V.S.B. Engineering College Seal"
+                className="w-10 h-10 rounded-full object-contain border border-border bg-white p-0.5 shrink-0"
+              />
+              <div className="flex flex-col min-w-0">
+                <span className="font-heading font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors leading-tight truncate">
+                  V.S.B. Engineering College
+                </span>
+                <span className="text-[11px] sm:text-xs text-muted-foreground leading-tight truncate">
+                  Department of Artificial Intelligence &amp; Data Science
+                </span>
+              </div>
+            </Link>
 
-          {/* Center: Plain Editorial Text Links with Underline Active Indicator */}
+            {/* Right: Search (Ctrl+K), ModeToggle, Sign In / User Menu */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search labs and experiments"
+                className="hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-md border border-border bg-background text-xs text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors cursor-pointer"
+              >
+                <Search className="h-3.5 w-3.5 shrink-0" />
+                <span>Search</span>
+                <kbd className="inline-flex font-mono text-[10px] px-1.5 py-0.5 rounded border border-border bg-muted text-muted-foreground leading-none">
+                  Ctrl+K
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                aria-label="Toggle color theme"
+                className="relative h-9 w-9 inline-flex items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-primary hover:bg-accent transition-colors cursor-pointer"
+              >
+                <Sun className="h-4 w-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
+                <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
+                <span className="sr-only">Toggle theme</span>
+              </button>
+
+              {mounted && activeStudentName ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className="hidden md:inline-flex items-center gap-2 h-9 px-2.5 rounded-md border border-border bg-background hover:border-primary/40 hover:bg-accent/50 transition-colors cursor-pointer"
+                    >
+                      <span className="w-5 h-5 rounded bg-accent text-accent-foreground flex items-center justify-center text-[11px] font-semibold shrink-0">
+                        {activeStudentName[0]?.toUpperCase() || "S"}
+                      </span>
+                      <span className="text-xs font-medium text-foreground max-w-[110px] truncate">
+                        {activeStudentName}
+                      </span>
+                      <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    align="end"
+                    className="w-56 rounded-md border border-border bg-popover p-1 shadow-none"
+                  >
+                    <DropdownMenuLabel className="px-2 py-1.5">
+                      <div className="flex flex-col space-y-0.5">
+                        <span className="text-xs font-medium text-foreground truncate">
+                          {activeStudentName}
+                        </span>
+                        {activeRegNo && (
+                          <span className="text-[11px] font-mono font-normal text-muted-foreground">
+                            {activeRegNo}
+                          </span>
+                        )}
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={() => router.push("/dashboard")}
+                      className="rounded-sm cursor-pointer text-xs"
+                    >
+                      <LayoutDashboard className="h-3.5 w-3.5" />
+                      <span>Student Dashboard</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => setAuthOpen(true)}
+                      className="rounded-sm cursor-pointer text-xs"
+                    >
+                      <UserIcon className="h-3.5 w-3.5" />
+                      <span>Account &amp; Profile</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      onClick={handleSignOut}
+                      className="rounded-sm cursor-pointer text-xs text-muted-foreground focus:text-foreground"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      <span>Sign Out</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAuthOpen(true)}
+                  className="hidden md:inline-flex items-center justify-center h-9 px-3.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Sign In
+                </button>
+              )}
+
+              {/* Mobile Controls */}
+              <div className="flex md:hidden items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-label="Search labs and topics"
+                  onClick={() => setSearchOpen(true)}
+                  className="sm:hidden h-9 w-9 inline-flex items-center justify-center rounded-md border border-border text-muted-foreground hover:text-primary hover:bg-accent transition-colors"
+                >
+                  <Search className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                  aria-expanded={mobileMenuOpen}
+                  onClick={() => setMobileMenuOpen((prev) => !prev)}
+                  className="h-9 w-9 inline-flex items-center justify-center rounded-md border border-border text-foreground hover:text-primary hover:bg-accent transition-colors"
+                >
+                  {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Navigation Strip */}
+        <div className="hidden md:block h-11 bg-[#00446D] text-white dark:bg-[#0B1622] dark:border-b dark:border-border">
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center h-full gap-4 lg:gap-5 select-none"
+            className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-stretch gap-1 select-none"
           >
             {NAV_ITEMS.map((item) => {
               const active = isItemActive(item.href);
@@ -187,10 +309,10 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center h-full border-b-2 text-[13px] transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center px-3.5 text-[13px] transition-colors whitespace-nowrap ${
                     active
-                      ? "border-primary text-primary font-semibold"
-                      : "border-transparent text-muted-foreground hover:text-primary"
+                      ? "bg-white/15 text-white font-semibold border-b-2 border-[#FF8A00]"
+                      : "text-white/90 hover:text-white hover:bg-white/10 border-b-2 border-transparent font-medium"
                   }`}
                 >
                   {item.name}
@@ -198,127 +320,12 @@ export function Navbar() {
               );
             })}
           </nav>
-
-          {/* Right: Bordered Search Trigger, Theme Toggle, Sign In / User Dropdown */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search labs and experiments"
-              className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 rounded-md border border-border bg-background text-xs text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors cursor-pointer"
-            >
-              <Search className="h-3.5 w-3.5 shrink-0" />
-              <span className="inline md:hidden lg:inline">Search</span>
-              <kbd className="inline-flex md:hidden lg:inline-flex font-mono text-[10px] px-1.5 py-0.5 rounded border border-border bg-muted text-muted-foreground leading-none">
-                ⌘K
-              </kbd>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              aria-label="Toggle color theme"
-              className="relative h-8 w-8 inline-flex items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-primary hover:bg-accent transition-colors cursor-pointer"
-            >
-              <Sun className="h-3.5 w-3.5 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-3.5 w-3.5 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
-            </button>
-
-            {mounted && activeStudentName ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className="hidden md:inline-flex items-center gap-2 h-8 px-2 rounded-md border border-border bg-background hover:border-primary/40 hover:bg-accent/50 transition-colors cursor-pointer"
-                  >
-                    <span className="w-5 h-5 rounded bg-accent text-accent-foreground flex items-center justify-center text-[11px] font-semibold shrink-0">
-                      {activeStudentName[0]?.toUpperCase() || "S"}
-                    </span>
-                    <span className="text-xs font-medium text-foreground max-w-[96px] truncate">
-                      {activeStudentName}
-                    </span>
-                    <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="w-56 rounded-md border border-border bg-popover p-1 shadow-none"
-                >
-                  <DropdownMenuLabel className="px-2 py-1.5">
-                    <div className="flex flex-col space-y-0.5">
-                      <span className="text-xs font-medium text-foreground truncate">
-                        {activeStudentName}
-                      </span>
-                      {activeRegNo && (
-                        <span className="text-[11px] font-mono font-normal text-muted-foreground">
-                          {activeRegNo}
-                        </span>
-                      )}
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={() => router.push("/dashboard")}
-                    className="rounded-sm cursor-pointer text-xs"
-                  >
-                    <LayoutDashboard className="h-3.5 w-3.5" />
-                    <span>Student Dashboard</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => setAuthOpen(true)}
-                    className="rounded-sm cursor-pointer text-xs"
-                  >
-                    <UserIcon className="h-3.5 w-3.5" />
-                    <span>Account &amp; Profile</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={handleSignOut}
-                    className="rounded-sm cursor-pointer text-xs text-muted-foreground focus:text-foreground"
-                  >
-                    <LogOut className="h-3.5 w-3.5" />
-                    <span>Sign Out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setAuthOpen(true)}
-                className="hidden md:inline-flex items-center justify-center h-8 px-3 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
-              >
-                Sign In
-              </button>
-            )}
-
-            {/* Mobile Controls */}
-            <div className="flex md:hidden items-center gap-1.5">
-              <button
-                type="button"
-                aria-label="Search labs and topics"
-                onClick={() => setSearchOpen(true)}
-                className="sm:hidden h-8 w-8 inline-flex items-center justify-center rounded-md border border-border text-muted-foreground hover:text-primary hover:bg-accent transition-colors"
-              >
-                <Search className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={mobileMenuOpen}
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-border text-foreground hover:text-primary hover:bg-accent transition-colors"
-              >
-                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full inset-x-0 z-50 bg-card border-b border-border">
-            <div className="max-w-5xl mx-auto px-4 py-3 space-y-1">
+          <div className="md:hidden absolute top-full inset-x-0 z-50 bg-card border-b border-border shadow-md">
+            <div className="max-w-7xl mx-auto px-4 py-3 space-y-1">
               {NAV_ITEMS.map((item) => {
                 const active = isItemActive(item.href);
                 return (

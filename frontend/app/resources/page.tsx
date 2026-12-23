@@ -220,7 +220,7 @@ function ResourcesPageContent() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
-      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16">
+      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-16">
         {/* Editorial Header */}
         <header className="mb-8 pb-6 border-b border-border space-y-2.5 max-w-4xl">
           <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
@@ -494,7 +494,7 @@ export default function ResourcesPage() {
       fallback={
         <div className="flex flex-col min-h-screen bg-background">
           <Navbar />
-          <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-16 flex items-center justify-center">
+          <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-36 pb-16 flex items-center justify-center">
             <div className="h-7 w-7 rounded-full border-2 border-primary border-t-transparent animate-spin" />
           </main>
           <Footer />

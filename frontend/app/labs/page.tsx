@@ -97,24 +97,24 @@ export default function LabsCataloguePage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 pt-20 sm:pt-24 pb-20 bg-background">
-        {/* Editorial Monochrome Header */}
-        <section className="py-8 sm:py-10 border-b border-border bg-background">
+      <main className="flex-1 pt-32 sm:pt-36 pb-20 bg-background">
+        {/* Virtual Labs Institutional Header */}
+        <section className="py-8 sm:py-10 border-b border-border bg-[#F8F9FA] dark:bg-background">
           <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             {/* Breadcrumb & Student Profile */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground font-sans">
-                <Link href="/" className="hover:text-foreground transition-colors">
+              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground font-sans">
+                <Link href="/" className="text-primary hover:underline underline-offset-4 transition-colors">
                   Home
                 </Link>
                 <span aria-hidden="true" className="text-muted-foreground/50">/</span>
                 <span className="text-foreground font-medium">Virtual Laboratories</span>
                 <span aria-hidden="true" className="text-muted-foreground/50">/</span>
-                <span className="font-mono text-primary font-medium">{activeSemesterLabel}</span>
+                <span className="font-mono text-primary font-semibold">{activeSemesterLabel}</span>
               </div>
 
               {studentProfile && (
-                <span className="text-xs font-mono text-accent-foreground border border-primary/20 rounded-md px-2.5 py-1 bg-accent">
+                <span className="text-sm font-mono text-primary border border-primary/25 rounded-md px-3 py-1 bg-card dark:bg-accent">
                   {studentProfile.name} ({studentProfile.year || studentProfile.className})
                 </span>
               )}
@@ -123,13 +123,13 @@ export default function LabsCataloguePage() {
             {/* Title, Subtitle & Search */}
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <p className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                <p className="text-sm font-mono uppercase tracking-wider text-primary font-semibold">
                   V.S.B. Engineering College · AI &amp; Data Science
                 </p>
-                <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight font-heading">
+                <h1 className="text-[32px] sm:text-[36px] leading-[1.15] font-bold text-foreground tracking-tight font-heading">
                   Virtual Laboratory Catalogue
                 </h1>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed">
                   Interactive browser-based sandboxes for AI, Machine Learning, Deep Learning,
                   Big Data, Cloud Computing, DBMS, and Data Structures.
                 </p>
@@ -142,7 +142,7 @@ export default function LabsCataloguePage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search labs by name, code, or topic..."
-                  className="pl-9 pr-3 h-9 text-sm bg-background text-foreground placeholder:text-muted-foreground border-border rounded-md focus-visible:ring-1 focus-visible:ring-primary"
+                  className="pl-9 pr-3 h-10 text-[15px] bg-card text-foreground placeholder:text-muted-foreground border-border rounded-md focus-visible:ring-1 focus-visible:ring-primary"
                 />
               </div>
             </div>
@@ -163,9 +163,9 @@ export default function LabsCataloguePage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedSemester(option.id)}
-                      className={`pb-2.5 text-xs sm:text-sm whitespace-nowrap border-b-2 -mb-px transition-colors cursor-pointer ${
+                      className={`pb-3 text-[14px] sm:text-[15px] whitespace-nowrap border-b-2 -mb-px transition-colors cursor-pointer ${
                         isActive
-                          ? "border-primary text-primary font-medium"
+                          ? "border-primary text-primary font-semibold"
                           : "border-transparent text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -175,34 +175,34 @@ export default function LabsCataloguePage() {
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pb-2.5 text-xs font-medium text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-4 pb-3 text-sm font-medium text-primary">
                 <button
                   type="button"
                   onClick={() => setIsDisciplineBooksOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1 hover:text-foreground cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 hover:underline underline-offset-4 cursor-pointer transition-colors"
                 >
                   <span>Textbooks</span>
-                  {isDisciplineBooksOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                  {isDisciplineBooksOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setIsDisciplineSyllabusOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1 hover:text-foreground cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1 hover:underline underline-offset-4 cursor-pointer transition-colors"
                 >
                   <span>Syllabus Map</span>
-                  {isDisciplineSyllabusOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                  {isDisciplineSyllabusOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
             {/* Collapsible Reference Books Panel */}
             {isDisciplineBooksOpen && (
-              <div className="p-4 bg-muted/30 border border-border rounded-md text-xs space-y-2 text-foreground">
-                <h4 className="font-semibold text-primary uppercase tracking-wider text-[11px] font-mono">
+              <div className="p-4 sm:p-5 bg-card border border-border rounded-md text-sm space-y-2 text-foreground">
+                <h4 className="font-semibold text-primary uppercase tracking-wider text-sm font-mono">
                   Recommended Core Textbooks · Artificial Intelligence &amp; Data Science
                 </h4>
-                <ul className="list-disc list-inside space-y-1 pl-1 text-muted-foreground">
+                <ul className="list-disc list-inside space-y-1.5 pl-1 text-muted-foreground leading-relaxed">
                   <li>Stuart Russell, Peter Norvig. Artificial Intelligence: A Modern Approach, 4th Edition. Pearson.</li>
                   <li>Tom White. Hadoop: The Definitive Guide, 4th Edition. O&apos;Reilly Media.</li>
                   <li>Arshdeep Bahga, Vijay Madisetti. Cloud Computing: A Hands-On Approach. Universities Press.</li>
@@ -214,11 +214,11 @@ export default function LabsCataloguePage() {
 
             {/* Collapsible Syllabus Mapping Panel */}
             {isDisciplineSyllabusOpen && (
-              <div className="p-4 bg-muted/30 border border-border rounded-md text-xs space-y-2 text-foreground">
-                <h4 className="font-semibold text-primary uppercase tracking-wider text-[11px] font-mono">
+              <div className="p-4 sm:p-5 bg-card border border-border rounded-md text-sm space-y-2 text-foreground">
+                <h4 className="font-semibold text-primary uppercase tracking-wider text-sm font-mono">
                   Anna University &amp; Autonomous Regulation Laboratory Mapping (AI &amp; DS)
                 </h4>
-                <ul className="list-disc list-inside space-y-1 pl-1 text-muted-foreground">
+                <ul className="list-disc list-inside space-y-1.5 pl-1 text-muted-foreground leading-relaxed">
                   <li>Semester I &amp; II (I Year): GE3171 C Programming Lab · GE3271 Python Programming Lab</li>
                   <li>Semester III (II Year): AD8302 OOP (Java) Lab · AD8301 Data Structures Design Lab · AD8303 DBMS Lab</li>
                   <li>Semester IV (II Year): CS3461 Operating Systems Lab · AD8482 Business Analytics Lab · AD8581 Computer Networks Lab · AD8481 Deep Learning Lab</li>
@@ -235,7 +235,7 @@ export default function LabsCataloguePage() {
             {/* Left Column: Filtered Labs List (8 Cols) */}
             <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-border">
-                <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                <span className="text-sm font-mono uppercase tracking-wider text-primary font-semibold">
                   {selectedSemester === "sem1"
                     ? "First Year (Semester I) Laboratories"
                     : selectedSemester === "sem2"
@@ -248,7 +248,7 @@ export default function LabsCataloguePage() {
                     ? "Third Year (Semester V) Laboratories"
                     : "All Department Laboratories"}
                 </span>
-                <span className="text-xs font-mono text-muted-foreground">
+                <span className="text-sm font-mono text-muted-foreground">
                   {filteredLabs.length} Available
                 </span>
               </div>
@@ -261,16 +261,16 @@ export default function LabsCataloguePage() {
 
               {filteredLabs.length === 0 && (
                 <div className="p-10 text-center bg-card rounded-md border border-dashed border-border space-y-3">
-                  <h3 className="font-semibold text-base font-heading text-foreground">
+                  <h3 className="font-semibold text-lg font-heading text-foreground">
                     No laboratories matched your search
                   </h3>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[15px] text-muted-foreground">
                     Try searching for AI, Big Data, Java, SQL, or switch the semester filter.
                   </p>
                   <Button
                     size="sm"
                     variant="outline"
-                    className="rounded-md px-4 text-xs border-border cursor-pointer"
+                    className="rounded-md px-4 h-9 text-sm border-primary/40 text-primary hover:bg-accent cursor-pointer"
                     onClick={() => {
                       setSearchQuery("");
                       setSelectedSemester("all");
@@ -286,16 +286,16 @@ export default function LabsCataloguePage() {
             <aside className="lg:col-span-4 space-y-6">
               {/* Year-Wise Curriculum Mapping */}
               <section className="border border-border rounded-md bg-card overflow-hidden">
-                <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-foreground font-heading">
+                <div className="px-4 py-3 border-b border-border bg-[#F8F9FA] dark:bg-muted/30 flex items-center justify-between">
+                  <h2 className="text-base font-semibold text-foreground font-heading">
                     Academic Lab Mapping
                   </h2>
-                  <span className="text-[11px] font-mono text-primary font-semibold">
+                  <span className="text-sm font-mono text-primary font-semibold">
                     AI &amp; DS
                   </span>
                 </div>
 
-                <div className="divide-y divide-border text-xs">
+                <div className="divide-y divide-border text-sm">
                   {/* III Year AIDS - Sem V */}
                   <div
                     className={`p-4 space-y-1.5 ${
@@ -304,9 +304,9 @@ export default function LabsCataloguePage() {
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
                       <span>III Year · Semester V</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">2024–2028</span>
+                      <span className="font-mono text-xs text-muted-foreground">2024–2028</span>
                     </div>
-                    <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
+                    <ul className="space-y-1 text-muted-foreground font-mono text-[13px]">
                       <li><strong className="text-primary">AI3401</strong> Artificial Intelligence Lab</li>
                       <li><strong className="text-primary">CS8711</strong> Big Data Analytics Lab</li>
                       <li><strong className="text-primary">CS8811</strong> Cloud Service Management Lab</li>
@@ -321,9 +321,9 @@ export default function LabsCataloguePage() {
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
                       <span>II Year · Semester IV</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">2025–2029</span>
+                      <span className="font-mono text-xs text-muted-foreground">2025–2029</span>
                     </div>
-                    <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
+                    <ul className="space-y-1 text-muted-foreground font-mono text-[13px]">
                       <li><strong className="text-primary">CS3461</strong> Operating Systems Lab</li>
                       <li><strong className="text-primary">AD8482</strong> Business Analytics Lab</li>
                       <li><strong className="text-primary">AD8581</strong> Computer Networks Lab</li>
@@ -339,9 +339,9 @@ export default function LabsCataloguePage() {
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
                       <span>II Year · Semester III</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">2025–2029</span>
+                      <span className="font-mono text-xs text-muted-foreground">2025–2029</span>
                     </div>
-                    <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
+                    <ul className="space-y-1 text-muted-foreground font-mono text-[13px]">
                       <li><strong className="text-primary">AD8302</strong> Object Oriented Programming (Java)</li>
                       <li><strong className="text-primary">AD8301</strong> Data Structures Design Lab</li>
                       <li><strong className="text-primary">AD8303</strong> Database Management Systems</li>
@@ -358,21 +358,21 @@ export default function LabsCataloguePage() {
                   >
                     <div className="flex items-center justify-between font-medium text-foreground">
                       <span>I Year · Semester I &amp; II</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">Foundation</span>
+                      <span className="font-mono text-xs text-muted-foreground">Foundation</span>
                     </div>
-                    <ul className="space-y-1 text-muted-foreground font-mono text-[11px]">
+                    <ul className="space-y-1 text-muted-foreground font-mono text-[13px]">
                       <li><strong className="text-primary">GE3171</strong> C Programming Lab (Sem I)</li>
                       <li><strong className="text-primary">GE3271</strong> Python Programming Lab (Sem II)</li>
                     </ul>
                   </div>
 
                   {/* Universal DSA */}
-                  <div className="p-4 space-y-1 bg-muted/20">
+                  <div className="p-4 space-y-1 bg-[#F8F9FA] dark:bg-muted/20">
                     <div className="flex items-center justify-between font-medium text-foreground">
                       <span>Universal For All Years</span>
-                      <span className="font-mono text-[11px] text-muted-foreground">Core</span>
+                      <span className="font-mono text-xs text-primary font-semibold">Core</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       Interactive Algorithm Visualizer &amp; 75 DSA Problem Sheets are available across all semesters.
                     </p>
                   </div>
@@ -381,51 +381,51 @@ export default function LabsCataloguePage() {
 
               {/* Announcements */}
               <section className="border border-border rounded-md bg-card overflow-hidden">
-                <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-foreground font-heading">
+                <div className="px-4 py-3 border-b border-border bg-[#F8F9FA] dark:bg-muted/30 flex items-center justify-between">
+                  <h2 className="text-base font-semibold text-foreground font-heading">
                     Announcements
                   </h2>
-                  <span className="text-[11px] font-mono text-muted-foreground">
+                  <span className="text-sm font-mono text-muted-foreground">
                     Updates
                   </span>
                 </div>
 
-                <div className="divide-y divide-border text-xs">
-                  <div className="p-4 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                <div className="divide-y divide-border text-sm">
+                  <div className="p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-mono text-primary">
                       <span>Workshop</span>
                       <span>Oct 2026</span>
                     </div>
-                    <p className="font-medium text-foreground leading-snug">
+                    <p className="font-semibold text-foreground leading-snug">
                       Faculty Development Program on Cloud &amp; AI Virtual Laboratories
                     </p>
-                    <p className="text-muted-foreground leading-relaxed text-[11px]">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       Hands-on sandbox demonstrations, interactive algorithm tracing, and student evaluation pipelines.
                     </p>
                   </div>
 
-                  <div className="p-4 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                  <div className="p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-mono text-primary">
                       <span>Curriculum Alignment</span>
                       <span>Autonomous / AU</span>
                     </div>
-                    <p className="font-medium text-foreground leading-snug">
+                    <p className="font-semibold text-foreground leading-snug">
                       Semester V Big Data &amp; AI Lab Sandbox Live
                     </p>
-                    <p className="text-muted-foreground leading-relaxed text-[11px]">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       Integrated Hadoop HDFS cluster emulation, PySpark jobs, and A* heuristic search visualizations.
                     </p>
                   </div>
 
-                  <div className="p-4 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                  <div className="p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-mono text-primary">
                       <span>New Simulators</span>
                       <span>v3.2</span>
                     </div>
-                    <p className="font-medium text-foreground leading-snug">
+                    <p className="font-semibold text-foreground leading-snug">
                       Interactive Call Stack &amp; Memory Buffer Visualizer
                     </p>
-                    <p className="text-muted-foreground leading-relaxed text-[11px]">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       Recursion trees, stack pointer tracking, and variable scope inspector enabled across all labs.
                     </p>
                   </div>
@@ -434,10 +434,10 @@ export default function LabsCataloguePage() {
 
               {/* Academic Credit Mapping */}
               <section className="border border-border rounded-md bg-card p-4 space-y-3">
-                <h2 className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                <h2 className="text-sm font-mono uppercase tracking-wider text-primary font-semibold">
                   Academic Credit Mapping
                 </h2>
-                <p className="text-xs text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   All lab simulations are strictly mapped to the AICTE Model Curriculum and Anna
                   University Regulation 2021/2026 for continuous assessment and practical laboratory credits.
                 </p>
@@ -446,18 +446,18 @@ export default function LabsCataloguePage() {
                   type="button"
                   onClick={() => setIsCreditSyllabusOpen((prev) => !prev)}
                   aria-expanded={isCreditSyllabusOpen}
-                  className="w-full pt-3 border-t border-border flex items-center justify-between text-xs font-medium text-primary hover:underline underline-offset-4 cursor-pointer"
+                  className="w-full pt-3 border-t border-border flex items-center justify-between text-sm font-medium text-primary hover:underline underline-offset-4 cursor-pointer"
                 >
                   <span>{isCreditSyllabusOpen ? "Hide Syllabus Mapping" : "View Syllabus Mapping"}</span>
                   {isCreditSyllabusOpen ? (
-                    <ChevronUp className="h-3.5 w-3.5" />
+                    <ChevronUp className="h-4 w-4" />
                   ) : (
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    <ChevronRight className="h-4 w-4" />
                   )}
                 </button>
 
                 {isCreditSyllabusOpen && (
-                  <div className="pt-2 border-t border-border text-[11px] space-y-2 text-muted-foreground">
+                  <div className="pt-2 border-t border-border text-sm space-y-2 text-muted-foreground">
                     <div className="font-medium text-foreground">Credit &amp; Evaluation Weightage</div>
                     <ul className="list-disc list-inside space-y-1">
                       <li>Practical Lab Credit: 1.5 – 2.0 Credits per course</li>
@@ -466,10 +466,10 @@ export default function LabsCataloguePage() {
                     </ul>
                     <Link
                       href="/courses"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4 pt-1"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline underline-offset-4 pt-1"
                     >
                       <span>Open Full Semester Curriculum</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
+                      <ChevronRight className="h-4 w-4" />
                     </Link>
                   </div>
                 )}

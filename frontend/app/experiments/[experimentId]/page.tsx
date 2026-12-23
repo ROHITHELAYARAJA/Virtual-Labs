@@ -24,7 +24,7 @@ export default function ExperimentPage({ params }: ExperimentPageProps) {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 bg-background pt-16 pb-12">
+      <main className="flex-1 bg-background pt-[108px] pb-12">
         <ExperimentWorkspace experiment={experiment} />
       </main>
       <Footer />

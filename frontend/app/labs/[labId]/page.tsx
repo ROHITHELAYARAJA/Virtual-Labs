@@ -372,7 +372,7 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 bg-background pt-16 pb-16">
+      <main className="flex-1 bg-background pt-[108px] pb-16">
         {/* Quiet Monochrome Breadcrumb Strip */}
         <LabHeaderBanner
           discipline={lab.department || "Artificial Intelligence & Data Science"}
