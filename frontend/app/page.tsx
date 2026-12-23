@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/navigation/footer";
 import { HeroObjectives } from "@/components/vlab/hero-objectives";
+import { VsbLabGallery } from "@/components/vlab/vsb-lab-gallery";
 import { BroadAreasGrid } from "@/components/vlab/broad-areas-grid";
 import { AnnouncementsSection } from "@/components/vlab/announcements-section";
 
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroObjectives />
+        <VsbLabGallery />
         <BroadAreasGrid />
         <AnnouncementsSection />
       </main>
