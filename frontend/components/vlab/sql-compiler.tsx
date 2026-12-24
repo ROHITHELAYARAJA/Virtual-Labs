@@ -474,8 +474,18 @@ function readLiveSchema(db: Database): SchemaObject[] {
   });
 }
 
+function normalizeMysqlToSqlite(sql: string): string {
+  return sql
+    .replace(/^\s*CREATE\s+DATABASE\b[^;]*;/gim, "")
+    .replace(/^\s*USE\s+[A-Za-z0-9_`"]+;/gim, "")
+    .replace(/\bSHOW\s+TABLES\s*;/gi, "SELECT name AS Tables FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';")
+    .replace(/\b(?:INT|INTEGER)\s+AUTO_INCREMENT\s+PRIMARY\s+KEY\b/gi, "INTEGER PRIMARY KEY AUTOINCREMENT")
+    .replace(/\bAUTO_INCREMENT\b/gi, "AUTOINCREMENT")
+    .trim();
+}
+
 function executeSqlStatements(db: Database, sqlScript: string): QueryResult[] {
-  const trimmed = sqlScript.trim();
+  const trimmed = normalizeMysqlToSqlite(sqlScript);
   if (!trimmed) {
     return [
       {
