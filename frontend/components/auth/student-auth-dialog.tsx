@@ -51,6 +51,7 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
     isProfileComplete,
     completeStudentProfile,
     loginWithRegisterNumber,
+    loginWithGoogle,
     logout,
     deleteAccount,
     loading
@@ -106,10 +107,8 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
   const handleStudentLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
-    const defaultReg = selectedCohort === "III AIDS" ? "92252423172" : selectedCohort === "IV AIDS" ? "922523243001" : "922525243001";
-    const defaultPass = selectedCohort === "III AIDS" ? "ROHITH E" : selectedCohort === "IV AIDS" ? "S.AARTHI" : "ABINAYA G";
-    const cleanReg = (loginRegNo.trim() || defaultReg).toUpperCase();
-    const cleanPass = (loginPassword.trim() || defaultPass).toUpperCase();
+    const cleanReg = loginRegNo.trim().toUpperCase();
+    const cleanPass = loginPassword.trim().toUpperCase();
 
     if (!cleanReg) {
       setErrorMsg("Please enter your official Register Number.");
@@ -294,11 +293,11 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
           /* ============================================================== */
           <div className="p-6 space-y-5">
             <DialogHeader className="space-y-1.5 text-center">
-              <div className="mx-auto w-12 h-12 flex items-center justify-center mb-1">
+              <div className="mx-auto w-14 h-14 rounded-full border border-border bg-white p-1 flex items-center justify-center mb-1">
                 <img
-                  src="/virtual-lab-icon.png"
-                  alt="Virtual Lab"
-                  className="w-12 h-12 object-contain rounded-lg shadow-sm"
+                  src="/vsb-seal.png"
+                  alt="V.S.B. Engineering College Logo"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div className="flex justify-center">
@@ -580,11 +579,11 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
           /* ============================================================== */
           <div className="p-6 space-y-5">
             <DialogHeader className="space-y-1.5 text-center">
-              <div className="mx-auto w-12 h-12 flex items-center justify-center mb-1">
+              <div className="mx-auto w-14 h-14 rounded-full border border-border bg-white p-1 flex items-center justify-center mb-1">
                 <img
-                  src="/virtual-lab-icon.png"
-                  alt="Virtual Lab"
-                  className="w-12 h-12 object-contain rounded-lg shadow-sm"
+                  src="/vsb-seal.png"
+                  alt="V.S.B. Engineering College Logo"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div className="flex justify-center">
@@ -599,6 +598,43 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
                 Sign in with your Register Number and Name in CAPITAL LETTERS.
               </DialogDescription>
             </DialogHeader>
+
+            {/* Continue with Google */}
+            {typeof loginWithGoogle === "function" && (
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={isSubmitting || loading}
+                  onClick={async () => {
+                    setErrorMsg("");
+                    setIsSubmitting(true);
+                    try {
+                      await loginWithGoogle();
+                    } catch (err: any) {
+                      setErrorMsg(err?.message || "Google Sign-In failed.");
+                      setIsSubmitting(false);
+                    }
+                  }}
+                  className="w-full h-10 bg-white dark:bg-card hover:bg-muted/60 text-foreground border-border text-xs font-semibold rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                  </svg>
+                  <span>Continue with Google</span>
+                </Button>
+                <div className="relative flex items-center">
+                  <div className="flex-grow border-t border-border" />
+                  <span className="shrink mx-2.5 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                    Or Register No
+                  </span>
+                  <div className="flex-grow border-t border-border" />
+                </div>
+              </>
+            )}
 
             {/* Cohort Tabs: Ordered 2nd year, 3rd year, 4th year */}
             <div className="grid grid-cols-3 gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/60">
@@ -643,10 +679,10 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
                   onChange={(e) => setLoginRegNo(e.target.value.toUpperCase())}
                   placeholder={
                     selectedCohort === "III AIDS"
-                      ? "92252423172"
+                      ? "Enter Register Number (e.g. 922524XXXXXX)"
                       : selectedCohort === "IV AIDS"
-                      ? "922523243001"
-                      : "922525243001"
+                      ? "Enter Register Number (e.g. 922523XXXXXX)"
+                      : "Enter Register Number (e.g. 922525XXXXXX)"
                   }
                   className="text-xs font-mono uppercase bg-muted/20 border-border h-10 placeholder:text-muted-foreground/60 placeholder:font-mono tracking-wider"
                 />
@@ -666,13 +702,7 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
                     type={showPassword ? "text" : "password"}
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value.toUpperCase())}
-                    placeholder={
-                      selectedCohort === "III AIDS"
-                        ? "ROHITH E"
-                        : selectedCohort === "IV AIDS"
-                        ? "S.AARTHI"
-                        : "ABINAYA G"
-                    }
+                    placeholder="ENTER FULL NAME IN CAPS"
                     className="text-xs font-mono uppercase bg-muted/20 border-border h-10 pr-9 placeholder:text-muted-foreground/60 placeholder:font-mono tracking-wider"
                   />
                   <button

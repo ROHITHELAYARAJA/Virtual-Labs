@@ -24,7 +24,7 @@ import {
   EyeOff,
   AlertCircle,
   KeyRound,
-  CheckCircle2
+  CheckCircle2,
 } from "lucide-react";
 
 type CohortType = "II AIDS" | "III AIDS" | "IV AIDS";
@@ -36,8 +36,7 @@ const COHORT_CONFIG: Record<
     year: string;
     semester: string;
     batch: string;
-    sampleReg: string;
-    sampleName: string;
+    regPlaceholder: string;
     prefix: string;
   }
 > = {
@@ -46,28 +45,25 @@ const COHORT_CONFIG: Record<
     year: "Second Year",
     semester: "Semester III",
     batch: "2025 - 2029 Batch",
-    sampleReg: "922525243001",
-    sampleName: "ABINAYA G",
-    prefix: "922525"
+    regPlaceholder: "Enter Register Number (e.g. 922525XXXXXX)",
+    prefix: "922525",
   },
   "III AIDS": {
     label: "III AIDS",
     year: "Third Year",
     semester: "Semester V",
     batch: "2024 - 2028 Batch",
-    sampleReg: "92252423172",
-    sampleName: "ROHITH E",
-    prefix: "922524"
+    regPlaceholder: "Enter Register Number (e.g. 922524XXXXXX)",
+    prefix: "922524",
   },
   "IV AIDS": {
     label: "IV AIDS",
     year: "Fourth Year",
     semester: "Semester VII / Capstone",
     batch: "2023 - 2027 Batch",
-    sampleReg: "922523243001",
-    sampleName: "S.AARTHI",
-    prefix: "922523"
-  }
+    regPlaceholder: "Enter Register Number (e.g. 922523XXXXXX)",
+    prefix: "922523",
+  },
 };
 
 export default function AuthLoginPage() {
@@ -76,8 +72,9 @@ export default function AuthLoginPage() {
     user,
     studentProfile,
     loginWithRegisterNumber,
+    loginWithGoogle,
     logout,
-    loading: authLoading
+    loading: authLoading,
   } = useAuth();
 
   const [selectedCohort, setSelectedCohort] = useState<CohortType>("III AIDS");
@@ -86,6 +83,7 @@ export default function AuthLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [capsLockActive, setCapsLockActive] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
@@ -113,11 +111,8 @@ export default function AuthLoginPage() {
     setErrorMsg("");
     setSuccessMsg("");
 
-    const defaultReg = COHORT_CONFIG[selectedCohort].sampleReg;
-    const defaultPass = COHORT_CONFIG[selectedCohort].sampleName;
-
-    const cleanReg = (registerNumber.trim() || defaultReg).toUpperCase();
-    const cleanPass = (password.trim() || defaultPass).toUpperCase();
+    const cleanReg = registerNumber.trim().toUpperCase();
+    const cleanPass = password.trim().toUpperCase();
 
     if (!cleanReg) {
       setErrorMsg("Please enter your official Register Number.");
@@ -145,26 +140,41 @@ export default function AuthLoginPage() {
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setErrorMsg("");
+    setSuccessMsg("");
+    setGoogleSubmitting(true);
+    try {
+      await loginWithGoogle();
+    } catch (err: any) {
+      setErrorMsg(
+        err?.message || "Google Sign-In failed. Please try again or use your Register Number."
+      );
+      setGoogleSubmitting(false);
+    }
+  };
+
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="flex flex-col min-h-screen bg-[#F4F5F7] dark:bg-slate-950">
       <Navbar />
 
-      {/* Main container with generous top spacing to prevent navbar overlap (fixes edge case in Image 1) */}
-      <main className="flex-1 flex flex-col items-center justify-start pt-44 sm:pt-48 pb-20 px-4">
-        <div className="w-full max-w-md p-6 sm:p-8 bg-white dark:bg-card border border-border shadow-2xl rounded-2xl space-y-6">
-
-          {/* Header Brand */}
+      <main className="flex-1 flex flex-col items-center justify-start pt-28 sm:pt-32 pb-16 px-4">
+        <div className="w-full max-w-md p-6 sm:p-8 bg-white dark:bg-card border border-border shadow-sm rounded-2xl space-y-5">
+          {/* Header Brand with V.S.B. Engineering College Logo */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center justify-center w-14 h-14 mb-1">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border border-border bg-white p-1.5 shadow-2xs mb-1">
               <img
-                src="/virtual-lab-icon.png"
-                alt="Virtual Lab"
-                className="w-14 h-14 object-contain rounded-xl shadow-md"
+                src="/vsb-seal.png"
+                alt="V.S.B. Engineering College Logo"
+                className="w-full h-full object-contain"
               />
             </div>
 
             <div className="flex justify-center">
-              <Badge variant="outline" className="text-[10px] font-mono uppercase bg-primary/10 text-primary border-primary/20">
+              <Badge
+                variant="outline"
+                className="text-[10px] font-mono uppercase bg-accent text-primary border-primary/20"
+              >
                 Department Virtual Labs Portal
               </Badge>
             </div>
@@ -173,22 +183,23 @@ export default function AuthLoginPage() {
               Student Authentication
             </h1>
             <p className="text-xs text-muted-foreground max-w-xs mx-auto leading-relaxed">
-              V.S.B. Engineering College • Dept. of AI &amp; DS
+              V.S.B. Engineering College · Dept. of AI &amp; DS
             </p>
           </div>
 
-          {/* ======================================================== */}
-          {/* 1. STUDENT ALREADY LOGGED IN                             */}
-          {/* ======================================================== */}
           {user || studentProfile ? (
             <div className="space-y-4 pt-1">
               <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-3">
                 <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 gap-1 font-mono">
+                  <Badge
+                    variant="outline"
+                    className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 gap-1 font-mono"
+                  >
                     <ShieldCheck className="h-3.5 w-3.5" /> Authenticated Student
                   </Badge>
                   <span className="text-xs font-mono text-primary font-bold">
-                    {studentProfile?.registerNumber || user?.email?.split("@")[0].toUpperCase()}
+                    {studentProfile?.registerNumber ||
+                      user?.email?.split("@")[0].toUpperCase()}
                   </span>
                 </div>
 
@@ -197,13 +208,19 @@ export default function AuthLoginPage() {
                     {studentProfile?.name || user?.displayName || "Student"}
                   </p>
                   <p className="text-xs text-muted-foreground font-mono">
-                    {studentProfile?.className || studentProfile?.year || "Dept. of AI & DS"}
-                    {studentProfile?.year && ` • ${studentProfile.year}`}
-                    {studentProfile?.yearSemester && ` (${studentProfile.yearSemester})`}
+                    {studentProfile?.className ||
+                      studentProfile?.year ||
+                      "Dept. of AI & DS"}
+                    {studentProfile?.year && ` · ${studentProfile.year}`}
+                    {studentProfile?.yearSemester &&
+                      ` (${studentProfile.yearSemester})`}
                   </p>
                   {studentProfile?.advisor && (
                     <p className="text-[11px] text-muted-foreground">
-                      <span className="font-semibold text-foreground/80">Advisor:</span> {studentProfile.advisor}
+                      <span className="font-semibold text-foreground/80">
+                        Advisor:
+                      </span>{" "}
+                      {studentProfile.advisor}
                     </p>
                   )}
                   <p className="text-[11px] text-muted-foreground font-mono pt-0.5">
@@ -214,7 +231,7 @@ export default function AuthLoginPage() {
 
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-[#ff2a5f] to-[#dc2626] hover:from-[#e11d48] hover:to-[#b91c1c] text-white text-xs font-bold gap-2 py-5 rounded-xl shadow-lg shadow-red-500/25 cursor-pointer"
+                className="w-full bg-[#00446D] hover:bg-[#003352] text-white text-xs font-semibold gap-2 py-5 rounded-xl cursor-pointer"
               >
                 <Link href="/dashboard">
                   <span>Enter Student Dashboard</span>
@@ -245,12 +262,49 @@ export default function AuthLoginPage() {
               </div>
             </div>
           ) : (
-            /* ======================================================== */
-            /* 2. REGISTER NUMBER & PASSWORD (CAPS LOCK) LOGIN FORM     */
-            /* ======================================================== */
-            <div className="space-y-5 pt-1">
+            <div className="space-y-4 pt-1">
+              {/* Continue with Google (Primary Easy Sign-In) */}
+              <Button
+                type="button"
+                variant="outline"
+                disabled={googleSubmitting || submitting || authLoading}
+                onClick={handleGoogleSignIn}
+                className="w-full h-11 bg-white dark:bg-card hover:bg-muted/60 text-foreground border-border text-xs font-semibold rounded-xl flex items-center justify-center gap-2.5 cursor-pointer shadow-2xs"
+              >
+                {googleSubmitting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                    />
+                  </svg>
+                )}
+                <span>Continue with Google</span>
+              </Button>
 
-              {/* Cohort Tabs: Ordered 2nd year, 3rd year, 4th year */}
+              <div className="relative flex items-center py-0.5">
+                <div className="flex-grow border-t border-border" />
+                <span className="shrink mx-3 text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                  Or sign in with Register No
+                </span>
+                <div className="flex-grow border-t border-border" />
+              </div>
+
+              {/* Cohort Tabs */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between px-0.5">
                   <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
@@ -262,26 +316,28 @@ export default function AuthLoginPage() {
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 p-1 bg-muted/40 rounded-xl border border-border/60">
-                  {(["II AIDS", "III AIDS", "IV AIDS"] as CohortType[]).map((cohort) => {
-                    const isSelected = selectedCohort === cohort;
-                    return (
-                      <button
-                        key={cohort}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCohort(cohort);
-                          setErrorMsg("");
-                        }}
-                        className={`py-2 px-2 text-xs font-bold rounded-lg transition-all text-center cursor-pointer ${
-                          isSelected
-                            ? "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-400 border border-teal-500/40 shadow-xs ring-1 ring-teal-500/30"
-                            : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-muted/70 border border-transparent"
-                        }`}
-                      >
-                        {cohort}
-                      </button>
-                    );
-                  })}
+                  {(["II AIDS", "III AIDS", "IV AIDS"] as CohortType[]).map(
+                    (cohort) => {
+                      const isSelected = selectedCohort === cohort;
+                      return (
+                        <button
+                          key={cohort}
+                          type="button"
+                          onClick={() => {
+                            setSelectedCohort(cohort);
+                            setErrorMsg("");
+                          }}
+                          className={`py-2 px-2 text-xs font-bold rounded-lg transition-all text-center cursor-pointer ${
+                            isSelected
+                              ? "bg-white dark:bg-card text-primary border border-primary/30 shadow-2xs"
+                              : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-muted/70 border border-transparent"
+                          }`}
+                        >
+                          {cohort}
+                        </button>
+                      );
+                    }
+                  )}
                 </div>
               </div>
 
@@ -300,10 +356,8 @@ export default function AuthLoginPage() {
                 </div>
               )}
 
-              {/* Login Form */}
+              {/* Register Number & Password Form */}
               <form onSubmit={handleLogin} className="space-y-4">
-
-                {/* 1. Register Number Input (Default: 92252423172) */}
                 <div className="space-y-1.5 text-left">
                   <div className="flex items-center justify-between">
                     <Label className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
@@ -318,9 +372,11 @@ export default function AuthLoginPage() {
                     <Input
                       type="text"
                       value={registerNumber}
-                      onChange={(e) => setRegisterNumber(e.target.value.toUpperCase())}
+                      onChange={(e) =>
+                        setRegisterNumber(e.target.value.toUpperCase())
+                      }
                       onKeyDown={handleKeyDown}
-                      placeholder={COHORT_CONFIG[selectedCohort].sampleReg}
+                      placeholder={COHORT_CONFIG[selectedCohort].regPlaceholder}
                       className="text-xs font-mono uppercase bg-muted/20 border-border h-11 pl-3 pr-8 placeholder:text-muted-foreground/60 placeholder:font-mono focus:ring-1 focus:ring-primary tracking-wider"
                       autoComplete="username"
                     />
@@ -332,14 +388,16 @@ export default function AuthLoginPage() {
                   </div>
                 </div>
 
-                {/* 2. Password (Name in CAPS LOCK) Input (Shaded Placeholder: ROHITH E) */}
                 <div className="space-y-1.5 text-left">
                   <div className="flex items-center justify-between">
                     <Label className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
                       <Lock className="h-3.5 w-3.5 text-primary" />
                       <span>Password (Name in CAPS)</span>
                     </Label>
-                    <Badge variant="outline" className="text-[9px] font-mono uppercase text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/30">
+                    <Badge
+                      variant="outline"
+                      className="text-[9px] font-mono uppercase text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/30"
+                    >
                       Caps Lock
                     </Badge>
                   </div>
@@ -349,7 +407,7 @@ export default function AuthLoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value.toUpperCase())}
                       onKeyDown={handleKeyDown}
-                      placeholder={COHORT_CONFIG[selectedCohort].sampleName}
+                      placeholder="ENTER FULL NAME IN CAPS"
                       className="text-xs font-mono uppercase bg-muted/20 border-border h-11 pl-3 pr-10 placeholder:text-muted-foreground/60 placeholder:font-mono focus:ring-1 focus:ring-primary tracking-wider"
                       autoComplete="current-password"
                     />
@@ -367,7 +425,6 @@ export default function AuthLoginPage() {
                     </button>
                   </div>
 
-                  {/* Caps Lock Indicator */}
                   {capsLockActive && (
                     <p className="text-[11px] text-amber-600 dark:text-amber-400 flex items-center gap-1 font-mono pt-0.5">
                       <KeyRound className="h-3 w-3" /> Caps Lock is ON
@@ -375,11 +432,10 @@ export default function AuthLoginPage() {
                   )}
                 </div>
 
-                {/* Submit Action */}
                 <Button
                   type="submit"
-                  disabled={submitting || authLoading}
-                  className="w-full h-11 bg-gradient-to-r from-[#ff2a5f] to-[#dc2626] hover:from-[#e11d48] hover:to-[#b91c1c] text-white text-xs font-bold rounded-xl shadow-lg shadow-red-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                  disabled={submitting || googleSubmitting || authLoading}
+                  className="w-full h-11 bg-[#00446D] hover:bg-[#003352] text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
                 >
                   {submitting ? (
                     <>
@@ -403,15 +459,21 @@ export default function AuthLoginPage() {
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="p-2 rounded-lg bg-muted/40 border border-border/40">
                     <BookOpen className="h-4 w-4 mx-auto mb-1 text-primary" />
-                    <span className="text-[10px] font-medium text-foreground block">Lab Records</span>
+                    <span className="text-[10px] font-medium text-foreground block">
+                      Lab Records
+                    </span>
                   </div>
                   <div className="p-2 rounded-lg bg-muted/40 border border-border/40">
                     <Code2 className="h-4 w-4 mx-auto mb-1 text-emerald-500" />
-                    <span className="text-[10px] font-medium text-foreground block">DSA Sheets</span>
+                    <span className="text-[10px] font-medium text-foreground block">
+                      DSA Sheets
+                    </span>
                   </div>
                   <div className="p-2 rounded-lg bg-muted/40 border border-border/40">
                     <Database className="h-4 w-4 mx-auto mb-1 text-indigo-500" />
-                    <span className="text-[10px] font-medium text-foreground block">Postgres Sync</span>
+                    <span className="text-[10px] font-medium text-foreground block">
+                      Postgres Sync
+                    </span>
                   </div>
                 </div>
               </div>
