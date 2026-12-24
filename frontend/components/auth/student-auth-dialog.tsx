@@ -428,7 +428,7 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
               <Button
                 type="submit"
                 disabled={isSubmitting || loading}
-                className="w-full h-11 mt-2 bg-gradient-to-r from-[#ff2a5f] to-[#dc2626] hover:from-[#e11d48] hover:to-[#b91c1c] text-white text-xs font-bold rounded-xl shadow-lg shadow-red-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-11 mt-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -547,7 +547,7 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
             <div className="space-y-2 pt-2">
               <Button
                 asChild
-                className="w-full bg-gradient-to-r from-[#ff2a5f] to-[#dc2626] hover:from-[#e11d48] hover:to-[#b91c1c] text-white text-xs font-bold gap-2 py-5 rounded-xl shadow-lg shadow-red-500/25 cursor-pointer"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold gap-2 py-5 rounded-xl shadow-sm cursor-pointer"
                 onClick={() => onOpenChange(false)}
               >
                 <Link href="/labs">
@@ -722,7 +722,7 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
               <Button
                 type="submit"
                 disabled={isSubmitting || loading}
-                className="w-full h-11 mt-1 bg-gradient-to-r from-[#ff2a5f] to-[#dc2626] hover:from-[#e11d48] hover:to-[#b91c1c] text-white font-bold text-xs rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-2"
+                className="w-full h-11 mt-1 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl shadow-sm cursor-pointer flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>

@@ -696,15 +696,21 @@ export default function CompilerPage() {
                   >
                     Ctrl + Enter to Run
                   </Badge>
+                  <Badge
+                    variant="outline"
+                    className="font-mono text-[11px] border-emerald-600/30 text-emerald-600 bg-emerald-600/5"
+                  >
+                    Fast Multi-Engine Execution
+                  </Badge>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight font-heading">
                   Online Code Compiler &amp; Sandbox
                 </h1>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Compile and execute Java (OpenJDK 21), Python 3.14, C++ (GCC
-                  13), and C (GCC 13) programs directly in your browser with
-                  custom input support.
+                  Compile and execute Java (OpenJDK 21), Python 3, C++ (GCC),
+                  and C (GCC) programs directly in your browser with custom
+                  input support.
                 </p>
               </div>
             </div>
@@ -735,6 +741,7 @@ export default function CompilerPage() {
                   <button
                     key={preset.id}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActivePresetId(preset.id)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       isActive

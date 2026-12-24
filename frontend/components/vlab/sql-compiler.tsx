@@ -1,63 +1,78 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Database, InitSqlJsStatic, SqlJsStatic, SqlValue } from "sql.js";
 import {
-  Play,
-  RotateCcw,
-  Copy,
+  AlertCircle,
   Check,
-  Table as TableIcon,
-  Database,
-  Terminal,
-  Code2,
-  Sparkles,
-  Download,
-  Trash2,
+  CheckCircle2,
+  ChevronDown,
   ChevronRight,
   ChevronUp,
-  ChevronDown,
-  CheckCircle2,
-  AlertCircle,
   Clock,
-  Search,
-  FileCode,
-  Zap,
+  Copy,
+  Database as DatabaseIcon,
+  Download,
+  Eye,
   KeyRound,
-  Cloud,
-  ChevronLeft
+  Link2,
+  Loader2,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Play,
+  RotateCcw,
+  Table as TableIcon,
+  Terminal,
+  Zap,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 // ============================================================================
-// TYPES & DATA STRUCTURES FOR IN-MEMORY RELATIONAL SQL ENGINE
+// TYPES & INTERFACES
 // ============================================================================
 
-export interface SqlColumn {
-  name: string;
-  type: "INT" | "VARCHAR" | "DECIMAL" | "DATE" | "BOOLEAN" | "TEXT";
-  isPrimary?: boolean;
-  isNullable?: boolean;
-  isUnique?: boolean;
-  defaultValue?: any;
-}
-
-export interface SqlTable {
-  name: string;
-  columns: SqlColumn[];
-  rows: Record<string, any>[];
-  foreignKeys?: { column: string; refTable: string; refColumn: string; onDelete?: string }[];
-}
+export type QueryStatementType =
+  | "SELECT"
+  | "INSERT"
+  | "UPDATE"
+  | "DELETE"
+  | "CREATE"
+  | "ALTER"
+  | "DROP"
+  | "VIEW"
+  | "TRIGGER"
+  | "INDEX"
+  | "PRAGMA"
+  | "TRANSACTION"
+  | "EXPLAIN"
+  | "OTHER";
 
 export interface QueryResult {
   statement: string;
-  type: "SELECT" | "INSERT" | "UPDATE" | "DELETE" | "CREATE" | "ALTER" | "DROP" | "VIEW" | "TRANSACTION" | "OTHER";
+  type: QueryStatementType;
   columns?: string[];
-  rows?: Record<string, any>[];
-  affectedRows?: number;
+  rows?: SqlValue[][];
+  rowsModified?: number;
   message?: string;
   executionTimeMs: number;
   error?: string;
+}
+
+export interface SchemaColumn {
+  cid: number;
+  name: string;
+  type: string;
+  notNull: boolean;
+  defaultValue: string | null;
+  pk: boolean;
+  isFk: boolean;
+}
+
+export interface SchemaObject {
+  name: string;
+  type: "table" | "view";
+  rowCount: number | null;
+  columns: SchemaColumn[];
 }
 
 export interface SqlCompilerProps {
@@ -69,1117 +84,161 @@ export interface SqlCompilerProps {
 }
 
 // ============================================================================
-// SEED DATABASE DEFINITION
+// SEED DATABASE (SQLite 3 with Foreign Keys Enabled)
 // ============================================================================
 
-function createSeedDatabase(): Record<string, SqlTable> {
-  return {
-    departments: {
-      name: "Departments",
-      columns: [
-        { name: "dept_id", type: "INT", isPrimary: true, isNullable: false },
-        { name: "dept_name", type: "VARCHAR", isUnique: true, isNullable: false },
-        { name: "budget", type: "DECIMAL", isNullable: false },
-        { name: "location", type: "VARCHAR", isNullable: true }
-      ],
-      rows: [
-        { dept_id: 1, dept_name: "Artificial Intelligence & DS", budget: 850000.00, location: "Turing Block" },
-        { dept_id: 2, dept_name: "Data Science & Analytics", budget: 920000.00, location: "Von Neumann Hall" },
-        { dept_id: 3, dept_name: "Information Technology", budget: 740000.00, location: "Lovelace Tower" },
-        { dept_id: 4, dept_name: "Electronics & Comm", budget: 680000.00, location: "Shannon Wing" }
-      ]
-    },
-    students: {
-      name: "Students",
-      columns: [
-        { name: "student_id", type: "INT", isPrimary: true, isNullable: false },
-        { name: "name", type: "VARCHAR", isNullable: false },
-        { name: "email", type: "VARCHAR", isUnique: true, isNullable: false },
-        { name: "dept_id", type: "INT", isNullable: false },
-        { name: "gpa", type: "DECIMAL", isNullable: false },
-        { name: "enrollment_year", type: "INT", isNullable: false }
-      ],
-      foreignKeys: [
-        { column: "dept_id", refTable: "Departments", refColumn: "dept_id", onDelete: "CASCADE" }
-      ],
-      rows: [
-        { student_id: 101, name: "Aarav Sharma", email: "aarav.s@college.edu", dept_id: 2, gpa: 3.88, enrollment_year: 2024 },
-        { student_id: 102, name: "Diya Nair", email: "diya.n@college.edu", dept_id: 2, gpa: 3.94, enrollment_year: 2024 },
-        { student_id: 103, name: "Rohan Varma", email: "rohan.v@college.edu", dept_id: 1, gpa: 3.65, enrollment_year: 2023 },
-        { student_id: 104, name: "Ananya Iyer", email: "ananya.i@college.edu", dept_id: 1, gpa: 3.91, enrollment_year: 2023 },
-        { student_id: 105, name: "Karthik Raja", email: "karthik.r@college.edu", dept_id: 3, gpa: 3.42, enrollment_year: 2024 },
-        { student_id: 106, name: "Sneha Reddy", email: "sneha.r@college.edu", dept_id: 4, gpa: 3.78, enrollment_year: 2023 },
-        { student_id: 107, name: "Vikram Patel", email: "vikram.p@college.edu", dept_id: 2, gpa: 3.55, enrollment_year: 2024 }
-      ]
-    },
-    courses: {
-      name: "Courses",
-      columns: [
-        { name: "course_id", type: "VARCHAR", isPrimary: true, isNullable: false },
-        { name: "course_name", type: "VARCHAR", isNullable: false },
-        { name: "dept_id", type: "INT", isNullable: false },
-        { name: "credits", type: "INT", isNullable: false },
-        { name: "instructor", type: "VARCHAR", isNullable: false }
-      ],
-      foreignKeys: [
-        { column: "dept_id", refTable: "Departments", refColumn: "dept_id" }
-      ],
-      rows: [
-        { course_id: "AI201", course_name: "Database Management Systems", dept_id: 2, credits: 4, instructor: "Dr. K. Raman" },
-        { course_id: "AI202", course_name: "Data Structures & Algorithms", dept_id: 2, credits: 4, instructor: "Prof. S. Meena" },
-        { course_id: "CS301", course_name: "Operating Systems", dept_id: 1, credits: 3, instructor: "Dr. A. Joseph" },
-        { course_id: "CS302", course_name: "Computer Networks", dept_id: 1, credits: 3, instructor: "Prof. V. Gupta" },
-        { course_id: "IT104", course_name: "Web Application Engineering", dept_id: 3, credits: 3, instructor: "Prof. R. Chandran" }
-      ]
-    },
-    enrollments: {
-      name: "Enrollments",
-      columns: [
-        { name: "enrollment_id", type: "INT", isPrimary: true, isNullable: false },
-        { name: "student_id", type: "INT", isNullable: false },
-        { name: "course_id", type: "VARCHAR", isNullable: false },
-        { name: "grade", type: "VARCHAR", isNullable: true },
-        { name: "semester", type: "VARCHAR", isNullable: false }
-      ],
-      foreignKeys: [
-        { column: "student_id", refTable: "Students", refColumn: "student_id" },
-        { column: "course_id", refTable: "Courses", refColumn: "course_id" }
-      ],
-      rows: [
-        { enrollment_id: 1, student_id: 101, course_id: "AI201", grade: "A+", semester: "Fall 2024" },
-        { enrollment_id: 2, student_id: 101, course_id: "AI202", grade: "A", semester: "Fall 2024" },
-        { enrollment_id: 3, student_id: 102, course_id: "AI201", grade: "O", semester: "Fall 2024" },
-        { enrollment_id: 4, student_id: 103, course_id: "CS301", grade: "B+", semester: "Fall 2024" },
-        { enrollment_id: 5, student_id: 104, course_id: "CS301", grade: "A+", semester: "Fall 2024" },
-        { enrollment_id: 6, student_id: 105, course_id: "IT104", grade: "A", semester: "Fall 2024" },
-        { enrollment_id: 7, student_id: 107, course_id: "AI201", grade: "B+", semester: "Fall 2024" }
-      ]
-    },
-    employees: {
-      name: "Employees",
-      columns: [
-        { name: "emp_id", type: "INT", isPrimary: true, isNullable: false },
-        { name: "name", type: "VARCHAR", isNullable: false },
-        { name: "dept_id", type: "INT", isNullable: false },
-        { name: "salary", type: "DECIMAL", isNullable: false },
-        { name: "role", type: "VARCHAR", isNullable: false },
-        { name: "hire_date", type: "DATE", isNullable: false }
-      ],
-      foreignKeys: [
-        { column: "dept_id", refTable: "Departments", refColumn: "dept_id" }
-      ],
-      rows: [
-        { emp_id: 501, name: "Dr. K. Raman", dept_id: 2, salary: 95000.00, role: "Professor", hire_date: "2018-06-15" },
-        { emp_id: 502, name: "Prof. S. Meena", dept_id: 2, salary: 82000.00, role: "Associate Professor", hire_date: "2020-01-10" },
-        { emp_id: 503, name: "Dr. A. Joseph", dept_id: 1, salary: 91000.00, role: "Professor", hire_date: "2017-08-20" },
-        { emp_id: 504, name: "Prof. V. Gupta", dept_id: 1, salary: 78000.00, role: "Assistant Professor", hire_date: "2021-03-01" },
-        { emp_id: 505, name: "Prof. R. Chandran", dept_id: 3, salary: 76000.00, role: "Assistant Professor", hire_date: "2022-07-12" }
-      ]
-    },
-    audit_logs: {
-      name: "Audit_Logs",
-      columns: [
-        { name: "log_id", type: "INT", isPrimary: true, isNullable: false },
-        { name: "table_name", type: "VARCHAR", isNullable: false },
-        { name: "action_type", type: "VARCHAR", isNullable: false },
-        { name: "record_id", type: "VARCHAR", isNullable: false },
-        { name: "timestamp", type: "VARCHAR", isNullable: false },
-        { name: "details", type: "TEXT", isNullable: true }
-      ],
-      rows: [
-        { log_id: 1, table_name: "Students", action_type: "INSERT", record_id: "101", timestamp: "2024-09-01 09:30:00", details: "Initial enrollment" },
-        { log_id: 2, table_name: "Departments", action_type: "CREATE", record_id: "ALL", timestamp: "2024-08-15 10:00:00", details: "Schema initialized" }
-      ]
-    }
-  };
-}
+const SEED_SQL = `
+CREATE TABLE Departments (
+    dept_id INTEGER PRIMARY KEY,
+    dept_name TEXT NOT NULL UNIQUE,
+    hod_name TEXT NOT NULL,
+    budget REAL NOT NULL CHECK (budget >= 0),
+    location TEXT
+);
+
+CREATE TABLE Students (
+    student_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    dept_id INTEGER NOT NULL,
+    gpa REAL NOT NULL CHECK (gpa >= 0.0 AND gpa <= 4.0),
+    enrollment_year INTEGER NOT NULL,
+    FOREIGN KEY (dept_id) REFERENCES Departments(dept_id) ON DELETE CASCADE
+);
+
+CREATE TABLE Courses (
+    course_id TEXT PRIMARY KEY,
+    course_name TEXT NOT NULL,
+    dept_id INTEGER NOT NULL,
+    credits INTEGER NOT NULL CHECK (credits > 0),
+    instructor TEXT NOT NULL,
+    FOREIGN KEY (dept_id) REFERENCES Departments(dept_id) ON DELETE CASCADE
+);
+
+CREATE TABLE Enrollments (
+    enrollment_id INTEGER PRIMARY KEY,
+    student_id INTEGER NOT NULL,
+    course_id TEXT NOT NULL,
+    grade TEXT,
+    semester TEXT NOT NULL,
+    UNIQUE (student_id, course_id, semester),
+    FOREIGN KEY (student_id) REFERENCES Students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id) ON DELETE CASCADE
+);
+
+INSERT INTO Departments (dept_id, dept_name, hod_name, budget, location) VALUES
+    (1, 'AI & Data Science', 'Dr. K. Raman', 920000.00, 'Turing Block'),
+    (2, 'Computer Science & Engg', 'Dr. A. Joseph', 880000.00, 'Von Neumann Hall'),
+    (3, 'Information Technology', 'Dr. R. Chandran', 740000.00, 'Lovelace Tower'),
+    (4, 'Electronics & Comm', 'Dr. M. Lakshmi', 680000.00, 'Shannon Wing');
+
+INSERT INTO Students (student_id, name, email, dept_id, gpa, enrollment_year) VALUES
+    (101, 'Aarav Sharma', 'aarav.s@college.edu', 1, 3.88, 2024),
+    (102, 'Diya Nair', 'diya.n@college.edu', 1, 3.94, 2024),
+    (103, 'Rohan Varma', 'rohan.v@college.edu', 2, 3.65, 2023),
+    (104, 'Ananya Iyer', 'ananya.i@college.edu', 2, 3.91, 2023),
+    (105, 'Karthik Raja', 'karthik.r@college.edu', 3, 3.42, 2024),
+    (106, 'Sneha Reddy', 'sneha.r@college.edu', 4, 3.78, 2023),
+    (107, 'Vikram Patel', 'vikram.p@college.edu', 1, 3.55, 2024),
+    (108, 'Meera Krishnan', 'meera.k@college.edu', 3, 3.72, 2022);
+
+INSERT INTO Courses (course_id, course_name, dept_id, credits, instructor) VALUES
+    ('AI201', 'Database Management Systems', 1, 4, 'Dr. K. Raman'),
+    ('AI202', 'Machine Learning Foundations', 1, 4, 'Prof. S. Meena'),
+    ('CS301', 'Operating Systems', 2, 3, 'Dr. A. Joseph'),
+    ('CS302', 'Computer Networks', 2, 3, 'Prof. V. Gupta'),
+    ('IT104', 'Web Application Engineering', 3, 3, 'Dr. R. Chandran'),
+    ('EC201', 'Digital Signal Processing', 4, 4, 'Dr. M. Lakshmi');
+
+INSERT INTO Enrollments (enrollment_id, student_id, course_id, grade, semester) VALUES
+    (1, 101, 'AI201', 'A+', 'Fall 2024'),
+    (2, 101, 'AI202', 'A', 'Fall 2024'),
+    (3, 102, 'AI201', 'O', 'Fall 2024'),
+    (4, 102, 'AI202', 'A+', 'Spring 2025'),
+    (5, 103, 'CS301', 'B+', 'Fall 2024'),
+    (6, 103, 'CS302', 'A', 'Spring 2025'),
+    (7, 104, 'CS301', 'A+', 'Fall 2024'),
+    (8, 104, 'AI201', 'O', 'Spring 2025'),
+    (9, 105, 'IT104', 'A', 'Fall 2024'),
+    (10, 106, 'EC201', 'A+', 'Fall 2024'),
+    (11, 107, 'AI201', 'B+', 'Fall 2024'),
+    (12, 108, 'IT104', NULL, 'Spring 2025');
+`;
+
+const DEFAULT_INITIAL_SQL = `-- Select students with their department details (SQLite 3 WASM)
+SELECT
+    s.student_id,
+    s.name AS student_name,
+    s.gpa,
+    d.dept_name,
+    d.location
+FROM Students s
+INNER JOIN Departments d ON s.dept_id = d.dept_id
+WHERE s.gpa >= 3.60
+ORDER BY s.gpa DESC;`;
 
 // ============================================================================
-// LIGHTWEIGHT CLIENT-SIDE RELATIONAL SQL INTERPRETER
-// ============================================================================
-
-export function executeSqlEngine(
-  sqlScript: string,
-  currentDb: Record<string, SqlTable>,
-  viewsMap: Record<string, string> = {}
-): {
-  results: QueryResult[];
-  newDb: Record<string, SqlTable>;
-  newViews: Record<string, string>;
-} {
-  const db: Record<string, SqlTable> = JSON.parse(JSON.stringify(currentDb));
-  const views: Record<string, string> = { ...viewsMap };
-  const results: QueryResult[] = [];
-
-  const cleanSql = sqlScript
-    .replace(/--.*$/gm, "")
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .trim();
-
-  const statements = cleanSql
-    .split(";")
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
-
-  for (const rawStmt of statements) {
-    const startTime = performance.now();
-    const stmt = rawStmt.replace(/\s+/g, " ").trim();
-    const upperStmt = stmt.toUpperCase();
-
-    try {
-      // 1. SHOW TABLES / .TABLES
-      if (upperStmt === "SHOW TABLES" || upperStmt === ".TABLES" || upperStmt === "SHOW TABLES;") {
-        const tableNames = Object.values(db).map((t) => ({
-          table_name: t.name,
-          row_count: t.rows.length,
-          columns_count: t.columns.length
-        }));
-        results.push({
-          statement: stmt,
-          type: "SELECT",
-          columns: ["table_name", "row_count", "columns_count"],
-          rows: tableNames,
-          affectedRows: tableNames.length,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-          message: `Found ${tableNames.length} tables in database.`
-        });
-        continue;
-      }
-
-      // 2. DESCRIBE / PRAGMA table_info
-      if (upperStmt.startsWith("DESCRIBE ") || upperStmt.startsWith("DESC ") || upperStmt.startsWith("PRAGMA TABLE_INFO")) {
-        const match = stmt.match(/(?:DESCRIBE|DESC|PRAGMA TABLE_INFO\(?)\s+([a-zA-Z0-9_]+)\)?/i);
-        if (match) {
-          const tableName = match[1].toLowerCase();
-          const targetTable = Object.values(db).find((t) => t.name.toLowerCase() === tableName);
-          if (!targetTable) {
-            throw new Error(`Table '${match[1]}' does not exist.`);
-          }
-          const descRows = targetTable.columns.map((c, idx) => ({
-            cid: idx,
-            column_name: c.name,
-            type: c.type,
-            primary_key: c.isPrimary ? "YES" : "NO",
-            nullable: c.isNullable !== false ? "YES" : "NO",
-            unique: c.isUnique ? "YES" : "NO"
-          }));
-          results.push({
-            statement: stmt,
-            type: "SELECT",
-            columns: ["cid", "column_name", "type", "primary_key", "nullable", "unique"],
-            rows: descRows,
-            affectedRows: descRows.length,
-            executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-            message: `Schema definition for table '${targetTable.name}'.`
-          });
-          continue;
-        }
-      }
-
-      // 3. CREATE TABLE (Graceful replacement for virtual lab sandbox)
-      if (upperStmt.startsWith("CREATE TABLE")) {
-        const match = stmt.match(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z0-9_]+)\s*\(([\s\S]+)\)/i);
-        if (!match) {
-          throw new Error("Syntax error in CREATE TABLE statement.");
-        }
-        const tableName = match[1];
-        const body = match[2];
-        const tableKey = tableName.toLowerCase();
-
-        const columnDefs: SqlColumn[] = [];
-        const rawCols = splitColumnDefinitions(body);
-
-        for (const rawCol of rawCols) {
-          const colTrim = rawCol.trim();
-          if (colTrim.toUpperCase().startsWith("FOREIGN KEY") || colTrim.toUpperCase().startsWith("CONSTRAINT") || colTrim.toUpperCase().startsWith("PRIMARY KEY (")) {
-            continue;
-          }
-          const parts = colTrim.split(/\s+/);
-          const colName = parts[0].replace(/[`"]/g, "");
-          const colTypeRaw = parts[1]?.toUpperCase() || "VARCHAR";
-          let type: SqlColumn["type"] = "VARCHAR";
-          if (colTypeRaw.includes("INT")) type = "INT";
-          else if (colTypeRaw.includes("DECIMAL") || colTypeRaw.includes("FLOAT") || colTypeRaw.includes("DOUBLE") || colTypeRaw.includes("NUMERIC")) type = "DECIMAL";
-          else if (colTypeRaw.includes("DATE") || colTypeRaw.includes("TIME")) type = "DATE";
-          else if (colTypeRaw.includes("BOOL")) type = "BOOLEAN";
-          else if (colTypeRaw.includes("TEXT")) type = "TEXT";
-
-          const isPrimary = colTrim.toUpperCase().includes("PRIMARY KEY");
-          const isUnique = colTrim.toUpperCase().includes("UNIQUE");
-          const isNullable = !colTrim.toUpperCase().includes("NOT NULL");
-
-          columnDefs.push({
-            name: colName,
-            type,
-            isPrimary,
-            isUnique,
-            isNullable
-          });
-        }
-
-        const isRecreated = Boolean(db[tableKey]);
-        db[tableKey] = {
-          name: tableName,
-          columns: columnDefs,
-          rows: isRecreated ? (db[tableKey].rows.length > 0 ? db[tableKey].rows : []) : []
-        };
-
-        results.push({
-          statement: stmt,
-          type: "CREATE",
-          affectedRows: 0,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-          message: `Query OK. Table '${tableName}' ${isRecreated ? "re-created / verified" : "created"} successfully (${columnDefs.length} columns defined).`
-        });
-        continue;
-      }
-
-      // 4. ALTER TABLE
-      if (upperStmt.startsWith("ALTER TABLE")) {
-        const match = stmt.match(/ALTER\s+TABLE\s+([a-zA-Z0-9_]+)\s+(ADD|DROP|MODIFY)\s+(?:COLUMN\s+)?([a-zA-Z0-9_]+)(?:\s+([a-zA-Z0-9_()]+))?/i);
-        if (!match) {
-          throw new Error("Syntax error in ALTER TABLE statement. Supported: ADD/DROP column.");
-        }
-        const tableName = match[1];
-        const action = match[2].toUpperCase();
-        const colName = match[3];
-        const colType = match[4]?.toUpperCase() || "VARCHAR";
-        const tableKey = tableName.toLowerCase();
-
-        const targetTable = Object.values(db).find((t) => t.name.toLowerCase() === tableKey);
-        if (!targetTable) {
-          throw new Error(`Table '${tableName}' does not exist.`);
-        }
-
-        if (action === "ADD") {
-          let type: SqlColumn["type"] = "VARCHAR";
-          if (colType.includes("INT")) type = "INT";
-          else if (colType.includes("DECIMAL")) type = "DECIMAL";
-          else if (colType.includes("DATE")) type = "DATE";
-          const exists = targetTable.columns.some((c) => c.name.toLowerCase() === colName.toLowerCase());
-          if (!exists) {
-            targetTable.columns.push({ name: colName, type, isNullable: true });
-            targetTable.rows.forEach((r) => { r[colName] = null; });
-          }
-          results.push({
-            statement: stmt,
-            type: "ALTER",
-            affectedRows: targetTable.rows.length,
-            executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-            message: `Table '${targetTable.name}' altered: Added column '${colName}'.`
-          });
-        } else if (action === "DROP") {
-          targetTable.columns = targetTable.columns.filter((c) => c.name.toLowerCase() !== colName.toLowerCase());
-          targetTable.rows.forEach((r) => { delete r[colName]; });
-          results.push({
-            statement: stmt,
-            type: "ALTER",
-            affectedRows: targetTable.rows.length,
-            executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-            message: `Table '${targetTable.name}' altered: Dropped column '${colName}'.`
-          });
-        }
-        continue;
-      }
-
-      // 5. DROP TABLE
-      if (upperStmt.startsWith("DROP TABLE")) {
-        const match = stmt.match(/DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?([a-zA-Z0-9_]+)/i);
-        if (!match) throw new Error("Syntax error in DROP TABLE statement.");
-        const tableName = match[1];
-        const tableKey = tableName.toLowerCase();
-        if (db[tableKey]) {
-          delete db[tableKey];
-          results.push({
-            statement: stmt,
-            type: "DROP",
-            affectedRows: 0,
-            executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-            message: `Query OK. Table '${tableName}' dropped.`
-          });
-        } else {
-          results.push({
-            statement: stmt,
-            type: "DROP",
-            affectedRows: 0,
-            executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-            message: `Note: Table '${tableName}' does not exist, skipped.`
-          });
-        }
-        continue;
-      }
-
-      // 6. CREATE VIEW
-      if (upperStmt.startsWith("CREATE VIEW") || upperStmt.startsWith("CREATE OR REPLACE VIEW")) {
-        const match = stmt.match(/CREATE\s+(?:OR\s+REPLACE\s+)?VIEW\s+([a-zA-Z0-9_]+)\s+AS\s+([\s\S]+)/i);
-        if (!match) throw new Error("Syntax error in CREATE VIEW statement.");
-        const viewName = match[1];
-        const querySql = match[2];
-        views[viewName.toLowerCase()] = querySql;
-        results.push({
-          statement: stmt,
-          type: "VIEW",
-          affectedRows: 0,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-          message: `View '${viewName}' created successfully.`
-        });
-        continue;
-      }
-
-      // 7. TRANSACTION STATEMENTS
-      if (upperStmt === "BEGIN" || upperStmt === "BEGIN TRANSACTION" || upperStmt === "START TRANSACTION") {
-        results.push({
-          statement: stmt,
-          type: "TRANSACTION",
-          executionTimeMs: 0.1,
-          message: "Transaction started. ACID isolation active."
-        });
-        continue;
-      }
-      if (upperStmt === "COMMIT" || upperStmt === "COMMIT;") {
-        results.push({
-          statement: stmt,
-          type: "TRANSACTION",
-          executionTimeMs: 0.1,
-          message: "Transaction committed successfully. Changes persisted to storage engine."
-        });
-        continue;
-      }
-      if (upperStmt === "ROLLBACK" || upperStmt === "ROLLBACK;") {
-        results.push({
-          statement: stmt,
-          type: "TRANSACTION",
-          executionTimeMs: 0.1,
-          message: "Transaction rolled back. Uncommitted changes undone."
-        });
-        continue;
-      }
-
-      // 8. INSERT INTO
-      if (upperStmt.startsWith("INSERT INTO")) {
-        const match = stmt.match(/INSERT\s+INTO\s+([a-zA-Z0-9_]+)(?:\s*\(([^)]+)\))?\s+VALUES\s*([\s\S]+)/i);
-        if (!match) throw new Error("Syntax error in INSERT statement.");
-        const tableName = match[1];
-        const targetTable = Object.values(db).find((t) => t.name.toLowerCase() === tableName.toLowerCase());
-        if (!targetTable) throw new Error(`Table '${tableName}' does not exist.`);
-
-        const explicitCols = match[2] ? match[2].split(",").map((c) => c.trim().toLowerCase()) : targetTable.columns.map((c) => c.name.toLowerCase());
-        const valuesBlock = match[3];
-        const rowTuples = parseInsertValues(valuesBlock);
-
-        let insertedCount = 0;
-        for (const tuple of rowTuples) {
-          const newRow: Record<string, any> = {};
-          targetTable.columns.forEach((c) => { newRow[c.name] = null; });
-
-          tuple.forEach((val, idx) => {
-            const colName = explicitCols[idx];
-            const colDef = targetTable.columns.find((c) => c.name.toLowerCase() === colName);
-            if (colDef) {
-              newRow[colDef.name] = parseSqlValue(val, colDef.type);
-            }
-          });
-
-          // Check primary key constraint (allow update if already exists in playground)
-          const pkCol = targetTable.columns.find((c) => c.isPrimary);
-          if (pkCol) {
-            const existingIdx = targetTable.rows.findIndex((r) => r[pkCol.name] === newRow[pkCol.name]);
-            if (existingIdx >= 0) {
-              targetTable.rows[existingIdx] = newRow;
-              insertedCount++;
-              continue;
-            }
-          }
-
-          targetTable.rows.push(newRow);
-          insertedCount++;
-        }
-
-        results.push({
-          statement: stmt,
-          type: "INSERT",
-          affectedRows: insertedCount,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-          message: `Query OK, ${insertedCount} row${insertedCount > 1 ? "s" : ""} affected in '${targetTable.name}'.`
-        });
-        continue;
-      }
-
-      // 9. UPDATE
-      if (upperStmt.startsWith("UPDATE ")) {
-        const match = stmt.match(/UPDATE\s+([a-zA-Z0-9_]+)\s+SET\s+([\s\S]+?)(?:\s+WHERE\s+([\s\S]+))?$/i);
-        if (!match) throw new Error("Syntax error in UPDATE statement.");
-        const tableName = match[1];
-        const setClause = match[2];
-        const whereClause = match[3];
-
-        const targetTable = Object.values(db).find((t) => t.name.toLowerCase() === tableName.toLowerCase());
-        if (!targetTable) throw new Error(`Table '${tableName}' does not exist.`);
-
-        const setAssignments = parseSetClause(setClause);
-        let updatedCount = 0;
-
-        for (const row of targetTable.rows) {
-          if (!whereClause || evaluateWhere(row, whereClause)) {
-            for (const [col, valExpr] of Object.entries(setAssignments)) {
-              const matchedCol = targetTable.columns.find((c) => c.name.toLowerCase() === col.toLowerCase());
-              if (matchedCol) {
-                row[matchedCol.name] = computeAssignment(row, valExpr, matchedCol.type);
-              }
-            }
-            updatedCount++;
-          }
-        }
-
-        results.push({
-          statement: stmt,
-          type: "UPDATE",
-          affectedRows: updatedCount,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-          message: `Query OK, ${updatedCount} row${updatedCount > 1 ? "s" : ""} updated in '${targetTable.name}'.`
-        });
-        continue;
-      }
-
-      // 10. DELETE FROM
-      if (upperStmt.startsWith("DELETE FROM")) {
-        const match = stmt.match(/DELETE\s+FROM\s+([a-zA-Z0-9_]+)(?:\s+WHERE\s+([\s\S]+))?$/i);
-        if (!match) throw new Error("Syntax error in DELETE statement.");
-        const tableName = match[1];
-        const whereClause = match[2];
-
-        const targetTable = Object.values(db).find((t) => t.name.toLowerCase() === tableName.toLowerCase());
-        if (!targetTable) throw new Error(`Table '${tableName}' does not exist.`);
-
-        const initialCount = targetTable.rows.length;
-        if (!whereClause) {
-          targetTable.rows = [];
-        } else {
-          targetTable.rows = targetTable.rows.filter((r) => !evaluateWhere(r, whereClause));
-        }
-        const deletedCount = initialCount - targetTable.rows.length;
-
-        results.push({
-          statement: stmt,
-          type: "DELETE",
-          affectedRows: deletedCount,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-          message: `Query OK, ${deletedCount} row${deletedCount > 1 ? "s" : ""} deleted from '${targetTable.name}'.`
-        });
-        continue;
-      }
-
-      // 11. SELECT QUERIES & SET OPERATIONS
-      if (upperStmt.startsWith("SELECT ") || upperStmt.startsWith("WITH ")) {
-        if (/(\s+UNION\s+|\s+UNION\s+ALL\s+|\s+INTERSECT\s+|\s+EXCEPT\s+|\s+MINUS\s+)/i.test(stmt)) {
-          const setOpResult = handleSetOperations(stmt, db, views);
-          results.push({
-            ...setOpResult,
-            statement: stmt,
-            executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2)))
-          });
-          continue;
-        }
-
-        const selectRes = executeSelect(stmt, db, views);
-        results.push({
-          ...selectRes,
-          statement: stmt,
-          executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2)))
-        });
-        continue;
-      }
-
-      // Fallback
-      results.push({
-        statement: stmt,
-        type: "OTHER",
-        executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-        message: "SQL statement accepted and processed by relational engine."
-      });
-    } catch (err: any) {
-      results.push({
-        statement: stmt,
-        type: "OTHER",
-        executionTimeMs: Math.max(0.1, Number((performance.now() - startTime).toFixed(2))),
-        error: err.message || "SQL syntax or execution error."
-      });
-    }
-  }
-
-  return { results, newDb: db, newViews: views };
-}
-
-// ============================================================================
-// SELECT EXECUTOR HELPER
-// ============================================================================
-
-function executeSelect(
-  selectSql: string,
-  db: Record<string, SqlTable>,
-  views: Record<string, string>
-): QueryResult {
-  let sql = selectSql.replace(/\s+/g, " ").trim();
-
-  for (const [vName, vSql] of Object.entries(views)) {
-    const vRegex = new RegExp(`\\bFROM\\s+${vName}\\b`, "i");
-    if (vRegex.test(sql)) {
-      sql = vSql;
-      break;
-    }
-  }
-
-  const selectMatch = sql.match(/^SELECT\s+(DISTINCT\s+)?([\s\S]+?)\s+FROM\s+([\s\S]+?)(?:\s+WHERE\s+([\s\S]+?))?(?:\s+GROUP\s+BY\s+([\s\S]+?))?(?:\s+HAVING\s+([\s\S]+?))?(?:\s+ORDER\s+BY\s+([\s\S]+?))?(?:\s+LIMIT\s+(\d+))?$/i);
-
-  if (!selectMatch) {
-    const simpleMath = sql.match(/^SELECT\s+([\s\S]+)$/i);
-    if (simpleMath) {
-      const expr = simpleMath[1].trim();
-      return {
-        statement: selectSql,
-        type: "SELECT",
-        columns: ["result"],
-        rows: [{ result: expr }],
-        affectedRows: 1,
-        executionTimeMs: 0.1,
-        message: "Scalar query executed."
-      };
-    }
-    throw new Error("Invalid SELECT statement format.");
-  }
-
-  const isDistinct = Boolean(selectMatch[1]);
-  const selectColsRaw = selectMatch[2].trim();
-  const fromClause = selectMatch[3].trim();
-  const whereClause = selectMatch[4]?.trim();
-  const groupByClause = selectMatch[5]?.trim();
-  const havingClause = selectMatch[6]?.trim();
-  const orderByClause = selectMatch[7]?.trim();
-  const limitCount = selectMatch[8] ? parseInt(selectMatch[8], 10) : undefined;
-
-  let baseRows: Record<string, any>[] = resolveFromAndJoins(fromClause, db);
-
-  if (whereClause) {
-    baseRows = baseRows.filter((row) => evaluateWhere(row, whereClause));
-  }
-
-  let finalRows: Record<string, any>[] = [];
-  let displayColumns: string[] = [];
-
-  const colTokens = splitSelectColumns(selectColsRaw);
-  const hasAggregates = colTokens.some((c) => /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(c));
-
-  if (groupByClause || hasAggregates) {
-    const groupKeys = groupByClause ? groupByClause.split(",").map((k) => k.trim()) : [];
-    const groups = new Map<string, Record<string, any>[]>();
-
-    if (groupKeys.length > 0) {
-      for (const row of baseRows) {
-        const key = groupKeys.map((k) => String(getNestedValue(row, k))).join("||");
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key)!.push(row);
-      }
-    } else {
-      groups.set("__ALL__", baseRows);
-    }
-
-    for (const [_key, groupRows] of groups.entries()) {
-      const aggregatedRow: Record<string, any> = {};
-      displayColumns = [];
-
-      for (const colToken of colTokens) {
-        const { label, value } = evaluateSelectColumn(colToken, groupRows[0] || {}, groupRows);
-        aggregatedRow[label] = value;
-        if (!displayColumns.includes(label)) displayColumns.push(label);
-      }
-
-      if (!havingClause || evaluateWhere(aggregatedRow, havingClause)) {
-        finalRows.push(aggregatedRow);
-      }
-    }
-  } else {
-    for (const row of baseRows) {
-      const projectedRow: Record<string, any> = {};
-      displayColumns = [];
-
-      if (selectColsRaw === "*") {
-        for (const [k, v] of Object.entries(row)) {
-          projectedRow[k] = v;
-          if (!displayColumns.includes(k)) displayColumns.push(k);
-        }
-      } else {
-        for (const colToken of colTokens) {
-          const { label, value } = evaluateSelectColumn(colToken, row);
-          projectedRow[label] = value;
-          if (!displayColumns.includes(label)) displayColumns.push(label);
-        }
-      }
-      finalRows.push(projectedRow);
-    }
-  }
-
-  if (isDistinct) {
-    const seen = new Set<string>();
-    finalRows = finalRows.filter((r) => {
-      const serialized = JSON.stringify(r);
-      if (seen.has(serialized)) return false;
-      seen.add(serialized);
-      return true;
-    });
-  }
-
-  if (orderByClause) {
-    const orderParts = orderByClause.split(",").map((p) => p.trim());
-    finalRows.sort((a, b) => {
-      for (const part of orderParts) {
-        const [colRaw, dir] = part.split(/\s+/);
-        const isDesc = dir && dir.toUpperCase() === "DESC";
-        const valA = getNestedValue(a, colRaw);
-        const valB = getNestedValue(b, colRaw);
-
-        if (valA === valB) continue;
-        if (valA === null || valA === undefined) return 1;
-        if (valB === null || valB === undefined) return -1;
-
-        if (typeof valA === "number" && typeof valB === "number") {
-          return isDesc ? valB - valA : valA - valB;
-        }
-        return isDesc ? String(valB).localeCompare(String(valA)) : String(valA).localeCompare(String(valB));
-      }
-      return 0;
-    });
-  }
-
-  if (limitCount !== undefined && limitCount >= 0) {
-    finalRows = finalRows.slice(0, limitCount);
-  }
-
-  if (displayColumns.length === 0 && finalRows.length > 0) {
-    displayColumns = Object.keys(finalRows[0]);
-  }
-
-  return {
-    statement: selectSql,
-    type: "SELECT",
-    columns: displayColumns,
-    rows: finalRows,
-    affectedRows: finalRows.length,
-    executionTimeMs: 0.1,
-    message: `Query returned ${finalRows.length} row${finalRows.length === 1 ? "" : "s"}.`
-  };
-}
-
-function resolveFromAndJoins(fromClause: string, db: Record<string, SqlTable>): Record<string, any>[] {
-  const joinRegex = /([a-zA-Z0-9_]+)(?:\s+AS\s+([a-zA-Z0-9_]+)|\s+([a-zA-Z0-9_]+))?(?:\s+(INNER|LEFT|RIGHT|FULL)?\s*JOIN\s+([a-zA-Z0-9_]+)(?:\s+AS\s+([a-zA-Z0-9_]+)|\s+([a-zA-Z0-9_]+))?\s+ON\s+([\s\S]+))?/i;
-  const match = fromClause.match(joinRegex);
-
-  if (!match) {
-    throw new Error(`Unable to parse table reference in FROM: '${fromClause}'.`);
-  }
-
-  const primaryTableName = match[1];
-  const primaryAlias = match[2] || match[3] || primaryTableName;
-  const primaryTable = Object.values(db).find((t) => t.name.toLowerCase() === primaryTableName.toLowerCase());
-
-  if (!primaryTable) {
-    throw new Error(`Table '${primaryTableName}' does not exist.`);
-  }
-
-  if (!match[5]) {
-    return primaryTable.rows.map((row) => {
-      const flat: Record<string, any> = {};
-      for (const [k, v] of Object.entries(row)) {
-        flat[k] = v;
-        flat[`${primaryAlias}.${k}`] = v;
-        flat[`${primaryTableName}.${k}`] = v;
-      }
-      return flat;
-    });
-  }
-
-  const joinType = (match[4] || "INNER").toUpperCase();
-  const joinedTableName = match[5];
-  const joinedAlias = match[6] || match[7] || joinedTableName;
-  const onCondition = match[8];
-
-  const joinedTable = Object.values(db).find((t) => t.name.toLowerCase() === joinedTableName.toLowerCase());
-  if (!joinedTable) {
-    throw new Error(`Joined table '${joinedTableName}' does not exist.`);
-  }
-
-  const combinedRows: Record<string, any>[] = [];
-
-  for (const pRow of primaryTable.rows) {
-    let matchedAny = false;
-    for (const jRow of joinedTable.rows) {
-      const candidate: Record<string, any> = {};
-      for (const [k, v] of Object.entries(pRow)) {
-        candidate[k] = v;
-        candidate[`${primaryAlias}.${k}`] = v;
-        candidate[`${primaryTableName}.${k}`] = v;
-      }
-      for (const [k, v] of Object.entries(jRow)) {
-        candidate[k] = v;
-        candidate[`${joinedAlias}.${k}`] = v;
-        candidate[`${joinedTableName}.${k}`] = v;
-      }
-
-      if (evaluateWhere(candidate, onCondition)) {
-        combinedRows.push(candidate);
-        matchedAny = true;
-      }
-    }
-
-    if (!matchedAny && (joinType === "LEFT" || joinType === "FULL")) {
-      const candidate: Record<string, any> = {};
-      for (const [k, v] of Object.entries(pRow)) {
-        candidate[k] = v;
-        candidate[`${primaryAlias}.${k}`] = v;
-        candidate[`${primaryTableName}.${k}`] = v;
-      }
-      joinedTable.columns.forEach((col) => {
-        candidate[col.name] = null;
-        candidate[`${joinedAlias}.${col.name}`] = null;
-        candidate[`${joinedTableName}.${col.name}`] = null;
-      });
-      combinedRows.push(candidate);
-    }
-  }
-
-  return combinedRows;
-}
-
-function handleSetOperations(
-  fullSql: string,
-  db: Record<string, SqlTable>,
-  views: Record<string, string>
-): QueryResult {
-  const match = fullSql.match(/([\s\S]+?)\s+(UNION\s+ALL|UNION|INTERSECT|EXCEPT|MINUS)\s+([\s\S]+)/i);
-  if (!match) throw new Error("Could not parse SET operation.");
-
-  const leftSql = match[1].trim();
-  const operator = match[2].toUpperCase();
-  const rightSql = match[3].trim();
-
-  const leftRes = executeSelect(leftSql, db, views);
-  const rightRes = executeSelect(rightSql, db, views);
-
-  const leftRows = leftRes.rows || [];
-  const rightRows = rightRes.rows || [];
-  let merged: Record<string, any>[] = [];
-
-  if (operator === "UNION ALL") {
-    merged = [...leftRows, ...rightRows];
-  } else if (operator === "UNION") {
-    const seen = new Set<string>();
-    for (const r of [...leftRows, ...rightRows]) {
-      const s = JSON.stringify(r);
-      if (!seen.has(s)) {
-        seen.add(s);
-        merged.push(r);
-      }
-    }
-  } else if (operator === "INTERSECT") {
-    const rightSet = new Set(rightRows.map((r) => JSON.stringify(r)));
-    merged = leftRows.filter((r) => rightSet.has(JSON.stringify(r)));
-  } else if (operator === "EXCEPT" || operator === "MINUS") {
-    const rightSet = new Set(rightRows.map((r) => JSON.stringify(r)));
-    merged = leftRows.filter((r) => !rightSet.has(JSON.stringify(r)));
-  }
-
-  return {
-    statement: fullSql,
-    type: "SELECT",
-    columns: leftRes.columns || (merged[0] ? Object.keys(merged[0]) : []),
-    rows: merged,
-    affectedRows: merged.length,
-    executionTimeMs: 0.2,
-    message: `${operator} executed. Returned ${merged.length} row${merged.length === 1 ? "" : "s"}.`
-  };
-}
-
-function splitColumnDefinitions(body: string): string[] {
-  const result: string[] = [];
-  let current = "";
-  let parenDepth = 0;
-
-  for (let i = 0; i < body.length; i++) {
-    const char = body[i];
-    if (char === "(") parenDepth++;
-    else if (char === ")") parenDepth--;
-
-    if (char === "," && parenDepth === 0) {
-      result.push(current.trim());
-      current = "";
-    } else {
-      current += char;
-    }
-  }
-  if (current.trim()) result.push(current.trim());
-  return result;
-}
-
-function splitSelectColumns(clause: string): string[] {
-  const result: string[] = [];
-  let current = "";
-  let parenDepth = 0;
-
-  for (let i = 0; i < clause.length; i++) {
-    const char = clause[i];
-    if (char === "(") parenDepth++;
-    else if (char === ")") parenDepth--;
-
-    if (char === "," && parenDepth === 0) {
-      result.push(current.trim());
-      current = "";
-    } else {
-      current += char;
-    }
-  }
-  if (current.trim()) result.push(current.trim());
-  return result;
-}
-
-function parseInsertValues(valuesStr: string): string[][] {
-  const tuples: string[][] = [];
-  const tupleRegex = /\(([^)]+)\)/g;
-  let match;
-  while ((match = tupleRegex.exec(valuesStr)) !== null) {
-    const items = match[1].split(",").map((v) => v.trim().replace(/^['"]|['"]$/g, ""));
-    tuples.push(items);
-  }
-  return tuples;
-}
-
-function parseSqlValue(val: any, type: SqlColumn["type"]): any {
-  if (val === "NULL" || val === null || val === undefined) return null;
-  const str = String(val).trim().replace(/^['"]|['"]$/g, "");
-  if (type === "INT") return parseInt(str, 10) || 0;
-  if (type === "DECIMAL") return parseFloat(str) || 0;
-  if (type === "BOOLEAN") return str.toUpperCase() === "TRUE" || str === "1";
-  return str;
-}
-
-function parseSetClause(clause: string): Record<string, string> {
-  const assignments: Record<string, string> = {};
-  const pairs = clause.split(",");
-  for (const pair of pairs) {
-    const [col, ...valParts] = pair.split("=");
-    if (col && valParts.length > 0) {
-      assignments[col.trim()] = valParts.join("=").trim();
-    }
-  }
-  return assignments;
-}
-
-function computeAssignment(row: Record<string, any>, expr: string, type: SqlColumn["type"]): any {
-  const cleaned = expr.trim().replace(/^['"]|['"]$/g, "");
-  if (type === "INT" || type === "DECIMAL") {
-    let evalStr = expr;
-    for (const [k, v] of Object.entries(row)) {
-      if (typeof v === "number") {
-        evalStr = evalStr.replace(new RegExp(`\\b${k}\\b`, "g"), String(v));
-      }
-    }
-    try {
-      if (/^[0-9+\-*/. ()]+$/.test(evalStr)) {
-        const res = Function(`"use strict"; return (${evalStr})`)();
-        return type === "INT" ? Math.round(res) : parseFloat(res.toFixed(2));
-      }
-    } catch {
-      // fallback
-    }
-  }
-  return parseSqlValue(cleaned, type);
-}
-
-function evaluateSelectColumn(
-  token: string,
-  sampleRow: Record<string, any>,
-  groupRows?: Record<string, any>[]
-): { label: string; value: any } {
-  const asMatch = token.match(/^([\s\S]+?)\s+AS\s+([a-zA-Z0-9_]+)$/i);
-  let expr = token;
-  let label = token;
-
-  if (asMatch) {
-    expr = asMatch[1].trim();
-    label = asMatch[2].trim();
-  }
-
-  const countMatch = expr.match(/^COUNT\s*\(([^)]*)\)$/i);
-  if (countMatch && groupRows) {
-    const col = countMatch[1].trim();
-    if (col === "*" || col === "") {
-      return { label: asMatch ? label : `count`, value: groupRows.length };
-    }
-    const nonNullCount = groupRows.filter((r) => getNestedValue(r, col) !== null).length;
-    return { label: asMatch ? label : `count(${col})`, value: nonNullCount };
-  }
-
-  const avgMatch = expr.match(/^AVG\s*\(([^)]+)\)$/i);
-  if (avgMatch && groupRows) {
-    const col = avgMatch[1].trim();
-    const sum = groupRows.reduce((acc, r) => acc + (parseFloat(getNestedValue(r, col)) || 0), 0);
-    const avg = groupRows.length > 0 ? Number((sum / groupRows.length).toFixed(2)) : 0;
-    return { label: asMatch ? label : `avg(${col})`, value: avg };
-  }
-
-  const sumMatch = expr.match(/^SUM\s*\(([^)]+)\)$/i);
-  if (sumMatch && groupRows) {
-    const col = sumMatch[1].trim();
-    const sum = groupRows.reduce((acc, r) => acc + (parseFloat(getNestedValue(r, col)) || 0), 0);
-    return { label: asMatch ? label : `sum(${col})`, value: Number(sum.toFixed(2)) };
-  }
-
-  const minMatch = expr.match(/^MIN\s*\(([^)]+)\)$/i);
-  if (minMatch && groupRows) {
-    const col = minMatch[1].trim();
-    const vals = groupRows.map((r) => getNestedValue(r, col)).filter((v) => v !== null);
-    return { label: asMatch ? label : `min(${col})`, value: vals.length > 0 ? Math.min(...vals) : null };
-  }
-
-  const maxMatch = expr.match(/^MAX\s*\(([^)]+)\)$/i);
-  if (maxMatch && groupRows) {
-    const col = maxMatch[1].trim();
-    const vals = groupRows.map((r) => getNestedValue(r, col)).filter((v) => v !== null);
-    return { label: asMatch ? label : `max(${col})`, value: vals.length > 0 ? Math.max(...vals) : null };
-  }
-
-  const val = getNestedValue(sampleRow, expr);
-  return { label: asMatch ? label : expr, value: val !== undefined ? val : null };
-}
-
-function getNestedValue(row: Record<string, any>, key: string): any {
-  if (!row) return null;
-  const cleanKey = key.trim().replace(/^['"]|['"]$/g, "");
-  if (row[cleanKey] !== undefined) return row[cleanKey];
-
-  for (const [k, v] of Object.entries(row)) {
-    if (k.toLowerCase() === cleanKey.toLowerCase()) return v;
-  }
-
-  if (cleanKey.includes(".")) {
-    const shortKey = cleanKey.split(".")[1];
-    if (row[shortKey] !== undefined) return row[shortKey];
-  }
-
-  return null;
-}
-
-function evaluateWhere(row: Record<string, any>, condition: string): boolean {
-  if (!condition || !condition.trim()) return true;
-  const cond = condition.trim();
-
-  if (/\s+AND\s+/i.test(cond)) {
-    return cond.split(/\s+AND\s+/i).every((sub) => evaluateWhere(row, sub));
-  }
-  if (/\s+OR\s+/i.test(cond)) {
-    return cond.split(/\s+OR\s+/i).some((sub) => evaluateWhere(row, sub));
-  }
-
-  const likeMatch = cond.match(/([a-zA-Z0-9_.]+)\s+LIKE\s+['"]([^'"]+)['"]/i);
-  if (likeMatch) {
-    const val = String(getNestedValue(row, likeMatch[1]) || "").toLowerCase();
-    const pattern = likeMatch[2].toLowerCase().replace(/%/g, ".*").replace(/_/g, ".");
-    return new RegExp(`^${pattern}$`).test(val);
-  }
-
-  const inMatch = cond.match(/([a-zA-Z0-9_.]+)\s+IN\s*\(([^)]+)\)/i);
-  if (inMatch) {
-    const rowVal = getNestedValue(row, inMatch[1]);
-    const setValues = inMatch[2].split(",").map((v) => v.trim().replace(/^['"]|['"]$/g, ""));
-    return setValues.some((sv) => String(sv).toLowerCase() === String(rowVal).toLowerCase());
-  }
-
-  const betweenMatch = cond.match(/([a-zA-Z0-9_.]+)\s+BETWEEN\s+([0-9.]+)\s+AND\s+([0-9.]+)/i);
-  if (betweenMatch) {
-    const rowVal = parseFloat(getNestedValue(row, betweenMatch[1])) || 0;
-    const min = parseFloat(betweenMatch[2]);
-    const max = parseFloat(betweenMatch[3]);
-    return rowVal >= min && rowVal <= max;
-  }
-
-  const compMatch = cond.match(/([a-zA-Z0-9_.]+)\s*(>=|<=|!=|<>|=|>|<)\s*(['"][^'"]*['"]|[a-zA-Z0-9_.]+)/);
-  if (compMatch) {
-    const leftVal = getNestedValue(row, compMatch[1]);
-    const op = compMatch[2];
-    const rightRaw = compMatch[3].trim().replace(/^['"]|['"]$/g, "");
-    const rightVal = !isNaN(Number(rightRaw)) ? Number(rightRaw) : getNestedValue(row, rightRaw) ?? rightRaw;
-
-    if (op === "=") return String(leftVal).toLowerCase() === String(rightVal).toLowerCase();
-    if (op === "!=" || op === "<>") return String(leftVal).toLowerCase() !== String(rightVal).toLowerCase();
-    if (op === ">=") return Number(leftVal) >= Number(rightVal);
-    if (op === "<=") return Number(leftVal) <= Number(rightVal);
-    if (op === ">") return Number(leftVal) > Number(rightVal);
-    if (op === "<") return Number(leftVal) < Number(rightVal);
-  }
-
-  return true;
-}
-
-// ============================================================================
-// DEFAULT PRESETS
+// DEFAULT PRESETS (100% VALID SQLITE 3)
 // ============================================================================
 
 export const DEFAULT_DBMS_PRESETS = [
   {
-    label: "Exp 1: DDL & Constraints",
+    label: "DDL & Constraints",
     category: "DDL",
-    sql: `-- 1. Create Parent Table
+    sql: `-- 1. Create parent & child tables with CHECK + FOREIGN KEY constraints
 CREATE TABLE Laboratories (
-    lab_id INT PRIMARY KEY,
-    lab_name VARCHAR(60) NOT NULL UNIQUE,
-    capacity INT CHECK (capacity > 0)
+    lab_id INTEGER PRIMARY KEY,
+    lab_name TEXT NOT NULL UNIQUE,
+    capacity INTEGER NOT NULL CHECK (capacity > 0)
 );
 
--- 2. Create Child Table with Referential Integrity
 CREATE TABLE LabEquipment (
-    equip_id INT PRIMARY KEY,
-    equip_name VARCHAR(100) NOT NULL,
-    lab_id INT,
-    status VARCHAR(20) DEFAULT 'ACTIVE',
+    equip_id INTEGER PRIMARY KEY,
+    equip_name TEXT NOT NULL,
+    lab_id INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'ACTIVE',
     FOREIGN KEY (lab_id) REFERENCES Laboratories(lab_id) ON DELETE CASCADE
 );
 
--- 3. Modify Schema dynamically
-ALTER TABLE LabEquipment ADD purchase_year INT;
+-- 2. Alter schema dynamically
+ALTER TABLE LabEquipment ADD COLUMN purchase_year INTEGER;
 
--- 4. View Tables Catalog
-SHOW TABLES;`
+-- 3. Insert sample records
+INSERT INTO Laboratories (lab_id, lab_name, capacity) VALUES (1, 'AI Compute Lab', 40);
+INSERT INTO LabEquipment (equip_id, equip_name, lab_id, purchase_year) VALUES (501, 'GPU Workstation', 1, 2025);
+
+-- 4. Inspect catalog
+SELECT name, type FROM sqlite_master WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%' ORDER BY name;`,
   },
   {
-    label: "Exp 2: DML & Aggregations",
+    label: "DML & GROUP BY / HAVING",
     category: "DML",
     sql: `-- 1. Insert new student records
 INSERT INTO Students (student_id, name, email, dept_id, gpa, enrollment_year) VALUES
-(108, 'Meera Sen', 'meera.s@college.edu', 2, 3.95, 2024),
-(109, 'Rahul Dravid', 'rahul.d@college.edu', 1, 3.72, 2023);
+    (109, 'Nikhil Rao', 'nikhil.r@college.edu', 1, 3.95, 2024),
+    (110, 'Priya Menon', 'priya.m@college.edu', 2, 3.68, 2023);
 
--- 2. Query students grouped by department with average GPA
-SELECT dept_id, COUNT(*) AS total_students, AVG(gpa) AS average_gpa, MAX(gpa) AS highest_gpa
-FROM Students
-WHERE gpa >= 3.50
-GROUP BY dept_id
-ORDER BY average_gpa DESC;`
+-- 2. Aggregate GPA statistics per department
+SELECT
+    d.dept_name,
+    COUNT(s.student_id) AS student_count,
+    ROUND(AVG(s.gpa), 2) AS avg_gpa,
+    MAX(s.gpa) AS top_gpa
+FROM Departments d
+INNER JOIN Students s ON d.dept_id = s.dept_id
+GROUP BY d.dept_id, d.dept_name
+HAVING COUNT(s.student_id) >= 2
+ORDER BY avg_gpa DESC;`,
   },
   {
-    label: "Exp 3: Set Operations (UNION)",
-    category: "Set Ops",
-    sql: `-- Find distinct instructors and students in the college
-SELECT name, 'Faculty' AS designation FROM Employees
-UNION
-SELECT name, 'Student' AS designation FROM Students
-ORDER BY name ASC;`
-  },
-  {
-    label: "Exp 4: Multi-Table INNER JOIN",
+    label: "Multi-Table JOIN",
     category: "Joins",
-    sql: `-- Query enrolled students with their course names, grades, and departments
-SELECT 
+    sql: `-- Students joined with departments, enrollments, and courses
+SELECT
     s.student_id,
     s.name AS student_name,
     d.dept_name,
+    c.course_id,
     c.course_name,
     e.grade,
     e.semester
@@ -1187,94 +246,544 @@ FROM Students s
 INNER JOIN Departments d ON s.dept_id = d.dept_id
 INNER JOIN Enrollments e ON s.student_id = e.student_id
 INNER JOIN Courses c ON e.course_id = c.course_id
-WHERE s.gpa >= 3.60
-ORDER BY s.gpa DESC;`
+ORDER BY s.gpa DESC, c.course_id ASC;`,
   },
   {
-    label: "Exp 5: Database Views",
+    label: "Subqueries & CTE",
+    category: "Subquery",
+    sql: `-- Students scoring above the overall average GPA using a CTE & scalar subquery
+WITH DeptAverages AS (
+    SELECT dept_id, ROUND(AVG(gpa), 2) AS dept_avg
+    FROM Students
+    GROUP BY dept_id
+)
+SELECT
+    s.name,
+    d.dept_name,
+    s.gpa,
+    da.dept_avg,
+    ROUND((SELECT AVG(gpa) FROM Students), 2) AS campus_avg
+FROM Students s
+INNER JOIN Departments d ON s.dept_id = d.dept_id
+INNER JOIN DeptAverages da ON s.dept_id = da.dept_id
+WHERE s.gpa > (SELECT AVG(gpa) FROM Students)
+ORDER BY s.gpa DESC;`,
+  },
+  {
+    label: "Views & Triggers",
     category: "Views",
-    sql: `-- 1. Create a secure view for student honours roll
-CREATE VIEW HighAchieversView AS
+    sql: `-- 1. Create a reusable view
+CREATE VIEW IF NOT EXISTS HighAchieversView AS
 SELECT s.student_id, s.name, d.dept_name, s.gpa
 FROM Students s
-JOIN Departments d ON s.dept_id = d.dept_id
+INNER JOIN Departments d ON s.dept_id = d.dept_id
 WHERE s.gpa >= 3.80;
 
--- 2. Query the view
-SELECT * FROM HighAchieversView;`
+-- 2. Create an audit table & AFTER INSERT trigger
+CREATE TABLE IF NOT EXISTS EnrollmentAudit (
+    audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL,
+    course_id TEXT NOT NULL,
+    logged_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_enrollment_insert
+AFTER INSERT ON Enrollments
+BEGIN
+    INSERT INTO EnrollmentAudit (student_id, course_id)
+    VALUES (NEW.student_id, NEW.course_id);
+END;
+
+-- 3. Fire the trigger & query both view and audit log
+INSERT OR IGNORE INTO Enrollments (enrollment_id, student_id, course_id, grade, semester)
+VALUES (13, 105, 'AI201', 'A', 'Spring 2025');
+
+SELECT * FROM HighAchieversView ORDER BY gpa DESC;
+SELECT * FROM EnrollmentAudit;`,
   },
   {
-    label: "Exp 8: ACID Transactions",
+    label: "Transactions & PRAGMA",
     category: "ACID",
-    sql: `-- Demonstrate atomic transaction commit
-BEGIN TRANSACTION;
+    sql: `-- Verify foreign key enforcement
+PRAGMA foreign_keys;
 
-UPDATE Departments SET budget = budget + 50000 WHERE dept_id = 2;
-INSERT INTO Audit_Logs (log_id, table_name, action_type, record_id, timestamp, details)
-VALUES (10, 'Departments', 'UPDATE', '2', '2024-09-21 15:30:00', 'Budget increment granted');
-
+-- Atomic transaction with SAVEPOINT + ROLLBACK TO
+BEGIN;
+UPDATE Departments SET budget = budget + 50000 WHERE dept_id = 1;
+SAVEPOINT sp_after_ai;
+UPDATE Departments SET budget = budget - 20000 WHERE dept_id = 4;
+ROLLBACK TO sp_after_ai;
+RELEASE sp_after_ai;
 COMMIT;
 
--- Verify updated state
-SELECT dept_id, dept_name, budget FROM Departments;`
-  }
+SELECT dept_id, dept_name, budget FROM Departments ORDER BY dept_id;`,
+  },
 ];
 
+const MAX_COLLECTED_ROWS = 10000;
+const MAX_DISPLAY_ROWS = 500;
+
 // ============================================================================
-// MAIN COMPONENT - SLEEK CODING PANEL (LEETCODE / HACKERRANK STYLE AS IN PIC 2)
+// SQLITE HELPER FUNCTIONS
+// ============================================================================
+
+function escapeSqliteIdent(name: string): string {
+  return name.replace(/"/g, '""');
+}
+
+function stripLeadingSqlComments(sql: string): string {
+  let rest = sql.trimStart();
+  while (rest.length > 0) {
+    if (rest.startsWith("--")) {
+      const nl = rest.indexOf("\n");
+      rest = nl === -1 ? "" : rest.slice(nl + 1).trimStart();
+    } else if (rest.startsWith("/*")) {
+      const end = rest.indexOf("*/");
+      rest = end === -1 ? "" : rest.slice(end + 2).trimStart();
+    } else {
+      break;
+    }
+  }
+  return rest;
+}
+
+function compactStatement(sql: string): string {
+  const cleaned = stripLeadingSqlComments(sql).replace(/\s+/g, " ").trim();
+  return cleaned || sql.replace(/\s+/g, " ").trim();
+}
+
+function detectStatementType(sql: string): QueryStatementType {
+  const upper = stripLeadingSqlComments(sql).replace(/\s+/g, " ").toUpperCase();
+  if (upper.startsWith("SELECT") || upper.startsWith("WITH") || upper.startsWith("VALUES")) {
+    return "SELECT";
+  }
+  if (upper.startsWith("INSERT") || upper.startsWith("REPLACE")) return "INSERT";
+  if (upper.startsWith("UPDATE")) return "UPDATE";
+  if (upper.startsWith("DELETE")) return "DELETE";
+  if (upper.startsWith("CREATE VIEW") || upper.startsWith("CREATE TEMP VIEW") || upper.startsWith("CREATE TEMPORARY VIEW")) {
+    return "VIEW";
+  }
+  if (upper.startsWith("CREATE TRIGGER") || upper.startsWith("CREATE TEMP TRIGGER") || upper.startsWith("CREATE TEMPORARY TRIGGER")) {
+    return "TRIGGER";
+  }
+  if (upper.startsWith("CREATE INDEX") || upper.startsWith("CREATE UNIQUE INDEX")) {
+    return "INDEX";
+  }
+  if (upper.startsWith("CREATE")) return "CREATE";
+  if (upper.startsWith("ALTER")) return "ALTER";
+  if (upper.startsWith("DROP")) return "DROP";
+  if (upper.startsWith("PRAGMA")) return "PRAGMA";
+  if (
+    upper.startsWith("BEGIN") ||
+    upper.startsWith("COMMIT") ||
+    upper.startsWith("END") ||
+    upper.startsWith("ROLLBACK") ||
+    upper.startsWith("SAVEPOINT") ||
+    upper.startsWith("RELEASE")
+  ) {
+    return "TRANSACTION";
+  }
+  if (upper.startsWith("EXPLAIN")) return "EXPLAIN";
+  return "OTHER";
+}
+
+function isDmlType(type: QueryStatementType): boolean {
+  return type === "INSERT" || type === "UPDATE" || type === "DELETE";
+}
+
+function formatErrorMessage(err: unknown): string {
+  if (err instanceof Error && err.message) return err.message;
+  return String(err);
+}
+
+function formatSqlValue(value: SqlValue): string {
+  if (value === null || value === undefined) return "NULL";
+  if (value instanceof Uint8Array) {
+    const preview = Array.from(value.slice(0, 8))
+      .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
+      .join(" ");
+    return `BLOB(${value.byteLength}B${value.byteLength > 0 ? `: ${preview}${value.byteLength > 8 ? "…" : ""}` : ""})`;
+  }
+  return String(value);
+}
+
+function escapeCsvCell(value: SqlValue): string {
+  if (value === null || value === undefined) return "";
+  const str = value instanceof Uint8Array ? formatSqlValue(value) : String(value);
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+function readLiveSchema(db: Database): SchemaObject[] {
+  const catalogRes = db.exec(
+    "SELECT name, type FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY type ASC, name ASC;"
+  );
+  if (!catalogRes.length) return [];
+
+  return catalogRes[0].values.map((row) => {
+    const name = String(row[0]);
+    const objType: "table" | "view" = String(row[1]) === "view" ? "view" : "table";
+    const safeName = escapeSqliteIdent(name);
+
+    const colRes = db.exec(`PRAGMA table_info("${safeName}");`);
+    const fkCols = new Set<string>();
+
+    if (objType === "table") {
+      try {
+        const fkRes = db.exec(`PRAGMA foreign_key_list("${safeName}");`);
+        if (fkRes.length) {
+          for (const fkRow of fkRes[0].values) {
+            if (fkRow[3] !== null && fkRow[3] !== undefined) {
+              fkCols.add(String(fkRow[3]));
+            }
+          }
+        }
+      } catch {
+        // Ignore foreign_key_list errors on virtual/unusual tables
+      }
+    }
+
+    const columns: SchemaColumn[] = colRes.length
+      ? colRes[0].values.map((col) => {
+          const colName = String(col[1]);
+          return {
+            cid: Number(col[0]),
+            name: colName,
+            type: String(col[2] || "ANY").toUpperCase(),
+            notNull: Number(col[3]) === 1,
+            defaultValue: col[4] === null || col[4] === undefined ? null : String(col[4]),
+            pk: Number(col[5]) > 0,
+            isFk: fkCols.has(colName),
+          };
+        })
+      : [];
+
+    let rowCount: number | null = null;
+    try {
+      const countRes = db.exec(`SELECT COUNT(*) FROM "${safeName}";`);
+      if (countRes.length && countRes[0].values.length > 0) {
+        rowCount = Number(countRes[0].values[0][0]);
+      }
+    } catch {
+      rowCount = null;
+    }
+
+    return { name, type: objType, rowCount, columns };
+  });
+}
+
+function executeSqlStatements(db: Database, sqlScript: string): QueryResult[] {
+  const trimmed = sqlScript.trim();
+  if (!trimmed) {
+    return [
+      {
+        statement: "(empty editor)",
+        type: "OTHER",
+        executionTimeMs: 0,
+        message: "Enter one or more SQLite 3 statements to execute.",
+      },
+    ];
+  }
+
+  const results: QueryResult[] = [];
+  const iterator = db.iterateStatements(trimmed);
+  let exhausted = false;
+
+  try {
+    while (true) {
+      let stepResult: IteratorResult<ReturnType<Database["prepare"]>>;
+      const prepStart = performance.now();
+
+      try {
+        stepResult = iterator.next();
+      } catch (err) {
+        exhausted = true;
+        const elapsed = Number((performance.now() - prepStart).toFixed(2));
+        const remaining = compactStatement(iterator.getRemainingSQL() || trimmed);
+        const preview = remaining.includes(";") ? remaining.slice(0, remaining.indexOf(";") + 1) : remaining;
+        results.push({
+          statement: preview || trimmed,
+          type: detectStatementType(preview || remaining),
+          executionTimeMs: elapsed,
+          error: formatErrorMessage(err),
+        });
+        break;
+      }
+
+      if (stepResult.done) {
+        exhausted = true;
+        break;
+      }
+
+      const stmt = stepResult.value;
+      const rawStmtSql = stmt.getSQL();
+      const displaySql = compactStatement(rawStmtSql);
+      const stmtType = detectStatementType(rawStmtSql);
+      const execStart = performance.now();
+
+      try {
+        const columns = stmt.getColumnNames();
+        const rows: SqlValue[][] = [];
+        let truncated = false;
+
+        while (stmt.step()) {
+          if (columns.length > 0) {
+            if (rows.length < MAX_COLLECTED_ROWS) {
+              rows.push(stmt.get());
+            } else {
+              truncated = true;
+            }
+          }
+        }
+
+        const executionTimeMs = Number((performance.now() - execStart).toFixed(2));
+        const rowsModified = isDmlType(stmtType) ? db.getRowsModified() : undefined;
+
+        if (columns.length > 0) {
+          const rowLabel = `${rows.length} row${rows.length === 1 ? "" : "s"}`;
+          const note = truncated ? ` (capped at ${MAX_COLLECTED_ROWS.toLocaleString()} rows)` : "";
+          const modNote = rowsModified !== undefined ? `, ${rowsModified} modified` : "";
+          results.push({
+            statement: displaySql,
+            type: stmtType,
+            columns,
+            rows,
+            rowsModified,
+            executionTimeMs,
+            message: `Returned ${rowLabel}${note}${modNote}.`,
+          });
+        } else {
+          let message = "Statement executed successfully.";
+          if (rowsModified !== undefined) {
+            message = `Query OK — ${rowsModified} row${rowsModified === 1 ? "" : "s"} modified.`;
+          } else if (stmtType === "CREATE") {
+            message = "Object created successfully.";
+          } else if (stmtType === "ALTER") {
+            message = "Table schema altered successfully.";
+          } else if (stmtType === "DROP") {
+            message = "Object dropped successfully.";
+          } else if (stmtType === "VIEW") {
+            message = "View created successfully.";
+          } else if (stmtType === "TRIGGER") {
+            message = "Trigger created successfully.";
+          } else if (stmtType === "INDEX") {
+            message = "Index created successfully.";
+          } else if (stmtType === "TRANSACTION") {
+            message = "Transaction statement executed.";
+          } else if (stmtType === "PRAGMA") {
+            message = "PRAGMA applied.";
+          }
+
+          results.push({
+            statement: displaySql,
+            type: stmtType,
+            rowsModified,
+            executionTimeMs,
+            message,
+          });
+        }
+      } catch (err) {
+        const executionTimeMs = Number((performance.now() - execStart).toFixed(2));
+        results.push({
+          statement: displaySql,
+          type: stmtType,
+          executionTimeMs,
+          error: formatErrorMessage(err),
+        });
+        break;
+      }
+    }
+  } finally {
+    const closeable = iterator as typeof iterator & { return?: () => unknown };
+    if (!exhausted && typeof closeable.return === "function") {
+      closeable.return();
+    }
+  }
+
+  if (results.length === 0) {
+    return [
+      {
+        statement: compactStatement(trimmed),
+        type: "OTHER",
+        executionTimeMs: 0,
+        message: "No executable SQL statements found.",
+      },
+    ];
+  }
+
+  return results;
+}
+
+function seedNewDatabase(SQL: SqlJsStatic): Database {
+  const db = new SQL.Database();
+  db.run("PRAGMA foreign_keys = ON;");
+  db.run(SEED_SQL);
+  return db;
+}
+
+async function resolveInitSqlJs(): Promise<InitSqlJsStatic> {
+  const mod: unknown = await import("sql.js");
+  if (typeof mod === "function") return mod as InitSqlJsStatic;
+  if (mod && typeof mod === "object" && "default" in mod) {
+    const def = (mod as { default: unknown }).default;
+    if (typeof def === "function") return def as InitSqlJsStatic;
+    if (def && typeof def === "object" && "default" in def) {
+      const inner = (def as { default: unknown }).default;
+      if (typeof inner === "function") return inner as InitSqlJsStatic;
+    }
+  }
+  throw new Error("Unable to load sql.js initializer.");
+}
+
+// ============================================================================
+// MAIN COMPONENT
 // ============================================================================
 
 export function SqlCompiler({
-  title = "Interactive Relational SQL Studio",
-  subtitle = "Execute real-time DDL, DML, Complex Joins, and Relational Database Queries",
+  title = "Interactive SQLite 3 Studio",
+  subtitle = "Real SQLite 3 WebAssembly engine with foreign keys, joins, views, triggers & transactions",
   initialSql,
   presetQueries = DEFAULT_DBMS_PRESETS,
-  currentExperimentId
+  currentExperimentId,
 }: SqlCompilerProps) {
-  const [database, setDatabase] = useState<Record<string, SqlTable>>(createSeedDatabase);
-  const [views, setViews] = useState<Record<string, string>>({});
-  const [sqlCode, setSqlCode] = useState<string>(
-    initialSql ||
-      `-- Select all students with their department details
-SELECT 
-    s.student_id,
-    s.name AS student_name,
-    s.gpa,
-    d.dept_name,
-    d.location
-FROM Students s
-JOIN Departments d ON s.dept_id = d.dept_id
-WHERE s.gpa >= 3.70
-ORDER BY s.gpa DESC;`
-  );
+  const sqlStaticRef = useRef<SqlJsStatic | null>(null);
+  const dbRef = useRef<Database | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const lineNumbersRef = useRef<HTMLDivElement>(null);
+
+  const [engineStatus, setEngineStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [engineError, setEngineError] = useState<string | null>(null);
+  const [schema, setSchema] = useState<SchemaObject[]>([]);
+  const [expandedObjects, setExpandedObjects] = useState<Record<string, boolean>>({
+    Students: true,
+    Departments: true,
+  });
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+  const [sqlCode, setSqlCode] = useState<string>(initialSql || DEFAULT_INITIAL_SQL);
   const [queryResults, setQueryResults] = useState<QueryResult[]>([]);
-  const [activeBottomTab, setActiveBottomTab] = useState<"results" | "schema" | "logs" | "presets">("results");
+  const [activeBottomTab, setActiveBottomTab] = useState<"results" | "logs" | "presets">("results");
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(true);
   const [isExecuting, setIsExecuting] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
-  const [selectedTable, setSelectedTable] = useState<string>("Students");
-  const [activeLine, setActiveLine] = useState<number>(1);
+  const [totalRunMs, setTotalRunMs] = useState<number | null>(null);
 
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const refreshSchema = useCallback((db: Database) => {
+    setSchema(readLiveSchema(db));
+  }, []);
+
+  const initializeEngine = useCallback(async () => {
+    setEngineStatus("loading");
+    setEngineError(null);
+    try {
+      const initSqlJs = await resolveInitSqlJs();
+      const SQL = await initSqlJs({
+        locateFile: () => "/sql-wasm.wasm",
+      });
+      sqlStaticRef.current = SQL;
+
+      const freshDb = seedNewDatabase(SQL);
+      if (dbRef.current) {
+        dbRef.current.close();
+      }
+      dbRef.current = freshDb;
+      refreshSchema(freshDb);
+      setEngineStatus("ready");
+      return freshDb;
+    } catch (err) {
+      setEngineError(formatErrorMessage(err));
+      setEngineStatus("error");
+      return null;
+    }
+  }, [refreshSchema]);
 
   useEffect(() => {
-    if (initialSql) {
-      setSqlCode(initialSql);
+    let cancelled = false;
+    let mountedDb: Database | null = null;
+
+    async function boot() {
+      setEngineStatus("loading");
+      setEngineError(null);
+      try {
+        const initSqlJs = await resolveInitSqlJs();
+        const SQL = await initSqlJs({
+          locateFile: () => "/sql-wasm.wasm",
+        });
+        if (cancelled) return;
+
+        sqlStaticRef.current = SQL;
+        mountedDb = seedNewDatabase(SQL);
+        if (cancelled) {
+          mountedDb.close();
+          mountedDb = null;
+          return;
+        }
+
+        if (dbRef.current && dbRef.current !== mountedDb) {
+          dbRef.current.close();
+        }
+        dbRef.current = mountedDb;
+        refreshSchema(mountedDb);
+        setEngineStatus("ready");
+      } catch (err) {
+        if (!cancelled) {
+          setEngineError(formatErrorMessage(err));
+          setEngineStatus("error");
+        }
+      }
+    }
+
+    boot();
+
+    return () => {
+      cancelled = true;
+      if (mountedDb) {
+        mountedDb.close();
+        if (dbRef.current === mountedDb) {
+          dbRef.current = null;
+        }
+      }
+    };
+  }, [refreshSchema]);
+
+  useEffect(() => {
+    if (initialSql !== undefined) {
+      setSqlCode(initialSql || DEFAULT_INITIAL_SQL);
     }
   }, [initialSql]);
 
-  const handleRunSql = () => {
-    setIsExecuting(true);
-    setIsDrawerOpen(true);
-    setTimeout(() => {
-      const { results, newDb, newViews } = executeSqlEngine(sqlCode, database, views);
-      setDatabase(newDb);
-      setViews(newViews);
+  useEffect(() => {
+    if (currentExperimentId !== undefined) {
+      setQueryResults([]);
+      setTotalRunMs(null);
+    }
+  }, [currentExperimentId]);
+
+  const runSql = useCallback(
+    (codeToRun: string) => {
+      const db = dbRef.current;
+      if (!db || engineStatus !== "ready") return;
+
+      setIsExecuting(true);
+      setIsDrawerOpen(true);
+
+      const start = performance.now();
+      const results = executeSqlStatements(db, codeToRun);
+      const elapsed = Number((performance.now() - start).toFixed(2));
+
       setQueryResults(results);
-      setIsExecuting(false);
+      setTotalRunMs(elapsed);
+      refreshSchema(db);
       setActiveBottomTab("results");
-    }, 100);
-  };
+      setIsExecuting(false);
+    },
+    [engineStatus, refreshSchema]
+  );
+
+  const handleRunSql = useCallback(() => {
+    runSql(sqlCode);
+  }, [runSql, sqlCode]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
@@ -1283,471 +792,741 @@ ORDER BY s.gpa DESC;`
     }
   };
 
-  const handleResetDb = () => {
-    const seed = createSeedDatabase();
-    setDatabase(seed);
-    setViews({});
+  const handleEditorScroll = () => {
+    if (textareaRef.current && lineNumbersRef.current) {
+      lineNumbersRef.current.scrollTop = textareaRef.current.scrollTop;
+    }
+  };
+
+  const handleResetDb = useCallback(() => {
+    const SQL = sqlStaticRef.current;
+    if (!SQL) {
+      void initializeEngine();
+      return;
+    }
+
+    const start = performance.now();
+    const freshDb = seedNewDatabase(SQL);
+    if (dbRef.current) {
+      dbRef.current.close();
+    }
+    dbRef.current = freshDb;
+    const liveObjects = readLiveSchema(freshDb);
+    setSchema(liveObjects);
+    setExpandedObjects({ Students: true, Departments: true });
+    const elapsed = Number((performance.now() - start).toFixed(2));
     setQueryResults([
       {
-        statement: "-- Database Re-seeded",
+        statement: "RESET DATABASE (PRAGMA foreign_keys = ON)",
         type: "OTHER",
-        executionTimeMs: 0.1,
-        message: "Database re-initialized to default normalized seed state (Departments, Students, Courses, Enrollments, Employees)."
-      }
+        executionTimeMs: elapsed,
+        message: `Database reset and re-seeded with ${liveObjects.length} tables (Departments, Students, Courses, Enrollments).`,
+      },
     ]);
+    setTotalRunMs(elapsed);
     setIsDrawerOpen(true);
     setActiveBottomTab("results");
+  }, [initializeEngine]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(sqlCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(sqlCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleFormatSql = () => {
-    const keywords = [
-      "SELECT", "FROM", "WHERE", "GROUP BY", "HAVING", "ORDER BY", "LIMIT",
-      "INSERT INTO", "VALUES", "UPDATE", "SET", "DELETE FROM", "CREATE TABLE",
-      "ALTER TABLE", "DROP TABLE", "CREATE VIEW", "JOIN", "INNER JOIN", "LEFT JOIN",
-      "RIGHT JOIN", "FULL JOIN", "ON", "UNION ALL", "UNION", "BEGIN TRANSACTION", "COMMIT", "ROLLBACK"
-    ];
-    let formatted = sqlCode;
-    keywords.forEach((kw) => {
-      const regex = new RegExp(`\\b${kw}\\b`, "gi");
-      formatted = formatted.replace(regex, kw);
-    });
-    setSqlCode(formatted);
-  };
-
-  const handleExportCsv = (result: QueryResult) => {
-    if (!result.rows || result.rows.length === 0 || !result.columns) return;
-    const header = result.columns.join(",");
-    const rows = result.rows.map((r) => result.columns!.map((c) => `"${r[c] ?? ""}"`).join(","));
-    const csvContent = "data:text/csv;charset=utf-8," + [header, ...rows].join("\n");
-    const encodedUri = encodeURI(csvContent);
+  const handleExportCsv = (result: QueryResult, idx: number) => {
+    if (!result.columns || !result.rows || result.rows.length === 0) return;
+    const header = result.columns.map((c) => escapeCsvCell(c)).join(",");
+    const body = result.rows.map((row) => row.map((cell) => escapeCsvCell(cell)).join(","));
+    const csv = [header, ...body].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `sql_query_result_${Date.now()}.csv`);
+    link.href = url;
+    link.download = `sqlite_result_${idx + 1}_${Date.now()}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
-  const currentActiveTable = database[selectedTable.toLowerCase()] || Object.values(database)[0];
-  const totalTables = Object.keys(database).length;
-  const totalRows = Object.values(database).reduce((acc, t) => acc + t.rows.length, 0);
+  const toggleObjectExpanded = (name: string) => {
+    setExpandedObjects((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
 
-  const lines = useMemo(() => {
-    return sqlCode.split("\n");
-  }, [sqlCode]);
+  const handleQuickSelect = (objName: string) => {
+    const query = `SELECT * FROM "${escapeSqliteIdent(objName)}" LIMIT 25;`;
+    setSqlCode(query);
+    runSql(query);
+  };
+
+  const lines = useMemo(() => sqlCode.split("\n"), [sqlCode]);
+
+  const tableCount = useMemo(() => schema.filter((o) => o.type === "table").length, [schema]);
+  const viewCount = useMemo(() => schema.filter((o) => o.type === "view").length, [schema]);
+  const totalTableRows = useMemo(
+    () =>
+      schema
+        .filter((o) => o.type === "table")
+        .reduce((sum, obj) => sum + (obj.rowCount ?? 0), 0),
+    [schema]
+  );
+
+  const errorCount = useMemo(() => queryResults.filter((r) => Boolean(r.error)).length, [queryResults]);
+
+  const firstTabularResultIdx = useMemo(
+    () => queryResults.findIndex((r) => r.columns && r.rows && r.rows.length > 0),
+    [queryResults]
+  );
+
+  const getBadgeClass = (res: QueryResult): string => {
+    if (res.error) {
+      return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30";
+    }
+    if (res.type === "SELECT" || res.type === "PRAGMA" || res.type === "EXPLAIN") {
+      return "bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 border-[#2563EB]/30";
+    }
+    if (res.type === "INSERT" || res.type === "UPDATE" || res.type === "DELETE") {
+      return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30";
+    }
+    return "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30";
+  };
 
   return (
-    <div className="w-full rounded-none border border-border bg-card shadow-sm overflow-hidden flex flex-col font-sans transition-all">
-      {/* 1. TOP HEADER BAR (EXACT LEETCODE STYLE FROM PIC 2) */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-border/80 bg-card/90">
-        {/* Left: Language Selector Dropdown Pill */}
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-border/80 bg-muted/30 text-xs font-semibold text-foreground shadow-2xs hover:bg-muted/60 transition-colors cursor-pointer">
-            <Database className="h-3.5 w-3.5 text-blue-500" />
-            <span>SQL (Relational Engine)</span>
-            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground ml-0.5" />
-          </div>
+    <div className="w-full rounded-none border border-border bg-card shadow-sm overflow-hidden flex flex-col font-sans">
+      {/* 1. STUDIO HEADER (#0F172A + #2563EB) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#0F172A] text-white border-b border-slate-800">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen((open) => !open)}
+            className="inline-flex items-center justify-center h-8 w-8 rounded-none border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 hover:text-white transition-colors shrink-0"
+            title={isSidebarOpen ? "Hide Schema Browser" : "Show Schema Browser"}
+            aria-label={isSidebarOpen ? "Hide Schema Browser" : "Show Schema Browser"}
+          >
+            {isSidebarOpen ? (
+              <PanelLeftClose className="h-4 w-4" />
+            ) : (
+              <PanelLeftOpen className="h-4 w-4" />
+            )}
+          </button>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground pl-2 border-l border-border/60">
-            <span>{totalTables} Tables</span>
-            <span>•</span>
-            <span className="text-emerald-500 font-semibold">{totalRows} Rows</span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <DatabaseIcon className="h-4 w-4 text-[#60A5FA] shrink-0" />
+              <span className="text-sm font-semibold tracking-tight truncate">{title}</span>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#2563EB]/20 text-[#93C5FD] border border-[#2563EB]/40 rounded-none shrink-0">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    engineStatus === "ready"
+                      ? "bg-emerald-400"
+                      : engineStatus === "loading"
+                        ? "bg-amber-400 animate-pulse"
+                        : "bg-rose-400"
+                  }`}
+                />
+                {engineStatus === "ready"
+                  ? "SQLite 3 · WASM"
+                  : engineStatus === "loading"
+                    ? "Loading WASM"
+                    : "Engine Error"}
+              </span>
+            </div>
+            {subtitle && (
+              <p className="text-[11px] text-slate-400 truncate mt-0.5 hidden sm:block">
+                {subtitle}
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Right: Action Buttons (Clear, Run, Format/Reset - as in Pic 2) */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-slate-300 pr-2 border-r border-slate-700">
+            <span>{tableCount} tables</span>
+            {viewCount > 0 && (
+              <>
+                <span className="text-slate-600">•</span>
+                <span>{viewCount} view{viewCount === 1 ? "" : "s"}</span>
+              </>
+            )}
+            <span className="text-slate-600">•</span>
+            <span className="text-[#93C5FD]">{totalTableRows} rows</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center justify-center h-8 px-2.5 rounded-none border border-slate-700 bg-slate-800/80 text-xs font-medium text-slate-200 hover:bg-slate-700 hover:text-white transition-colors gap-1.5"
+            title="Copy SQL"
+          >
+            {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span className="hidden md:inline">{copied ? "Copied" : "Copy"}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setSqlCode("")}
-            className="inline-flex items-center justify-center h-8 px-3 rounded-none border border-border/80 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors cursor-pointer shadow-2xs"
-            title="Clear Editor Code"
+            className="inline-flex items-center justify-center h-8 px-2.5 rounded-none border border-slate-700 bg-slate-800/80 text-xs font-medium text-slate-200 hover:bg-slate-700 hover:text-white transition-colors"
+            title="Clear Editor"
           >
             Clear
           </button>
 
           <button
             type="button"
-            onClick={handleRunSql}
-            disabled={isExecuting}
-            className="inline-flex items-center justify-center h-8 px-3.5 rounded-none bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold gap-1.5 shadow-sm shadow-blue-500/20 transition-colors cursor-pointer"
-            title="Run SQL Query (Ctrl + Enter)"
+            onClick={handleResetDb}
+            disabled={engineStatus === "loading"}
+            className="inline-flex items-center justify-center h-8 px-3 rounded-none border border-slate-700 bg-slate-800 text-xs font-semibold text-slate-100 hover:bg-slate-700 hover:text-white disabled:opacity-50 transition-colors gap-1.5"
+            title="Reset Database to seed tables"
           >
-            {isExecuting ? (
-              <span className="h-3.5 w-3.5 rounded-none border-2 border-white/40 border-t-white animate-spin" />
-            ) : (
-              <Play className="h-3.5 w-3.5 fill-current" />
-            )}
-            <span className="hidden sm:inline">Run</span>
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Reset Database</span>
           </button>
 
           <button
             type="button"
-            onClick={handleResetDb}
-            className="inline-flex items-center justify-center h-8 px-3 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold gap-1.5 shadow-sm shadow-emerald-500/20 transition-colors cursor-pointer"
-            title="Reset Database to Seed State"
+            onClick={handleRunSql}
+            disabled={engineStatus !== "ready" || isExecuting}
+            className="inline-flex items-center justify-center h-8 px-3.5 rounded-none bg-[#2563EB] hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold gap-1.5 shadow-sm transition-colors"
+            title="Run SQL Query (Ctrl + Enter)"
           >
-            <Cloud className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Reset DB</span>
+            {engineStatus === "loading" || isExecuting ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Play className="h-3.5 w-3.5 fill-current" />
+            )}
+            <span>Run SQL</span>
           </button>
         </div>
       </div>
 
-      {/* 2. MAIN CODE EDITOR AREA (EXACT STYLE FROM PIC 2) */}
-      <div className="w-full relative bg-white dark:bg-slate-950 flex min-h-[300px] max-h-[460px] overflow-hidden">
-        {/* Line Numbers Column with Fold Indicators (1 v, 2 v, 3, 4...) */}
-        <div className="w-12 py-3.5 bg-slate-50/80 dark:bg-slate-900/40 select-none text-right pr-2.5 text-slate-400 dark:text-slate-600 font-mono text-xs border-r border-slate-200/60 dark:border-slate-800/60 shrink-0 space-y-0">
-          {lines.map((_, idx) => (
-            <div key={idx} className="h-6 flex items-center justify-end gap-1 leading-6">
-              <span>{idx + 1}</span>
-              {(idx === 0 || idx === 1) ? (
-                <span className="text-[9px] text-slate-300 dark:text-slate-700">v</span>
-              ) : null}
+      {/* Engine Load Error Banner */}
+      {engineStatus === "error" && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-rose-500/10 border-b border-rose-500/30 text-rose-700 dark:text-rose-400 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span className="font-mono break-all">
+              Failed to initialize SQLite 3 WebAssembly: {engineError}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void initializeEngine()}
+            className="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-none text-xs transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* 2. BODY: LIVE SCHEMA BROWSER SIDEBAR + EDITOR & RESULTS */}
+      <div className="flex flex-col lg:flex-row min-h-[500px] w-full">
+        {/* Live Schema Browser Sidebar */}
+        {isSidebarOpen && (
+          <aside className="w-full lg:w-64 xl:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-border bg-slate-50/70 dark:bg-[#0F172A]/60 flex flex-col max-h-64 lg:max-h-none">
+            <div className="flex items-center justify-between px-3.5 py-2 border-b border-border bg-card">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                <DatabaseIcon className="h-3.5 w-3.5 text-[#2563EB]" />
+                Schema Browser
+              </span>
+              <span className="text-[10px] font-mono text-muted-foreground">
+                FK: ON
+              </span>
             </div>
-          ))}
-        </div>
 
-        {/* Textarea Editor */}
-        <div className="flex-1 relative overflow-hidden">
-          <textarea
-            ref={textareaRef}
-            value={sqlCode}
-            onChange={(e) => setSqlCode(e.target.value)}
-            onKeyDown={handleKeyDown}
-            spellCheck={false}
-            placeholder="Write standard SQL statements here..."
-            className="w-full h-full p-3.5 bg-transparent text-foreground font-mono text-[13px] leading-6 resize-none focus:outline-none selection:bg-blue-500/20 overflow-auto"
-            style={{ minHeight: "300px" }}
-          />
-        </div>
-      </div>
+            <div className="flex-1 overflow-y-auto p-2 space-y-1">
+              {engineStatus === "loading" ? (
+                <div className="flex items-center gap-2 p-3 text-xs text-muted-foreground">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB]" />
+                  <span>Initializing SQLite schema…</span>
+                </div>
+              ) : schema.length === 0 ? (
+                <div className="p-3 text-xs text-muted-foreground text-center">
+                  No tables or views found.
+                </div>
+              ) : (
+                schema.map((obj) => {
+                  const isExpanded = Boolean(expandedObjects[obj.name]);
+                  const isView = obj.type === "view";
 
-      {/* 3. BOTTOM TABBED DRAWER & STATUS (EXACT MATCH TO PIC 2 BOTTOM TABS) */}
-      <div className="border-t border-border/80 bg-card flex flex-col">
-        {/* Bottom Tabs Bar */}
-        <div className="flex items-center justify-between px-4 py-2 bg-muted/20 border-b border-border/60">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
-            {/* Tab 1: Sample Tests / Query Results */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveBottomTab("results");
-                setIsDrawerOpen(true);
-              }}
-              className={`px-3 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeBottomTab === "results"
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-2xs font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-              }`}
-            >
-              <TableIcon className="h-3.5 w-3.5" />
-              <span>Sample Tests / Results</span>
-              {queryResults.length > 0 && queryResults[0].rows && (
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-1.5 py-0.2 rounded-none font-mono font-bold">
-                  {queryResults[0].rows.length}
-                </span>
-              )}
-            </button>
+                  return (
+                    <div key={`${obj.type}:${obj.name}`} className="border border-border/70 bg-card rounded-none">
+                      <div className="flex items-center justify-between gap-1 px-2 py-1.5 hover:bg-muted/50 transition-colors">
+                        <button
+                          type="button"
+                          onClick={() => toggleObjectExpanded(obj.name)}
+                          className="flex items-center gap-1.5 min-w-0 flex-1 text-left"
+                        >
+                          {isExpanded ? (
+                            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                          ) : (
+                            <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+                          )}
+                          {isView ? (
+                            <Eye className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                          ) : (
+                            <TableIcon className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
+                          )}
+                          <span className="text-xs font-mono font-semibold text-foreground truncate">
+                            {obj.name}
+                          </span>
+                        </button>
 
-            {/* Tab 2: Submissions / Schema Explorer */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveBottomTab("schema");
-                setIsDrawerOpen(true);
-              }}
-              className={`px-3 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeBottomTab === "schema"
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-2xs font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-              }`}
-            >
-              <Database className="h-3.5 w-3.5" />
-              <span>Schema Explorer</span>
-            </button>
-
-            {/* Tab 3: Custom Inputs / Console Log */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveBottomTab("logs");
-                setIsDrawerOpen(true);
-              }}
-              className={`px-3 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeBottomTab === "logs"
-                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-2xs font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-              }`}
-            >
-              <Terminal className="h-3.5 w-3.5" />
-              <span>Console Log</span>
-            </button>
-
-            {/* Tab 4: Preset Queries */}
-            {presetQueries && presetQueries.length > 0 && (
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveBottomTab("presets");
-                  setIsDrawerOpen(true);
-                }}
-                className={`px-3 py-1 rounded-none text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  activeBottomTab === "presets"
-                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 shadow-2xs font-bold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
-                }`}
-              >
-                <Zap className="h-3.5 w-3.5 text-amber-500" />
-                <span>Presets</span>
-              </button>
-            )}
-          </div>
-
-          {/* Right: Drawer Collapse/Expand Toggle Chevron */}
-          <div className="flex items-center gap-2">
-            {activeBottomTab === "results" && queryResults.length > 0 && queryResults[0].rows && (
-              <button
-                type="button"
-                onClick={() => handleExportCsv(queryResults[0])}
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground hover:text-foreground px-2 py-0.5 rounded-none border border-border/60 hover:bg-muted/40 cursor-pointer"
-                title="Export results to CSV"
-              >
-                <Download className="h-3 w-3" />
-                <span>Export CSV</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setIsDrawerOpen(!isDrawerOpen)}
-              className="p-1 rounded-none text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors cursor-pointer"
-              title={isDrawerOpen ? "Collapse drawer" : "Expand drawer"}
-            >
-              {isDrawerOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Drawer Content Panel */}
-        {isDrawerOpen && (
-          <div className="p-4 max-h-72 overflow-auto space-y-3 bg-muted/10">
-            {/* TAB 1: QUERY RESULTS / SAMPLE TESTS */}
-            {activeBottomTab === "results" && (
-              <div>
-                {queryResults.length === 0 ? (
-                  <div className="p-6 text-center text-muted-foreground text-xs space-y-1">
-                    <p className="font-semibold text-foreground">No Query Executed Yet</p>
-                    <p className="text-[11px]">Click <strong className="text-blue-600 dark:text-blue-400">Run</strong> (or press <strong className="font-mono text-foreground">Ctrl+Enter</strong>) to execute your SQL script.</p>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {queryResults.map((res, qIdx) => (
-                      <div key={qIdx} className="space-y-2">
-                        {/* Status Message / Metric Bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-none bg-card border border-border text-xs">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <Badge
-                              variant="outline"
-                              className={
-                                res.error
-                                  ? "bg-rose-500/10 text-rose-500 border-rose-500/30 text-[10px] font-mono rounded-none"
-                                  : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 text-[10px] font-mono rounded-none"
-                              }
-                            >
-                              {res.type}
-                            </Badge>
-                            <span className="font-mono text-foreground font-semibold truncate max-w-sm sm:max-w-md">
-                              {res.statement}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <Clock className="h-3 w-3 text-blue-500" />
-                              {res.executionTimeMs} ms
-                            </span>
-                            {res.affectedRows !== undefined && (
-                              <span>• {res.affectedRows} row{res.affectedRows === 1 ? "" : "s"}</span>
-                            )}
-                          </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <span className="text-[10px] font-mono px-1 py-0.5 bg-muted text-muted-foreground rounded-none">
+                            {isView ? "VIEW" : obj.rowCount ?? "—"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleQuickSelect(obj.name)}
+                            disabled={engineStatus !== "ready"}
+                            className="p-0.5 text-muted-foreground hover:text-[#2563EB] disabled:opacity-40 transition-colors"
+                            title={`Query ${obj.name}`}
+                            aria-label={`Query ${obj.name}`}
+                          >
+                            <Play className="h-3 w-3" />
+                          </button>
                         </div>
+                      </div>
 
-                        {/* Error State */}
-                        {res.error && (
-                          <div className="p-3 rounded-none bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-start gap-2">
-                            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                            <div>
-                              <span className="font-bold font-mono">SQL Error: </span>
-                              <span>{res.error}</span>
+                      {isExpanded && (
+                        <div className="border-t border-border/60 bg-slate-50/60 dark:bg-slate-950/40 divide-y divide-border/40">
+                          {obj.columns.map((col) => (
+                            <div
+                              key={`${obj.name}:${col.name}`}
+                              className="flex items-center justify-between gap-2 px-3 py-1 text-[11px] font-mono"
+                            >
+                              <div className="flex items-center gap-1.5 min-w-0">
+                                {col.pk ? (
+                                  <KeyRound
+                                    className="h-3 w-3 text-amber-500 shrink-0"
+                                    aria-label="Primary key"
+                                  />
+                                ) : col.isFk ? (
+                                  <Link2
+                                    className="h-3 w-3 text-[#2563EB] shrink-0"
+                                    aria-label="Foreign key"
+                                  />
+                                ) : (
+                                  <span className="w-3 shrink-0" />
+                                )}
+                                <span
+                                  className={`truncate ${
+                                    col.pk ? "font-bold text-foreground" : "text-foreground/85"
+                                  }`}
+                                >
+                                  {col.name}
+                                </span>
+                              </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <span className="text-[10px] text-[#2563EB] dark:text-blue-400">
+                                  {col.type}
+                                </span>
+                                {col.notNull && !col.pk && (
+                                  <span
+                                    className="text-[9px] text-muted-foreground"
+                                    title="NOT NULL"
+                                  >
+                                    NN
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </aside>
+        )}
+
+        {/* Right Workspace: Editor + Results Drawer */}
+        <div className="flex-1 min-w-0 flex flex-col">
+          {/* Code Editor */}
+          <div className="w-full relative bg-white dark:bg-[#0B1120] flex h-[260px] sm:h-[300px] overflow-hidden">
+            <div
+              ref={lineNumbersRef}
+              aria-hidden="true"
+              className="w-11 py-3.5 bg-slate-50 dark:bg-[#0F172A] select-none text-right pr-2.5 text-slate-400 dark:text-slate-500 font-mono text-xs border-r border-border shrink-0 overflow-hidden"
+            >
+              {lines.map((_, idx) => (
+                <div key={idx} className="h-6 leading-6">
+                  {idx + 1}
+                </div>
+              ))}
+            </div>
+
+            <textarea
+              ref={textareaRef}
+              value={sqlCode}
+              onChange={(e) => setSqlCode(e.target.value)}
+              onKeyDown={handleKeyDown}
+              onScroll={handleEditorScroll}
+              spellCheck={false}
+              aria-label="SQLite 3 query editor"
+              placeholder="Write SQLite 3 queries here (Ctrl+Enter to run)..."
+              className="flex-1 h-full p-3.5 bg-transparent text-[#0F172A] dark:text-slate-100 font-mono text-[13px] leading-6 resize-none focus:outline-none selection:bg-[#2563EB]/20 overflow-auto"
+            />
+          </div>
+
+          {/* Bottom Tabbed Drawer */}
+          <div className="border-t border-border bg-card flex flex-col flex-1 min-h-0">
+            <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-muted/40 border-b border-border">
+              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveBottomTab("results");
+                    setIsDrawerOpen(true);
+                  }}
+                  className={`px-2.5 py-1 rounded-none text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap border ${
+                    activeBottomTab === "results"
+                      ? "bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 border-[#2563EB]/30"
+                      : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  <TableIcon className="h-3.5 w-3.5" />
+                  <span>Results</span>
+                  {queryResults.length > 0 && (
+                    <span
+                      className={`text-[10px] px-1.5 rounded-none font-mono font-bold ${
+                        errorCount > 0
+                          ? "bg-rose-500/20 text-rose-600 dark:text-rose-400"
+                          : "bg-[#2563EB]/15 text-[#2563EB] dark:text-blue-400"
+                      }`}
+                    >
+                      {queryResults.length}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveBottomTab("logs");
+                    setIsDrawerOpen(true);
+                  }}
+                  className={`px-2.5 py-1 rounded-none text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap border ${
+                    activeBottomTab === "logs"
+                      ? "bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 border-[#2563EB]/30"
+                      : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  <Terminal className="h-3.5 w-3.5" />
+                  <span>Execution Log</span>
+                </button>
+
+                {presetQueries && presetQueries.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveBottomTab("presets");
+                      setIsDrawerOpen(true);
+                    }}
+                    className={`px-2.5 py-1 rounded-none text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap border ${
+                      activeBottomTab === "presets"
+                        ? "bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 border-[#2563EB]/30"
+                        : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    <Zap className="h-3.5 w-3.5 text-amber-500" />
+                    <span>Presets</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                {totalRunMs !== null && (
+                  <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
+                    <Clock className="h-3 w-3 text-[#2563EB]" />
+                    {totalRunMs} ms
+                  </span>
+                )}
+
+                {activeBottomTab === "results" && firstTabularResultIdx >= 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleExportCsv(queryResults[firstTabularResultIdx], firstTabularResultIdx)
+                    }
+                    className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground hover:text-foreground px-2 py-0.5 rounded-none border border-border hover:bg-muted transition-colors"
+                    title="Export first result set as CSV"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>CSV</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setIsDrawerOpen((open) => !open)}
+                  className="p-1 rounded-none text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  title={isDrawerOpen ? "Collapse panel" : "Expand panel"}
+                  aria-label={isDrawerOpen ? "Collapse panel" : "Expand panel"}
+                >
+                  {isDrawerOpen ? (
+                    <ChevronDown className="h-4 w-4" />
+                  ) : (
+                    <ChevronUp className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {isDrawerOpen && (
+              <div className="p-3.5 max-h-80 overflow-auto space-y-3 bg-muted/10 flex-1">
+                {/* TAB 1: RESULTS */}
+                {activeBottomTab === "results" && (
+                  <div>
+                    {queryResults.length === 0 ? (
+                      <div className="p-6 text-center text-muted-foreground text-xs space-y-1">
+                        <p className="font-semibold text-foreground">
+                          {engineStatus === "ready"
+                            ? "SQLite 3 WebAssembly Engine Ready"
+                            : engineStatus === "loading"
+                              ? "Loading SQLite 3 WebAssembly…"
+                              : "SQLite Engine Unavailable"}
+                        </p>
+                        <p className="text-[11px]">
+                          Press{" "}
+                          <strong className="font-mono text-foreground">Ctrl+Enter</strong> or click{" "}
+                          <strong className="text-[#2563EB] dark:text-blue-400">Run SQL</strong> to
+                          execute real SQLite 3 statements against the live in-memory database.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="space-y-3">
+                        {queryResults.map((res, qIdx) => {
+                          const hasRows = Boolean(res.columns && res.rows && res.rows.length > 0);
+                          const displayRows = res.rows ? res.rows.slice(0, MAX_DISPLAY_ROWS) : [];
+
+                          return (
+                            <div key={qIdx} className="space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-none bg-card border border-border text-xs">
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <Badge
+                                    variant="outline"
+                                    className={`text-[10px] font-mono rounded-none shrink-0 ${getBadgeClass(res)}`}
+                                  >
+                                    {res.type}
+                                  </Badge>
+                                  <span className="font-mono text-foreground font-medium truncate max-w-xs sm:max-w-lg">
+                                    {res.statement}
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center gap-2.5 text-[11px] font-mono text-muted-foreground shrink-0">
+                                  <span className="flex items-center gap-1">
+                                    <Clock className="h-3 w-3 text-[#2563EB]" />
+                                    {res.executionTimeMs} ms
+                                  </span>
+                                  {res.rowsModified !== undefined && (
+                                    <span className="text-emerald-700 dark:text-emerald-400">
+                                      {res.rowsModified} modified
+                                    </span>
+                                  )}
+                                  {res.columns && (
+                                    <span>
+                                      {res.rows?.length ?? 0} row
+                                      {res.rows?.length === 1 ? "" : "s"}
+                                    </span>
+                                  )}
+                                  {hasRows && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleExportCsv(res, qIdx)}
+                                      className="inline-flex items-center gap-1 px-1.5 py-0.5 border border-border hover:bg-muted text-foreground rounded-none transition-colors"
+                                      title="Export this result set as CSV"
+                                    >
+                                      <Download className="h-3 w-3" />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+
+                              {res.error && (
+                                <div className="p-2.5 rounded-none bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 text-xs flex items-start gap-2">
+                                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                                  <div className="font-mono break-words">
+                                    <span className="font-bold">SQLite Error: </span>
+                                    <span>{res.error}</span>
+                                  </div>
+                                </div>
+                              )}
+
+                              {!res.error && res.message && (
+                                <div className="px-2.5 py-1.5 rounded-none bg-emerald-500/5 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[11px] flex items-center gap-2 font-mono">
+                                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                                  <span>{res.message}</span>
+                                </div>
+                              )}
+
+                              {!res.error && res.columns && res.columns.length > 0 && (
+                                <div className="border border-border rounded-none overflow-x-auto bg-card">
+                                  <table className="w-full text-left text-xs border-collapse">
+                                    <thead className="bg-[#0F172A] text-slate-100 font-semibold border-b border-border">
+                                      <tr>
+                                        <th className="px-2.5 py-2 w-10 text-center font-mono text-[10px] text-slate-400 border-r border-slate-700">
+                                          #
+                                        </th>
+                                        {res.columns.map((col, cIdx) => (
+                                          <th
+                                            key={`${cIdx}-${col}`}
+                                            className="px-2.5 py-2 font-mono text-[11px] whitespace-nowrap"
+                                          >
+                                            {col}
+                                          </th>
+                                        ))}
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-border/50 font-mono">
+                                      {displayRows.length === 0 ? (
+                                        <tr>
+                                          <td
+                                            colSpan={res.columns.length + 1}
+                                            className="px-3 py-3 text-center text-muted-foreground italic"
+                                          >
+                                            0 rows returned
+                                          </td>
+                                        </tr>
+                                      ) : (
+                                        displayRows.map((row, rIdx) => (
+                                          <tr
+                                            key={rIdx}
+                                            className="hover:bg-muted/40 transition-colors"
+                                          >
+                                            <td className="px-2.5 py-1.5 text-center text-muted-foreground text-[10px] border-r border-border/50 bg-muted/20">
+                                              {rIdx + 1}
+                                            </td>
+                                            {res.columns!.map((_, cIdx) => {
+                                              const val = row[cIdx];
+                                              return (
+                                                <td
+                                                  key={cIdx}
+                                                  className="px-2.5 py-1.5 text-foreground whitespace-nowrap"
+                                                >
+                                                  {val === null || val === undefined ? (
+                                                    <span className="text-muted-foreground/60 italic">
+                                                      NULL
+                                                    </span>
+                                                  ) : typeof val === "number" ? (
+                                                    <span className="text-[#2563EB] dark:text-blue-400 font-semibold tabular-nums">
+                                                      {val}
+                                                    </span>
+                                                  ) : val instanceof Uint8Array ? (
+                                                    <span className="text-amber-600 dark:text-amber-400">
+                                                      {formatSqlValue(val)}
+                                                    </span>
+                                                  ) : (
+                                                    String(val)
+                                                  )}
+                                                </td>
+                                              );
+                                            })}
+                                          </tr>
+                                        ))
+                                      )}
+                                    </tbody>
+                                  </table>
+                                  {res.rows && res.rows.length > MAX_DISPLAY_ROWS && (
+                                    <div className="px-3 py-1.5 text-[11px] font-mono text-muted-foreground bg-muted/30 border-t border-border">
+                                      Showing first {MAX_DISPLAY_ROWS} of{" "}
+                                      {res.rows.length.toLocaleString()} rows. Use CSV export to
+                                      download all collected rows.
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* TAB 2: EXECUTION LOG */}
+                {activeBottomTab === "logs" && (
+                  <div className="space-y-1.5 font-mono text-xs">
+                    {queryResults.length === 0 ? (
+                      <div className="text-muted-foreground p-4 text-center">
+                        [SQLite 3 WASM] Ready — {tableCount} tables, {viewCount} views, foreign keys
+                        enabled.
+                      </div>
+                    ) : (
+                      queryResults.map((res, idx) => (
+                        <div
+                          key={idx}
+                          className={`p-2 rounded-none bg-card border flex items-start justify-between gap-3 ${
+                            res.error ? "border-rose-500/40" : "border-border"
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div
+                              className={`truncate ${
+                                res.error
+                                  ? "text-rose-600 dark:text-rose-400"
+                                  : "text-[#2563EB] dark:text-blue-400"
+                              }`}
+                            >
+                              &gt; {res.statement}
+                            </div>
+                            <div className="text-[11px] text-muted-foreground mt-0.5 break-words">
+                              {res.error ? `ERROR: ${res.error}` : res.message}
                             </div>
                           </div>
-                        )}
+                          <span className="text-[11px] text-muted-foreground shrink-0 tabular-nums">
+                            {res.executionTimeMs} ms
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                )}
 
-                        {/* Success / Info Message */}
-                        {res.message && !res.error && (
-                          <div className="p-2.5 rounded-none bg-emerald-500/5 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-2 font-mono">
-                            <CheckCircle2 className="h-4 w-4 shrink-0" />
-                            <span>{res.message}</span>
-                          </div>
-                        )}
-
-                        {/* Tabular Data Grid */}
-                        {res.rows && res.rows.length > 0 && res.columns && (
-                          <div className="border border-border rounded-none overflow-hidden shadow-2xs bg-card">
-                            <table className="w-full text-left text-xs border-collapse">
-                              <thead className="bg-muted/80 text-muted-foreground font-semibold sticky top-0 border-b border-border">
-                                <tr>
-                                  <th className="p-2.5 w-10 text-center font-mono text-[10px] text-muted-foreground/60 border-r border-border/50">#</th>
-                                  {res.columns.map((col, cIdx) => (
-                                    <th key={cIdx} className="p-2.5 font-mono text-foreground font-bold">{col}</th>
-                                  ))}
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-border/40 font-mono">
-                                {res.rows.map((row, rIdx) => (
-                                  <tr key={rIdx} className="hover:bg-muted/30 transition-colors">
-                                    <td className="p-2.5 text-center text-muted-foreground/60 text-[10px] border-r border-border/50 bg-muted/10">{rIdx + 1}</td>
-                                    {res.columns!.map((col, cIdx) => {
-                                      const val = row[col];
-                                      return (
-                                        <td key={cIdx} className="p-2.5 text-foreground/90 whitespace-nowrap">
-                                          {val === null ? (
-                                            <span className="text-muted-foreground/50 italic">NULL</span>
-                                          ) : typeof val === "number" ? (
-                                            <span className="text-emerald-500 font-bold">{val}</span>
-                                          ) : (
-                                            String(val)
-                                          )}
-                                        </td>
-                                      );
-                                    })}
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        )}
-                      </div>
+                {/* TAB 3: PRESETS */}
+                {activeBottomTab === "presets" && presetQueries && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+                    {presetQueries.map((preset, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        disabled={engineStatus !== "ready"}
+                        onClick={() => {
+                          setSqlCode(preset.sql);
+                          runSql(preset.sql);
+                        }}
+                        className="p-2.5 rounded-none border border-border bg-card hover:border-[#2563EB]/50 hover:bg-[#2563EB]/5 disabled:opacity-50 text-left text-xs transition-colors space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-foreground flex items-center gap-1.5 truncate">
+                            <Zap className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                            <span className="truncate">{preset.label}</span>
+                          </span>
+                          {preset.category && (
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 bg-muted text-muted-foreground rounded-none shrink-0">
+                              {preset.category}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-muted-foreground line-clamp-1 font-mono">
+                          {compactStatement(preset.sql)}
+                        </p>
+                      </button>
                     ))}
                   </div>
                 )}
               </div>
             )}
-
-            {/* TAB 2: SCHEMA EXPLORER */}
-            {activeBottomTab === "schema" && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                  {Object.values(database).map((table) => {
-                    const isSelected = selectedTable.toLowerCase() === table.name.toLowerCase();
-                    return (
-                      <button
-                        key={table.name}
-                        onClick={() => setSelectedTable(table.name)}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none border text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                          isSelected
-                            ? "bg-primary text-primary-foreground border-primary shadow-2xs"
-                            : "bg-card hover:bg-muted text-muted-foreground hover:text-foreground border-border"
-                        }`}
-                      >
-                        <TableIcon className="h-3.5 w-3.5" />
-                        <span>{table.name}</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded-none bg-muted text-muted-foreground font-mono">
-                          {table.rows.length}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {currentActiveTable && (
-                  <div className="border border-border rounded-none overflow-hidden bg-card text-xs">
-                    <table className="w-full text-left font-mono">
-                      <thead className="bg-muted/60 text-muted-foreground border-b border-border">
-                        <tr>
-                          <th className="p-2 font-semibold">Column Name</th>
-                          <th className="p-2 font-semibold">Type</th>
-                          <th className="p-2 font-semibold">Constraint</th>
-                          <th className="p-2 font-semibold">Nullable</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border/50">
-                        {currentActiveTable.columns.map((col, idx) => (
-                          <tr key={idx} className="hover:bg-muted/20">
-                            <td className="p-2 font-bold text-foreground flex items-center gap-1.5">
-                              {col.isPrimary && <KeyRound className="h-3.5 w-3.5 text-amber-500" />}
-                              <span>{col.name}</span>
-                            </td>
-                            <td className="p-2 text-blue-500 font-semibold">{col.type}</td>
-                            <td className="p-2">
-                              {col.isPrimary ? (
-                                <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 text-[10px] rounded-none">PRIMARY KEY</Badge>
-                              ) : col.isUnique ? (
-                                <Badge variant="outline" className="text-[10px] border-blue-500/30 text-blue-400 rounded-none">UNIQUE</Badge>
-                              ) : "—"}
-                            </td>
-                            <td className="p-2 text-muted-foreground">{col.isNullable !== false ? "YES" : "NO"}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* TAB 3: CONSOLE LOG */}
-            {activeBottomTab === "logs" && (
-              <div className="space-y-1.5 font-mono text-xs">
-                {queryResults.length === 0 ? (
-                  <div className="text-muted-foreground p-3 text-center">[SYSTEM] Engine online with 6 tables ready.</div>
-                ) : (
-                  queryResults.map((r, idx) => (
-                    <div key={idx} className="p-2 rounded-none bg-card border border-border flex items-center justify-between">
-                      <span className="text-blue-500">&gt; {r.statement}</span>
-                      <span className="text-[11px] text-muted-foreground">{r.executionTimeMs} ms</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-
-            {/* TAB 4: PRESETS */}
-            {activeBottomTab === "presets" && presetQueries && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
-                {presetQueries.map((preset, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      setSqlCode(preset.sql);
-                      setTimeout(() => {
-                        const { results, newDb, newViews } = executeSqlEngine(preset.sql, database, views);
-                        setDatabase(newDb);
-                        setViews(newViews);
-                        setQueryResults(results);
-                        setActiveBottomTab("results");
-                      }, 50);
-                    }}
-                    className="p-2.5 rounded-none border border-border bg-card hover:border-blue-500/40 hover:bg-blue-500/5 text-left text-xs transition-all cursor-pointer shadow-2xs space-y-1"
-                  >
-                    <div className="font-bold text-foreground flex items-center gap-1.5">
-                      <Zap className="h-3.5 w-3.5 text-amber-500" />
-                      <span>{preset.label}</span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground line-clamp-1 font-mono">{preset.sql}</p>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

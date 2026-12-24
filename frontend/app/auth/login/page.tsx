@@ -165,7 +165,7 @@ export default function AuthLoginPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F4F5F7] dark:bg-slate-950">
+    <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
 
       <main className="flex-1 flex flex-col items-center justify-start pt-28 sm:pt-32 pb-16 px-4">
@@ -241,7 +241,7 @@ export default function AuthLoginPage() {
 
               <Button
                 asChild
-                className="w-full bg-[#00446D] hover:bg-[#003352] text-white text-xs font-semibold gap-2 py-5 rounded-xl cursor-pointer"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold gap-2 py-5 rounded-xl cursor-pointer"
               >
                 <Link href="/dashboard">
                   <span>Enter Student Dashboard</span>
@@ -445,7 +445,7 @@ export default function AuthLoginPage() {
                 <Button
                   type="submit"
                   disabled={submitting || googleSubmitting || authLoading}
-                  className="w-full h-11 bg-[#00446D] hover:bg-[#003352] text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                  className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
                 >
                   {submitting ? (
                     <>

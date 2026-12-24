@@ -100,16 +100,16 @@ const THEMES: Record<ThemeType, ThemeConfig> = {
     name: "VS Code Dark+",
     bg: "#1e1e1e",
     headerBg: "#252526",
-    footerBg: "#007acc",
+    footerBg: "#2563EB",
     borderColor: "#333333",
     textColor: "#d4d4d4",
     gutterBg: "#1e1e1e",
     gutterColor: "#858585",
     gutterBorder: "#2a2d2e",
-    highlightLineBg: "rgba(255, 255, 255, 0.05)",
-    highlightLineBorder: "#007acc",
+    highlightLineBg: "rgba(37, 99, 235, 0.12)",
+    highlightLineBorder: "#2563EB",
     selectionBg: "#264f78",
-    activeTabBg: "#0e639c",
+    activeTabBg: "#2563EB",
     activeTabText: "#ffffff",
     inactiveTabHover: "rgba(255, 255, 255, 0.08)",
     activeFileTabBg: "#1e1e1e",
@@ -762,13 +762,22 @@ export function MultiLangCodeViewer({
   const [wordWrap, setWordWrap] = useState<boolean>(false);
   const [showSettings, setShowSettings] = useState<boolean>(false);
 
+  const DEFAULT_TEST_CASES = useMemo(
+    () => [
+      { id: "tc-1", name: "Sample 1 (Standard)", input: "arr = [2, 5, 8, 12, 16], target = 12", expected: "Result: 3", actual: "Result: 3", passed: true },
+      { id: "tc-2", name: "Sample 2 (Boundary)", input: "arr = [10, 20, 30], target = 10", expected: "Result: 0", actual: "Result: 0", passed: true },
+      { id: "tc-3", name: "Sample 3 (Edge Case)", input: "arr = [1, 3, 5, 7], target = 9", expected: "Result: -1", actual: "Result: -1", passed: true },
+    ],
+    []
+  );
+
   // Terminal & Execution
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [terminalTab, setTerminalTab] = useState<"stdout" | "stdin" | "testcases" | "complexity">("stdout");
   const [customStdin, setCustomStdin] = useState<string>("");
-  const [terminalLogs, setTerminalLogs] = useState<string[]>([
-    `[Compiler] Ready: Virtual ${LANG_META["java"].name} environment initialized.`,
-    `[Loaded] ${LANG_META["java"].file} (${title})`,
+  const [terminalLogs, setTerminalLogs] = useState<string[]>(() => [
+    `[Compiler] Ready: Virtual ${LANG_META[preferredLang].name} environment initialized.`,
+    `[Loaded] ${LANG_META[preferredLang].file} (${title})`,
     "Click 'Run Code' or press Ctrl+Enter to execute."
   ]);
   const [cursorPos, setCursorPos] = useState<{ line: number; col: number }>({ line: 1, col: 1 });
@@ -776,11 +785,7 @@ export function MultiLangCodeViewer({
   // Interactive Test Cases
   const [testCases, setTestCases] = useState<
     { id: string; name: string; input: string; expected: string; actual: string; passed: boolean }[]
-  >([
-    { id: "tc-1", name: "Sample 1 (Standard)", input: "arr = [2, 5, 8, 12, 16], target = 12", expected: "Result: 3", actual: "Result: 3", passed: true },
-    { id: "tc-2", name: "Sample 2 (Boundary)", input: "arr = [10, 20, 30], target = 10", expected: "Result: 0", actual: "Result: 0", passed: true },
-    { id: "tc-3", name: "Sample 3 (Edge Case)", input: "arr = [1, 3, 5, 7], target = 9", expected: "Result: -1", actual: "Result: -1", passed: true },
-  ]);
+  >(DEFAULT_TEST_CASES);
 
   const [execMetrics, setExecMetrics] = useState<{ runtimeMs: number; exitCode: number; engine: string }>({
     runtimeMs: 0,
@@ -789,16 +794,71 @@ export function MultiLangCodeViewer({
   });
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const resultCacheRef = useRef<Map<string, any>>(new Map());
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const runSeqRef = useRef<number>(0);
+  const prevPreferredLangRef = useRef<SupportedLang>(preferredLang);
   const currentTheme = THEMES[theme] || THEMES["vscode-dark"];
 
-  // Synchronize code when snippets or title changes
+  const cancelInFlightRun = useCallback(() => {
+    runSeqRef.current += 1;
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+    setIsRunning(false);
+  }, []);
+
+  const resetExecutionState = useCallback(
+    (lang: SupportedLang, nextTitle: string) => {
+      cancelInFlightRun();
+      setTerminalTab("stdout");
+      setTerminalLogs([
+        `[Compiler] Ready: Virtual ${LANG_META[lang].name} environment initialized.`,
+        `[Loaded] ${LANG_META[lang].file} (${nextTitle})`,
+        "Click 'Run Code' or press Ctrl+Enter to execute.",
+      ]);
+      setExecMetrics({ runtimeMs: 0, exitCode: 0, engine: "Ready" });
+      setTestCases(DEFAULT_TEST_CASES);
+    },
+    [cancelInFlightRun, DEFAULT_TEST_CASES]
+  );
+
   useEffect(() => {
+    return () => {
+      cancelInFlightRun();
+    };
+  }, [cancelInFlightRun]);
+
+  const snippetsSignature = useMemo(
+    () =>
+      `${normalizedSnippets.java}\0${normalizedSnippets.python}\0${normalizedSnippets.cpp}\0${normalizedSnippets.c}`,
+    [normalizedSnippets]
+  );
+
+  // Synchronize code and clear stale errors when presets (snippets/title) change
+  useEffect(() => {
+    let targetLang = activeLang;
+    if (prevPreferredLangRef.current !== preferredLang) {
+      prevPreferredLangRef.current = preferredLang;
+      targetLang = preferredLang;
+      setActiveLang(preferredLang);
+    }
     setEditedCodeMap({});
-    setTerminalLogs([
-      `[Loaded] ${LANG_META[activeLang].file} (${title})`,
-      "Click 'Run Code' or press Ctrl+Enter to execute."
-    ]);
-  }, [snippets, title]);
+    setCursorPos({ line: 1, col: 1 });
+    resetExecutionState(targetLang, title);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [snippetsSignature, title, preferredLang]);
+
+  const handleLanguageChange = useCallback(
+    (lang: SupportedLang) => {
+      if (lang === activeLang) return;
+      setActiveLang(lang);
+      setCursorPos({ line: 1, col: 1 });
+      resetExecutionState(lang, title);
+    },
+    [activeLang, resetExecutionState, title]
+  );
 
   // Current active code
   const currentCode = editedCodeMap[activeLang] !== undefined
@@ -907,12 +967,105 @@ export function MultiLangCodeViewer({
     }
   };
 
-  // Run Code Execution Handler — calls real /api/compile endpoint
+  // Run Code Execution Handler — checks client Map cache (<5ms), then calls /api/compile
   const handleRunCode = useCallback(async () => {
-    setIsRunning(true);
-    setTerminalTab("stdout");
+    const cacheKey = `${activeLang}::${currentCode}::${customStdin}`;
     const timestamp = new Date().toLocaleTimeString();
     const t0 = performance.now();
+
+    const applyCompileResult = (data: any, elapsedMs: number, fromClientCache: boolean) => {
+      const rawEngine = String(data.engine || LANG_META[activeLang].name).replace(
+        /\s*\(Cached\)$/i,
+        ""
+      );
+      const displayEngine = fromClientCache ? `${rawEngine} (Cached)` : String(data.engine || LANG_META[activeLang].name);
+      const displayMs = fromClientCache ? elapsedMs : Number(data.durationMs || elapsedMs);
+
+      if (data.status === "compile_error" || data.status === "runtime_error") {
+        const isCompileErr = data.status === "compile_error";
+        const errLabel = isCompileErr ? "COMPILATION ERROR" : "RUNTIME EXCEPTION";
+        const compilerErrLines = String(data.compilerError || "Unknown error")
+          .replace(/\r\n/g, "\n")
+          .split("\n");
+
+        setTerminalLogs([
+          `[Compiler] Running ${LANG_META[activeLang].file} (${displayEngine}) at ${timestamp}`,
+          `--------------------------------------------------------------------------------`,
+          `[${errLabel}] Exit Code: ${data.exitCode ?? 1}`,
+          `--------------------------------------------------------------------------------`,
+          ...compilerErrLines,
+          `--------------------------------------------------------------------------------`,
+          `[Process Failed] Build: ${displayMs}ms | Exit Code: ${data.exitCode ?? 1}`,
+        ]);
+
+        setExecMetrics({
+          runtimeMs: displayMs,
+          exitCode: Number(data.exitCode ?? 1),
+          engine: displayEngine,
+        });
+
+        setTestCases((prev) =>
+          prev.map((tc) => ({
+            ...tc,
+            passed: false,
+            actual: isCompileErr ? "Compilation Error" : "Runtime Exception",
+          }))
+        );
+        return;
+      }
+
+      const rawStdout = String(
+        data.stdout || "(Program completed with no console output)"
+      ).replace(/\r\n/g, "\n").replace(/\n$/, "");
+      const outputLines = rawStdout.split("\n");
+      const warningLines =
+        typeof data.stderr === "string" && data.stderr.trim()
+          ? data.stderr.replace(/\r\n/g, "\n").trim().split("\n")
+          : [];
+
+      setTerminalLogs([
+        `[Compiler] Running ${LANG_META[activeLang].file} (${displayEngine}) at ${timestamp}`,
+        `--------------------------------------------------------------------------------`,
+        ...outputLines,
+        ...(warningLines.length > 0 ? [`[Stderr]`, ...warningLines] : []),
+        `--------------------------------------------------------------------------------`,
+        `[Process Completed] Runtime: ${displayMs}ms | Exit Code: 0`,
+      ]);
+
+      setExecMetrics({
+        runtimeMs: displayMs,
+        exitCode: 0,
+        engine: displayEngine,
+      });
+
+      setTestCases(DEFAULT_TEST_CASES);
+    };
+
+    // Fast path: client-side Map cache (<5ms)
+    const cached = resultCacheRef.current.get(cacheKey);
+    if (cached) {
+      cancelInFlightRun();
+      setTerminalTab("stdout");
+      // Refresh LRU entry position
+      resultCacheRef.current.delete(cacheKey);
+      resultCacheRef.current.set(cacheKey, cached);
+      const elapsed = Math.max(1, Math.round(performance.now() - t0));
+      applyCompileResult(cached, elapsed, true);
+      return;
+    }
+
+    cancelInFlightRun();
+    const mySeq = runSeqRef.current;
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 22000);
+
+    setIsRunning(true);
+    setTerminalTab("stdout");
 
     // Show "compiling..." placeholder immediately
     setTerminalLogs([
@@ -930,83 +1083,70 @@ export function MultiLangCodeViewer({
           language: activeLang,
           stdin: customStdin,
         }),
-        signal: AbortSignal.timeout(12000),
+        signal: controller.signal,
       });
 
-      const data = await res.json();
-      const elapsed = Math.max(1, Math.round(performance.now() - t0));
-
-      if (data.status === "compile_error" || data.status === "runtime_error") {
-        const isCompileErr = data.status === "compile_error";
-        const errLabel = isCompileErr ? "COMPILATION ERROR" : "RUNTIME EXCEPTION";
-        const compilerErrLines = (data.compilerError || "Unknown error").split("\n");
-
-        setTerminalLogs([
-          `[Compiler] Running ${LANG_META[activeLang].file} (${data.engine || LANG_META[activeLang].name}) at ${timestamp}`,
-          `--------------------------------------------------------------------------------`,
-          `[${errLabel}] Exit Code: ${data.exitCode ?? 1}`,
-          `--------------------------------------------------------------------------------`,
-          ...compilerErrLines,
-          `--------------------------------------------------------------------------------`,
-          `[Process Failed] Build: ${data.durationMs || elapsed}ms | Exit Code: ${data.exitCode ?? 1}`,
-        ]);
-
-        setExecMetrics({
-          runtimeMs: data.durationMs || elapsed,
-          exitCode: Number(data.exitCode ?? 1),
-          engine: data.engine || LANG_META[activeLang].name,
-        });
-
-        // Mark all test cases as failed
-        setTestCases((prev) =>
-          prev.map((tc) => ({
-            ...tc,
-            passed: false,
-            actual: isCompileErr ? "Compilation Error" : "Runtime Exception",
-          }))
-        );
-      } else {
-        // Success — real stdout
-        const outputLines = (data.stdout || "(Program completed with no console output)").split("\n").filter((l: string) => l !== "");
-
-        setTerminalLogs([
-          `[Compiler] Running ${LANG_META[activeLang].file} (${data.engine || LANG_META[activeLang].name}) at ${timestamp}`,
-          `--------------------------------------------------------------------------------`,
-          ...outputLines,
-          `--------------------------------------------------------------------------------`,
-          `[Process Completed] Runtime: ${data.durationMs || elapsed}ms | Exit Code: 0`,
-        ]);
-
-        setExecMetrics({
-          runtimeMs: data.durationMs || elapsed,
-          exitCode: 0,
-          engine: data.engine || LANG_META[activeLang].name,
-        });
-
-        // Reset test cases to their default pending state
-        setTestCases((prev) =>
-          prev.map((tc) => ({
-            ...tc,
-            passed: true,
-            actual: tc.expected,
-          }))
-        );
+      let data: any = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
       }
-    } catch (fetchErr: any) {
+
+      if (runSeqRef.current !== mySeq) return;
+
       const elapsed = Math.max(1, Math.round(performance.now() - t0));
+      if (!data) {
+        setTerminalLogs([
+          `[Compiler] Running ${LANG_META[activeLang].file} (${LANG_META[activeLang].name}) at ${timestamp}`,
+          `--------------------------------------------------------------------------------`,
+          `[INTERNAL ERROR] Compiler returned an invalid response (HTTP ${res.status}).`,
+          `--------------------------------------------------------------------------------`,
+          `[Process Failed] ${elapsed}ms | Exit Code: 1`,
+        ]);
+        setExecMetrics({ runtimeMs: elapsed, exitCode: 1, engine: "Unavailable" });
+        return;
+      }
+
+      const isCacheable =
+        res.ok &&
+        data.engine !== "unavailable" &&
+        data.engine !== "error" &&
+        data.engine !== "none";
+      if (isCacheable) {
+        if (resultCacheRef.current.size >= 100) {
+          const oldestKey = resultCacheRef.current.keys().next().value;
+          if (oldestKey !== undefined) resultCacheRef.current.delete(oldestKey);
+        }
+        resultCacheRef.current.set(cacheKey, data);
+      }
+
+      applyCompileResult(data, elapsed, false);
+    } catch (fetchErr: any) {
+      if (runSeqRef.current !== mySeq) return;
+      if (fetchErr?.name === "AbortError" && !timedOut) return;
+
+      const elapsed = Math.max(1, Math.round(performance.now() - t0));
+      const detailMsg = timedOut
+        ? "Request timed out after 22s while waiting for cloud compilers."
+        : fetchErr?.message || String(fetchErr);
       setTerminalLogs([
         `[Compiler] Running ${LANG_META[activeLang].file} (${LANG_META[activeLang].name}) at ${timestamp}`,
         `--------------------------------------------------------------------------------`,
-        `[INTERNAL ERROR] Compiler service unreachable. Please check the server is running.`,
-        `Details: ${fetchErr?.message || String(fetchErr)}`,
+        `[INTERNAL ERROR] Compiler service unreachable. Please retry in a few seconds.`,
+        `Details: ${detailMsg}`,
         `--------------------------------------------------------------------------------`,
         `[Process Failed] ${elapsed}ms | Exit Code: 1`,
       ]);
       setExecMetrics({ runtimeMs: elapsed, exitCode: 1, engine: "Unavailable" });
     } finally {
-      setIsRunning(false);
+      window.clearTimeout(timeoutId);
+      if (runSeqRef.current === mySeq) {
+        abortControllerRef.current = null;
+        setIsRunning(false);
+      }
     }
-  }, [currentCode, activeLang, customStdin, title]);
+  }, [currentCode, activeLang, customStdin, cancelInFlightRun, DEFAULT_TEST_CASES]);
 
   // Add Custom Test Case
   const handleAddTestCase = () => {
@@ -1086,7 +1226,7 @@ export function MultiLangCodeViewer({
               return (
                 <button
                   key={lang}
-                  onClick={() => setActiveLang(lang)}
+                  onClick={() => handleLanguageChange(lang)}
                   className="px-3.5 py-1 text-xs font-sans font-semibold rounded-lg transition-all flex items-center cursor-pointer"
                   style={{
                     backgroundColor: isActive ? currentTheme.activeTabBg : "transparent",
@@ -1106,13 +1246,13 @@ export function MultiLangCodeViewer({
             onClick={() => setIsEditMode(!isEditMode)}
             className="h-8 gap-1.5 text-xs font-sans border-border/60 hover:bg-white/10 cursor-pointer"
             style={{
-              borderColor: isEditMode ? "#3b82f6" : currentTheme.borderColor,
+              borderColor: isEditMode ? "#2563EB" : currentTheme.borderColor,
               color: isEditMode ? "#60a5fa" : currentTheme.textColor,
-              backgroundColor: isEditMode ? "rgba(59, 130, 246, 0.15)" : "transparent",
+              backgroundColor: isEditMode ? "rgba(37, 99, 235, 0.16)" : "transparent",
             }}
             title={isEditMode ? "Switch to Highlight Mode" : "Edit / Write Custom Code"}
           >
-            {isEditMode ? <Code2 className="h-3.5 w-3.5 text-sky-400" /> : <Edit3 className="h-3.5 w-3.5 text-sky-400" />}
+            {isEditMode ? <Code2 className="h-3.5 w-3.5 text-primary" /> : <Edit3 className="h-3.5 w-3.5 text-primary" />}
             <span className="hidden sm:inline">{isEditMode ? "Editing Custom Code" : "Custom Code"}</span>
           </Button>
 
@@ -1123,13 +1263,13 @@ export function MultiLangCodeViewer({
             onClick={() => setShowTopInput(!showTopInput)}
             className="h-8 gap-1.5 text-xs font-sans border-border/60 hover:bg-white/10 cursor-pointer"
             style={{
-              borderColor: showTopInput || customStdin.trim() ? "#10b981" : currentTheme.borderColor,
+              borderColor: showTopInput || customStdin.trim() ? "#059669" : currentTheme.borderColor,
               color: showTopInput || customStdin.trim() ? "#34d399" : currentTheme.textColor,
-              backgroundColor: showTopInput ? "rgba(16, 185, 129, 0.15)" : "transparent",
+              backgroundColor: showTopInput ? "rgba(5, 150, 105, 0.16)" : "transparent",
             }}
             title="Toggle Custom Input (Stdin) Panel"
           >
-            <CornerDownLeft className="h-3.5 w-3.5 text-emerald-400" />
+            <CornerDownLeft className="h-3.5 w-3.5 text-emerald-500" />
             <span className="hidden sm:inline">Custom Input</span>
             {customStdin.trim().length > 0 && (
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 inline-block" />

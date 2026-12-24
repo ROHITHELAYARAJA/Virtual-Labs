@@ -65,7 +65,7 @@ export function SaradhiWorkspaceHome() {
   }, [viewMode, activeSemester, searchTerm]);
 
   return (
-    <div className="min-h-screen flex bg-[#F4F5F7] dark:bg-background text-foreground">
+    <div className="min-h-screen flex bg-background text-foreground">
       {/* Thin Left App Rail */}
       <aside className="hidden md:flex w-14 shrink-0 flex-col items-center justify-between py-3 bg-white dark:bg-card border-r border-border">
         <div className="flex flex-col items-center gap-3 w-full">
@@ -86,7 +86,7 @@ export function SaradhiWorkspaceHome() {
           <nav className="flex flex-col items-center gap-1.5 w-full px-1.5">
             <Link
               href="/"
-              className="w-full py-2 rounded-lg bg-[#EEF1F5] dark:bg-accent text-foreground flex flex-col items-center gap-0.5 text-[10px] font-semibold"
+              className="w-full py-2 rounded-lg bg-accent text-primary flex flex-col items-center gap-0.5 text-[10px] font-semibold"
             >
               <Home className="h-4 w-4" />
               <span>Desk</span>
@@ -137,7 +137,7 @@ export function SaradhiWorkspaceHome() {
         <header className="bg-white dark:bg-card border-b border-border">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#F1F3F6] dark:bg-muted text-muted-foreground border border-border shrink-0">
+              <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-accent text-primary border border-primary/20 shrink-0">
                 AI&amp;DS
               </span>
               <span className="text-sm font-semibold text-foreground truncate">
@@ -146,7 +146,7 @@ export function SaradhiWorkspaceHome() {
             </div>
 
             {/* Center Segmented Mode */}
-            <div className="hidden lg:flex items-center rounded-full border border-border bg-[#F8F9FB] dark:bg-muted p-0.5 text-xs">
+            <div className="hidden lg:flex items-center rounded-full border border-border bg-background dark:bg-muted p-0.5 text-xs">
               <Link
                 href="/labs"
                 className="px-3 py-1 rounded-full text-muted-foreground hover:text-foreground font-medium"
@@ -154,7 +154,7 @@ export function SaradhiWorkspaceHome() {
                 All Labs
               </Link>
               <span className="px-3 py-1 rounded-full bg-white dark:bg-card text-foreground font-semibold shadow-2xs border border-border/60 inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00446D]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                 Workspace
               </span>
               <Link
@@ -174,7 +174,7 @@ export function SaradhiWorkspaceHome() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Find a lab..."
-                  className="h-8 w-44 lg:w-52 pl-8 pr-3 rounded-lg border border-border bg-[#F8F9FB] dark:bg-muted text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="h-8 w-44 lg:w-52 pl-8 pr-3 rounded-lg border border-border bg-background dark:bg-muted text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
               </div>
 
@@ -192,7 +192,7 @@ export function SaradhiWorkspaceHome() {
 
               <Link
                 href="/auth/login"
-                className="h-8 px-3 rounded-lg bg-[#111827] hover:bg-[#1F2937] dark:bg-primary dark:hover:bg-primary/90 text-white text-xs font-semibold inline-flex items-center transition-colors"
+                className="h-8 px-3 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold inline-flex items-center transition-colors"
               >
                 Sign In
               </Link>
@@ -207,7 +207,7 @@ export function SaradhiWorkspaceHome() {
                 href={tab.href}
                 className={`py-2.5 border-b-2 whitespace-nowrap transition-colors ${
                   tab.active
-                    ? "border-[#111827] dark:border-primary text-foreground font-semibold"
+                    ? "border-primary text-primary font-semibold"
                     : "border-transparent text-muted-foreground hover:text-foreground font-medium"
                 }`}
               >
@@ -262,7 +262,7 @@ export function SaradhiWorkspaceHome() {
                   Online Compiler
                 </div>
                 <div className="text-sm font-semibold text-foreground mt-0.5 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00446D]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   Java 21 · Python 3.12 · C++ · C
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
@@ -289,7 +289,7 @@ export function SaradhiWorkspaceHome() {
             {/* Left (8 cols): Semester & Laboratory Browser */}
             <section className="lg:col-span-8 rounded-xl border border-border bg-white dark:bg-card overflow-hidden">
               {/* Card Toolbar */}
-              <div className="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFB] dark:bg-muted/40">
+              <div className="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-background dark:bg-muted/40">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-foreground mr-1">
                     Laboratories
@@ -300,7 +300,7 @@ export function SaradhiWorkspaceHome() {
                       onClick={() => setViewMode("semester")}
                       className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                         viewMode === "semester"
-                          ? "bg-[#EEF1F5] dark:bg-accent text-foreground font-semibold"
+                          ? "bg-accent text-primary font-semibold"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -311,7 +311,7 @@ export function SaradhiWorkspaceHome() {
                       onClick={() => setViewMode("all")}
                       className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                         viewMode === "all"
-                          ? "bg-[#EEF1F5] dark:bg-accent text-foreground font-semibold"
+                          ? "bg-accent text-primary font-semibold"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
@@ -327,7 +327,7 @@ export function SaradhiWorkspaceHome() {
               {/* 2-Pane Split: Left Semester Rail + Right Lab Rows */}
               <div className="grid grid-cols-1 sm:grid-cols-12 min-h-[380px]">
                 {viewMode === "semester" && !searchTerm.trim() && (
-                  <div className="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-border bg-[#FAFAFB] dark:bg-muted/20 p-2 space-y-1">
+                  <div className="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-border bg-background dark:bg-muted/20 p-2 space-y-1">
                     {SEMESTERS.map((sem) => {
                       const isActive = activeSemester === sem.key;
                       const count = semesterCounts[sem.key] || 0;
@@ -338,7 +338,7 @@ export function SaradhiWorkspaceHome() {
                           onClick={() => setActiveSemester(sem.key)}
                           className={`w-full text-left px-3 py-2.5 rounded-lg border transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                             isActive
-                              ? "bg-white dark:bg-card border-border shadow-2xs"
+                              ? "bg-white dark:bg-card border-primary/30 shadow-2xs"
                               : "border-transparent hover:bg-white/60 dark:hover:bg-card/50"
                           }`}
                         >
@@ -349,7 +349,7 @@ export function SaradhiWorkspaceHome() {
                             <div
                               className={`text-xs truncate ${
                                 isActive
-                                  ? "font-semibold text-foreground"
+                                  ? "font-semibold text-primary"
                                   : "font-medium text-muted-foreground"
                               }`}
                             >
@@ -359,7 +359,7 @@ export function SaradhiWorkspaceHome() {
                           <span
                             className={`w-5 h-5 rounded-full text-[11px] font-semibold flex items-center justify-center shrink-0 ${
                               isActive
-                                ? "bg-[#111827] text-white dark:bg-primary"
+                                ? "bg-primary text-primary-foreground"
                                 : "bg-muted text-muted-foreground"
                             }`}
                           >
@@ -382,7 +382,7 @@ export function SaradhiWorkspaceHome() {
                     <Link
                       key={lab.id}
                       href={`/labs/${lab.id}`}
-                      className="group flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg border border-border bg-white dark:bg-card hover:border-primary/40 hover:bg-[#FAFBFD] dark:hover:bg-muted/30 transition-colors"
+                      className="group flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg border border-border bg-white dark:bg-card hover:border-primary/40 hover:bg-accent/40 dark:hover:bg-muted/30 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-8 h-8 rounded-md border border-border bg-white p-1.5 shrink-0 flex items-center justify-center">
@@ -438,7 +438,7 @@ export function SaradhiWorkspaceHome() {
                 </p>
                 <Link
                   href="/compiler"
-                  className="w-full h-9 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-primary dark:hover:bg-primary/90 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full h-9 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>Open Online Compiler</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -508,7 +508,7 @@ export function SaradhiWorkspaceHome() {
               </Link>
               <Link
                 href="/compiler"
-                className="h-7 px-3.5 rounded-full bg-[#111827] hover:bg-[#1F2937] dark:bg-primary text-white text-xs font-semibold inline-flex items-center gap-1"
+                className="h-7 px-3.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold inline-flex items-center gap-1"
               >
                 <span>Run Code</span>
                 <ArrowRight className="h-3 w-3" />

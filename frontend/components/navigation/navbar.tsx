@@ -298,7 +298,7 @@ export function Navbar() {
         </div>
 
         {/* Bottom Navigation Strip */}
-        <div className="hidden md:block h-11 bg-[#00446D] text-white dark:bg-[#0B1622] dark:border-b dark:border-border">
+        <div className="hidden md:block h-11 bg-white dark:bg-card border-b border-border">
           <nav
             aria-label="Primary Navigation"
             className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-stretch gap-1 select-none"
@@ -311,8 +311,8 @@ export function Navbar() {
                   href={item.href}
                   className={`inline-flex items-center px-3.5 text-[13px] transition-colors whitespace-nowrap ${
                     active
-                      ? "bg-white/15 text-white font-semibold border-b-2 border-[#FF8A00]"
-                      : "text-white/90 hover:text-white hover:bg-white/10 border-b-2 border-transparent font-medium"
+                      ? "border-b-2 border-primary text-primary font-semibold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-accent/60 border-b-2 border-transparent font-medium"
                   }`}
                 >
                   {item.name}
