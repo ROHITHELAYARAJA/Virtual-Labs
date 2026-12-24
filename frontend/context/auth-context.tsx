@@ -120,7 +120,8 @@ function resolveAcademicCohort(rawYear: string, rawCohort: string, regNo: string
     /\bI\b/.test(cohort) ||
     /\bI\b/.test(year) ||
     year.includes("First") ||
-    year.includes("1st")
+    year.includes("1st") ||
+    reg.startsWith("922526")
   ) {
     return { year: "I Year", semester: "Semester I", cohort: "I AIDS" };
   }

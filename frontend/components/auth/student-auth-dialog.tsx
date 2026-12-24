@@ -59,12 +59,14 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
 
   const [loginRegNo, setLoginRegNo] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
-  const [selectedCohort, setSelectedCohort] = useState<"II AIDS" | "III AIDS" | "IV AIDS">("III AIDS");
+  const [selectedCohort, setSelectedCohort] = useState<"I AIDS" | "II AIDS" | "III AIDS" | "IV AIDS">("III AIDS");
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     const clean = loginRegNo.trim();
-    if (clean.startsWith("922525")) {
+    if (clean.startsWith("922526")) {
+      setSelectedCohort("I AIDS");
+    } else if (clean.startsWith("922525")) {
       setSelectedCohort("II AIDS");
     } else if (clean.startsWith("922524") || clean.startsWith("92252423")) {
       setSelectedCohort("III AIDS");
@@ -636,9 +638,9 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
               </>
             )}
 
-            {/* Cohort Tabs: Ordered 2nd year, 3rd year, 4th year */}
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/60">
-              {(["II AIDS", "III AIDS", "IV AIDS"] as const).map((cohort) => {
+            {/* Cohort Tabs: Ordered 1st year, 2nd year, 3rd year, 4th year */}
+            <div className="grid grid-cols-4 gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/60">
+              {(["I AIDS", "II AIDS", "III AIDS", "IV AIDS"] as const).map((cohort) => {
                 const isSelected = selectedCohort === cohort;
                 return (
                   <button
@@ -678,7 +680,9 @@ export function StudentAuthDialog({ open, onOpenChange }: StudentAuthDialogProps
                   value={loginRegNo}
                   onChange={(e) => setLoginRegNo(e.target.value.toUpperCase())}
                   placeholder={
-                    selectedCohort === "III AIDS"
+                    selectedCohort === "I AIDS"
+                      ? "Enter Register Number (e.g. 922526XXXXXX)"
+                      : selectedCohort === "III AIDS"
                       ? "Enter Register Number (e.g. 922524XXXXXX)"
                       : selectedCohort === "IV AIDS"
                       ? "Enter Register Number (e.g. 922523XXXXXX)"

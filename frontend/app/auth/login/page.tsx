@@ -27,7 +27,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-type CohortType = "II AIDS" | "III AIDS" | "IV AIDS";
+type CohortType = "I AIDS" | "II AIDS" | "III AIDS" | "IV AIDS";
 
 const COHORT_CONFIG: Record<
   CohortType,
@@ -40,6 +40,14 @@ const COHORT_CONFIG: Record<
     prefix: string;
   }
 > = {
+  "I AIDS": {
+    label: "I AIDS",
+    year: "First Year",
+    semester: "Semester I / II",
+    batch: "2026 - 2030 Batch",
+    regPlaceholder: "Enter Register Number (e.g. 922526XXXXXX)",
+    prefix: "922526",
+  },
   "II AIDS": {
     label: "II AIDS",
     year: "Second Year",
@@ -89,7 +97,9 @@ export default function AuthLoginPage() {
 
   useEffect(() => {
     const clean = registerNumber.trim();
-    if (clean.startsWith("922525")) {
+    if (clean.startsWith("922526")) {
+      setSelectedCohort("I AIDS");
+    } else if (clean.startsWith("922525")) {
       setSelectedCohort("II AIDS");
     } else if (clean.startsWith("922524") || clean.startsWith("92252423")) {
       setSelectedCohort("III AIDS");
@@ -315,8 +325,8 @@ export default function AuthLoginPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 p-1 bg-muted/40 rounded-xl border border-border/60">
-                  {(["II AIDS", "III AIDS", "IV AIDS"] as CohortType[]).map(
+                <div className="grid grid-cols-4 gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/60">
+                  {(["I AIDS", "II AIDS", "III AIDS", "IV AIDS"] as CohortType[]).map(
                     (cohort) => {
                       const isSelected = selectedCohort === cohort;
                       return (
