@@ -3749,37 +3749,247 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/Zi_n_mE3pEM",
-      title: "C Programming Complete Tutorial in Tamil",
-      description: "Complete C programming masterclass in Tamil aligned with autonomous curriculum covering data types, control flow, functions, pointers, arrays, memory management, and file streams.",
-      duration: "7h 45m (15 Chapters)",
-      channel: "Tamil C Series",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Week 1: Introduction to C & GCC Compilation Pipeline", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM", category: "Week 1 Basics" },
-        { time: "16:30", seconds: 990, title: "Week 1: Data Types, Variables & Formatted printf/scanf", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=990s", category: "Week 1 Basics" },
-        { time: "38:45", seconds: 2325, title: "Week 2: Operators, Precedence & Expression Evaluation", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=2325s", category: "Week 2 Operators" },
-        { time: "1:05:20", seconds: 3920, title: "Week 2: Conditionals (if-else, Nested if, switch-case)", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=3920s", category: "Week 2 Control" },
-        { time: "1:34:10", seconds: 5650, title: "Week 3: Loops (for, while, do-while) & Pattern Printing", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=5650s", category: "Week 3 Loops" },
-        { time: "2:08:30", seconds: 7710, title: "Week 5: 1D Arrays: Searching, Insertion & Deletion", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=7710s", category: "Week 5 Arrays" },
-        { time: "2:38:15", seconds: 9495, title: "Week 5: 2D Arrays & Matrix Mathematics (Add, Multiply)", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=9495s", category: "Week 5 Arrays" },
-        { time: "3:42:20", seconds: 13340, title: "Week 4: Functions & Call by Value vs Reference", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=13340s", category: "Week 4 Functions" },
-        { time: "4:14:50", seconds: 15290, title: "Week 4: Recursion & Euclidean Greatest Common Divisor", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=15290s", category: "Week 4 Recursion" },
-        { time: "4:48:30", seconds: 17310, title: "Week 5: *(a+i) Pointer Arithmetic & Dereferencing", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=17310s", category: "Week 5 Pointers" },
-        { time: "5:24:15", seconds: 19455, title: "Week 6: Dynamic Memory Allocation (malloc, calloc, free)", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=19455s", category: "Week 6 Memory" },
-        { time: "6:01:40", seconds: 21700, title: "Week 7: Structures, Unions & Array of Structs", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=21700s", category: "Week 7 Structs" },
-        { time: "6:36:20", seconds: 23780, title: "Week 6: File Handling: fopen, fprintf, fscanf, fclose", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=23780s", category: "Week 6 Files" },
-        { time: "7:10:00", seconds: 25800, title: "Week 8: Comprehensive Review & Best Practices", url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM&t=25800s", category: "Week 8 Review" }
+      "url": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc",
+      "title": "C Programming Complete Course in Tamil (6h 30m — code io - Tamil)",
+      "description": "Complete 6h 30m C programming course in Tamil by code io - Tamil covering data types, operators, scanf, conditionals, switch, loops, Armstrong/palindrome/prime numbers, arrays, strings, 2D matrix operations, functions, recursion, pointers, call by value & reference, structures, unions, file handling, and dynamic memory allocation.",
+      "duration": "6h 30m 19s (28 Verified Chapters)",
+      "channel": "code io - Tamil",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Introduction",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc",
+          "category": "1. Basics & Operators",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc"
+        },
+        {
+          "time": "0:13:06",
+          "seconds": 786,
+          "title": "int & float Data Types",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=786s",
+          "category": "1. Basics & Operators",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=786"
+        },
+        {
+          "time": "0:22:50",
+          "seconds": 1370,
+          "title": "char & double Data Types",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=1370s",
+          "category": "1. Basics & Operators",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=1370"
+        },
+        {
+          "time": "0:29:54",
+          "seconds": 1794,
+          "title": "Arithmetic Operators (I)",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=1794s",
+          "category": "1. Basics & Operators",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=1794"
+        },
+        {
+          "time": "0:50:16",
+          "seconds": 3016,
+          "title": "Relational & Logical Operators",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=3016s",
+          "category": "1. Basics & Operators",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=3016"
+        },
+        {
+          "time": "1:06:11",
+          "seconds": 3971,
+          "title": "scanf & User Input",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=3971s",
+          "category": "1. Basics & Operators",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=3971"
+        },
+        {
+          "time": "1:13:28",
+          "seconds": 4408,
+          "title": "if-else Conditional Statements",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=4408s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=4408"
+        },
+        {
+          "time": "2:03:49",
+          "seconds": 7429,
+          "title": "Calculator App",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=7429s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=7429"
+        },
+        {
+          "time": "2:14:57",
+          "seconds": 8097,
+          "title": "Switch Case",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=8097s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=8097"
+        },
+        {
+          "time": "2:25:37",
+          "seconds": 8737,
+          "title": "For Loop",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=8737s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=8737"
+        },
+        {
+          "time": "2:39:26",
+          "seconds": 9566,
+          "title": "While Loop",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=9566s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=9566"
+        },
+        {
+          "time": "2:52:49",
+          "seconds": 10369,
+          "title": "do-while Loop",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=10369s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=10369"
+        },
+        {
+          "time": "3:00:26",
+          "seconds": 10826,
+          "title": "Sum of the Digits",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=10826s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=10826"
+        },
+        {
+          "time": "3:18:13",
+          "seconds": 11893,
+          "title": "Armstrong Number",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=11893s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=11893"
+        },
+        {
+          "time": "3:27:07",
+          "seconds": 12427,
+          "title": "Prime Number",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=12427s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=12427"
+        },
+        {
+          "time": "3:50:13",
+          "seconds": 13813,
+          "title": "Arrays",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=13813s",
+          "category": "3. Arrays, Strings & Matrices",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=13813"
+        },
+        {
+          "time": "4:19:27",
+          "seconds": 15567,
+          "title": "Maximum and Minimum Elements",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=15567s",
+          "category": "3. Arrays, Strings & Matrices",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=15567"
+        },
+        {
+          "time": "4:26:16",
+          "seconds": 15976,
+          "title": "Strings in C",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=15976s",
+          "category": "3. Arrays, Strings & Matrices",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=15976"
+        },
+        {
+          "time": "4:38:59",
+          "seconds": 16739,
+          "title": "2D Arrays",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=16739s",
+          "category": "3. Arrays, Strings & Matrices",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=16739"
+        },
+        {
+          "time": "4:48:39",
+          "seconds": 17319,
+          "title": "Addition of Matrix & Transpose",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=17319s",
+          "category": "3. Arrays, Strings & Matrices",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=17319"
+        },
+        {
+          "time": "4:57:13",
+          "seconds": 17833,
+          "title": "Functions & Applications",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=17833s",
+          "category": "4. Functions, Recursion & Pointers",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=17833"
+        },
+        {
+          "time": "5:14:28",
+          "seconds": 18868,
+          "title": "Recursion",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=18868s",
+          "category": "4. Functions, Recursion & Pointers",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=18868"
+        },
+        {
+          "time": "5:23:49",
+          "seconds": 19429,
+          "title": "Pointers",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=19429s",
+          "category": "4. Functions, Recursion & Pointers",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=19429"
+        },
+        {
+          "time": "5:31:44",
+          "seconds": 19904,
+          "title": "Call by Value & Call by Reference",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=19904s",
+          "category": "4. Functions, Recursion & Pointers",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=19904"
+        },
+        {
+          "time": "5:40:07",
+          "seconds": 20407,
+          "title": "Structures & Unions",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=20407s",
+          "category": "5. Structs, Files & Dynamic Memory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=20407"
+        },
+        {
+          "time": "5:54:56",
+          "seconds": 21296,
+          "title": "File Handling (I)",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=21296s",
+          "category": "5. Structs, Files & Dynamic Memory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=21296"
+        },
+        {
+          "time": "6:11:26",
+          "seconds": 22286,
+          "title": "File Handling (II)",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=22286s",
+          "category": "5. Structs, Files & Dynamic Memory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=22286"
+        },
+        {
+          "time": "6:19:37",
+          "seconds": 22777,
+          "title": "Dynamic Memory Allocation",
+          "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc&t=22777s",
+          "category": "5. Structs, Files & Dynamic Memory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc?start=22777"
+        }
       ]
     },
     playlists: [
       {
-        title: "C Programming Complete Course (English)",
-        url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
-        language: "English",
-        channel: "Neso Academy / Engineering Academy",
-        videoCount: "8 Weekly Chapters",
-        description: "Variables, operators, recursion, *(a+i) pointers, dynamic memory, structs, and file streams."
+        "title": "C Programming Complete Course (English)",
+        "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
+        "language": "English",
+        "channel": "Neso Academy",
+        "videoCount": "Full Playlist",
+        "description": "Structured C programming playlist covering fundamentals, functions, recursion, arrays, pointers, structures, dynamic memory, and file I/O."
       },
       {
         title: "C Programming Language Full Course (Tamil)",
