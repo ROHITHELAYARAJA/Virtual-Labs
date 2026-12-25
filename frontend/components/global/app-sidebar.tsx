@@ -419,23 +419,23 @@ function SidebarCategorySection({ category }: { category: SidebarCategory }) {
                 title={item.description || item.name}
                 className={`group flex items-center justify-between gap-2 rounded-md px-2.5 py-1.5 text-[13px] border transition-colors ${
                   isActive
-                    ? "bg-accent text-primary border-primary/25 font-medium"
-                    : "border-transparent text-sidebar-foreground/80 hover:bg-accent/60 hover:text-primary"
+                    ? style.activeRow
+                    : `border-transparent text-slate-700 dark:text-slate-300 ${style.hoverRow}`
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <Icon
                     className={`h-3.5 w-3.5 shrink-0 transition-colors ${
                       isActive
-                        ? "text-primary"
-                        : "text-muted-foreground group-hover:text-primary"
+                        ? style.activeIcon
+                        : `text-slate-500 dark:text-slate-400 ${style.hoverIcon}`
                     }`}
                   />
                   <span className="truncate">{item.name}</span>
                 </div>
 
                 {isActive && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                  <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${style.dot}`} />
                 )}
               </Link>
             );
@@ -448,33 +448,50 @@ function SidebarCategorySection({ category }: { category: SidebarCategory }) {
 
 export function AppSidebar() {
   return (
-    <Sidebar className="border-r border-sidebar-border bg-sidebar">
-      <SidebarHeader className="p-0">
+    <Sidebar className="border-r border-slate-200/90 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0F172A] [&_[data-sidebar=sidebar]]:bg-[#F8FAFC] dark:[&_[data-sidebar=sidebar]]:bg-[#0F172A]">
+      <SidebarHeader className="p-0 bg-[#F8FAFC] dark:bg-[#0F172A]">
         <Link
           href="/dsa-visualization"
-          className="flex items-center gap-2.5 px-4 py-3.5 border-b border-sidebar-border hover:bg-accent/50 transition-colors"
+          className="relative flex items-center gap-2.5 px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 hover:bg-slate-200/45 dark:hover:bg-slate-800/60 transition-colors"
         >
-          <div className="p-1.5 rounded-md bg-primary text-primary-foreground shrink-0">
-            <BrainCircuit className="h-4 w-4" />
+          <div className="w-9 h-9 rounded-lg border border-slate-200/90 dark:border-slate-700/80 bg-white p-0.5 shrink-0 flex items-center justify-center shadow-2xs overflow-hidden">
+            <img
+              src="/dsa-studio-logo.png"
+              alt="DSA Studio Logo"
+              className="w-full h-full object-contain rounded-md"
+            />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-semibold tracking-tight text-sidebar-foreground font-heading truncate">
+            <div className="text-sm font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] font-heading truncate">
               DSA Studio
             </div>
-            <div className="text-xs text-muted-foreground truncate">
-              Virtual Labs Visualizer
+            <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+              <span>Virtual Labs</span>
+              <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+              </span>
             </div>
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] flex"
+          >
+            <span className="flex-1 bg-[#4F46E5]/70" />
+            <span className="flex-1 bg-[#059669]/70" />
+            <span className="flex-1 bg-[#D97706]/70" />
           </div>
         </Link>
       </SidebarHeader>
 
-      <SidebarContent className="gap-0 pb-4">
+      <SidebarContent className="gap-0 pb-4 bg-[#F8FAFC] dark:bg-[#0F172A]">
         <Suspense fallback={<PrimaryNavSection tabParam={null} />}>
           <PrimaryNavWithParams />
         </Suspense>
 
         <div className="pt-3 space-y-0.5">
-          <div className="px-4 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="px-4 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Visualizers
           </div>
           {sidebarCategories.map((category) => (
