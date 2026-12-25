@@ -3472,7 +3472,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.3,
     leetcodeUrl: "https://leetcode.com/problems/patients-with-a-condition/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_like.asp",
     productCompanies: ["Amazon", "Google", "Microsoft"],
     serviceCompanies: ["TCS", "Infosys", "Wipro"]
   },
@@ -3486,7 +3485,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.7,
     leetcodeUrl: "https://leetcode.com/problems/delete-duplicate-emails/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_delete.asp",
     productCompanies: ["Amazon", "Microsoft", "Google", "Apple", "Facebook"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant", "Accenture"]
   },
@@ -3500,7 +3498,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Medium",
     importanceRating: 9.9,
     leetcodeUrl: "https://leetcode.com/problems/second-highest-salary/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/func_mysql_ifnull.asp",
     productCompanies: ["Amazon", "Google", "Microsoft", "Facebook", "Apple", "Bloomberg", "Adobe", "Uber"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant", "Accenture", "Capgemini"]
   },
@@ -3514,7 +3511,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.5,
     leetcodeUrl: "https://leetcode.com/problems/group-sold-products-by-the-date/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/func_mysql_group_concat.asp",
     productCompanies: ["Amazon", "Google", "Microsoft"],
     serviceCompanies: ["TCS", "Infosys", "Cognizant", "Accenture"]
   },
