@@ -16,9 +16,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Downloading and installing Hadoop, Understand different Hadoop modes, Startup\rscripts, and Configuration files.",
       "objective": "Downloading and installing Hadoop, Understand different Hadoop modes, Startup\rscripts, and Configuration files.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Downloading and Installing Hadoop: Understanding Different",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/m4Iojjt4pBs",
+      "videoTitle": "Hadoop Installation in Ubuntu | Step-by-Step Setup + NameNode & Cluster UI",
+      "videoChannel": "VivTronics",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
@@ -85,9 +85,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement the following file management tasks in Hadoop:\r Gain hands-on experience with file management tasks in Hadoop using the Hadoop\rDistributed File System (HDFS)\r Learn how to add files and directories, retrieve files, and delete files in HDFS.\rBackground Information:\rHadoop is a powerful framework for the distributed processing of large datasets. The Hadoop\rDistributed File System (HDFS) is a key component of Hadoop that provides reliable and scalable\rstorage for big data. Understanding file management in HDFS is crucial for effective data\rprocessing and analysis in Hadoop.",
       "objective": "To implement the following file management tasks in Hadoop:\r Gain hands-on experience with file management tasks in Hadoop using the Hadoop\rDistributed File System (HDFS)\r Learn how to add files and directories, retrieve files, and delete files in HDFS.\rBackground Information:\rHadoop is a powerful framework for the distributed processing of large datasets. The Hadoop\rDistributed File System (HDFS) is a key component of Hadoop that provides reliable and scalable\rstorage for big data. Understanding file management in HDFS is crucial for effective data\rprocessing and analysis in Hadoop.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Hadoop Implementation of file management tasks, such as Adding",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/7O56u3LyPTY",
+      "videoTitle": "Hadoop HDFS Commands and MapReduce with Example: Step-by-Step Guide",
+      "videoChannel": "IvyProSchool",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
@@ -154,9 +154,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Implement matrix multiplication using Hadoop MapReduce to understand the distributed\rprocessing capabilities of Hadoop.",
       "objective": "Implement matrix multiplication using Hadoop MapReduce to understand the distributed\rprocessing capabilities of Hadoop.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Implement of Matrix Multiplication with Hadoop MapReduce",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/hBR4a0InHzw",
+      "videoTitle": "Implement of Matrix Multiplication with Hadoop MapReduce",
+      "videoChannel": "RITCSE DEPARTMENT",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
@@ -223,9 +223,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Implement Big Data distributed tasks for Run a basic Word Count MapReduce program to understand.",
       "objective": "Implement Big Data distributed tasks for Run a basic Word Count MapReduce program to understand.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Run a basic Word Count MapReduce program to understand",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/uH5y6nTo_04",
+      "videoTitle": "WordCount Program in Java | Hadoop MapReduce Model",
+      "videoChannel": "Mahesh Huddar",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
@@ -292,9 +292,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To Install Apache Hive on a Hadoop cluster or standalone setup, document the process\rWith screenshots and configurations, and perform practical examples show casing HiveQL queries\rfor data management and analysis.\rSteps for hive installation\r• Download and Unzip Hive\r• Edit the. Bash rc file\r• Edit hive-config.sh file\r• Create Hive directories in HDFS\r• Initiate Derby database\r• Configure hive-site.xml file",
       "objective": "To Install Apache Hive on a Hadoop cluster or standalone setup, document the process\rWith screenshots and configurations, and perform practical examples show casing HiveQL queries\rfor data management and analysis.\rSteps for hive installation\r• Download and Unzip Hive\r• Edit the. Bash rc file\r• Edit hive-config.sh file\r• Create Hive directories in HDFS\r• Initiate Derby database\r• Configure hive-site.xml file",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Installation of Hive along with practice examples",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/Dqo1ahdBK_A",
+      "videoTitle": "Apache Hive Installation Tutorial",
+      "videoChannel": "Veera Sekhar",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
@@ -361,9 +361,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To Install HBase on Ubuntu18.04 HBase in a Standalone Mod",
       "objective": "To Install HBase on Ubuntu18.04 HBase in a Standalone Mod",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Installation of HBase, Installing thrift along with Practice",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KHrZpv0sjcw",
+      "videoTitle": "HBase Installation",
+      "videoChannel": "Data Engineering",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
@@ -430,9 +430,9 @@ export const BDA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To import or export, the order of columns in MySQL and Hive",
       "objective": "To import or export, the order of columns in MySQL and Hive",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      "videoTitle": "Big Data Analytics: Practice importing and exporting data from various databases.",
-      "videoChannel": "Big Data Engineering & Apache Hadoop",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/2_oU926WVEQ",
+      "videoTitle": "Apache Sqoop: Import Data from MySQL to Apache Hive",
+      "videoChannel": "Unboxing Big Data",
       "prerequisites": [
         "Linux Commands",
         "Java Basics",
