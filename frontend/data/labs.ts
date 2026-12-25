@@ -5488,22 +5488,22 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Cloud Computing & AWS Complete Tutorial (Tamil)",
-        url: "https://www.youtube.com/watch?v=8CnuGPfmOPs",
-        embedUrl: "https://www.youtube-nocookie.com/embed/8CnuGPfmOPs",
-        language: "Tamil",
-        channel: "AWS Tamil",
-        videoCount: "14 Chapters",
-        description: "AWS EC2, S3, IAM policies, and cloud infrastructure explained in Tamil."
+        "title": "Cloud Computing Full Course (Tamil)",
+        "url": "https://www.youtube.com/watch?v=8CnuGPfmOPs",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/8CnuGPfmOPs",
+        "language": "Tamil",
+        "channel": "UNIQ Technologies",
+        "videoCount": "2h 03m Full Course",
+        "description": "Cloud computing service models, deployment types, and AWS fundamentals in Tamil (7419s)."
       },
       {
-        title: "AWS Certified Solutions Architect & Cloud Course (English)",
-        url: "https://www.youtube.com/watch?v=2LaAJq1lB1Q",
-        embedUrl: "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-        language: "English",
-        channel: "FreeCodeCamp",
-        videoCount: "Full Course",
-        description: "Complete cloud computing curriculum, VPC networking, Lambda, and Docker."
+        "title": "Cloud Computing Full Course (English)",
+        "url": "https://www.youtube.com/watch?v=2LaAJq1lB1Q",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
+        "language": "English",
+        "channel": "edureka!",
+        "videoCount": "10h 17m Full Course",
+        "description": "Complete cloud computing curriculum covering AWS EC2/S3/IAM/VPC, Azure, and GCP."
       }
     ],
     semester: "Semester 5",
