@@ -1,10 +1,20 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { LinkedList } from "./types"
+import { LinkedList, ListType } from "./types"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowRight, ArrowLeft, Layers, CornerDownLeft, Activity, CheckCircle2 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import {
+  Activity,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  CornerDownLeft,
+  Layers,
+  Repeat,
+  Search,
+  Trash2,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface LinkedListDisplayProps {
@@ -21,14 +31,120 @@ function getNodeAddress(id: string): string {
   return `0x${hex}`
 }
 
-export function LinkedListDisplay({ 
-  list, 
-  highlightedNodes, 
+const MODE_META: Record<
+  ListType,
+  { title: string; badgeClass: string; caption: string }
+> = {
+  SLL: {
+    title: "Singly Linked",
+    badgeClass:
+      "bg-indigo-50 text-[#4F46E5] border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25",
+    caption: "One-way next pointers",
+  },
+  DLL: {
+    title: "Doubly Linked",
+    badgeClass:
+      "bg-emerald-50 text-[#047857] border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25",
+    caption: "Bidirectional prev & next pointers",
+  },
+  CSLL: {
+    title: "Circular Singly",
+    badgeClass:
+      "bg-amber-50 text-[#B45309] border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25",
+    caption: "Tail.next loops back to Head",
+  },
+  CDLL: {
+    title: "Circular Doubly",
+    badgeClass:
+      "bg-indigo-50 text-[#4F46E5] border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25",
+    caption: "Ring with prev & next pointers",
+  },
+}
+
+type StatusTone = "ready" | "active" | "success" | "amber" | "danger"
+
+function getStatusMeta(message: string, hasHighlights: boolean): {
+  tone: StatusTone
+  label: string
+  pillClass: string
+  dotClass: string
+  icon: typeof Activity
+} {
+  const lower = message.toLowerCase()
+
+  if (lower.includes("removing") || lower.includes("delet") || lower.includes("not found")) {
+    return {
+      tone: "danger",
+      label: lower.includes("not found") ? "Not Found" : "Deleting",
+      pillClass:
+        "bg-rose-50 text-rose-700 border-rose-200/90 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-400/30",
+      dotClass: "bg-rose-500",
+      icon: Trash2,
+    }
+  }
+  if (lower.includes("revers")) {
+    return {
+      tone: "amber",
+      label: lower.includes("complete") ? "Reversed" : "Reversing",
+      pillClass:
+        "bg-amber-50 text-[#B45309] border-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30",
+      dotClass: "bg-[#D97706]",
+      icon: Repeat,
+    }
+  }
+  if (lower.includes("checking") || lower.includes("step ")) {
+    return {
+      tone: "amber",
+      label: "Scanning",
+      pillClass:
+        "bg-amber-50 text-[#B45309] border-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30",
+      dotClass: "bg-[#D97706]",
+      icon: Search,
+    }
+  }
+  if (
+    lower.includes("found") ||
+    lower.includes("inserted") ||
+    lower.includes("appended") ||
+    lower.includes("created") ||
+    lower.includes("complete")
+  ) {
+    return {
+      tone: "success",
+      label: lower.includes("found") ? "Found" : "Updated",
+      pillClass:
+        "bg-emerald-50 text-[#047857] border-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30",
+      dotClass: "bg-[#059669]",
+      icon: CheckCircle2,
+    }
+  }
+  if (hasHighlights) {
+    return {
+      tone: "active",
+      label: "Active",
+      pillClass:
+        "bg-indigo-50 text-[#4F46E5] border-indigo-200/90 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/30",
+      dotClass: "bg-[#4F46E5]",
+      icon: Activity,
+    }
+  }
+  return {
+    tone: "ready",
+    label: "Ready",
+    pillClass:
+      "bg-slate-100 text-slate-700 border-slate-200/90 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    dotClass: "bg-[#059669]",
+    icon: CheckCircle2,
+  }
+}
+
+export function LinkedListDisplay({
+  list,
+  highlightedNodes,
   message,
   onSample,
   format,
 }: LinkedListDisplayProps) {
-
   const getNodeChain = () => {
     const chain: string[] = []
     let current = list.head
@@ -52,73 +168,127 @@ export function LinkedListDisplay({
   }
 
   const nodeChain = getNodeChain()
-  const isCircular = list.type === 'CSLL' || list.type === 'CDLL'
-  const isDoubly = list.type === 'DLL' || list.type === 'CDLL'
+  const isCircular = list.type === "CSLL" || list.type === "CDLL"
+  const isDoubly = list.type === "DLL" || list.type === "CDLL"
 
   const headNode = list.head ? list.nodes.get(list.head) : null
   const tailNode = list.tail ? list.nodes.get(list.tail) : null
+  const modeMeta = MODE_META[list.type]
+  const statusText = message || "Ready for linked list operations."
+  const statusMeta = getStatusMeta(statusText, highlightedNodes.length > 0)
+  const StatusIcon = statusMeta.icon
 
   return (
-    <div className="space-y-5">
-      {/* Top Metric Cards matching image.png */}
+    <div className="space-y-4">
+      {/* Compact Telemetry Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Metric 1: Size */}
-          <div className="px-4 py-2 rounded-xl bg-card border border-border/80 shadow-xs flex items-center gap-3">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-muted-foreground block font-mono">
-                Node Count
+        <div className="flex flex-wrap items-stretch gap-2.5">
+          <div className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <span className="block text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Size
+            </span>
+            <span className="text-sm sm:text-base font-bold font-mono tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              {nodeChain.length}{" "}
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {nodeChain.length === 1 ? "node" : "nodes"}
               </span>
-              <span className="text-base font-black text-foreground font-mono">
-                {nodeChain.length} {nodeChain.length === 1 ? "Node" : "Nodes"}
-              </span>
-            </div>
-            <div className="h-6 w-[1px] bg-border/60" />
-            <div>
-              <span className="text-[10px] uppercase font-bold text-muted-foreground block font-mono">
-                HEAD Pointer
-              </span>
-              <span className="text-base font-black text-[#1e88e5] font-mono">
-                {headNode ? `${headNode.value} (${getNodeAddress(headNode.id)})` : "NULL"}
-              </span>
-            </div>
-            <div className="h-6 w-[1px] bg-border/60" />
-            <div>
-              <span className="text-[10px] uppercase font-bold text-muted-foreground block font-mono">
-                TAIL Pointer
-              </span>
-              <span className="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                {tailNode ? `${tailNode.value} (${getNodeAddress(tailNode.id)})` : "NULL"}
-              </span>
-            </div>
+            </span>
+          </div>
+
+          <div className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900/90 border border-indigo-200/80 dark:border-indigo-500/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <span className="block text-[10px] font-mono font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-indigo-400">
+              HEAD
+            </span>
+            <span className="text-sm sm:text-base font-bold font-mono tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              {headNode ? (
+                <>
+                  {headNode.value}{" "}
+                  <span className="text-[11px] font-medium text-slate-400">
+                    {getNodeAddress(headNode.id)}
+                  </span>
+                </>
+              ) : (
+                <span className="text-slate-400">NULL</span>
+              )}
+            </span>
+          </div>
+
+          <div className="px-3.5 py-2 rounded-lg bg-white dark:bg-slate-900/90 border border-emerald-200/80 dark:border-emerald-500/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <span className="block text-[10px] font-mono font-semibold uppercase tracking-wider text-[#059669] dark:text-emerald-400">
+              TAIL
+            </span>
+            <span className="text-sm sm:text-base font-bold font-mono tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
+              {tailNode ? (
+                <>
+                  {tailNode.value}{" "}
+                  <span className="text-[11px] font-medium text-slate-400">
+                    {getNodeAddress(tailNode.id)}
+                  </span>
+                </>
+              ) : (
+                <span className="text-slate-400">NULL</span>
+              )}
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-xs font-mono bg-muted/50 border-border/80">
-            {list.type === 'SLL' && 'Singly Linked List (Next Only)'}
-            {list.type === 'DLL' && 'Doubly Linked List (Next & Prev)'}
-            {list.type === 'CSLL' && 'Circular Singly Linked List'}
-            {list.type === 'CDLL' && 'Circular Doubly Linked List'}
-          </Badge>
-        </div>
+        <span
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-mono font-semibold ${modeMeta.badgeClass}`}
+        >
+          <span>{list.type}</span>
+          <span className="opacity-50">·</span>
+          <span>{modeMeta.title}</span>
+        </span>
       </div>
 
-      {/* Main Canvas Card */}
-      <Card className="p-6 relative bg-card border border-border/80 shadow-sm min-h-[380px] flex flex-col justify-between overflow-x-auto">
-        {/* Visual background dashed line guide */}
-        <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 border-b border-dashed border-border/40 pointer-events-none" />
+      {/* Main Drafting-Board Visualizer Canvas */}
+      <Card className="relative bg-[#F8FAFC] dark:bg-[#0B1220] border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_3px_rgba(15,23,42,0.05)] overflow-hidden">
+        {/* Top Operation Status Pill Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 backdrop-blur-xs">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-semibold shrink-0 transition-colors ${statusMeta.pillClass}`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${statusMeta.dotClass} ${
+                  highlightedNodes.length > 0 ? "animate-pulse" : ""
+                }`}
+              />
+              <StatusIcon className="h-3 w-3" />
+              <span>{statusMeta.label}</span>
+            </span>
+            <span className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
+              {statusText}
+            </span>
+          </div>
 
-        {/* Empty State vs Active Chain */}
-        {nodeChain.length === 0 ? (
-          <div className="my-auto flex flex-col items-center justify-center text-center p-8 z-10 space-y-4">
-            <div className="flex items-center gap-3 p-4 rounded-xl bg-muted/30 border border-dashed border-border">
-              <span className="px-2.5 py-1 rounded bg-[#1e88e5]/10 text-[#1e88e5] font-mono text-xs font-bold">
-                HEAD
-              </span>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
-              <div className="px-4 py-2 rounded-lg bg-muted text-muted-foreground font-mono text-sm font-semibold border border-border">
-                NULL (∅)
+          <span className="hidden sm:inline text-[11px] font-mono text-slate-400 dark:text-slate-500 shrink-0">
+            {modeMeta.caption}
+          </span>
+        </div>
+
+        {/* Dotted Canvas Area */}
+        <div
+          className="relative min-h-[340px] flex flex-col justify-between overflow-x-auto"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        >
+          {nodeChain.length === 0 ? (
+            <div className="my-auto flex flex-col items-center justify-center text-center px-6 py-12 space-y-4">
+              <div className="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 shadow-xs">
+                <span className="px-2 py-0.5 rounded-md bg-[#4F46E5] text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                  HEAD
+                </span>
+                <div className="flex items-center text-slate-400">
+                  <div className="h-[2px] w-6 bg-slate-300 dark:bg-slate-600" />
+                  <ArrowRight className="h-4 w-4 -ml-1" />
+                </div>
+                <div className="px-3 py-1.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
+                  ∅ NULL
+                </div>
               </div>
             </div>
             <div>
