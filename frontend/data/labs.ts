@@ -1882,52 +1882,422 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-rose-700 via-red-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/A74TOX803D0",
-      title: "Object Oriented Programming (Java) Complete Video Suite (15 Experiments)",
-      description: "Hands-on Java class design: encapsulation, inheritance hierarchies, matrix wave traversals, custom exceptions, Java Collections, and JDBC persistence.",
-      duration: "15 Experiment Tutorials (Full Course)",
-      channel: "Java OOP Master Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Java Basic Syntax & 2D Matrix Traversals", url: "https://www.youtube.com/watch?v=eIrMbAQSU34", embedUrl: "https://www.youtube-nocookie.com/embed/eIrMbAQSU34", category: "1. Core OOP & Classes", description: "Primitive data types, 2D array row/column traversals, and matrix arithmetic." },
-        { time: "Exp 2", seconds: 900, title: "Exp 2: Class, Object Creation & Instance Variables", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=900s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=900", category: "1. Core OOP & Classes", description: "State and behavior encapsulation, new operator, and heap memory allocation." },
-        { time: "Exp 3", seconds: 1800, title: "Exp 3: Method & Constructor Overloading", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=1800", category: "1. Core OOP & Classes", description: "Compile-time polymorphism, default and parameterized constructors, and this reference." },
-        { time: "Exp 4", seconds: 2700, title: "Exp 4: Encapsulation & Access Modifiers (Banking Model)", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=2700s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=2700", category: "1. Core OOP & Classes", description: "Private field protection, public getter/setter validation, and security." },
-        { time: "Exp 5", seconds: 3600, title: "Exp 5: Single, Multilevel & Hierarchical Inheritance", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=3600", category: "2. Inheritance & Polymorphism", description: "Code reuse, extends keyword, and super constructor invocation." },
-        { time: "Exp 6", seconds: 4500, title: "Exp 6: Method Overriding & Dynamic Method Dispatch", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=4500s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=4500", category: "2. Inheritance & Polymorphism", description: "Runtime polymorphism, @Override annotation, and late binding resolution." },
-        { time: "Exp 7", seconds: 5400, title: "Exp 7: Abstract Classes & Interface Contracts", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=5400", category: "2. Inheritance & Polymorphism", description: "Abstract method declarations and multiple interface contract implementation." },
-        { time: "Exp 8", seconds: 6300, title: "Exp 8: User Packages & Access Control Protection", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=6300s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=6300", category: "2. Inheritance & Polymorphism", description: "Package hierarchy, public/protected/default/private access scope." },
-        { time: "Exp 9", seconds: 7200, title: "Exp 9: Exception Handling: try, catch, finally", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=7200s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=7200", category: "3. Exceptions & Concurrency", description: "Checked and unchecked exception handling, throw and throws clauses." },
-        { time: "Exp 10", seconds: 8100, title: "Exp 10: Custom User-Defined Exception Classes", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=8100s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=8100", category: "3. Exceptions & Concurrency", description: "Extending Exception class for application-specific validation errors." },
-        { time: "Exp 11", seconds: 0, title: "Exp 11: Multithreading with Thread Class & Runnable", url: "https://www.youtube.com/watch?v=r_MbozD32eo", embedUrl: "https://www.youtube-nocookie.com/embed/r_MbozD32eo", category: "3. Exceptions & Concurrency", description: "Concurrent execution lifecycles, start(), run(), and sleep() operations." },
-        { time: "Exp 12", seconds: 9000, title: "Exp 12: Thread Synchronization & Mutex Locking", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=9000s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=9000", category: "3. Exceptions & Concurrency", description: "Synchronized methods, synchronized statements, and race condition prevention." },
-        { time: "Exp 13", seconds: 0, title: "Exp 13: Java Collections: ArrayList, LinkedList, HashMap", url: "https://www.youtube.com/watch?v=rzA7UJ-hQn4", embedUrl: "https://www.youtube-nocookie.com/embed/rzA7UJ-hQn4", category: "4. Collections & Streams", description: "Dynamic collections, hashing key-value maps, and iterators." },
-        { time: "Exp 14", seconds: 0, title: "Exp 14: Java File I/O Byte & Character Streams", url: "https://www.youtube.com/watch?v=ScUJx4aWRi0", embedUrl: "https://www.youtube-nocookie.com/embed/ScUJx4aWRi0", category: "4. Collections & Streams", description: "FileInputStream, FileOutputStream, BufferedReader, and serialization." },
-        { time: "Exp 15", seconds: 9900, title: "Exp 15: JDBC Database Connectivity & CRUD Operations", url: "https://www.youtube.com/watch?v=A74TOX803D0&t=9900s", embedUrl: "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=9900", category: "4. Collections & Streams", description: "DriverManager connection, PreparedStatement execution, and ResultSet iteration." }
+      "url": "https://www.youtube-nocookie.com/embed/A74TOX803D0",
+      "title": "Object Oriented Programming (Java) Complete English Suite (AD8302 — 15 Experiments)",
+      "description": "Verified English Java OOP suite combining freeCodeCamp.org (4h 10m) and Programming with Mosh (2h 30m) exact chapters with focused tutorials by Bro Code, NeetCode, Telusko, Amigoscode, and Coding with John — covering OOP, inheritance, overriding/overloading, matrices, spiral order, Kadane's algorithm, custom exceptions, file I/O, Collections, Stream API, multithreading, and JDBC.",
+      "duration": "4h 10m Core Course + 15 Focused Modules (22 Chapters)",
+      "channel": "freeCodeCamp.org, Mosh, Bro Code, Telusko, NeetCode & Amigoscode",
+      "timestamps": [
+        {
+          "time": "0:13:12",
+          "seconds": 792,
+          "title": "Exp 1: Java Data Types & Student Records",
+          "url": "https://www.youtube.com/watch?v=A74TOX803D0&t=792s",
+          "category": "1. Java Core & OOP Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=792",
+          "description": "freeCodeCamp.org — Java Programming for Beginners (4h 10m)."
+        },
+        {
+          "time": "1:25:40",
+          "seconds": 5140,
+          "title": "Reading Console Input (Scanner)",
+          "url": "https://www.youtube.com/watch?v=eIrMbAQSU34&t=5140s",
+          "category": "1. Java Core & OOP Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34?start=5140",
+          "description": "Programming with Mosh — Reading Input (from 2h 30m course)."
+        },
+        {
+          "time": "3:28:38",
+          "seconds": 12518,
+          "title": "Exp 2 & 3: Classes, Objects & Encapsulation",
+          "url": "https://www.youtube.com/watch?v=A74TOX803D0&t=12518s",
+          "category": "1. Java Core & OOP Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=12518",
+          "description": "freeCodeCamp.org — Object Oriented Programming section."
+        },
+        {
+          "time": "0:20:27",
+          "seconds": 1227,
+          "title": "Exp 4: Operators & Salary Calculations",
+          "url": "https://www.youtube.com/watch?v=A74TOX803D0&t=1227s",
+          "category": "1. Java Core & OOP Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=1227",
+          "description": "freeCodeCamp.org — Arithmetic and logical operators."
+        },
+        {
+          "time": "1:35:13",
+          "seconds": 5713,
+          "title": "Exp 5: Conditional Statements (Min Balance)",
+          "url": "https://www.youtube.com/watch?v=A74TOX803D0&t=5713s",
+          "category": "1. Java Core & OOP Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=5713",
+          "description": "freeCodeCamp.org — If-else and branching."
+        },
+        {
+          "time": "2:27:45",
+          "seconds": 8865,
+          "title": "Exp 6: Loops & Decisions (OTP Verification)",
+          "url": "https://www.youtube.com/watch?v=A74TOX803D0&t=8865s",
+          "category": "1. Java Core & OOP Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=8865",
+          "description": "freeCodeCamp.org — For/while iteration."
+        },
+        {
+          "time": "9m 07s",
+          "seconds": 0,
+          "title": "Exp 7: Inheritance in Java (Employee Payroll)",
+          "url": "https://www.youtube.com/watch?v=GTP5lVEKXaU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GTP5lVEKXaU",
+          "category": "2. Inheritance & Polymorphism",
+          "description": "Bro Code — Learn Java inheritance in 9 minutes (9m 07s)."
+        },
+        {
+          "time": "4m 33s",
+          "seconds": 0,
+          "title": "Exp 8: Method Overriding (University Hierarchy)",
+          "url": "https://www.youtube.com/watch?v=hx_DRanBRRM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/hx_DRanBRRM",
+          "category": "2. Inheritance & Polymorphism",
+          "description": "Bro Code — Learn Java Method Overriding in 4 minutes (4m 33s)."
+        },
+        {
+          "time": "6m 08s",
+          "seconds": 0,
+          "title": "Exp 9: Method Overloading in Java",
+          "url": "https://www.youtube.com/watch?v=nhnAx79gxCM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/nhnAx79gxCM",
+          "category": "2. Inheritance & Polymorphism",
+          "description": "Bro Code — Learn Java overloaded methods in 6 minutes (6m 08s)."
+        },
+        {
+          "time": "0:58:47",
+          "seconds": 3527,
+          "title": "Exp 10: Multi-Dimensional Arrays & Matrices",
+          "url": "https://www.youtube.com/watch?v=eIrMbAQSU34&t=3527s",
+          "category": "3. Matrices & Algorithms",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34?start=3527",
+          "description": "Programming with Mosh — Multi-Dimensional Arrays in Java."
+        },
+        {
+          "time": "16m 46s",
+          "seconds": 0,
+          "title": "Exp 11: Spiral Matrix Traversal (LC #54)",
+          "url": "https://www.youtube.com/watch?v=BJnMZNwUk1M",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BJnMZNwUk1M",
+          "category": "3. Matrices & Algorithms",
+          "description": "NeetCode — Spiral Matrix algorithm walkthrough (16m 46s)."
+        },
+        {
+          "time": "8m 03s",
+          "seconds": 0,
+          "title": "Exp 12: Maximum Subarray — Kadane's Algorithm",
+          "url": "https://www.youtube.com/watch?v=5WZl3MMT0Eg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5WZl3MMT0Eg",
+          "category": "3. Matrices & Algorithms",
+          "description": "NeetCode — Kadane's Algorithm (8m 03s)."
+        },
+        {
+          "time": "56m 53s",
+          "seconds": 0,
+          "title": "Exp 13a: Exception Handling Deep Dive",
+          "url": "https://www.youtube.com/watch?v=dvTZzJLR3jA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dvTZzJLR3jA",
+          "category": "4. Exceptions, Files & Threads",
+          "description": "Telusko — Exception Handling in Java (56m 53s)."
+        },
+        {
+          "time": "3m 30s",
+          "seconds": 0,
+          "title": "Exp 13b: Custom User-Defined Exceptions",
+          "url": "https://www.youtube.com/watch?v=V_jVp6WdW0Y",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/V_jVp6WdW0Y",
+          "category": "4. Exceptions, Files & Threads",
+          "description": "Telusko — #81 Custom Exception in Java (3m 30s)."
+        },
+        {
+          "time": "7m 17s",
+          "seconds": 0,
+          "title": "Exp 13c: File Handling in Java (Telusko)",
+          "url": "https://www.youtube.com/watch?v=PeRMCPRpc84",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/PeRMCPRpc84",
+          "category": "4. Exceptions, Files & Threads",
+          "description": "Telusko — 12.1 File Handling in Java Tutorial (7m 17s)."
+        },
+        {
+          "time": "8m 17s",
+          "seconds": 0,
+          "title": "Exp 13d: Java File I/O (BufferedReader/Writer)",
+          "url": "https://www.youtube.com/watch?v=ScUJx4aWRi0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ScUJx4aWRi0",
+          "category": "4. Exceptions, Files & Threads",
+          "description": "Coding with John — Java File Input/Output (8m 17s)."
+        },
+        {
+          "time": "10m 01s",
+          "seconds": 0,
+          "title": "Bonus: Multithreading in Java",
+          "url": "https://www.youtube.com/watch?v=r_MbozD32eo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/r_MbozD32eo",
+          "category": "4. Exceptions, Files & Threads",
+          "description": "Coding with John — Multithreading in Java (10m 01s)."
+        },
+        {
+          "time": "9m 40s",
+          "seconds": 0,
+          "title": "Exp 14a: Java ArrayLists",
+          "url": "https://www.youtube.com/watch?v=wsTSREgCE5E",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/wsTSREgCE5E",
+          "category": "5. Collections, Streams & JDBC",
+          "description": "Bro Code — Learn Java arraylists in 9 minutes (9m 40s)."
+        },
+        {
+          "time": "10m 30s",
+          "seconds": 0,
+          "title": "Exp 14b: Java HashMaps",
+          "url": "https://www.youtube.com/watch?v=NMHk1CGb28o",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/NMHk1CGb28o",
+          "category": "5. Collections, Streams & JDBC",
+          "description": "Bro Code — Java hashmaps are easy! (10m 30s)."
+        },
+        {
+          "time": "26m 03s",
+          "seconds": 0,
+          "title": "Exp 14c: Java Stream API (Telusko)",
+          "url": "https://www.youtube.com/watch?v=tklkyVa7KZo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/tklkyVa7KZo",
+          "category": "5. Collections, Streams & JDBC",
+          "description": "Telusko — Stream API in Java (26m 03s)."
+        },
+        {
+          "time": "49m 59s",
+          "seconds": 0,
+          "title": "Exp 14d: Functional Programming & Streams",
+          "url": "https://www.youtube.com/watch?v=f5j1TaJlc0w",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/f5j1TaJlc0w",
+          "category": "5. Collections, Streams & JDBC",
+          "description": "Amigoscode — Functional Programming with Java Streams API (49m 59s)."
+        },
+        {
+          "time": "21m 18s",
+          "seconds": 0,
+          "title": "Exp 15: JDBC — Java Database Connectivity",
+          "url": "https://www.youtube.com/watch?v=y_YxwyYRJek",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/y_YxwyYRJek",
+          "category": "5. Collections, Streams & JDBC",
+          "description": "Telusko — 16.1 JDBC Theory & Architecture Tutorial (21m 18s)."
+        }
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/nqB3qAtDLKU",
-      title: "Object Oriented Programming with Java in Tamil",
-      description: "Complete Tamil tutorial covering classes, objects, inheritance, polymorphism, abstraction, exception handling, and Java collections.",
-      duration: "9h 10m (16 Chapters)",
-      channel: "Tamil Java Tutorial",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Java Architecture & JVM Bytecode Execution", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU", category: "Java Basics" },
-        { time: "21:15", seconds: 1275, title: "Primitive Types, Variables & Type Casting", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=1275s", category: "Java Basics" },
-        { time: "45:30", seconds: 2730, title: "Control Flow & 2D Array Matrix Traversals", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=2730s", category: "Java Basics" },
-        { time: "1:16:40", seconds: 4600, title: "Classes, Objects & Instance State", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=4600s", category: "OOP Core" },
-        { time: "1:48:20", seconds: 6500, title: "Constructors Overloading & 'this' Reference", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=6500s", category: "OOP Core" },
-        { time: "2:20:10", seconds: 8410, title: "Encapsulation, Access Modifiers & Getters/Setters", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=8410s", category: "OOP Core" },
-        { time: "2:54:30", seconds: 10470, title: "Inheritance Hierarchies & Code Reusability", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=10470s", category: "Inheritance" },
-        { time: "3:28:15", seconds: 12495, title: "Method Overriding & Runtime Polymorphism", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=12495s", category: "Inheritance" },
-        { time: "4:02:40", seconds: 14560, title: "Abstract Classes & Interface Contracts", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=14560s", category: "Inheritance" },
-        { time: "4:36:20", seconds: 16580, title: "Java Packages, Access Control & Imports", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=16580s", category: "Packages & Errors" },
-        { time: "5:10:45", seconds: 18645, title: "Exception Handling: try, catch, finally", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=18645s", category: "Packages & Errors" },
-        { time: "5:44:10", seconds: 20650, title: "Custom Exceptions & throw/throws Syntax", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=20650s", category: "Packages & Errors" },
-        { time: "6:18:30", seconds: 22710, title: "Multithreading: Thread Class vs Runnable", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=22710s", category: "Concurrency" },
-        { time: "6:52:15", seconds: 24735, title: "Thread Synchronization & Mutex Locking", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=24735s", category: "Concurrency" },
-        { time: "7:26:40", seconds: 26800, title: "Java Collections: ArrayList, LinkedList, HashMap", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=26800s", category: "Collections" },
-        { time: "8:02:00", seconds: 28920, title: "File I/O Byte Streams & Object Serialization", url: "https://www.youtube.com/watch?v=nqB3qAtDLKU&t=28920s", category: "Collections" }
+      "url": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc",
+      "title": "Java & OOP Complete Course in Tamil (10h 12m — code io - Tamil)",
+      "description": "Complete 10h 12m Java & OOP course in Tamil by code io - Tamil (real timestamps throughout) plus Logic First Tamil's 11h 44m course for Method Overloading/Packages/Lambdas and CONQUER VICTORY's 52m JDBC Full Course in Tamil.",
+      "duration": "10h 12m 04s Core + 52m JDBC (25 Chapters)",
+      "channel": "code io - Tamil, Logic First Tamil & CONQUER VICTORY",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Introduction & Java Setup",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc",
+          "category": "1. Core Java Fundamentals",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc"
+        },
+        {
+          "time": "0:30:22",
+          "seconds": 1822,
+          "title": "Variables & Datatypes",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=1822s",
+          "category": "1. Core Java Fundamentals",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=1822"
+        },
+        {
+          "time": "0:52:24",
+          "seconds": 3144,
+          "title": "Operators",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=3144s",
+          "category": "1. Core Java Fundamentals",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=3144"
+        },
+        {
+          "time": "1:01:32",
+          "seconds": 3692,
+          "title": "Conditional Statements & Switch Case",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=3692s",
+          "category": "1. Core Java Fundamentals",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=3692"
+        },
+        {
+          "time": "1:19:22",
+          "seconds": 4762,
+          "title": "Loops (for, while, do-while)",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=4762s",
+          "category": "1. Core Java Fundamentals",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=4762"
+        },
+        {
+          "time": "1:44:01",
+          "seconds": 6241,
+          "title": "Arrays & 2D Arrays",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=6241s",
+          "category": "1. Core Java Fundamentals",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=6241"
+        },
+        {
+          "time": "2:03:39",
+          "seconds": 7419,
+          "title": "Methods & Recursion",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=7419s",
+          "category": "2. OOP Core Concepts",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=7419"
+        },
+        {
+          "time": "2:25:19",
+          "seconds": 8719,
+          "title": "Classes & Objects",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=8719s",
+          "category": "2. OOP Core Concepts",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=8719"
+        },
+        {
+          "time": "2:46:14",
+          "seconds": 9974,
+          "title": "Access Modifiers & Constructors",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=9974s",
+          "category": "2. OOP Core Concepts",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=9974"
+        },
+        {
+          "time": "3:08:50",
+          "seconds": 11330,
+          "title": "Encapsulation & Abstraction",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=11330s",
+          "category": "2. OOP Core Concepts",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=11330"
+        },
+        {
+          "time": "3:15:23",
+          "seconds": 11723,
+          "title": "Inheritance",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=11723s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=11723"
+        },
+        {
+          "time": "3:23:53",
+          "seconds": 12233,
+          "title": "Polymorphism & Method Overriding",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=12233s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=12233"
+        },
+        {
+          "time": "3:36:20",
+          "seconds": 12980,
+          "title": "Types of Inheritance (Single, Multi-level, Hierarchical)",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=12980s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=12980"
+        },
+        {
+          "time": "3:55:45",
+          "seconds": 14145,
+          "title": "Abstract Classes & Abstract Methods",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=14145s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=14145"
+        },
+        {
+          "time": "4:05:54",
+          "seconds": 14754,
+          "title": "Interfaces & Multiple Inheritance",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=14754s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=14754"
+        },
+        {
+          "time": "4:15:21",
+          "seconds": 15321,
+          "title": "static, final, super & this Keywords",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=15321s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=15321"
+        },
+        {
+          "time": "5:32:11",
+          "seconds": 19931,
+          "title": "Method Overloading (Logic First Tamil)",
+          "url": "https://www.youtube.com/watch?v=qOWPCPCDRZs&t=19931s",
+          "category": "3. Inheritance & Polymorphism",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/qOWPCPCDRZs?start=19931",
+          "description": "Logic First Tamil — Java Full Course (11h 44m)."
+        },
+        {
+          "time": "4:34:30",
+          "seconds": 16470,
+          "title": "Scanner Class & User Input",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=16470s",
+          "category": "4. Exceptions, Files & Threads",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=16470"
+        },
+        {
+          "time": "4:41:00",
+          "seconds": 16860,
+          "title": "Exception Handling",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=16860s",
+          "category": "4. Exceptions, Files & Threads",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=16860"
+        },
+        {
+          "time": "5:24:12",
+          "seconds": 19452,
+          "title": "Reading from a File",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=19452s",
+          "category": "4. Exceptions, Files & Threads",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=19452"
+        },
+        {
+          "time": "5:34:21",
+          "seconds": 20061,
+          "title": "Writing to a File",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=20061s",
+          "category": "4. Exceptions, Files & Threads",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=20061"
+        },
+        {
+          "time": "5:54:05",
+          "seconds": 21245,
+          "title": "Multithreading (Thread, Runnable & synchronized)",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=21245s",
+          "category": "4. Exceptions, Files & Threads",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=21245"
+        },
+        {
+          "time": "10:02:39",
+          "seconds": 36159,
+          "title": "Lambda Expressions (Logic First Tamil)",
+          "url": "https://www.youtube.com/watch?v=qOWPCPCDRZs&t=36159s",
+          "category": "5. Collections, Lambdas & JDBC",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/qOWPCPCDRZs?start=36159",
+          "description": "Logic First Tamil — Java Lambda Expressions."
+        },
+        {
+          "time": "9:53:43",
+          "seconds": 35623,
+          "title": "Java Collections Framework",
+          "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc&t=35623s",
+          "category": "5. Collections, Lambdas & JDBC",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc?start=35623"
+        },
+        {
+          "time": "52m 17s",
+          "seconds": 0,
+          "title": "Exp 15: JDBC Full Course in Tamil",
+          "url": "https://www.youtube.com/watch?v=-gVOTurhZP8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-gVOTurhZP8",
+          "category": "5. Collections, Lambdas & JDBC",
+          "description": "CONQUER VICTORY — JDBC Full Course in Tamil (52m 17s)."
+        }
       ]
     },
     playlists: [
