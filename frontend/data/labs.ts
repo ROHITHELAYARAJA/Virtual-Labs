@@ -5041,36 +5041,131 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      title: "Big Data Analytics & Apache Spark Masterclass in Tamil",
-      description: "Complete Big Data course in Tamil covering Hadoop HDFS, MapReduce, Apache Spark, and NoSQL MongoDB.",
-      duration: "7h 15m (13 Chapters)",
-      channel: "Tamil Big Data Series",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Introduction to Big Data & The 5 V's", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y", category: "Big Data Architecture" },
-        { time: "24:15", seconds: 1455, title: "Hadoop Ecosystem & Cluster Architecture", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=1455s", category: "Big Data Architecture" },
-        { time: "54:30", seconds: 3270, title: "HDFS Architecture: NameNode & DataNode", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=3270s", category: "HDFS Operations" },
-        { time: "1:26:10", seconds: 5170, title: "HDFS CLI Commands & Block Replication", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=5170s", category: "HDFS Operations" },
-        { time: "2:02:40", seconds: 7360, title: "MapReduce Model: Map, Shuffle, Sort & Reduce", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=7360s", category: "MapReduce Framework" },
-        { time: "2:38:15", seconds: 9495, title: "Word Count MapReduce Program in Python", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=9495s", category: "MapReduce Framework" },
-        { time: "3:14:50", seconds: 11690, title: "Matrix Multiplication with MapReduce", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=11690s", category: "MapReduce Framework" },
-        { time: "3:52:20", seconds: 13940, title: "Apache Spark Architecture & RDD Concepts", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=13940s", category: "Apache Spark" },
-        { time: "4:28:40", seconds: 16120, title: "Spark DataFrames & In-Memory Transformations", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=16120s", category: "Apache Spark" },
-        { time: "5:04:15", seconds: 18255, title: "Interactive PySpark & Spark SQL Analytics", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=18255s", category: "Apache Spark" },
-        { time: "5:42:30", seconds: 20550, title: "Apache Hive Data Warehousing & HiveQL", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=20550s", category: "Data Warehousing" },
-        { time: "6:18:10", seconds: 22690, title: "NoSQL Paradigms & MongoDB Cluster Setup", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=22690s", category: "NoSQL Analytics" },
-        { time: "6:54:00", seconds: 24840, title: "MongoDB Aggregation Pipelines for Big Data", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=24840s", category: "NoSQL Analytics" }
+      "url": "https://www.youtube-nocookie.com/embed/lwNLAFzleQM",
+      "title": "Big Data Analytics, Hadoop, Hive, PySpark & MongoDB in Tamil",
+      "description": "Genuine Tamil Big Data and Data Engineering modules covering Hadoop architecture, HDFS, YARN, MapReduce WordCount, Apache Hive, HBase, Sqoop migration, PySpark, and MongoDB.",
+      "duration": "12 Curated Tamil Modules (incl. 12h Data Eng. & 8h PySpark Series)",
+      "channel": "Data Engineering, Murugan Tech World, BigDatapediaAI & Tamil Educators",
+      "timestamps": [
+        {
+          "time": "Mod 1",
+          "seconds": 0,
+          "title": "Data Engineering Full Course (12h Part 1) in Tamil",
+          "url": "https://www.youtube.com/watch?v=lwNLAFzleQM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/lwNLAFzleQM",
+          "category": "Big Data Foundations",
+          "description": "Data Engineering — Comprehensive Tamil Data Engineering roadmap."
+        },
+        {
+          "time": "Mod 2",
+          "seconds": 0,
+          "title": "Hadoop in Big Data Analytics (CCS334) in Tamil",
+          "url": "https://www.youtube.com/watch?v=Q0KtlaFb6lQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Q0KtlaFb6lQ",
+          "category": "Big Data Foundations",
+          "description": "Murugan Tech World — Anna University Reg 2021 Big Data Hadoop lecture."
+        },
+        {
+          "time": "Mod 3",
+          "seconds": 0,
+          "title": "HDFS Complete Tutorial & Architecture in Tamil",
+          "url": "https://www.youtube.com/watch?v=dEARFN6QGss",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dEARFN6QGss",
+          "category": "HDFS Operations",
+          "description": "Data Engineering — Hadoop Distributed File System explained in Tamil."
+        },
+        {
+          "time": "Mod 4",
+          "seconds": 0,
+          "title": "YARN Resource Manager & Job Scheduling in Tamil",
+          "url": "https://www.youtube.com/watch?v=_yKjpjHy5zk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/_yKjpjHy5zk",
+          "category": "Hadoop Architecture",
+          "description": "100marks — Episode 10 Big Data YARN in Tamil."
+        },
+        {
+          "time": "Mod 5",
+          "seconds": 0,
+          "title": "MapReduce Complete Video in Tamil",
+          "url": "https://www.youtube.com/watch?v=YPm3WQi-UOo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/YPm3WQi-UOo",
+          "category": "MapReduce Framework",
+          "description": "Data Engineering — Full MapReduce processing model in Tamil."
+        },
+        {
+          "time": "Mod 6",
+          "seconds": 0,
+          "title": "Word Count using MapReduce Lab Practical in Tamil",
+          "url": "https://www.youtube.com/watch?v=htSucw-41O8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/htSucw-41O8",
+          "category": "MapReduce Framework",
+          "description": "Cyber CodeX — CCS334 EX 4 WordCount practical demonstration."
+        },
+        {
+          "time": "Mod 7",
+          "seconds": 0,
+          "title": "Apache Hive Introduction & Architecture in Tamil",
+          "url": "https://www.youtube.com/watch?v=m69i3crg6v8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/m69i3crg6v8",
+          "category": "Data Warehousing",
+          "description": "Data Engineering — Hive architecture and data warehousing in Tamil."
+        },
+        {
+          "time": "Mod 8",
+          "seconds": 0,
+          "title": "Big Data Apache Hive Course Introduction in Tamil",
+          "url": "https://www.youtube.com/watch?v=MdQcQeZ-RJ4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/MdQcQeZ-RJ4",
+          "category": "Data Warehousing",
+          "description": "Free Tech Tamil — Free Hadoop/Hive series in Tamil."
+        },
+        {
+          "time": "Mod 9",
+          "seconds": 0,
+          "title": "Apache HBase Installation in Tamil",
+          "url": "https://www.youtube.com/watch?v=sgTugGHUNZg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/sgTugGHUNZg",
+          "category": "NoSQL Analytics",
+          "description": "Data Engineering — Step-by-step HBase installation in Tamil."
+        },
+        {
+          "time": "Mod 10",
+          "seconds": 0,
+          "title": "Apache Sqoop Data Migration POC in Tamil",
+          "url": "https://www.youtube.com/watch?v=G-y4W3rVuYE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/G-y4W3rVuYE",
+          "category": "Data Ingestion",
+          "description": "Data Engineering — Relational database to Hadoop migration using Sqoop."
+        },
+        {
+          "time": "Mod 11",
+          "seconds": 0,
+          "title": "PySpark Live Class Part 1 (8 Hours) in Tamil",
+          "url": "https://www.youtube.com/watch?v=F95NA3xBY9Q",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/F95NA3xBY9Q",
+          "category": "Apache Spark",
+          "description": "BigDatapediaAI — PySpark hands-on training in Tamil."
+        },
+        {
+          "time": "Mod 12",
+          "seconds": 0,
+          "title": "MongoDB Tutorial for Beginners Full Course in Tamil",
+          "url": "https://www.youtube.com/watch?v=Svo-tPQ4GGU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Svo-tPQ4GGU",
+          "category": "NoSQL Analytics",
+          "description": "JVL code — Complete MongoDB NoSQL beginner course in Tamil."
+        }
       ]
     },
     playlists: [
       {
-        title: "Big Data Analytics Complete Playlist (Tamil)",
-        url: "https://www.youtube.com/playlist?list=PLfNKAsmI385ICtRCRhiwxT9rCfYxOmUD8",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLfNKAsmI385ICtRCRhiwxT9rCfYxOmUD8",
-        language: "Tamil",
-        channel: "Tamil Big Data Series",
-        videoCount: "13 Chapters",
-        description: "Hadoop HDFS, MapReduce paradigms, PySpark DataFrames, and MongoDB analytics in Tamil."
+        "title": "CCS334 - Big Data Analytics | Anna University Reg 2021 (Tamil)",
+        "url": "https://www.youtube.com/playlist?list=PLfNKAsmI385ICtRCRhiwxT9rCfYxOmUD8",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLfNKAsmI385ICtRCRhiwxT9rCfYxOmUD8",
+        "language": "Tamil",
+        "channel": "PK Educational Institute",
+        "videoCount": "24 Videos",
+        "description": "Verified 24-video Tamil Big Data Analytics playlist covering Hadoop, HDFS, MapReduce, and ecosystem tools."
       },
       {
         title: "Big Data Analytics & Hadoop Full Course (English)",
