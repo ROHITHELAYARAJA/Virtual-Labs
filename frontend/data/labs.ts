@@ -2877,13 +2877,40 @@ export const LABS_DATA: Lab[] = [
         "description": "Complete Java DSA course covering arrays, linked lists, stacks, queues, trees, recursion, sorting, and searching."
       },
       {
-        title: "Data Structures & Algorithms in Tamil",
-        url: "https://www.youtube.com/watch?v=YZVF4ehkn24",
-        embedUrl: "https://www.youtube-nocookie.com/embed/YZVF4ehkn24",
-        language: "Tamil",
-        channel: "Tamil Tech Tutorial",
-        videoCount: "Full Course",
-        description: "Comprehensive DSA course in Tamil explaining dynamic memory, linked lists, trees, and graphs."
+        "title": "DSA Essentials Full Course — Linear DS (Tamil)",
+        "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc",
+        "language": "Tamil",
+        "channel": "code io - Tamil",
+        "videoCount": "11h 32m Full Course",
+        "description": "Complexity analysis, arrays, singly/doubly/circular linked lists, stacks, queues, searching, and sorting in Tamil."
+      },
+      {
+        "title": "Data Structures & Algorithms Full Course (Tamil)",
+        "url": "https://www.youtube.com/watch?v=zy16L5yCcKg",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg",
+        "language": "Tamil",
+        "channel": "Adi Explains",
+        "videoCount": "10h 12m Full Course",
+        "description": "Complete Tamil DSA course covering linked lists, hashing, binary trees, BST, heap, graph BFS/DFS, DSU, trie, and DP."
+      },
+      {
+        "title": "Data Structures and Algorithms in Java Playlist (Tamil)",
+        "url": "https://www.youtube.com/playlist?list=PLYM2_EX_xVvX7_AmNY-Deacp3rT3MIXnE",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLYM2_EX_xVvX7_AmNY-Deacp3rT3MIXnE",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "Full Playlist",
+        "description": "Java-based DSA lectures in Tamil by Logic First Tamil."
+      },
+      {
+        "title": "Data Structures and Algorithms in C/C++ Playlist (Tamil)",
+        "url": "https://www.youtube.com/playlist?list=PLYM2_EX_xVvVMXkQt4qqosJTplBq5v5oX",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLYM2_EX_xVvVMXkQt4qqosJTplBq5v5oX",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "Full Playlist",
+        "description": "C/C++-based DSA lectures in Tamil by Logic First Tamil."
       }
     ],
     semester: "Semester 3",
