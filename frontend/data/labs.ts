@@ -3488,20 +3488,264 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-cyan-700 via-blue-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      title: "C Programming 8-Week Complete Lecture & Practical Series",
-      description: "Comprehensive 8-Week curriculum video suite covering C compilation pipeline, operators, loops, recursion, *(a+i) pointer mechanics, dynamic memory, structures, and examination practice.",
-      duration: "8 Weekly Modules (Full Course)",
-      channel: "AI&DS Foundation / C Programming Master Academy",
-      timestamps: [
-        { time: "Week 1", seconds: 0, title: "Week 1: Introduction, Variables, Data Types & Formatted I/O", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0", category: "Week 1: Fundamentals", description: "C program structure, GCC compilation pipeline, printf/scanf, and basic calculations." },
-        { time: "Week 2", seconds: 1800, title: "Week 2: Operators, Precedence & Decision Making (if-else, switch)", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=1800", category: "Week 2: Operators & Logic", description: "Operator precedence, short-circuit evaluation, largest of three, and electricity bill calculation." },
-        { time: "Week 3", seconds: 3600, title: "Week 3: Loop Constructs & Student Mark Analysis Mini Task", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=3600", category: "Week 3: Loops & Patterns", description: "For, while, do-while loops, primes in O(sqrt(n)), Fibonacci, and Student Mark Analysis." },
-        { time: "Week 4", seconds: 5400, title: "Week 4: Functions, Parameter Scopes & Recursive Euclidean GCD", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=5400", category: "Week 4: Functions & Recursion", description: "Pass by value, static variables, activation records, and Euclidean GCD recursion." },
-        { time: "Week 5", seconds: 7200, title: "Week 5: Arrays, *(a+i) Pointer Arithmetic & Matrix Multiplication", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=7200s", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=7200", category: "Week 5: Arrays & Pointers", description: "Contiguous arrays, *(a+i) address dereferencing, searching, sorting, and 2D matrix multiplication." },
-        { time: "Week 6", seconds: 0, title: "Week 6: Dynamic Memory Allocation (malloc/free) & Disk File I/O", url: "https://www.youtube.com/watch?v=VCIVXPoiLpU", embedUrl: "https://www.youtube-nocookie.com/embed/VCIVXPoiLpU", category: "Week 6: Memory & Files", description: "Heap allocation with malloc/calloc, memory leak prevention, fopen, fprintf, and fscanf." },
-        { time: "Week 7", seconds: 9000, title: "Week 7: Structures, Typedef & Singly Linked List Implementation", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=9000s", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=9000", category: "Week 7: Structs & Lists", description: "Heterogeneous struct records, structure pointers (->), and Singly Linked List node insertion/deletion." },
-        { time: "Week 8", seconds: 10800, title: "Week 8: Complete Revision & Comprehensive Examination", url: "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=10800s", embedUrl: "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=10800", category: "Week 8: Exam Prep", description: "7-Day practice plan, high-yield diagnostic questions, mistake analysis, and comprehensive mock exam." }
+      "url": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
+      "title": "Programming in C Complete English Lecture Suite (GE3171 — 15 Experiments)",
+      "description": "Verified English C programming suite combining freeCodeCamp.org's 3h 46m full course (exact chapter timestamps) with focused Neso Academy, Bro Code, and Jenny's Lectures tutorials for call-by-value/reference, recursion, matrix multiplication, strings, dynamic memory (malloc/calloc/realloc/free), structures, and file I/O.",
+      "duration": "3h 46m Core Course + 14 Focused Modules (28 Chapters)",
+      "channel": "freeCodeCamp.org, Neso Academy, Bro Code & Jenny's Lectures",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Introduction & GCC Workflow Overview",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
+          "description": "freeCodeCamp.org — C Programming Tutorial for Beginners (3h 46m)."
+        },
+        {
+          "time": "0:20:56",
+          "seconds": 1256,
+          "title": "Variables & Memory Storage",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=1256s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=1256",
+          "description": "freeCodeCamp.org — Variables, identifiers, and types."
+        },
+        {
+          "time": "0:32:25",
+          "seconds": 1945,
+          "title": "Data Types & Formatted I/O (printf)",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=1945s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=1945",
+          "description": "freeCodeCamp.org — Primitive C data types."
+        },
+        {
+          "time": "0:45:22",
+          "seconds": 2722,
+          "title": "Exp 1: Working With Numbers & Math Formulas",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=2722s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=2722",
+          "description": "freeCodeCamp.org — Arithmetic and math.h expressions for distance calculation."
+        },
+        {
+          "time": "1:00:13",
+          "seconds": 3613,
+          "title": "Getting User Input (scanf & fgets)",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=3613s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=3613",
+          "description": "freeCodeCamp.org — Formatted console input with scanf."
+        },
+        {
+          "time": "1:53:21",
+          "seconds": 6801,
+          "title": "Exp 2: If Statements & Branching (Temp Conversion)",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=6801s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=6801",
+          "description": "freeCodeCamp.org — Conditional if-else branching."
+        },
+        {
+          "time": "2:14:51",
+          "seconds": 8091,
+          "title": "Switch Statements & Menu-Driven Programs",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=8091s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=8091",
+          "description": "freeCodeCamp.org — Multi-way switch-case control flow."
+        },
+        {
+          "time": "2:29:43",
+          "seconds": 8983,
+          "title": "Exp 3: While Loops (Binary Digit Counting)",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=8983s",
+          "category": "2. Loops, Arrays & Functions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=8983",
+          "description": "freeCodeCamp.org — While loops and digit extraction."
+        },
+        {
+          "time": "2:50:11",
+          "seconds": 10211,
+          "title": "Exp 4: For Loops (Armstrong Number Check)",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=10211s",
+          "category": "2. Loops, Arrays & Functions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=10211",
+          "description": "freeCodeCamp.org — Iteration with for loops."
+        },
+        {
+          "time": "1:36:44",
+          "seconds": 5804,
+          "title": "Functions & Return Statements",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=5804s",
+          "category": "2. Loops, Arrays & Functions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=5804",
+          "description": "freeCodeCamp.org — Defining and calling C functions."
+        },
+        {
+          "time": "8m 33s",
+          "seconds": 0,
+          "title": "Exp 5: Call by Value & Call by Reference (Swap)",
+          "url": "https://www.youtube.com/watch?v=HEiPxjVR8CU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HEiPxjVR8CU",
+          "category": "2. Loops, Arrays & Functions",
+          "description": "Neso Academy — Call By Value & Call By Reference in C (8m 33s)."
+        },
+        {
+          "time": "11m 12s",
+          "seconds": 0,
+          "title": "Exp 6a: Recursion in C Fundamentals",
+          "url": "https://www.youtube.com/watch?v=kepBmgvWNDw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/kepBmgvWNDw",
+          "category": "2. Loops, Arrays & Functions",
+          "description": "Neso Academy — Recursion in C (11m 12s)."
+        },
+        {
+          "time": "6m 55s",
+          "seconds": 0,
+          "title": "Exp 6b: Recursive Fibonacci Series Program in C",
+          "url": "https://www.youtube.com/watch?v=-c2Y4qc9t_o",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-c2Y4qc9t_o",
+          "category": "2. Loops, Arrays & Functions",
+          "description": "Ekeeda — Program to generate the n Fibonacci numbers using recursion (6m 55s)."
+        },
+        {
+          "time": "2:59:05",
+          "seconds": 10745,
+          "title": "2D Arrays & Nested Loops",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=10745s",
+          "category": "3. Arrays, Matrices & Strings",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=10745",
+          "description": "freeCodeCamp.org — Declaring and traversing 2D arrays."
+        },
+        {
+          "time": "6m 29s",
+          "seconds": 0,
+          "title": "Exp 7: Matrix Multiplication in C",
+          "url": "https://www.youtube.com/watch?v=aAFP5wsmH2k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/aAFP5wsmH2k",
+          "category": "3. Arrays, Matrices & Strings",
+          "description": "Neso Academy — C Program for Matrix Multiplication Part 1 (6m 29s)."
+        },
+        {
+          "time": "1:26:29",
+          "seconds": 5189,
+          "title": "Exp 8: 1D Arrays (Min, Max, Swap & Duplicates)",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=5189s",
+          "category": "3. Arrays, Matrices & Strings",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=5189",
+          "description": "freeCodeCamp.org — 1D array indexing and traversal."
+        },
+        {
+          "time": "4m 04s",
+          "seconds": 0,
+          "title": "Exp 9: Strings & String Literals in C",
+          "url": "https://www.youtube.com/watch?v=IlqiTmcK1Eg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/IlqiTmcK1Eg",
+          "category": "3. Arrays, Matrices & Strings",
+          "description": "Neso Academy — Basics of String Literals (4m 04s)."
+        },
+        {
+          "time": "3:17:20",
+          "seconds": 11840,
+          "title": "Pointers & Memory Addresses",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=11840s",
+          "category": "4. Pointers & Dynamic Memory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=11840",
+          "description": "freeCodeCamp.org — Pointer variables and address-of operator."
+        },
+        {
+          "time": "3:27:41",
+          "seconds": 12461,
+          "title": "Dereferencing Pointers",
+          "url": "https://www.youtube.com/watch?v=KJgsSFOSQv0&t=12461s",
+          "category": "4. Pointers & Dynamic Memory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=12461",
+          "description": "freeCodeCamp.org — Dereferencing pointers safely."
+        },
+        {
+          "time": "8m 29s",
+          "seconds": 0,
+          "title": "Exp 10a: Dynamic Memory Allocation — malloc()",
+          "url": "https://www.youtube.com/watch?v=Vch7_YeGKH4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Vch7_YeGKH4",
+          "category": "4. Pointers & Dynamic Memory",
+          "description": "Neso Academy — Dynamic Memory Allocation using malloc() (8m 29s)."
+        },
+        {
+          "time": "2m 05s",
+          "seconds": 0,
+          "title": "Exp 10b: Dynamic Memory Allocation — calloc()",
+          "url": "https://www.youtube.com/watch?v=8q0jLDun0_0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/8q0jLDun0_0",
+          "category": "4. Pointers & Dynamic Memory",
+          "description": "Neso Academy — Dynamic Memory Allocation using calloc() (2m 05s)."
+        },
+        {
+          "time": "4m 52s",
+          "seconds": 0,
+          "title": "Exp 10c: Dynamic Memory Allocation — realloc()",
+          "url": "https://www.youtube.com/watch?v=j1jo8QQT7zw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/j1jo8QQT7zw",
+          "category": "4. Pointers & Dynamic Memory",
+          "description": "Neso Academy — Dynamic Memory Allocation using realloc() (4m 52s)."
+        },
+        {
+          "time": "12m 14s",
+          "seconds": 0,
+          "title": "Exp 11: Structures in C (Student Records)",
+          "url": "https://www.youtube.com/watch?v=e9OXqEPF-5M",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/e9OXqEPF-5M",
+          "category": "5. Structures & File Handling",
+          "description": "Bro Code — Structs in C are easy! (12m 14s)."
+        },
+        {
+          "time": "7m 10s",
+          "seconds": 0,
+          "title": "Exp 12: Structures and Functions (Age Calculator)",
+          "url": "https://www.youtube.com/watch?v=16P51olKuzk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/16P51olKuzk",
+          "category": "5. Structures & File Handling",
+          "description": "Neso Academy — Structures and Functions Part 1 (7m 10s)."
+        },
+        {
+          "time": "26m 02s",
+          "seconds": 0,
+          "title": "Exp 13: File Handling — Writing to a File",
+          "url": "https://www.youtube.com/watch?v=HHJpXRyNh-k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HHJpXRyNh-k",
+          "category": "5. Structures & File Handling",
+          "description": "Jenny's Lectures CS IT — C_121 File Handling in C Part 3 (26m 02s)."
+        },
+        {
+          "time": "23m 50s",
+          "seconds": 0,
+          "title": "Exp 14: File Handling — Reading from a File",
+          "url": "https://www.youtube.com/watch?v=YYLpsfe9LQ4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/YYLpsfe9LQ4",
+          "category": "5. Structures & File Handling",
+          "description": "Jenny's Lectures CS IT — C_122 File Handling in C Part 4 (23m 50s)."
+        },
+        {
+          "time": "4m 19s",
+          "seconds": 0,
+          "title": "Exp 15a: C Writing Files Quick Walkthrough",
+          "url": "https://www.youtube.com/watch?v=UqB4EgUxapM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/UqB4EgUxapM",
+          "category": "5. Structures & File Handling",
+          "description": "Bro Code — C writing files (4m 19s)."
+        },
+        {
+          "time": "4m 33s",
+          "seconds": 0,
+          "title": "Exp 15b: C Reading Files Quick Walkthrough",
+          "url": "https://www.youtube.com/watch?v=Hzg3kCHJcxI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Hzg3kCHJcxI",
+          "category": "5. Structures & File Handling",
+          "description": "Bro Code — C reading files (4m 33s)."
+        }
       ]
     },
     tamilVideo: {
