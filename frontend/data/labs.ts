@@ -4839,13 +4839,13 @@ export const LABS_DATA: Lab[] = [
         "description": "Genuine Tamil AI lectures covering BFS, DFS, UCS, A*, Minimax/Alpha-Beta, CSP/N-Queens, Logic, Bayesian Networks, and MDPs."
       },
       {
-        title: "Artificial Intelligence Full Tutorial (English)",
-        url: "https://www.youtube.com/watch?v=5NgNicANyqM",
-        embedUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-        language: "English",
-        channel: "FreeCodeCamp",
-        videoCount: "Full Course",
-        description: "Search algorithms, heuristic optimization, game trees, and machine intelligence models."
+        "title": "Harvard CS50's Artificial Intelligence with Python (English)",
+        "url": "https://www.youtube.com/watch?v=5NgNicANyqM",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
+        "language": "English",
+        "channel": "freeCodeCamp.org",
+        "videoCount": "11h 51m Full Course",
+        "description": "Complete university AI course covering search, knowledge, uncertainty, optimization, learning, neural networks, and language."
       }
     ],
     semester: "Semester 5",
@@ -4897,17 +4897,147 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-amber-700 via-orange-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-      title: "Big Data Analytics Complete Video Suite (5 Experiments)",
-      description: "Deploy distributed MapReduce paradigms, Hadoop HDFS file architectures, PySpark DataFrame aggregations, and large-scale NoSQL analytics.",
-      duration: "5 Experiment Tutorials (Full Course)",
-      channel: "Big Data & Distributed Computing Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Hadoop Cluster Architecture & HDFS CLI", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y", embedUrl: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y", category: "1. Hadoop & HDFS", description: "NameNode, DataNode architecture, replication factor, and HDFS shell commands." },
-        { time: "Exp 2", seconds: 1800, title: "Exp 2: Distributed WordCount MapReduce in Python", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=1800", category: "2. MapReduce Paradigms", description: "Mapper tokenization, shuffle-and-sort, and reducer summation." },
-        { time: "Exp 3", seconds: 3600, title: "Exp 3: Matrix Multiplication using MapReduce", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=3600", category: "2. MapReduce Paradigms", description: "Two-stage MapReduce distributed matrix vector multiplication." },
-        { time: "Exp 4", seconds: 5400, title: "Exp 4: PySpark DataFrame ETL & Spark SQL", url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=5400", category: "3. Apache Spark & NoSQL", description: "In-memory RDD transformations, DataFrame operations, and SQL queries." },
-        { time: "Exp 5", seconds: 0, title: "Exp 5: NoSQL MongoDB Aggregation Pipeline", url: "https://www.youtube.com/watch?v=ofme2o29ngU", embedUrl: "https://www.youtube-nocookie.com/embed/ofme2o29ngU", category: "3. Apache Spark & NoSQL", description: "JSON document clustering, match, group, and project pipelines." }
+      "url": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
+      "title": "Big Data & Hadoop Full Course + CS8711 Lab Tutorials (English)",
+      "description": "Verified Edureka Hadoop course chapters paired with dedicated lab videos covering Hadoop installation/modes, HDFS CLI, Matrix Multiplication MapReduce, WordCount MapReduce, Apache Hive, Apache HBase, Apache Sqoop, PySpark, and MongoDB.",
+      "duration": "10h 27m (Edureka Course) + 9 Lab Deep-Dives",
+      "channel": "edureka!, freeCodeCamp.org & Big Data Educators",
+      "timestamps": [
+        {
+          "time": "00:00",
+          "seconds": 0,
+          "title": "Big Data Introduction & Course Agenda",
+          "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
+          "category": "1. Hadoop & HDFS",
+          "description": "Big Data fundamentals, 5 V's, and Hadoop ecosystem roadmap (edureka!)."
+        },
+        {
+          "time": "54:53",
+          "seconds": 3293,
+          "title": "Apache Hadoop & Cluster Architecture",
+          "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=3293s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=3293",
+          "category": "1. Hadoop & HDFS",
+          "description": "Core Hadoop architecture and distributed processing overview (edureka!)."
+        },
+        {
+          "time": "Exp 1",
+          "seconds": 0,
+          "title": "Hadoop Installation in Ubuntu, Modes & Configuration",
+          "url": "https://www.youtube.com/watch?v=m4Iojjt4pBs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/m4Iojjt4pBs",
+          "category": "1. Hadoop & HDFS",
+          "description": "Step-by-step Ubuntu Hadoop installation, XML configs, NameNode format, and Cluster UI (VivTronics)."
+        },
+        {
+          "time": "1:00:38",
+          "seconds": 3638,
+          "title": "HDFS Architecture: NameNode, DataNode & Replication",
+          "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=3638s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=3638",
+          "category": "1. Hadoop & HDFS",
+          "description": "HDFS blocks, secondary NameNode checkpointing, and read/write paths (edureka!)."
+        },
+        {
+          "time": "Exp 2",
+          "seconds": 0,
+          "title": "HDFS CLI File Management Commands & Example",
+          "url": "https://www.youtube.com/watch?v=7O56u3LyPTY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7O56u3LyPTY",
+          "category": "1. Hadoop & HDFS",
+          "description": "Practical HDFS shell tasks: mkdir, put, ls, cat, and rm (IvyProSchool)."
+        },
+        {
+          "time": "1:20:43",
+          "seconds": 4843,
+          "title": "MapReduce Framework & YARN Workflow",
+          "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=4843s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=4843",
+          "category": "2. MapReduce Paradigms",
+          "description": "Mapper, shuffle-sort, reducer pipeline, WordCount, and YARN (edureka!)."
+        },
+        {
+          "time": "Exp 3",
+          "seconds": 0,
+          "title": "Matrix Multiplication with Hadoop MapReduce",
+          "url": "https://www.youtube.com/watch?v=hBR4a0InHzw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/hBR4a0InHzw",
+          "category": "2. MapReduce Paradigms",
+          "description": "CS8711 lab walkthrough for matrix multiplication using MapReduce (RITCSE DEPARTMENT)."
+        },
+        {
+          "time": "Exp 4",
+          "seconds": 0,
+          "title": "WordCount MapReduce Program in Java",
+          "url": "https://www.youtube.com/watch?v=uH5y6nTo_04",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/uH5y6nTo_04",
+          "category": "2. MapReduce Paradigms",
+          "description": "WordCount mapper, reducer, and driver implementation in Java (Mahesh Huddar)."
+        },
+        {
+          "time": "Exp 5",
+          "seconds": 0,
+          "title": "Apache Hive Installation & Setup Tutorial",
+          "url": "https://www.youtube.com/watch?v=Dqo1ahdBK_A",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Dqo1ahdBK_A",
+          "category": "3. Warehousing & NoSQL",
+          "description": "Installing and configuring Apache Hive with Hadoop (Veera Sekhar)."
+        },
+        {
+          "time": "6:13:05",
+          "seconds": 22385,
+          "title": "Apache HBase Architecture & Shell Commands",
+          "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=22385s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=22385",
+          "category": "3. Warehousing & NoSQL",
+          "description": "NoSQL types, HBase vs RDBMS, architecture, and shell commands (edureka!)."
+        },
+        {
+          "time": "Exp 6",
+          "seconds": 0,
+          "title": "Apache HBase Installation Guide",
+          "url": "https://www.youtube.com/watch?v=KHrZpv0sjcw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KHrZpv0sjcw",
+          "category": "3. Warehousing & NoSQL",
+          "description": "Hands-on standalone Apache HBase installation (Data Engineering)."
+        },
+        {
+          "time": "2:24:13",
+          "seconds": 8653,
+          "title": "Apache Sqoop: Import & Export Overview",
+          "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y&t=8653s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y?start=8653",
+          "category": "4. Ingestion & Modern Big Data",
+          "description": "Sqoop architecture, RDBMS-to-Hadoop import, and export commands (edureka!)."
+        },
+        {
+          "time": "Exp 7",
+          "seconds": 0,
+          "title": "Apache Sqoop: Import Data from MySQL to Hive",
+          "url": "https://www.youtube.com/watch?v=2_oU926WVEQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2_oU926WVEQ",
+          "category": "4. Ingestion & Modern Big Data",
+          "description": "Step-by-step MySQL to Apache Hive ingestion using Sqoop (Unboxing Big Data)."
+        },
+        {
+          "time": "Spark",
+          "seconds": 0,
+          "title": "PySpark DataFrames & Analytics Tutorial",
+          "url": "https://www.youtube.com/watch?v=_C8kWso4ne4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/_C8kWso4ne4",
+          "category": "4. Ingestion & Modern Big Data",
+          "description": "PySpark DataFrames, filtering, groupBy aggregations, and MLlib basics (freeCodeCamp.org)."
+        },
+        {
+          "time": "NoSQL",
+          "seconds": 0,
+          "title": "MongoDB Crash Course & Queries",
+          "url": "https://www.youtube.com/watch?v=ofme2o29ngU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ofme2o29ngU",
+          "category": "4. Ingestion & Modern Big Data",
+          "description": "Document modeling, CRUD operations, and query pipelines (Web Dev Simplified)."
+        }
       ]
     },
     tamilVideo: {
