@@ -16,9 +16,9 @@ export const NETWORKS_EXPERIMENTS: Experiment[] = [
     sections: {
       introduction: "Network diagnostics and protocol analyzers inspect live packet traffic, interface configuration, routing tables, and active listening socket ports.",
       objective: "Use Linux networking commands (ifconfig, netstat, traceroute, nslookup) and capture ICMP Echo / Time Exceeded PDUs with tcpdump.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "Network Diagnostic Commands",
-      videoChannel: "NetworkChuck",
+      videoUrl: "https://www.youtube-nocookie.com/embed/1lDfCRM6dWk",
+      videoTitle: "tcpdump - Traffic Capture & Analysis",
+      videoChannel: "HackerSploit",
       prerequisites: ["Linux Shell Basics", "OSI Model"],
       theory: {
         overview: "Network protocol analyzers capture Protocol Data Units (PDUs) traversing physical network interfaces. ICMP ping PDUs contain Type 8 (Echo Request) and Type 0 (Echo Reply). Traceroute utilizes incrementing TTL values in IP headers to discover intermediate router hops.",
@@ -85,9 +85,9 @@ listening on any, link-type LINUX_SLL (Linux cooked v1), capture size 262144 byt
     sections: {
       introduction: "HyperText Transfer Protocol (HTTP) is an application-layer protocol built on reliable connection-oriented TCP streams. A web client initiates a TCP 3-way handshake on port 80 and transmits structured ASCII request headers.",
       objective: "Create a socket client from scratch to establish a TCP stream, transmit an HTTP GET request, and parse the HTTP response status line, headers, and body.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "Socket Programming in Python",
-      videoChannel: "Computerphile",
+      videoUrl: "https://www.youtube-nocookie.com/embed/Fxgw_BxZg2I",
+      videoTitle: "DJ 02.04 Simple Python HTTP Client with Sockets (8:39)",
+      videoChannel: "Chuck Severance",
       prerequisites: ["TCP 3-Way Handshake", "Python Sockets"],
       theory: {
         overview: "The client invokes socket(), connects to server port 80, and transmits 'GET / HTTP/1.1\\r\\nHost: <host>\\r\\n\\r\\n'. The web server returns a response starting with Status-Line ('HTTP/1.1 200 OK'), followed by response headers, a blank line separator, and the HTML document body.",
@@ -166,9 +166,9 @@ Expires: Mon, 09 Sep 2026 14:45:00 GMT
     sections: {
       introduction: "TCP Socket programming enables concurrent multi-client communications through server listening sockets and dedicated per-client worker threads.",
       objective: "Build a TCP Echo server/client and a concurrent multi-client broadcast chat room application in Python/Java.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "Multi-Client TCP Chat Server",
-      videoChannel: "Tech With Tim",
+      videoUrl: "https://www.youtube-nocookie.com/embed/3UOyky9sEQY",
+      videoTitle: "Simple TCP Chat Room in Python",
+      videoChannel: "NeuralNine",
       prerequisites: ["Socket API", "Multi-Threading Basics"],
       theory: {
         overview: "A TCP server calls bind() on an IP/port and enters listen() state. Each incoming client connection invokes accept(), returning a new dedicated socket descriptor. Multi-threading spawns a worker thread per connected client to broadcast messages.",
@@ -246,9 +246,9 @@ print("[*] Multi-threaded TCP Chat Server active on port 8080.")`
     sections: {
       introduction: "The Domain Name System (DNS) translates human-friendly domain names (e.g. google.com) into machine-routable IPv4/IPv6 addresses using low-overhead UDP datagram packets on port 53.",
       objective: "Simulate a UDP DNS resolver server that parses domain lookup requests, searches its local database cache, and returns IP address response datagrams.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "DNS Architecture & Sockets",
-      videoChannel: "PowerCert",
+      videoUrl: "https://www.youtube-nocookie.com/embed/Um_oIBPs48w",
+      videoTitle: "6. Implement DNS server using UDP sockets in Python | Computer Networks Lab",
+      videoChannel: "Preethi J",
       prerequisites: ["UDP Sockets", "DNS Hierarchy"],
       theory: {
         overview: "UDP is connectionless and does not require handshakes, making it optimal for rapid DNS resolution where queries and responses fit within single datagrams. The server listens via socket(AF_INET, SOCK_DGRAM) and receives queries using recvfrom().",
@@ -315,8 +315,8 @@ print(f"[DNS RESOLUTION] Query: '{query_domain}' -> Resolved IP: {ip_result}")`
     sections: {
       introduction: "Wireshark is the world's foremost network protocol analyzer, dissecting microsecond packet timing, OSI layer headers, and payload contents.",
       objective: "Capture network traffic on live network interfaces, apply display filters (tcp, udp, icmp, http), and dissect Ethernet II, IPv4, and TCP header fields.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "Wireshark Tutorial for Beginners",
+      videoUrl: "https://www.youtube-nocookie.com/embed/9CY42I04MFw",
+      videoTitle: "Free Wireshark and Ethical Hacking Course: Video #1",
       videoChannel: "David Bombal",
       prerequisites: ["TCP/IP Header Fields", "MAC & IP Addressing"],
       theory: {
@@ -371,9 +371,9 @@ tshark -i any -c 5 -Y "tcp.flags.syn == 1" -T fields \\
     sections: {
       introduction: "Address Resolution Protocol (ARP) dynamically maps 32-bit logical IPv4 addresses to 48-bit physical MAC hardware addresses on local area networks, while RARP translates MAC addresses to IP addresses.",
       objective: "Simulate ARP broadcast requests (FF:FF:FF:FF:FF:FF), unicast ARP replies, ARP cache table updates, and RARP reverse lookups.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "How ARP Works",
-      videoChannel: "CertBros",
+      videoUrl: "https://www.youtube-nocookie.com/embed/Yv1oznFo8RE",
+      videoTitle: "ARP & RARP Explained: Address Resolution Protocol for Beginners",
+      videoChannel: "CodeLucky",
       prerequisites: ["MAC Addresses", "IP Addressing"],
       theory: {
         overview: "When Host A wants to send an IP packet to Host B on the same LAN but lacks B's MAC address, it broadcasts an ARP Request frame to FF:FF:FF:FF:FF:FF. Host B recognizes its own IP and responds with an ARP Reply unicast containing its MAC address. Both hosts cache this mapping.",
@@ -448,9 +448,9 @@ arp.resolve("192.168.1.2")  # Second query hits cache`
     sections: {
       introduction: "Network simulators (NS-2 / NS-3 / OMNeT++) model complex topologies and packet queue behaviors, allowing empirical analysis of TCP Congestion Control algorithms (Tahoe, Reno, Cubic).",
       objective: "Simulate TCP Additive Increase Multiplicative Decrease (AIMD), Slow Start exponential growth, and Congestion Avoidance windowing.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "TCP Congestion Control Algorithms",
-      videoChannel: "Ben Eater",
+      videoUrl: "https://www.youtube-nocookie.com/embed/r9kbjAN2788",
+      videoTitle: "Slow Start vs Congestion Avoidance in TCP",
+      videoChannel: "Hussein Nasser",
       prerequisites: ["TCP Sliding Window", "Packet Loss Metrics"],
       theory: {
         overview: "TCP dynamically adapts its Congestion Window (cwnd) based on implicit packet loss signals. In Slow Start, cwnd doubles every RTT. When cwnd reaches the slow-start threshold (ssthresh), it enters Congestion Avoidance, increasing linearly (+1 MSS per RTT). Packet loss triggers multiplicative decrease.",
@@ -520,9 +520,9 @@ Cwnd after loss event: 1.00 MSS | New ssthresh: 4.25 MSS`,
     sections: {
       introduction: "Compare transport layer performance between connection-oriented TCP (stream-reliable) and connectionless UDP (datagram-speed) under varying network bandwidth, latency, and packet loss conditions.",
       objective: "Benchmark throughput (Mbps), round-trip latency, jitter, and packet delivery ratio between TCP and UDP streams.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "TCP vs UDP Throughput Analysis",
-      videoChannel: "Cisco Networking Academy",
+      videoUrl: "https://www.youtube-nocookie.com/embed/4IMc3CaMhyY",
+      videoTitle: "TCP: Transmission control protocol | Networking tutorial (12 of 13)",
+      videoChannel: "Ben Eater",
       prerequisites: ["TCP vs UDP Basics", "Socket API"],
       theory: {
         overview: "TCP guarantees 100% data reliability through ARQ acknowledgments and retransmissions, at the expense of latency and connection handshake overhead. UDP has zero flow control and no retransmissions, delivering higher maximum throughput and predictable low latency.",
@@ -589,9 +589,9 @@ benchmark_udp()`
     sections: {
       introduction: "Routing algorithms compute optimal shortest paths for packet forwarding across complex autonomous network topologies.",
       objective: "Implement Bellman-Ford Distance Vector routing and Dijkstra Link State routing to find lowest-cost shortest paths across router nodes.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "Routing Algorithms: Distance Vector vs Link State",
-      videoChannel: "Computer Networks Academy",
+      videoUrl: "https://www.youtube-nocookie.com/embed/jJU2AVX6gpU",
+      videoTitle: "5.2-2 Bellman Ford Distance Vector Routing (updated)",
+      videoChannel: "JimKurose",
       prerequisites: ["Graph Theory", "Bellman-Ford & Dijkstra"],
       theory: {
         overview: "Distance Vector routing (RIP) uses the Bellman-Ford equation: D_x(y) = min_v { c(x, v) + D_v(y) }, periodically exchanging full routing tables with direct neighbors. Link State routing (OSPF) broadcasts link state packets globally and executes Dijkstra's algorithm to compute the Shortest Path Tree.",
@@ -674,9 +674,9 @@ Router D: ['A: 3', 'B: 1', 'C: 3', 'D: 0']`,
     sections: {
       introduction: "Cyclic Redundancy Check (CRC) is a polynomial modulo-2 division algorithm implemented in Data Link layer hardware (Ethernet FCS) for reliable bit error detection.",
       objective: "Implement binary polynomial division using bitwise XOR, generate transmitted CRC codewords, and verify frame integrity at the receiver.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      videoTitle: "Cyclic Redundancy Check (CRC) Explained",
-      videoChannel: "Ben Eater",
+      videoUrl: "https://www.youtube-nocookie.com/embed/A9g6rTMblz4",
+      videoTitle: "Cyclic Redundancy Check (CRC) - Part 1",
+      videoChannel: "Neso Academy",
       prerequisites: ["Binary Bitwise Operations", "Polynomial Division"],
       theory: {
         overview: "The transmitter appends (k - 1) zeros to the dataword (where k is generator polynomial length) and performs binary modulo-2 division using XOR operations. The calculated remainder is appended to the dataword to form the transmitted codeword. The receiver performs modulo-2 division: zero remainder confirms an error-free transmission.",
