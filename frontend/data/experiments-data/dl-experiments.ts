@@ -16,9 +16,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To demonstrate how a Deep Neural Network (DNN) can be trained to solve the XOR problem, showcasing the limitations of linear models and the effectiveness of multi-layer non-linear neural networks.",
       "objective": "To demonstrate how a Deep Neural Network (DNN) can be trained to solve the XOR problem, showcasing the limitations of linear models and the effectiveness of multi-layer non-linear neural networks.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Solving XOR Problem Using Deep Neural Networks (DNN)",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/Be2yWiUq194",
+      "videoTitle": "Build an XOR Neural Network Using TensorFlow",
+      "videoChannel": "PythonGuides",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -94,9 +94,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To train a Convolutional Neural Network (CNN) to recognize characters and digits in images using the MNIST dataset, showcasing feature extraction via convolutional filters.",
       "objective": "To train a Convolutional Neural Network (CNN) to recognize characters and digits in images using the MNIST dataset, showcasing feature extraction via convolutional filters.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Character Recognition Using Convolutional Neural Networks (CNN)",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KMPHZrsAPfw",
+      "videoTitle": "MNIST Classification using CNN in Keras TensorFlow | Deep Learning",
+      "videoChannel": "Idiot Developer",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -172,9 +172,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To design and train a deep Convolutional Neural Network to extract facial embeddings and recognize human faces under varying illumination and orientation.",
       "objective": "To design and train a deep Convolutional Neural Network to extract facial embeddings and recognize human faces under varying illumination and orientation.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Face Recognition Using Convolutional Neural Networks (CNN)",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/lH01BgsIPuE",
+      "videoTitle": "Face Recognition Using Python, Keras, OpenCV & Tensorflow",
+      "videoChannel": "KNOWLEDGE DOCTOR",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -250,9 +250,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To demonstrate how a Recurrent Neural Network (RNN) can be trained on sequential text data to predict the next word or token in a sentence.",
       "objective": "To demonstrate how a Recurrent Neural Network (RNN) can be trained on sequential text data to predict the next word or token in a sentence.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Language Modeling Using Recurrent Neural Networks (RNN)",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/GvezxUdLrEk",
+      "videoTitle": "MIT 6.S191 (2025): Recurrent Neural Networks, Transformers, and Attention",
+      "videoChannel": "Alexander Amini",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -328,9 +328,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop an emotion detection and sentiment analysis model using LSTM networks to capture long-range contextual dependencies in customer reviews.",
       "objective": "To develop an emotion detection and sentiment analysis model using LSTM networks to capture long-range contextual dependencies in customer reviews.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Sentiment Analysis Using Long Short-Term Memory (LSTM) Networks",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/kNwj0oIYBVU",
+      "videoTitle": "Lecture 11 (Part 2) : Sentiment Analysis using LSTM RNN on Google Colab in Python",
+      "videoChannel": "Deepesh Mhatre",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -406,9 +406,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To demonstrate how a Sequence-to-Sequence (Seq2Seq) model assigns grammatical parts-of-speech tags to each token in natural language sentences.",
       "objective": "To demonstrate how a Sequence-to-Sequence (Seq2Seq) model assigns grammatical parts-of-speech tags to each token in natural language sentences.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Parts-of-Speech (POS) Tagging Using Sequence-to-Sequence (Seq2Seq) Architecture",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/3SK4gaTfoyI",
+      "videoTitle": "LSTM Speech Tagging with PyTorch",
+      "videoChannel": "Gradient Group",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -484,9 +484,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To build an Encoder–Decoder neural translation model that translates input sentences from a source language to a target language.",
       "objective": "To build an Encoder–Decoder neural translation model that translates input sentences from a source language to a target language.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Machine Translation Using Encoder–Decoder Model",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/EoGUlvhRYpk",
+      "videoTitle": "Pytorch Seq2Seq Tutorial for Machine Translation",
+      "videoChannel": "Aladdin Persson",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
@@ -562,9 +562,9 @@ export const DL_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To train a Generative Adversarial Network (Generator and Discriminator) to synthesize realistic synthetic training images for data augmentation.",
       "objective": "To train a Generative Adversarial Network (Generator and Discriminator) to synthesize realistic synthetic training images for data augmentation.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      "videoTitle": "Deep Learning: Image Augmentation Using Generative Adversarial Networks (GANs)",
-      "videoChannel": "3Blue1Brown & DeepLearning.AI",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/eR5ZnFWekNQ",
+      "videoTitle": "TensorFlow DCGAN Tutorial",
+      "videoChannel": "Aladdin Persson",
       "prerequisites": [
         "Linear Algebra & Calculus",
         "Python & NumPy",
