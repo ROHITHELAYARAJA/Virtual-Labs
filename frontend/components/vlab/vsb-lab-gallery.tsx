@@ -6,26 +6,23 @@ const LAB_FACILITIES = [
   {
     image: "/vsb-labs/lab-1.jpg",
     tag: "Computing Labs I – VI",
-    title: "Dell Workstation Bays",
-    description: "60+ systems per bay for C, Python, Java & DBMS.",
+    title: "Department Workstations",
+    description: "Practical bays for C, Python, Java & DBMS.",
     href: "/labs",
-    cta: "Explore Labs",
   },
   {
     image: "/vsb-labs/lab-4.jpg",
     tag: "Live Sandbox",
     title: "Online Code Compiler",
-    description: "Instant Java, Python, C++ & C execution.",
+    description: "In-browser Java, Python, C++ & C execution.",
     href: "/compiler",
-    cta: "Launch Compiler",
   },
   {
     image: "/vsb-labs/lab-2.jpg",
-    tag: "Department of AI & DS",
-    title: "Curriculum Practicals",
-    description: "Anna University R2021 & R2026 lab modules.",
-    href: "/curriculum",
-    cta: "View Curriculum",
+    tag: "AI & DS Curriculum",
+    title: "Semester Coursework",
+    description: "Structured lab syllabus & course alignment.",
+    href: "/courses",
   },
 ];
 
@@ -33,13 +30,13 @@ export function VsbLabGallery() {
   return (
     <section
       aria-labelledby="vsb-facilities-heading"
-      className="py-10 bg-white dark:bg-background border-b border-border"
+      className="py-6 sm:py-7 bg-background border-b border-border"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 pb-6">
+        <div className="flex items-center justify-between gap-4 pb-4">
           <h2
             id="vsb-facilities-heading"
-            className="text-xl sm:text-2xl font-bold tracking-tight text-foreground"
+            className="text-sm sm:text-base font-semibold tracking-tight text-foreground"
           >
             V.S.B. Engineering College Laboratories
           </h2>
