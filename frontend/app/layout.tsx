@@ -20,7 +20,12 @@ export const metadata: Metadata = {
   title: "Department Virtual Labs | AI & DS — VSB Engineering College",
   description: "Official interactive virtual laboratory platform for the Department of Artificial Intelligence & Data Science, VSB Engineering College. Master DSA, MLDL, DBMS, and CEN with simulation-based experiments.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/virtual-labs-tab-logo.png?v=2", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/virtual-labs-tab-logo.png?v=2",
   },
 };
 
