@@ -1758,7 +1758,7 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     slug: "add-binary",
     sheet: ["top-interview-150"],
     category: "Bit Manipulation",
-    difficulty: "Easy",
+    difficulty: "Medium",
     importanceRating: 9.2,
     leetcodeUrl: "https://leetcode.com/problems/add-binary/",
     productCompanies: ["Facebook", "Amazon", "Microsoft", "Google"],
@@ -2899,7 +2899,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.5,
     leetcodeUrl: "https://leetcode.com/problems/recyclable-and-low-fat-products/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_where.asp",
     gfgUrl: "https://www.geeksforgeeks.org/sql-where-clause/",
     productCompanies: ["Amazon", "Facebook", "Google", "Apple"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant", "Accenture"]
@@ -2914,7 +2913,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.3,
     leetcodeUrl: "https://leetcode.com/problems/find-customer-referee/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_null_values.asp",
     productCompanies: ["Amazon", "Microsoft", "Google"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant"]
   },
@@ -2928,7 +2926,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.7,
     leetcodeUrl: "https://leetcode.com/problems/big-countries/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_or.asp",
     productCompanies: ["Amazon", "Google", "Facebook", "Microsoft", "Apple", "Bloomberg"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant", "Accenture", "Capgemini"]
   },
