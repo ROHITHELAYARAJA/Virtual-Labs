@@ -132,41 +132,38 @@ export const RESOURCES_DATA: ResourceItem[] = [
     provider: 'YouTube Video',
     format: 'Video Guide',
     fileUrl: 'https://www.youtube.com/watch?v=nqB3qAtDLKU',
-    description: 'Classes, Objects, Inheritance, Polymorphism, Abstraction, Exception Handling, and Java Collections in Tamil.',
-    downloadCount: 3400,
-    duration: 'Full Course',
+    description: '3h 38m Tamil session by code io covering methods, recursion, classes, constructors, encapsulation, abstraction, inheritance, polymorphism, interfaces, exception handling, and file I/O.',
+    duration: '3h 38m',
     language: 'Tamil',
-    tags: ['Java', 'OOP', 'Collections', 'Tamil']
+    tags: ['Java', 'OOP', 'Exception Handling', 'File I/O', 'Tamil']
   },
   {
     id: 'video-c-programming-tamil',
     subject: 'C Programming',
-    title: 'C Programming Language Complete Course in Tamil',
+    title: 'C Programming Playlist in Tamil — code io',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
-    fileUrl: 'https://www.youtube.com/watch?v=Zi_n_mE3pEM',
-    description: 'C pointers, malloc/free dynamic memory allocation, structs, recursion, and file I/O operations in Tamil.',
-    downloadCount: 3200,
-    duration: 'Full Course',
+    fileUrl: 'https://www.youtube.com/playlist?list=PLhP5RsB7fhE3JWGm72JF7KoXbJmhLXlxB',
+    description: '38-video Tamil playlist by code io covering data types, operators, conditionals, loops, arrays, pointers, structures, unions, file handling, dynamic memory allocation, and a complete course video.',
+    duration: '38 Videos',
     language: 'Tamil',
-    tags: ['C Programming', 'Pointers', 'Memory', 'Tamil']
+    tags: ['C Programming', 'Pointers', 'Memory', 'File I/O', 'Tamil']
   },
   {
     id: 'video-networks-tamil',
     subject: 'Computer Networks',
-    title: 'Computer Networks Full Course in Tamil',
+    title: 'Computer Networks Playlist in Tamil — code io',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
-    fileUrl: 'https://www.youtube.com/watch?v=yiIpBNBl4bc',
-    description: 'OSI 7 layers, TCP/IP architecture, socket programming, routing algorithms, and Wireshark packet capture.',
-    downloadCount: 2600,
-    duration: 'Full Course',
+    fileUrl: 'https://www.youtube.com/playlist?list=PLhP5RsB7fhE2SKgjmuWUdi2oedHqm1zi4',
+    description: '64-video Tamil playlist by code io covering topologies, OSI 7 layers, transmission media, switching, TELNET, SSH, DNS, SNMP, and a full-syllabus revision video.',
+    duration: '64 Videos',
     language: 'Tamil',
-    tags: ['Networks', 'TCP/IP', 'Routing', 'Tamil']
+    tags: ['Networks', 'OSI Model', 'Switching', 'DNS', 'Tamil']
   },
 
   {
@@ -179,7 +176,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/data-structures',
     description: 'Interactive real-time execution engine for Singly/Doubly Linked Lists, Stacks, Queues, BSTs, AVL Rotations, and Sorting.',
-    downloadCount: 4800,
     difficulty: 'Intermediate',
     tags: ['DSA Simulator', 'Visualizer', 'Trees', 'Sorting']
   },
@@ -193,7 +189,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/dbms-lab',
     description: 'Browser-based SQL engine with live table relations, join visualizers, PL/SQL cursors, and ACID transaction tests.',
-    downloadCount: 4100,
     difficulty: 'Intermediate',
     tags: ['SQL Studio', 'DBMS Lab', 'Query Engine']
   },
@@ -207,7 +202,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/ai-machine-learning',
     description: 'Live interactive models for Candidate-Elimination, ID3 Decision Trees, Backpropagation ANN, and Naïve Bayes classifiers.',
-    downloadCount: 3950,
     difficulty: 'Advanced',
     tags: ['ML Lab', 'Neural Nets', 'Decision Trees']
   },
@@ -221,7 +215,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/operating-systems',
     description: 'Gantt chart CPU scheduling (FCFS, SJF, RR), Semaphore race condition debugger, and Banker\'s safety vector generator.',
-    downloadCount: 3800,
     difficulty: 'Intermediate',
     tags: ['OS Simulator', 'Scheduling', 'Bankers Algorithm']
   },
@@ -235,7 +228,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/data-science-analytics',
     description: 'Statistical hypothesis testing suite (Z-test, T-test, ANOVA), Pandas DataFrame pipeline, and regression analysis.',
-    downloadCount: 3600,
     difficulty: 'Intermediate',
     tags: ['Data Science', 'Statistics', 'Z-Test', 'NumPy']
   },
@@ -249,7 +241,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/oops-java',
     description: 'Class hierarchy visualizer, inheritance models, exception handling sandbox, and Collections Framework testbed.',
-    downloadCount: 4200,
     difficulty: 'Intermediate',
     tags: ['Java Lab', 'OOP Sandbox', 'Collections']
   },
@@ -263,7 +254,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/c-programming',
     description: 'Stack frame inspector, heap allocation (malloc/free) tracker, and pointer dereference visualizer.',
-    downloadCount: 3750,
     difficulty: 'Beginner',
     tags: ['C Visualizer', 'Pointers', 'Memory Allocation']
   },
@@ -277,7 +267,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/computer-networks',
     description: 'Packet dissection, TCP/UDP client-server simulator, ARP/RARP translation, and Dijkstra shortest path routing.',
-    downloadCount: 3300,
     difficulty: 'Intermediate',
     tags: ['Networks Lab', 'Sockets', 'Routing']
   },
@@ -291,7 +280,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/labs/artificial-intelligence',
     description: 'A* Search on 8-puzzle with Manhattan distance, Minimax with Alpha-Beta pruning, and N-Queens backtracking solver.',
-    downloadCount: 3100,
     difficulty: 'Advanced',
     tags: ['AI Studio', 'A* Search', 'Minimax', 'CSP']
   },
