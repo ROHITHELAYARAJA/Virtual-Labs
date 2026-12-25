@@ -14,6 +14,7 @@ import {
   Database as DatabaseIcon,
   Download,
   Eye,
+  Info,
   KeyRound,
   Link2,
   Loader2,
@@ -383,6 +384,145 @@ function detectStatementType(sql: string): QueryStatementType {
   ) {
     return "TRANSACTION";
   }
+  if (upper.startsWith("EXPLAIN")) return "EXPLAIN";
+  return "OTHER";
+}
+
+function isDmlType(type: QueryStatementType): boolean {
+  return type === "INSERT" || type === "UPDATE" || type === "DELETE";
+}
+
+function formatErrorMessage(err: unknown): string {
+  if (err instanceof Error && err.message) return err.message;
+  return String(err);
+}
+
+function formatSqlValue(value: SqlValue): string {
+  if (value === null || value === undefined) return "NULL";
+  if (value instanceof Uint8Array) {
+    const preview = Array.from(value.slice(0, 8))
+      .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
+      .join(" ");
+    return `BLOB(${value.byteLength}B${value.byteLength > 0 ? `: ${preview}${value.byteLength > 8 ? "…" : ""}` : ""})`;
+  }
+  return String(value);
+}
+
+function escapeCsvCell(value: SqlValue): string {
+  if (value === null || value === undefined) return "";
+  const str = value instanceof Uint8Array ? formatSqlValue(value) : String(value);
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+function readLiveSchema(db: Database): SchemaObject[] {
+  const catalogRes = db.exec(
+    "SELECT name, type FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY type ASC, name ASC;"
+  );
+  if (!catalogRes.length) return [];
+
+  return catalogRes[0].values.map((row) => {
+    const name = String(row[0]);
+    const objType: "table" | "view" = String(row[1]) === "view" ? "view" : "table";
+    const safeName = escapeSqliteIdent(name);
+
+    const colRes = db.exec(`PRAGMA table_info("${safeName}");`);
+    const fkCols = new Set<string>();
+
+    if (objType === "table") {
+      try {
+        const fkRes = db.exec(`PRAGMA foreign_key_list("${safeName}");`);
+        if (fkRes.length) {
+          for (const fkRow of fkRes[0].values) {
+            if (fkRow[3] !== null && fkRow[3] !== undefined) {
+              fkCols.add(String(fkRow[3]));
+            }
+          }
+        }
+      } catch {
+        // Ignore foreign_key_list errors on virtual/unusual tables
+      }
+    }
+
+    const columns: SchemaColumn[] = colRes.length
+      ? colRes[0].values.map((col) => {
+          const colName = String(col[1]);
+          return {
+            cid: Number(col[0]),
+            name: colName,
+            type: String(col[2] || "ANY").toUpperCase(),
+            notNull: Number(col[3]) === 1,
+            defaultValue: col[4] === null || col[4] === undefined ? null : String(col[4]),
+            pk: Number(col[5]) > 0,
+            isFk: fkCols.has(colName),
+          };
+        })
+      : [];
+
+    let rowCount: number | null = null;
+    try {
+      const countRes = db.exec(`SELECT COUNT(*) FROM "${safeName}";`);
+      if (countRes.length && countRes[0].values.length > 0) {
+        rowCount = Number(countRes[0].values[0][0]);
+      }
+    } catch {
+      rowCount = null;
+    }
+
+    return { name, type: objType, rowCount, columns };
+  });
+}
+
+const MYSQL_COMPAT_VERSION = "8.0.36-VSB-MySQL-Sandbox";
+const MYSQL_COMPAT_DB_NAME = "vsb_virtual_lab";
+const MYSQL_COMPAT_USER = "student@localhost";
+
+function formatLocalTimestamp(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+
+function parseDateParts(value: SqlValue): { year: number; month: number; day: number } | null {
+  if (value === null || value === undefined || value instanceof Uint8Array) return null;
+  const text = String(value).trim();
+  if (!text) return null;
+
+  const isoMatch = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+  if (isoMatch) {
+    const year = Number(isoMatch[1]);
+    const month = Number(isoMatch[2]);
+    const day = Number(isoMatch[3]);
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return { year, month, day };
+    }
+    return null;
+  }
+
+  const parsed = new Date(text);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return {
+    year: parsed.getFullYear(),
+    month: parsed.getMonth() + 1,
+    day: parsed.getDate(),
+  };
+}
+
+function concatMysqlValues(values: SqlValue[]): string | null {
+  let out = "";
+  for (const val of values) {
+    if (val === null || val === undefined) return null;
+    out += val instanceof Uint8Array ? formatSqlValue(val) : String(val);
+  }
+  return out;
+}
+
+function concatWsMysqlValues(separator: SqlValue, values: SqlValue[]): string | null {
+  if (separator === null || separator === undefined) return null;
+  const sep = separator instanceof Uint8Array ? formatSqlValue(separator) : String(separator);
+  const parts: string[] = [];
+  for (const val of values) {
   if (upper.startsWith("EXPLAIN")) return "EXPLAIN";
   return "OTHER";
 }
