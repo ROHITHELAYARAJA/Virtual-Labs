@@ -1172,22 +1172,31 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Machine Learning Complete Playlist (Tamil)",
-        url: "https://www.youtube.com/playlist?list=PLorkqpg7qgkw8xqc-RmuCgfCWRWCRnN-u",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLorkqpg7qgkw8xqc-RmuCgfCWRWCRnN-u",
-        language: "Tamil",
-        channel: "Machine Learning Tamil",
-        videoCount: "16 Chapters",
-        description: "Supervised and unsupervised learning, mathematical formulations, and Python implementations in Tamil."
+        "title": "Neural Networks & Deep Learning Series (English)",
+        "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+        "channel": "3Blue1Brown",
+        "language": "English",
+        "videoCount": "Visual DL Series",
+        "description": "Intuitive mathematical visualizations of neural networks, gradient descent, backpropagation, and Transformer attention."
       },
       {
-        title: "Machine Learning Course for Beginners (English)",
-        url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ",
-        embedUrl: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ",
-        language: "English",
-        channel: "FreeCodeCamp",
-        videoCount: "Full Course",
-        description: "Complete ML curriculum: linear regression, logistic regression, SVM, decision trees, and neural networks."
+        "title": "Deep Learning with TensorFlow 2.0, Keras & Python (English)",
+        "url": "https://www.youtube.com/playlist?list=PLeo1K3hjS3uu7CxAacxVndI4bE_o3BDtO",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLeo1K3hjS3uu7CxAacxVndI4bE_o3BDtO",
+        "channel": "codebasics",
+        "language": "English",
+        "videoCount": "Full Playlist Series",
+        "description": "Hands-on TensorFlow 2.0 & Keras series covering ANNs, CNNs, Transfer Learning, RNNs, and NLP."
+      },
+      {
+        "title": "Deep Learning Basics Full Course (Tamil)",
+        "url": "https://www.youtube.com/watch?v=eSLT-WvTrj0",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/eSLT-WvTrj0",
+        "channel": "UNIQ Technologies",
+        "language": "Tamil",
+        "videoCount": "1h 33m Complete Intro",
+        "description": "Comprehensive Tamil deep learning course covering ANN, CNN, RNN, TensorFlow, and Keras."
       }
     ],
     semester: "Semester 4",
