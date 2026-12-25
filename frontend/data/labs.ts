@@ -2603,41 +2603,278 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/YZVF4ehkn24",
-      title: "Data Structures and Algorithms Complete Tutorial in Tamil",
-      description: "Complete DSA lecture series in Tamil covering linear arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms.",
-      duration: "9h 30m (18 Chapters)",
-      channel: "Tamil Tech Tutorial",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "DSA Overview & Big-O Asymptotic Notations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24", category: "Foundations" },
-        { time: "18:30", seconds: 1110, title: "Static vs Dynamic Arrays & Memory Allocations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=1110s", category: "Foundations" },
-        { time: "42:15", seconds: 2535, title: "Singly Linked List: Insertion, Deletion & Traversal", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=2535s", category: "Linked Lists" },
-        { time: "1:12:40", seconds: 4360, title: "Doubly & Circular Linked Lists Implementation", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=4360s", category: "Linked Lists" },
-        { time: "1:45:20", seconds: 6320, title: "Stack ADT: Array & Linked Representations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=6320s", category: "Linear ADTs" },
-        { time: "2:10:50", seconds: 7850, title: "Infix to Postfix Conversion & Expression Evaluation", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=7850s", category: "Linear ADTs" },
-        { time: "2:38:15", seconds: 9495, title: "Queue ADT, Circular Queue & Priority Queue", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=9495s", category: "Linear ADTs" },
-        { time: "3:12:30", seconds: 11550, title: "Binary Tree Representation & Recursive Traversals", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=11550s", category: "Trees & BST" },
-        { time: "3:48:45", seconds: 13725, title: "Binary Search Tree (BST) Operations & Searching", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=13725s", category: "Trees & BST" },
-        { time: "4:22:10", seconds: 15730, title: "Self-Balancing AVL Trees (LL, RR, LR, RL Rotations)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=15730s", category: "Balanced Trees" },
-        { time: "4:58:30", seconds: 17910, title: "Binary Heap & Priority Queue Operations", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=17910s", category: "Balanced Trees" },
-        { time: "5:35:00", seconds: 20100, title: "Graph Representations (Matrix & Adjacency List)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=20100s", category: "Graph Algorithms" },
-        { time: "6:05:40", seconds: 21940, title: "Breadth-First Search (BFS) & Depth-First Search (DFS)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=21940s", category: "Graph Algorithms" },
-        { time: "6:42:15", seconds: 24135, title: "Dijkstra's Single-Source Shortest Path", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=24135s", category: "Graph Algorithms" },
-        { time: "7:18:50", seconds: 26330, title: "Minimum Spanning Trees (Prim's & Kruskal's)", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=26330s", category: "Graph Algorithms" },
-        { time: "7:55:20", seconds: 28520, title: "Quick Sort, Merge Sort & Heap Sort", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=28520s", category: "Sorting & Hashing" },
-        { time: "8:30:10", seconds: 30610, title: "Hash Tables, Collision Resolution & Chaining", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=30610s", category: "Sorting & Hashing" },
-        { time: "9:02:40", seconds: 32560, title: "DSA Interview Problem Solving & Complexity Review", url: "https://www.youtube.com/watch?v=YZVF4ehkn24&t=32560s", category: "Summary" }
+      "url": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc",
+      "title": "Data Structures & Algorithms Complete Tamil Suite (Linear + Non-Linear)",
+      "description": "Verified Tamil DSA suite combining code io - Tamil's 11h 32m Linear DSA course, Adi Explains' 10h 12m Full DSA course (Hashing, Trees, BST, Heap, BFS/DFS, Trie), and focused Tamil lectures from Logic First Tamil, 4G Silver Academy, Learn CS with Selvi, SS Computer Studies, and CONQUER VICTORY.",
+      "duration": "11h 32m Linear + 10h 12m Full DSA + 9 Focused Modules (30 Chapters)",
+      "channel": "code io - Tamil, Adi Explains, Logic First Tamil & More",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Roadmap & DSA Overview",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc"
+        },
+        {
+          "time": "0:36:20",
+          "seconds": 2180,
+          "title": "Time & Space Complexity",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=2180s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=2180"
+        },
+        {
+          "time": "1:12:56",
+          "seconds": 4376,
+          "title": "Array Indexing, Operations & Dynamic Arrays",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=4376s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=4376"
+        },
+        {
+          "time": "2:36:50",
+          "seconds": 9410,
+          "title": "Exp 1: Singly Linked List & Implementation",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=9410s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=9410"
+        },
+        {
+          "time": "4:01:11",
+          "seconds": 14471,
+          "title": "Exp 3: Reversing a Linked List",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=14471s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=14471"
+        },
+        {
+          "time": "4:26:18",
+          "seconds": 15978,
+          "title": "Exp 2a: Doubly Linked List",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=15978s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=15978"
+        },
+        {
+          "time": "5:01:01",
+          "seconds": 18061,
+          "title": "Exp 2b: Circular Linked List",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=18061s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=18061"
+        },
+        {
+          "time": "6:02:54",
+          "seconds": 21774,
+          "title": "Exp 4: Stack (Arrays & Linked List)",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=21774s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=21774"
+        },
+        {
+          "time": "13m 31s",
+          "seconds": 0,
+          "title": "Exp 5: Infix to Postfix Conversion in Tamil",
+          "url": "https://www.youtube.com/watch?v=v9KLhKWM57c",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/v9KLhKWM57c",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "description": "4G Silver Academy தமிழ் — Infix to Postfix Expression in Tamil (13m 31s)."
+        },
+        {
+          "time": "6:33:01",
+          "seconds": 23581,
+          "title": "Balanced Parentheses (Stack App)",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=23581s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=23581"
+        },
+        {
+          "time": "6:56:07",
+          "seconds": 24967,
+          "title": "Exp 6a: Queue (Arrays & Linked List)",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=24967s",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=24967"
+        },
+        {
+          "time": "13m 27s",
+          "seconds": 0,
+          "title": "Exp 6b: Circular Queue in Tamil",
+          "url": "https://www.youtube.com/watch?v=7qYmAalR0N8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7qYmAalR0N8",
+          "category": "1. Linear DSA (code io - Tamil)",
+          "description": "4G Silver Academy தமிழ் — Circular Queue Enqueue/Dequeue (13m 27s)."
+        },
+        {
+          "time": "35m 44s",
+          "seconds": 0,
+          "title": "Exp 7a: BST Insert & Search (Logic First Tamil)",
+          "url": "https://www.youtube.com/watch?v=kvQPWzPsQZ8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/kvQPWzPsQZ8",
+          "category": "2. Trees & Non-Linear DSA",
+          "description": "Logic First Tamil — Binary Search Tree Insert and Search (35m 44s)."
+        },
+        {
+          "time": "34m 34s",
+          "seconds": 0,
+          "title": "Exp 7b: BST Delete a Node (Logic First Tamil)",
+          "url": "https://www.youtube.com/watch?v=C_7RDUMMqo8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/C_7RDUMMqo8",
+          "category": "2. Trees & Non-Linear DSA",
+          "description": "Logic First Tamil — Binary Search Tree Delete a Node (34m 34s)."
+        },
+        {
+          "time": "2:32:00",
+          "seconds": 9120,
+          "title": "Binary Tree Part-1 (Adi Explains)",
+          "url": "https://www.youtube.com/watch?v=zy16L5yCcKg&t=9120s",
+          "category": "2. Trees & Non-Linear DSA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg?start=9120",
+          "description": "Adi Explains — DSA Full Course in Tamil (10h 12m)."
+        },
+        {
+          "time": "4:56:52",
+          "seconds": 17812,
+          "title": "Heap Tree (Min & Max Heap)",
+          "url": "https://www.youtube.com/watch?v=zy16L5yCcKg&t=17812s",
+          "category": "2. Trees & Non-Linear DSA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg?start=17812",
+          "description": "Adi Explains — Min & Max Heap in Tamil."
+        },
+        {
+          "time": "23m 06s",
+          "seconds": 0,
+          "title": "Exp 9a: Huffman Tree & Coding in Tamil",
+          "url": "https://www.youtube.com/watch?v=Cd6CdEhHo-s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Cd6CdEhHo-s",
+          "category": "2. Trees & Non-Linear DSA",
+          "description": "4G Silver Academy தமிழ் — Huffman's Algorithm in Tamil (23m 06s)."
+        },
+        {
+          "time": "6:58:43",
+          "seconds": 25123,
+          "title": "Exp 9b: Trie Data Structure (Adi Explains)",
+          "url": "https://www.youtube.com/watch?v=zy16L5yCcKg&t=25123s",
+          "category": "2. Trees & Non-Linear DSA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg?start=25123",
+          "description": "Adi Explains — Trie Prefix Tree in Tamil."
+        },
+        {
+          "time": "8m 12s",
+          "seconds": 0,
+          "title": "Exp 10: B-Tree in Tamil",
+          "url": "https://www.youtube.com/watch?v=K1_5jDSPFJw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/K1_5jDSPFJw",
+          "category": "2. Trees & Non-Linear DSA",
+          "description": "SS Computer Studies — B Tree in Tamil (8m 12s)."
+        },
+        {
+          "time": "5:53:58",
+          "seconds": 21238,
+          "title": "Exp 11a: Graph BFS (Adi Explains)",
+          "url": "https://www.youtube.com/watch?v=zy16L5yCcKg&t=21238s",
+          "category": "3. Graph Algorithms (Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg?start=21238",
+          "description": "Adi Explains — Breadth First Search in Tamil."
+        },
+        {
+          "time": "6:10:42",
+          "seconds": 22242,
+          "title": "Exp 11b: Graph DFS (Adi Explains)",
+          "url": "https://www.youtube.com/watch?v=zy16L5yCcKg&t=22242s",
+          "category": "3. Graph Algorithms (Tamil)",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg?start=22242",
+          "description": "Adi Explains — Depth First Search in Tamil."
+        },
+        {
+          "time": "40m 43s",
+          "seconds": 0,
+          "title": "Exp 11c: Graph Representation, BFS vs DFS",
+          "url": "https://www.youtube.com/watch?v=sGkzVoIM1g0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/sGkzVoIM1g0",
+          "category": "3. Graph Algorithms (Tamil)",
+          "description": "Learn CS with Selvi — Graph Representation & Traversal in Tamil (40m 43s)."
+        },
+        {
+          "time": "12m 46s",
+          "seconds": 0,
+          "title": "Exp 12a: Dijkstra Shortest Path in Tamil",
+          "url": "https://www.youtube.com/watch?v=Ig4LsKnTsQA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Ig4LsKnTsQA",
+          "category": "3. Graph Algorithms (Tamil)",
+          "description": "CONQUER VICTORY — #30 Dijkstra Algorithm in Tamil (12m 46s)."
+        },
+        {
+          "time": "46m 57s",
+          "seconds": 0,
+          "title": "Exp 12b: Prim's & Kruskal's MST in Tamil",
+          "url": "https://www.youtube.com/watch?v=gRb1O7JDvlw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/gRb1O7JDvlw",
+          "category": "3. Graph Algorithms (Tamil)",
+          "description": "Learn CS with Selvi — Minimum Spanning Tree (Prim's & Kruskal's) in Tamil (46m 57s)."
+        },
+        {
+          "time": "7:35:19",
+          "seconds": 27319,
+          "title": "Exp 13a: Linear Search",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=27319s",
+          "category": "4. Searching, Sorting & Hashing",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=27319"
+        },
+        {
+          "time": "8:03:53",
+          "seconds": 29033,
+          "title": "Exp 13b: Binary Search",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=29033s",
+          "category": "4. Searching, Sorting & Hashing",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=29033"
+        },
+        {
+          "time": "8:44:55",
+          "seconds": 31495,
+          "title": "Exp 14a: Bubble Sort",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=31495s",
+          "category": "4. Searching, Sorting & Hashing",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=31495"
+        },
+        {
+          "time": "9:53:55",
+          "seconds": 35635,
+          "title": "Exp 14b: Merge Sort",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=35635s",
+          "category": "4. Searching, Sorting & Hashing",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=35635"
+        },
+        {
+          "time": "10:47:55",
+          "seconds": 38875,
+          "title": "Exp 14c: Quick Sort",
+          "url": "https://www.youtube.com/watch?v=iaB-gysl6Fc&t=38875s",
+          "category": "4. Searching, Sorting & Hashing",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaB-gysl6Fc?start=38875"
+        },
+        {
+          "time": "1:58:10",
+          "seconds": 7090,
+          "title": "Exp 15: Hashing & Hash Tables (Adi Explains)",
+          "url": "https://www.youtube.com/watch?v=zy16L5yCcKg&t=7090s",
+          "category": "4. Searching, Sorting & Hashing",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zy16L5yCcKg?start=7090",
+          "description": "Adi Explains — Hashing in Tamil."
+        }
       ]
     },
     playlists: [
       {
-        title: "Kunal Kushwaha Java DSA Complete Playlist (English)",
-        url: "https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7mUtezP_URPSCWy",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PL9gnSGHSqcnr_DxHsP7mUtezP_URPSCWy",
-        language: "English",
-        channel: "Kunal Kushwaha",
-        videoCount: "18 Chapters",
-        description: "World-class Java DSA tutorial: recursion, trees, graphs, dynamic programming, and sorting."
+        "title": "Java + DSA + Interview Preparation Course (English)",
+        "url": "https://www.youtube.com/playlist?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PL9gnSGHSqcnr_DxHsP7AW9ftq0AtAyYqJ",
+        "language": "English",
+        "channel": "Kunal Kushwaha",
+        "videoCount": "Full Playlist",
+        "description": "Complete Java DSA course covering arrays, linked lists, stacks, queues, trees, recursion, sorting, and searching."
       },
       {
         title: "Data Structures & Algorithms in Tamil",
