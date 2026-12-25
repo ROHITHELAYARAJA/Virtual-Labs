@@ -3992,13 +3992,31 @@ export const LABS_DATA: Lab[] = [
         "description": "Structured C programming playlist covering fundamentals, functions, recursion, arrays, pointers, structures, dynamic memory, and file I/O."
       },
       {
-        title: "C Programming Language Full Course (Tamil)",
-        url: "https://www.youtube.com/watch?v=Zi_n_mE3pEM",
-        embedUrl: "https://www.youtube-nocookie.com/embed/Zi_n_mE3pEM",
-        language: "Tamil",
-        channel: "Tamil C Series",
-        videoCount: "Full Course",
-        description: "Comprehensive C language fundamentals, pointers, malloc/free, and algorithms in Tamil."
+        "title": "C Programming Complete Course (Tamil)",
+        "url": "https://www.youtube.com/watch?v=fmSnLiAv-zc",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/fmSnLiAv-zc",
+        "language": "Tamil",
+        "channel": "code io - Tamil",
+        "videoCount": "6h 30m Full Course",
+        "description": "Complete beginner-to-advanced C course in Tamil including arrays, 2D matrices, strings, recursion, pointers, structs, file handling, and dynamic memory."
+      },
+      {
+        "title": "Learn C Programming in Tamil Playlist",
+        "url": "https://www.youtube.com/playlist?list=PLYM2_EX_xVvU7N5Lcp1SjKnGN5e6riUoj",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLYM2_EX_xVvU7N5Lcp1SjKnGN5e6riUoj",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "Full Playlist",
+        "description": "Episode-by-episode C programming playlist in Tamil from Logic First Tamil."
+      },
+      {
+        "title": "C Programming Complete Course 2023 (Tamil)",
+        "url": "https://www.youtube.com/watch?v=JAy56OH58Y4",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/JAy56OH58Y4",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "5h 24m Full Course",
+        "description": "Alternative single-video C programming complete course in Tamil."
       }
     ],
     semester: "Semester 1",
@@ -4050,22 +4068,120 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-emerald-700 via-teal-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/rfscVS0vtbw",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/rfscVS0vtbw",
-      title: "Python Programming Complete Laboratory Video Tutorials (10 Experiments)",
-      description: "Interactive Python virtual laboratory: dynamic typing, string slicing, list comprehensions, OOP class hierarchies, exception handling, and file operations.",
-      duration: "10 Experiment Tutorials (Full Course)",
-      channel: "Python Programming Master Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Dynamic Typing & Primitive Input/Output", url: "https://www.youtube.com/watch?v=rfscVS0vtbw", embedUrl: "https://www.youtube-nocookie.com/embed/rfscVS0vtbw", category: "1. Python Foundations & Control Flow", description: "Python data types, f-string formatting, and type casting." },
-        { time: "Exp 2", seconds: 0, title: "Exp 2: Conditionals & Loops with range()", url: "https://www.youtube.com/watch?v=6iF8Xb7Z3wQ", embedUrl: "https://www.youtube-nocookie.com/embed/6iF8Xb7Z3wQ", category: "1. Python Foundations & Control Flow", description: "If-elif-else statements, while/for loops, break, and continue." },
-        { time: "Exp 3", seconds: 0, title: "Exp 3: String Operations, Slicing & Regex", url: "https://www.youtube.com/watch?v=k9TUPpGqYTo", embedUrl: "https://www.youtube-nocookie.com/embed/k9TUPpGqYTo", category: "1. Python Foundations & Control Flow", description: "Extended slice step notation, string methods, and regex pattern matching." },
-        { time: "Exp 4", seconds: 0, title: "Exp 4: Functions, *args, **kwargs & Lambdas", url: "https://www.youtube.com/watch?v=9Os0o3wzS_I", embedUrl: "https://www.youtube-nocookie.com/embed/9Os0o3wzS_I", category: "2. Functions & Data Structures", description: "Positional/keyword argument unpacking, anonymous lambda functions, and map/filter." },
-        { time: "Exp 5", seconds: 0, title: "Exp 5: Lists, Tuples, Sets & Dictionaries", url: "https://www.youtube.com/watch?v=W8KRzm-HUcc", embedUrl: "https://www.youtube-nocookie.com/embed/W8KRzm-HUcc", category: "2. Functions & Data Structures", description: "Mutable lists, immutable tuples, unique sets, and key-value hash dictionaries." },
-        { time: "Exp 6", seconds: 5400, title: "Exp 6: List, Set & Dictionary Comprehensions", url: "https://www.youtube.com/watch?v=rfscVS0vtbw&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/rfscVS0vtbw?start=5400", category: "2. Functions & Data Structures", description: "Concise Pythonic data transformations and conditional filtering in single-line syntax." },
-        { time: "Exp 7", seconds: 0, title: "Exp 7: OOP Classes, Objects & __init__ Constructor", url: "https://www.youtube.com/watch?v=ZDa-Z5JzLYM", embedUrl: "https://www.youtube-nocookie.com/embed/ZDa-Z5JzLYM", category: "3. OOP, Exceptions & File I/O", description: "Class blueprints, instance attributes, self reference, and dunder methods." },
-        { time: "Exp 8", seconds: 0, title: "Exp 8: Inheritance & Method Overriding", url: "https://www.youtube.com/watch?v=RSl87lqOXDE", embedUrl: "https://www.youtube-nocookie.com/embed/RSl87lqOXDE", category: "3. OOP, Exceptions & File I/O", description: "Subclassing, super() initialization, and runtime method dispatch." },
-        { time: "Exp 9", seconds: 0, title: "Exp 9: Exception Handling: try, except, finally", url: "https://www.youtube.com/watch?v=NIWwJbo-9_8", embedUrl: "https://www.youtube-nocookie.com/embed/NIWwJbo-9_8", category: "3. OOP, Exceptions & File I/O", description: "Catching runtime exceptions, custom Exception classes, and cleanup blocks." },
-        { time: "Exp 10", seconds: 0, title: "Exp 10: File Operations & Context Managers (with open)", url: "https://www.youtube.com/watch?v=Uh2ebFW8OYM", embedUrl: "https://www.youtube-nocookie.com/embed/Uh2ebFW8OYM", category: "3. OOP, Exceptions & File I/O", description: "Reading, writing files, CSV manipulation, and automatic resource cleanup." }
+      "url": "https://www.youtube-nocookie.com/embed/rfscVS0vtbw",
+      "title": "Python Programming Complete English Lecture Suite (GE3271 — 10 Experiments)",
+      "description": "Verified English Python suite combining freeCodeCamp.org's 4h 26m full course with Corey Schafer's focused per-topic tutorials covering loops, functions, strings, comprehensions, lists/tuples/sets, dictionaries, OOP, inheritance, exception handling, and file objects.",
+      "duration": "4h 26m Core Course + 11 Corey Schafer Modules (12 Chapters)",
+      "channel": "freeCodeCamp.org & Corey Schafer",
+      "timestamps": [
+        {
+          "time": "0:15:06",
+          "seconds": 906,
+          "title": "Exp 1: Variables, Dynamic Typing & Data Types",
+          "url": "https://www.youtube.com/watch?v=rfscVS0vtbw&t=906s",
+          "category": "1. Basics & Control Flow",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/rfscVS0vtbw?start=906",
+          "description": "freeCodeCamp.org — Variables & Data Types (from 4h 26m course)."
+        },
+        {
+          "time": "10m 14s",
+          "seconds": 0,
+          "title": "Exp 2: Loops and Iterations — For/While",
+          "url": "https://www.youtube.com/watch?v=6iF8Xb7Z3wQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/6iF8Xb7Z3wQ",
+          "category": "1. Basics & Control Flow",
+          "description": "Corey Schafer — Python Tutorial for Beginners 7: Loops and Iterations (10m 14s)."
+        },
+        {
+          "time": "21m 47s",
+          "seconds": 0,
+          "title": "Exp 3: Functions, Parameters & *args/**kwargs",
+          "url": "https://www.youtube.com/watch?v=9Os0o3wzS_I",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9Os0o3wzS_I",
+          "category": "2. Functions & Sequences",
+          "description": "Corey Schafer — Python Tutorial for Beginners 8: Functions (21m 47s)."
+        },
+        {
+          "time": "21m 11s",
+          "seconds": 0,
+          "title": "Exp 4: Strings & Slicing Operations",
+          "url": "https://www.youtube.com/watch?v=k9TUPpGqYTo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/k9TUPpGqYTo",
+          "category": "2. Functions & Sequences",
+          "description": "Corey Schafer — Python Tutorial for Beginners 2: Strings (21m 11s)."
+        },
+        {
+          "time": "18m 29s",
+          "seconds": 0,
+          "title": "Exp 5: List, Dict & Set Comprehensions",
+          "url": "https://www.youtube.com/watch?v=3dt4OGnU5sM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/3dt4OGnU5sM",
+          "category": "2. Functions & Sequences",
+          "description": "Corey Schafer — Python Tutorial: Comprehensions (18m 29s)."
+        },
+        {
+          "time": "29m 04s",
+          "seconds": 0,
+          "title": "Exp 6: Lists, Tuples, and Sets",
+          "url": "https://www.youtube.com/watch?v=W8KRzm-HUcc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/W8KRzm-HUcc",
+          "category": "2. Functions & Sequences",
+          "description": "Corey Schafer — Python Tutorial for Beginners 4: Lists, Tuples, and Sets (29m 04s)."
+        },
+        {
+          "time": "9m 59s",
+          "seconds": 0,
+          "title": "Exp 7a: Dictionaries — Key-Value Pairs",
+          "url": "https://www.youtube.com/watch?v=daefaLgNkw0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/daefaLgNkw0",
+          "category": "2. Functions & Sequences",
+          "description": "Corey Schafer — Python Tutorial for Beginners 5: Dictionaries (9m 59s)."
+        },
+        {
+          "time": "12m 07s",
+          "seconds": 0,
+          "title": "Exp 7b: Sorting Lists, Tuples & Objects by Key",
+          "url": "https://www.youtube.com/watch?v=D3JvDWO-BY4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/D3JvDWO-BY4",
+          "category": "2. Functions & Sequences",
+          "description": "Corey Schafer — Sorting Lists, Tuples, and Objects (12m 07s)."
+        },
+        {
+          "time": "15m 24s",
+          "seconds": 0,
+          "title": "Exp 8a: OOP Classes and Instances (__init__)",
+          "url": "https://www.youtube.com/watch?v=ZDa-Z5JzLYM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ZDa-Z5JzLYM",
+          "category": "3. OOP, Exceptions & Files",
+          "description": "Corey Schafer — Python OOP Tutorial 1: Classes and Instances (15m 24s)."
+        },
+        {
+          "time": "19m 40s",
+          "seconds": 0,
+          "title": "Exp 8b: Inheritance & super() Subclasses",
+          "url": "https://www.youtube.com/watch?v=RSl87lqOXDE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/RSl87lqOXDE",
+          "category": "3. OOP, Exceptions & Files",
+          "description": "Corey Schafer — Python OOP Tutorial 4: Inheritance (19m 40s)."
+        },
+        {
+          "time": "10m 34s",
+          "seconds": 0,
+          "title": "Exp 9: Exception Handling (try/except/else/finally)",
+          "url": "https://www.youtube.com/watch?v=NIWwJbo-9_8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/NIWwJbo-9_8",
+          "category": "3. OOP, Exceptions & Files",
+          "description": "Corey Schafer — Using Try/Except Blocks for Error Handling (10m 34s)."
+        },
+        {
+          "time": "24m 33s",
+          "seconds": 0,
+          "title": "Exp 10: File Objects & Context Managers (with open)",
+          "url": "https://www.youtube.com/watch?v=Uh2ebFW8OYM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Uh2ebFW8OYM",
+          "category": "3. OOP, Exceptions & Files",
+          "description": "Corey Schafer — File Objects: Reading and Writing to Files (24m 33s)."
+        }
       ]
     },
     tamilVideo: {
