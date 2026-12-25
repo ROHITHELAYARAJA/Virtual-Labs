@@ -8,7 +8,6 @@ export interface ResourceItem {
   format: 'Web Guide' | 'Interactive Tutorial' | 'PDF Manual' | 'Documentation' | 'Video Guide' | 'Interactive Simulator';
   fileUrl: string;
   description: string;
-  downloadCount?: number;
   tags?: string[];
   duration?: string;
   language?: string;
@@ -57,82 +56,77 @@ export const RESOURCES_DATA: ResourceItem[] = [
   {
     id: 'video-dsa-tamil-masterclass',
     subject: 'Data Structures & Algorithms',
-    title: 'Data Structures & Algorithms Complete Masterclass in Tamil',
+    title: 'DSA Mastery Playlist (Data Structures & Algorithms) in Tamil — code io',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
-    fileUrl: 'https://www.youtube.com/watch?v=YZVF4ehkn24',
-    description: 'Comprehensive DSA video lecture series explaining linear memory, linked lists, stacks, queues, trees, graphs, and sorting in Tamil.',
-    downloadCount: 3100,
-    duration: 'Full Course',
+    fileUrl: 'https://www.youtube.com/playlist?list=PLhP5RsB7fhE3eB5L3KXR7CH7tyP1NP7yL',
+    description: '36-video Tamil playlist by code io covering ADTs, Big-O complexity, arrays, linked lists, stacks, queues, trees, BSTs, and dynamic programming.',
+    duration: '36 Videos',
     language: 'Tamil',
-    tags: ['DSA', 'Tamil Tutorial', 'Sorting', 'Trees', 'Graphs']
+    tags: ['DSA', 'Tamil Tutorial', 'Linked Lists', 'Trees', 'DP']
   },
   {
     id: 'video-datascience-tamil-masterclass',
     subject: 'Data Science & Analytics',
-    title: 'Data Science & Analytics 18+ Hour Masterclass in Tamil (AI Coach John)',
+    title: 'Data Science & Machine Learning Full Course in Tamil — AI Coach John',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
     fileUrl: 'https://www.youtube.com/watch?v=k6HOBjkUkE4',
-    description: 'Complete 18+ hour masterclass in Tamil covering Python foundations, Pandas deep dive, statistics & hypothesis testing, regression models, and Streamlit.',
-    downloadCount: 4200,
-    duration: '18h 15m',
+    description: '18h 20m Tamil course by AI Coach John covering Python basics, Pandas, Matplotlib & Seaborn, statistics & hypothesis testing, regression, K-Means, and Streamlit deployment.',
+    duration: '18h 20m',
     language: 'Tamil',
-    tags: ['Data Science', 'Pandas', 'Z-Test', 'Regression', 'Tamil']
+    tags: ['Data Science', 'Pandas', 'Statistics', 'Regression', 'Tamil']
   },
   {
     id: 'video-ml-tamil-series',
     subject: 'Machine Learning',
-    title: 'Machine Learning & Deep Learning Full Video Series in Tamil',
+    title: 'Machine Learning in Tamil Playlist — Chill and Grow',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
     fileUrl: 'https://www.youtube.com/playlist?list=PLorkqpg7qgkw8xqc-RmuCgfCWRWCRnN-u',
-    description: 'Supervised and unsupervised learning, mathematical formulations, Candidate-Elimination, ID3 Trees, and Backpropagation in Tamil.',
-    downloadCount: 2850,
-    duration: 'Full Playlist',
+    description: '34-video Tamil playlist covering regression, decision trees, KNN, Random Forest, SVM, Naive Bayes, NumPy, cross-validation, Flask deployment, and intro GenAI/LLMs.',
+    duration: '34 Videos',
     language: 'Tamil',
-    tags: ['Machine Learning', 'Neural Networks', 'Decision Trees', 'Tamil']
+    tags: ['Machine Learning', 'Decision Trees', 'SVM', 'NumPy', 'Tamil']
   },
   {
     id: 'video-dbms-sql-tamil',
     subject: 'Database Management Systems',
-    title: 'DBMS & SQL Complete Step-by-Step Course in Tamil',
+    title: 'SQL Mastery Playlist (MySQL, Joins, Triggers & Normalization) in Tamil — code io',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
-    fileUrl: 'https://www.youtube.com/watch?v=wsYx5qOP_bI',
-    description: 'Relational modeling, SQL DDL/DML, complex joins, views, triggers, and PL/SQL stored procedures explained in Tamil.',
-    downloadCount: 2900,
-    duration: 'Full Course',
+    fileUrl: 'https://www.youtube.com/playlist?list=PLhP5RsB7fhE1z732ybmqvdrsWr0wNUgi5',
+    description: '25-video Tamil playlist by code io covering MySQL setup, DDL/DML, constraints, keys, joins, triggers, normalization (1NF–5NF), ERD, and an 8-hour SQL full course.',
+    duration: '25 Videos',
     language: 'Tamil',
-    tags: ['DBMS', 'SQL', 'PL/SQL', 'Joins', 'Tamil']
+    tags: ['DBMS', 'SQL', 'MySQL', 'Normalization', 'Tamil']
   },
   {
     id: 'video-os-gatesmashers',
     subject: 'Operating Systems',
-    title: 'Operating Systems Complete Gate Smashers Playlist (English)',
+    title: 'Operating Systems Complete Playlist — Gate Smashers (Hindi)',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
     format: 'Video Guide',
     fileUrl: 'https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p',
-    description: 'CPU scheduling algorithms (FCFS/SJF/RR), Semaphores, Banker\'s deadlock avoidance, paging, and disk scheduling.',
-    downloadCount: 5100,
-    duration: 'Full Series',
-    language: 'English',
+    description: '92-video Operating Systems playlist by Gate Smashers in Hindi (with English subtitles on select lectures) covering processes, fork(), scheduling, synchronization, deadlocks, memory, and security.',
+    duration: '92 Videos',
+    language: 'Hindi',
     tags: ['OS', 'Scheduling', 'Deadlocks', 'Semaphores']
   },
   {
     id: 'video-java-oop-tamil',
     subject: 'Java OOP',
-    title: 'Object Oriented Programming with Java Full Course in Tamil',
+    title: 'Object-Oriented Programming in Java (3h 38m) in Tamil — code io',
     unit: 'All',
     type: 'Video Tutorial',
     provider: 'YouTube Video',
