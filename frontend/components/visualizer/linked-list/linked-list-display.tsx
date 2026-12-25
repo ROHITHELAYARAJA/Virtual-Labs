@@ -290,212 +290,330 @@ export function LinkedListDisplay({
                   ∅ NULL
                 </div>
               </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] font-heading">
+                  List is Empty
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs">
+                  Add a node from Controls or load a sample chain to inspect pointers.
+                </p>
+              </div>
+              {onSample && (
+                <Button
+                  onClick={onSample}
+                  size="sm"
+                  className="h-8 px-3.5 text-xs font-semibold gap-1.5 bg-[#4F46E5] hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white shadow-xs"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>Load Sample [10 → 20 → 30 → 40]</span>
+                </Button>
+              )}
             </div>
-            <div>
-              <h3 className="text-base font-semibold text-foreground">Linked List is Currently Empty</h3>
-              <p className="text-xs text-muted-foreground max-w-sm mt-1">
-                Insert a node using the left control panel, or load sample nodes to explore memory pointers.
-              </p>
-            </div>
-            {onSample && (
-              <Button onClick={onSample} size="sm" className="gap-2 bg-[#1e88e5] hover:bg-[#1976d2] text-white">
-                <Layers className="h-3.5 w-3.5" />
-                Load Sample List [10 → 20 → 30 → 40]
-              </Button>
-            )}
-          </div>
-        ) : (
-          <div className="my-auto py-12 px-4 flex items-center justify-start min-w-max z-10">
-            {/* HEAD Pointer Tag */}
-            <div className="flex flex-col items-center mr-3 self-center">
-              <span className="px-2 py-0.5 rounded-full bg-[#1e88e5] text-white font-mono text-[10px] font-extrabold tracking-wider uppercase shadow-xs">
-                HEAD
-              </span>
-              <div className="h-4 w-[2px] bg-[#1e88e5] my-0.5" />
-              <ArrowRight className="h-4 w-4 text-[#1e88e5] rotate-90" />
-            </div>
-
-            {/* List Nodes Chain */}
-            <div className="flex items-center gap-0">
-              <AnimatePresence mode="popLayout">
-                {nodeChain.map((nodeId, index) => {
-                  const node = list.nodes.get(nodeId)!
-                  const isHighlighted = highlightedNodes.includes(nodeId)
-                  const isHead = index === 0
-                  const isTail = index === nodeChain.length - 1
-                  const addr = getNodeAddress(nodeId)
-
-                  return (
-                    <div key={nodeId} className="flex items-center">
-                      {/* Single Node Card */}
-                      <motion.div
-                        layout
-                        initial={{ opacity: 0, scale: 0.8, y: 15 }}
-                        animate={{ 
-                          opacity: 1, 
-                          scale: 1, 
-                          y: 0,
-                          borderColor: isHighlighted ? '#1e88e5' : 'hsl(var(--border))',
-                          boxShadow: isHighlighted 
-                            ? '0 0 0 3px rgba(30, 136, 229, 0.25), 0 8px 16px -4px rgba(0, 0, 0, 0.1)' 
-                            : '0 1px 3px 0 rgba(0, 0, 0, 0.05)',
-                        }}
-                        exit={{ opacity: 0, scale: 0.8, y: -15 }}
-                        transition={{ duration: 0.3 }}
-                        className={`relative rounded-xl border bg-card flex flex-col items-stretch overflow-hidden select-none transition-colors ${
-                          isHighlighted ? 'bg-[#1e88e5]/5 border-[#1e88e5]' : 'border-border/90'
-                        }`}
-                      >
-                        {/* Node Top Header: Index + Address */}
-                        <div className="px-3 py-1 bg-muted/50 border-b border-border/70 flex items-center justify-between text-[10px] font-mono text-muted-foreground gap-3">
-                          <span className="font-semibold text-foreground/80">[{index}]</span>
-                          <span>{addr}</span>
-                        </div>
-
-                        {/* Node Body: Prev Pointer (DLL) + Data Value + Next Pointer */}
-                        <div className="flex items-center p-2.5 gap-2">
-                          {isDoubly && (
-                            <div className="px-1.5 py-1 rounded bg-muted/60 text-[9px] font-mono text-muted-foreground border border-border/50">
-                              prev: {node.prev ? `[•]` : `null`}
-                            </div>
-                          )}
-
-                          <div className={`px-4 py-2 min-w-[56px] text-center rounded-lg font-mono text-lg font-black tracking-tight ${
-                            isHighlighted 
-                              ? 'bg-[#1e88e5] text-white shadow-xs' 
-                              : 'bg-muted/80 text-foreground'
-                          }`}>
-                            {format ? format(node.value) : node.value}
-                          </div>
-
-                          <div className="px-1.5 py-1 rounded bg-muted/60 text-[9px] font-mono text-muted-foreground border border-border/50">
-                            next: [•]
-                          </div>
-                        </div>
-
-                        {/* Floating Pointer Badges */}
-                        {isTail && !isHead && (
-                          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2">
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[9px] font-extrabold uppercase shadow-xs">
-                              TAIL
-                            </span>
-                          </div>
-                        )}
-                        {isHead && isTail && (
-                          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2">
-                            <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-mono text-[9px] font-extrabold uppercase shadow-xs">
-                              HEAD & TAIL
-                            </span>
-                          </div>
-                        )}
-                      </motion.div>
-
-                      {/* Connectors Between Nodes */}
-                      {index < nodeChain.length - 1 && (
-                        <div className="px-2 flex flex-col items-center justify-center">
-                          {/* Forward Arrow */}
-                          <div className="flex items-center">
-                            <div className={`h-[2px] w-6 transition-colors ${
-                              isHighlighted && highlightedNodes.includes(nodeChain[index + 1])
-                                ? 'bg-[#1e88e5]'
-                                : 'bg-muted-foreground/60'
-                            }`} />
-                            <ArrowRight className={`h-4 w-4 -ml-1 transition-colors ${
-                              isHighlighted && highlightedNodes.includes(nodeChain[index + 1])
-                                ? 'text-[#1e88e5]'
-                                : 'text-muted-foreground/60'
-                            }`} />
-                          </div>
-
-                          {/* Backward Arrow for DLL */}
-                          {isDoubly && (
-                            <div className="flex items-center -mt-0.5">
-                              <ArrowLeft className="h-4 w-4 -mr-1 text-muted-foreground/60" />
-                              <div className="h-[2px] w-6 bg-muted-foreground/60" />
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
-              </AnimatePresence>
-
-              {/* End of List Terminator */}
-              {!isCircular ? (
-                <div className="flex items-center ml-2">
-                  <div className="h-[2px] w-5 bg-muted-foreground/60" />
-                  <ArrowRight className="h-4 w-4 -ml-1 text-muted-foreground/60" />
-                  <div className="ml-1.5 px-3 py-1.5 rounded-lg border border-dashed border-border bg-muted/40 font-mono text-xs font-bold text-muted-foreground">
-                    NULL (∅)
+          ) : (
+            <div className="my-auto py-14 px-6 sm:px-8 flex flex-col items-start justify-center min-w-max">
+              <div className="flex items-center">
+                {/* External HEAD Entry Reference */}
+                <div className="flex flex-col items-center mr-1 shrink-0 self-center pt-5">
+                  <div className="flex items-center gap-0">
+                    <span className="px-2.5 py-1 rounded-md bg-[#4F46E5] text-white font-mono text-[10px] font-extrabold tracking-wider uppercase shadow-sm">
+                      HEAD
+                    </span>
+                    <div className="h-[2px] w-5 bg-[#4F46E5] dark:bg-indigo-400" />
+                    <ArrowRight className="h-4 w-4 -ml-1.5 text-[#4F46E5] dark:text-indigo-400" />
                   </div>
                 </div>
-              ) : (
-                <div className="flex items-center ml-2">
-                  <div className="h-[2px] w-4 bg-[#1e88e5]/60" />
-                  <div className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#1e88e5]/10 border border-[#1e88e5]/30 text-[#1e88e5] font-mono text-[10px] font-bold">
-                    <CornerDownLeft className="h-3 w-3" />
-                    loops to HEAD
+
+                {/* Node Chain */}
+                <div className="flex items-center">
+                  <AnimatePresence mode="popLayout">
+                    {nodeChain.map((nodeId, index) => {
+                      const node = list.nodes.get(nodeId)!
+                      const isHighlighted = highlightedNodes.includes(nodeId)
+                      const isHead = index === 0
+                      const isTail = index === nodeChain.length - 1
+                      const addr = getNodeAddress(nodeId)
+                      const nextNodeExists = Boolean(
+                        node.next && list.nodes.has(node.next)
+                      )
+                      const nextLabel = nextNodeExists
+                        ? isCircular && isTail
+                          ? `↺ ${getNodeAddress(node.next!)}`
+                          : getNodeAddress(node.next!)
+                        : "NULL"
+                      const prevNodeExists = Boolean(
+                        node.prev && list.nodes.has(node.prev)
+                      )
+                      const prevLabel = prevNodeExists
+                        ? isCircular && isHead
+                          ? `↺ ${getNodeAddress(node.prev!)}`
+                          : getNodeAddress(node.prev!)
+                        : "NULL"
+
+                      const nextId = nodeChain[index + 1]
+                      const linkHighlighted =
+                        isHighlighted &&
+                        nextId !== undefined &&
+                        highlightedNodes.includes(nextId)
+
+                      return (
+                        <div key={nodeId} className="flex items-center">
+                          {/* Pointer Cursor Stack + Compartmentalized Node Card */}
+                          <div className="relative flex flex-col items-center">
+                            {/* Top Pointer Cursors (HEAD / TAIL / ACTIVE) */}
+                            <div className="h-8 mb-1.5 flex items-end justify-center gap-1">
+                              {isHighlighted && (
+                                <motion.div
+                                  initial={{ opacity: 0, y: -6 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{ opacity: 0, y: -4 }}
+                                  transition={{ duration: 0.2 }}
+                                  className="flex flex-col items-center leading-none"
+                                >
+                                  <span className="px-1.5 py-0.5 rounded bg-[#D97706] text-white font-mono text-[9px] font-bold tracking-wider uppercase shadow-xs">
+                                    curr
+                                  </span>
+                                  <ArrowDown className="h-3 w-3 text-[#D97706] dark:text-amber-400" />
+                                </motion.div>
+                              )}
+                              {!isHighlighted && isHead && isTail && (
+                                <div className="flex flex-col items-center leading-none">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#0F172A] dark:bg-slate-200 text-white dark:text-[#0F172A] font-mono text-[9px] font-bold tracking-wider uppercase shadow-xs">
+                                    head · tail
+                                  </span>
+                                  <ArrowDown className="h-3 w-3 text-[#0F172A] dark:text-slate-300" />
+                                </div>
+                              )}
+                              {!isHighlighted && isHead && !isTail && (
+                                <div className="flex flex-col items-center leading-none">
+                                  <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] border border-indigo-200/90 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-400/30 font-mono text-[9px] font-bold tracking-wider uppercase">
+                                    head
+                                  </span>
+                                  <ArrowDown className="h-3 w-3 text-[#4F46E5] dark:text-indigo-400" />
+                                </div>
+                              )}
+                              {!isHighlighted && isTail && !isHead && (
+                                <div className="flex flex-col items-center leading-none">
+                                  <span className="px-1.5 py-0.5 rounded bg-emerald-50 text-[#047857] border border-emerald-200/90 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-400/30 font-mono text-[9px] font-bold tracking-wider uppercase">
+                                    tail
+                                  </span>
+                                  <ArrowDown className="h-3 w-3 text-[#059669] dark:text-emerald-400" />
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Node Card with Distinct Compartments */}
+                            <motion.div
+                              layout
+                              initial={{ opacity: 0, scale: 0.85, y: 14 }}
+                              animate={{
+                                opacity: 1,
+                                scale: isHighlighted ? 1.04 : 1,
+                                y: isHighlighted ? -3 : 0,
+                              }}
+                              exit={{ opacity: 0, scale: 0.8, y: -14 }}
+                              transition={{
+                                type: "spring",
+                                stiffness: 360,
+                                damping: 28,
+                              }}
+                              className={`relative rounded-xl border-2 bg-white dark:bg-slate-900 overflow-hidden select-none transition-shadow ${
+                                isHighlighted
+                                  ? "border-[#D97706] shadow-[0_0_0_4px_rgba(217,119,6,0.18),0_12px_24px_-8px_rgba(15,23,42,0.18)]"
+                                  : isHead
+                                  ? "border-[#4F46E5]/55 dark:border-indigo-400/60 shadow-[0_4px_14px_-4px_rgba(79,70,229,0.18)]"
+                                  : isTail
+                                  ? "border-[#059669]/55 dark:border-emerald-400/60 shadow-[0_4px_14px_-4px_rgba(5,150,105,0.18)]"
+                                  : "border-slate-300/90 dark:border-slate-700 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.08)]"
+                              }`}
+                            >
+                              {/* Node Address Header Strip */}
+                              <div
+                                className={`px-2.5 py-1 border-b flex items-center justify-between gap-4 text-[10px] font-mono ${
+                                  isHighlighted
+                                    ? "bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30 text-[#B45309] dark:text-amber-300"
+                                    : "bg-slate-100/90 dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700/80 text-slate-500 dark:text-slate-400"
+                                }`}
+                              >
+                                <span className="font-bold text-[#0F172A] dark:text-slate-200">
+                                  idx {index}
+                                </span>
+                                <span className="tabular-nums">{addr}</span>
+                              </div>
+
+                              {/* Compartments: [PREV |] DATA | NEXT */}
+                              <div className="flex items-stretch divide-x divide-slate-200 dark:divide-slate-700/80">
+                                {isDoubly && (
+                                  <div className="px-2.5 py-2 min-w-[58px] flex flex-col items-center justify-center bg-emerald-50/40 dark:bg-emerald-500/5">
+                                    <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-[#059669] dark:text-emerald-400">
+                                      PREV
+                                    </span>
+                                    <span
+                                      className={`mt-1 text-[10px] font-mono tabular-nums font-semibold ${
+                                        prevNodeExists
+                                          ? "text-emerald-700 dark:text-emerald-300"
+                                          : "text-slate-400 dark:text-slate-500"
+                                      }`}
+                                    >
+                                      {prevLabel}
+                                    </span>
+                                  </div>
+                                )}
+
+                                <div
+                                  className={`px-4 py-2 min-w-[68px] flex flex-col items-center justify-center transition-colors ${
+                                    isHighlighted
+                                      ? "bg-[#D97706]/10 dark:bg-amber-500/15"
+                                      : "bg-white dark:bg-slate-900"
+                                  }`}
+                                >
+                                  <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                                    DATA
+                                  </span>
+                                  <div
+                                    className={`mt-0.5 font-mono text-lg font-extrabold tabular-nums tracking-tight ${
+                                      isHighlighted
+                                        ? "text-[#B45309] dark:text-amber-300"
+                                        : "text-[#0F172A] dark:text-[#F8FAFC]"
+                                    }`}
+                                  >
+                                    {format ? format(node.value) : node.value}
+                                  </div>
+                                </div>
+
+                                <div className="px-2.5 py-2 min-w-[60px] flex flex-col items-center justify-center bg-indigo-50/45 dark:bg-indigo-500/5">
+                                  <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-[#4F46E5] dark:text-indigo-400">
+                                    NEXT
+                                  </span>
+                                  <span
+                                    className={`mt-1 flex items-center gap-1 text-[10px] font-mono tabular-nums font-semibold ${
+                                      nextNodeExists
+                                        ? "text-[#4F46E5] dark:text-indigo-300"
+                                        : "text-slate-400 dark:text-slate-500"
+                                    }`}
+                                  >
+                                    <span>{nextLabel}</span>
+                                    {nextNodeExists && (
+                                      <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5] dark:bg-indigo-400 shrink-0" />
+                                    )}
+                                  </span>
+                                </div>
+                              </div>
+                            </motion.div>
+
+                            {/* Subtle bottom anchor spacing for balanced pointer alignment */}
+                            <div className="h-4 mt-1 flex items-center justify-center">
+                              {isCircular && (isHead || isTail) && (
+                                <span
+                                  className={`h-1.5 w-1.5 rounded-full ${
+                                    isHead
+                                      ? "bg-[#4F46E5] dark:bg-indigo-400"
+                                      : "bg-[#059669] dark:bg-emerald-400"
+                                  }`}
+                                />
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Inter-Node Pointer Connector(s) */}
+                          {index < nodeChain.length - 1 && (
+                            <div className="px-1.5 pt-4 flex flex-col items-center justify-center gap-1.5 shrink-0">
+                              {/* Forward NEXT Arrow (Indigo) */}
+                              <div className="flex items-center">
+                                <div
+                                  className={`h-[2px] w-7 transition-colors ${
+                                    linkHighlighted
+                                      ? "bg-[#D97706]"
+                                      : "bg-[#4F46E5]/75 dark:bg-indigo-400/80"
+                                  }`}
+                                />
+                                <ArrowRight
+                                  className={`h-4 w-4 -ml-1.5 transition-colors ${
+                                    linkHighlighted
+                                      ? "text-[#D97706]"
+                                      : "text-[#4F46E5] dark:text-indigo-400"
+                                  }`}
+                                />
+                              </div>
+
+                              {/* Backward PREV Arrow (Emerald) for DLL / CDLL */}
+                              {isDoubly && (
+                                <div className="flex items-center">
+                                  <ArrowLeft className="h-4 w-4 -mr-1.5 text-[#059669] dark:text-emerald-400" />
+                                  <div className="h-[2px] w-7 bg-[#059669]/75 dark:bg-emerald-400/80" />
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </AnimatePresence>
+
+                  {/* End-of-List Terminator */}
+                  {!isCircular ? (
+                    <div className="flex items-center pl-1.5 pt-4 shrink-0">
+                      <div className="h-[2px] w-6 bg-slate-400 dark:bg-slate-600" />
+                      <ArrowRight className="h-4 w-4 -ml-1.5 text-slate-400 dark:text-slate-500" />
+                      <div className="ml-1 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400 shadow-2xs">
+                        ∅ NULL
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center pl-1.5 pt-4 shrink-0">
+                      <div className="h-[2px] w-5 bg-[#4F46E5]/70 dark:bg-indigo-400/70" />
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/90 dark:border-indigo-400/30 text-[#4F46E5] dark:text-indigo-300 font-mono text-[10px] font-bold">
+                        <CornerDownLeft className="h-3 w-3" />
+                        <span>HEAD</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Circular Return Bus Wire aligned under the node chain */}
+              {isCircular && nodeChain.length > 0 && (
+                <div className="w-full pl-20 pr-16 -mt-1">
+                  <div className="relative h-5 border-l-2 border-r-2 border-b-2 border-dashed border-[#4F46E5]/55 dark:border-indigo-400/55 rounded-b-lg flex items-center justify-center">
+                    <span className="translate-y-2.5 px-2 py-0.5 rounded bg-[#F8FAFC] dark:bg-[#0B1220] text-[10px] font-mono font-semibold text-[#4F46E5] dark:text-indigo-300">
+                      {isDoubly
+                        ? `TAIL.next → HEAD (${getNodeAddress(nodeChain[0])})  ·  HEAD.prev → TAIL (${getNodeAddress(nodeChain[nodeChain.length - 1])})`
+                        : `TAIL.next loops to HEAD (${getNodeAddress(nodeChain[0])})`}
+                    </span>
                   </div>
                 </div>
               )}
             </div>
-          </div>
-        )}
-
-        {/* Circular Return Wire Guide at bottom */}
-        {isCircular && nodeChain.length > 1 && (
-          <div className="mt-4 pt-3 border-t border-dashed border-[#1e88e5]/30 flex items-center justify-between text-xs font-mono text-[#1e88e5]">
-            <div className="flex items-center gap-2">
-              <CornerDownLeft className="h-4 w-4" />
-              <span>Circular Loop: Tail Node ([{nodeChain.length - 1}]) ──next──&gt; Head Node ([0])</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground">O(1) Head Access from Tail</span>
-          </div>
-        )}
+          )}
+        </div>
       </Card>
 
-      {/* Bottom Status & Complexity Banner matching image.png */}
-      <div className="p-4 rounded-xl bg-card border border-border/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-[#1e88e5]/10 flex items-center justify-center text-[#1e88e5]">
-            {highlightedNodes.length > 0 ? (
-              <Activity className="h-5 w-5" />
-            ) : (
-              <CheckCircle2 className="h-5 w-5" />
-            )}
-          </div>
-          <div>
-            <span className="text-xs font-bold text-foreground block">
-              {message || "Status: Ready for list operations"}
-            </span>
-            <span className="text-[11px] text-muted-foreground">
-              {isDoubly 
-                ? "Doubly Linked List allows bidirectional traversal in O(1) step per link."
-                : "Singly Linked List allows unidirectional forward traversal."}
-            </span>
-          </div>
+      {/* Compact Legend & Complexity Strip */}
+      <div className="px-4 py-3 rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#4F46E5]" />
+            HEAD / next
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#059669]" />
+            {isDoubly ? "TAIL / prev" : "TAIL"}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#D97706]" />
+            Active Cursor
+          </span>
         </div>
 
-        <div className="flex items-center gap-3 font-mono text-xs">
-          <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground">Insert Front:</span>
-            <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">
-              O(1)
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground">Insert Back:</span>
-            <span className="px-2 py-0.5 rounded bg-blue-500/10 text-[#1e88e5] font-bold">
-              O(1)
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-muted-foreground">Search:</span>
-            <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
-              O(N)
-            </span>
-          </div>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <span className="px-2 py-0.5 rounded bg-emerald-50 text-[#047857] border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25 font-semibold">
+            Insert Front O(1)
+          </span>
+          <span className="px-2 py-0.5 rounded bg-indigo-50 text-[#4F46E5] border border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25 font-semibold">
+            Insert Back O(1)
+          </span>
+          <span className="px-2 py-0.5 rounded bg-amber-50 text-[#B45309] border border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25 font-semibold">
+            Search O(N)
+          </span>
         </div>
       </div>
     </div>
