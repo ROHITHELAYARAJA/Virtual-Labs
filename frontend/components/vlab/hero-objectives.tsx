@@ -319,39 +319,45 @@ export function HeroObjectives() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="px-4 py-3 bg-white dark:bg-card border-t border-border flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-foreground min-w-0">
-                  <CheckCircle2
-                    className="h-4 w-4 text-primary shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{current.title}</span>
+              <div className="px-4 py-2.5 bg-card border-t border-border flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-foreground truncate">
+                    {current.title}
+                  </p>
+                  <p className="text-xs text-muted-foreground truncate">
+                    {current.caption}
+                  </p>
                 </div>
-                <span className="text-[11px] font-mono font-semibold text-primary bg-accent px-2 py-0.5 rounded shrink-0">
-                  VSBEC, Karur
+                <span className="text-[11px] font-mono font-medium text-primary bg-accent px-2 py-0.5 rounded shrink-0">
+                  VSBEC
                 </span>
               </div>
             </div>
 
-            {/* Thumbnail Switcher */}
-            <div className="grid grid-cols-3 gap-2.5">
+            <div
+              className="grid grid-cols-3 gap-2"
+              role="group"
+              aria-label="Laboratory photo selector"
+            >
               {LAB_SLIDES.map((slide, idx) => {
                 const isActive = idx === activeSlide;
                 return (
                   <button
                     key={slide.src}
                     type="button"
+                    aria-label={`View photo: ${slide.title}`}
+                    aria-pressed={isActive}
                     onClick={() => setActiveSlide(idx)}
-                    className={`rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                    className={`rounded-md overflow-hidden border transition-all cursor-pointer ${
                       isActive
                         ? "border-primary ring-2 ring-primary/20"
-                        : "border-border opacity-80 hover:opacity-100 hover:border-primary/40"
+                        : "border-border opacity-75 hover:opacity-100 hover:border-primary/40"
                     }`}
                   >
                     <div className="aspect-[16/9] w-full overflow-hidden bg-muted">
                       <img
                         src={slide.src}
-                        alt={slide.title}
+                        alt=""
                         className="w-full h-full object-cover"
                       />
                     </div>
