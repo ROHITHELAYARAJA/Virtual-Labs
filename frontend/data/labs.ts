@@ -2311,13 +2311,40 @@ export const LABS_DATA: Lab[] = [
         "description": "Complete Java programming from core fundamentals to OOP, exception handling, Collections, Streams, and JDBC."
       },
       {
-        title: "Java OOP Complete Tutorial in Tamil",
-        url: "https://www.youtube.com/watch?v=nqB3qAtDLKU",
-        embedUrl: "https://www.youtube-nocookie.com/embed/nqB3qAtDLKU",
-        language: "Tamil",
-        channel: "Tamil Java Tutorial",
-        videoCount: "Full Course",
-        description: "Classes, objects, inheritance, polymorphism, abstraction, and interfaces in Tamil."
+        "title": "Java Full Course for Beginners (Tamil)",
+        "url": "https://www.youtube.com/watch?v=Gex-j7GlCHc",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/Gex-j7GlCHc",
+        "language": "Tamil",
+        "channel": "code io - Tamil",
+        "videoCount": "10h 12m Full Course",
+        "description": "Complete Java course in Tamil covering OOP, exceptions, file I/O, multithreading, AWT/Swing, sockets, and Collections."
+      },
+      {
+        "title": "Java Full Course in Tamil (Basics + OOP + Mini Project)",
+        "url": "https://www.youtube.com/watch?v=qOWPCPCDRZs",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/qOWPCPCDRZs",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "11h 44m Full Course",
+        "description": "Full Java course in Tamil with method overloading, packages, lambda expressions, exceptions, threads, and Collections."
+      },
+      {
+        "title": "Learn Java in Tamil Playlist",
+        "url": "https://www.youtube.com/playlist?list=PLYM2_EX_xVvVXm005Gt5unmqW6GGMjHxa",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLYM2_EX_xVvVXm005Gt5unmqW6GGMjHxa",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "Full Playlist",
+        "description": "Episode-by-episode Java OOP playlist in Tamil."
+      },
+      {
+        "title": "OOPs in 3 Hours — Java Revision (Tamil)",
+        "url": "https://www.youtube.com/watch?v=nqB3qAtDLKU",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/nqB3qAtDLKU",
+        "language": "Tamil",
+        "channel": "code io - Tamil",
+        "videoCount": "3h 38m Crash Course",
+        "description": "Focused 3h 38m OOP revision in Tamil covering classes, inheritance, polymorphism, exceptions, and file I/O."
       }
     ],
     semester: "Semester 3",
@@ -2369,27 +2396,210 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-purple-700 via-indigo-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      title: "Data Structures & Algorithms Complete Video Suite (15 Experiments)",
-      description: "Comprehensive DSA series: linked lists, stacks, queues, BSTs, AVL balancing, graphs, sorting, and hashing.",
-      duration: "15 Experiment Tutorials (Full Course)",
-      channel: "DSA Master Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Singly Linked List Implementation", url: "https://www.youtube.com/watch?v=8hly31xKli0", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0", category: "1. Linked Lists & Linear Structures", description: "Node pointer linking, head/tail insertion, deletion, and traversal." },
-        { time: "Exp 2", seconds: 0, title: "Exp 2: Doubly Linked List with Two-Way Pointers", url: "https://www.youtube.com/watch?v=JdQeNxWCguQ", embedUrl: "https://www.youtube-nocookie.com/embed/JdQeNxWCguQ", category: "1. Linked Lists & Linear Structures", description: "Forward and backward node traversal with prev/next pointers." },
-        { time: "Exp 3", seconds: 1800, title: "Exp 3: Circular Linked List Implementation", url: "https://www.youtube.com/watch?v=8hly31xKli0&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=1800", category: "1. Linked Lists & Linear Structures", description: "Tail node pointing back to head for circular ring buffer operations." },
-        { time: "Exp 4", seconds: 3600, title: "Exp 4: Stack ADT using Arrays and Linked Nodes", url: "https://www.youtube.com/watch?v=8hly31xKli0&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=3600", category: "1. Linked Lists & Linear Structures", description: "LIFO principles, push, pop, peek operations, and stack overflow handling." },
-        { time: "Exp 5", seconds: 5400, title: "Exp 5: Infix to Postfix Conversion & Evaluation", url: "https://www.youtube.com/watch?v=8hly31xKli0&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=5400", category: "1. Linked Lists & Linear Structures", description: "Shunting-yard algorithm, operator precedence, and operand evaluation." },
-        { time: "Exp 6", seconds: 0, title: "Exp 6: Queue & Circular Queue ADT", url: "https://www.youtube.com/watch?v=okr-XE8yTO8", embedUrl: "https://www.youtube-nocookie.com/embed/okr-XE8yTO8", category: "1. Linked Lists & Linear Structures", description: "FIFO principles, enqueue, dequeue, front/rear pointers, and modulo wrap-around." },
-        { time: "Exp 7", seconds: 0, title: "Exp 7: Binary Search Tree (BST) Operations", url: "https://www.youtube.com/watch?v=cySVml6e_Fc", embedUrl: "https://www.youtube-nocookie.com/embed/cySVml6e_Fc", category: "2. Trees & Balanced Trees", description: "BST ordering property, recursive insertion, deletion with in-order successor." },
-        { time: "Exp 8", seconds: 0, title: "Exp 8: Self-Balancing AVL Trees (LL, RR, LR, RL Rotations)", url: "https://www.youtube.com/watch?v=jDM6_TnYIqE", embedUrl: "https://www.youtube-nocookie.com/embed/jDM6_TnYIqE", category: "2. Trees & Balanced Trees", description: "Height balance factor calculation and single/double balancing rotations." },
-        { time: "Exp 9", seconds: 0, title: "Exp 9: Binary Max/Min Heap & Priority Queue", url: "https://www.youtube.com/watch?v=HqPJF2L5h9U", embedUrl: "https://www.youtube-nocookie.com/embed/HqPJF2L5h9U", category: "2. Trees & Balanced Trees", description: "Complete binary tree representation, heapify up/down, and O(log n) extractions." },
-        { time: "Exp 10", seconds: 0, title: "Exp 10: B-Tree & B+ Tree Indexing Concepts", url: "https://www.youtube.com/watch?v=aZjYr87r1b8", embedUrl: "https://www.youtube-nocookie.com/embed/aZjYr87r1b8", category: "2. Trees & Balanced Trees", description: "Multi-way search trees, disk-optimized block transfers, and node splitting." },
-        { time: "Exp 11", seconds: 7200, title: "Exp 11: Breadth-First Search (BFS) Graph Traversal", url: "https://www.youtube.com/watch?v=8hly31xKli0&t=7200s", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=7200", category: "3. Graph Algorithms", description: "Queue-based level-order graph exploration and shortest hop paths." },
-        { time: "Exp 12", seconds: 0, title: "Exp 12: Depth-First Search (DFS) Graph Traversal", url: "https://www.youtube.com/watch?v=7fujbpJ0LB4", embedUrl: "https://www.youtube-nocookie.com/embed/7fujbpJ0LB4", category: "3. Graph Algorithms", description: "Recursive call stack graph traversal, connected components, and cycle detection." },
-        { time: "Exp 13", seconds: 9000, title: "Exp 13: Dijkstra's Single-Source Shortest Path", url: "https://www.youtube.com/watch?v=8hly31xKli0&t=9000s", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=9000", category: "3. Graph Algorithms", description: "Greedy edge relaxation with priority queue min-heap for shortest distance." },
-        { time: "Exp 14", seconds: 10800, title: "Exp 14: Prim's & Kruskal's Minimum Spanning Tree", url: "https://www.youtube.com/watch?v=8hly31xKli0&t=10800s", embedUrl: "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=10800", category: "3. Graph Algorithms", description: "Cut property and Disjoint Set Union (DSU) Kruskal algorithm for minimal edge weights." },
-        { time: "Exp 15", seconds: 0, title: "Exp 15: Quick Sort, Merge Sort & Hash Tables", url: "https://www.youtube.com/watch?v=7h1s2SojIRw", embedUrl: "https://www.youtube-nocookie.com/embed/7h1s2SojIRw", category: "4. Sorting & Hashing", description: "Divide-and-conquer sorting algorithms and hash collision resolution using separate chaining." }
+      "url": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
+      "title": "Data Structures & Algorithms Complete English Suite (AD8301 — 15 Experiments)",
+      "description": "Verified English DSA lecture suite combining freeCodeCamp.org's 5h 22m course with focused tutorials by mycodeschool, Neso Academy, CSE Guru, Jenny's Lectures, Abdul Bari, NeetCode, and WilliamFiset covering linked lists, stacks, infix-to-postfix, circular queues, BST, AVL, LCA, Trie, B-Trees, BFS/DFS, Dijkstra, Prim/Kruskal, binary search, sorting, and hashing.",
+      "duration": "22 Verified Modules (Full Suite)",
+      "channel": "freeCodeCamp.org, Abdul Bari, mycodeschool, Jenny's Lectures, WilliamFiset & NeetCode",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Foundations: Introduction to Algorithms & Complexity",
+          "url": "https://www.youtube.com/watch?v=8hly31xKli0",
+          "category": "1. Linear Data Structures",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
+          "description": "freeCodeCamp.org — Algorithms and Data Structures Tutorial (5h 22m)."
+        },
+        {
+          "time": "1:57:44",
+          "seconds": 7064,
+          "title": "Exp 1: Introduction to Data Structures & Linked Lists",
+          "url": "https://www.youtube.com/watch?v=8hly31xKli0&t=7064s",
+          "category": "1. Linear Data Structures",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=7064",
+          "description": "freeCodeCamp.org — Arrays & Linked Lists section (starts 1:57:44)."
+        },
+        {
+          "time": "7m 12s",
+          "seconds": 0,
+          "title": "Exp 2a: Doubly Linked List",
+          "url": "https://www.youtube.com/watch?v=JdQeNxWCguQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/JdQeNxWCguQ",
+          "category": "1. Linear Data Structures",
+          "description": "mycodeschool — Data structures: Introduction to Doubly Linked List (7m 12s)."
+        },
+        {
+          "time": "4m 28s",
+          "seconds": 0,
+          "title": "Exp 2b: Circular Linked List",
+          "url": "https://www.youtube.com/watch?v=HMkdlu5sP4A",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HMkdlu5sP4A",
+          "category": "1. Linear Data Structures",
+          "description": "Neso Academy — Introduction to Circular Linked List (4m 28s)."
+        },
+        {
+          "time": "13m 08s",
+          "seconds": 0,
+          "title": "Exp 4: Stack Implementation using Arrays",
+          "url": "https://www.youtube.com/watch?v=sFVxsglODoo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/sFVxsglODoo",
+          "category": "1. Linear Data Structures",
+          "description": "mycodeschool — Data structures: Array implementation of stacks (13m 08s)."
+        },
+        {
+          "time": "13m 20s",
+          "seconds": 0,
+          "title": "Exp 5: Infix to Postfix Conversion Algorithm",
+          "url": "https://www.youtube.com/watch?v=tCXNkurP1sk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/tCXNkurP1sk",
+          "category": "1. Linear Data Structures",
+          "description": "CSE Guru — Algorithm to convert Infix Expression into Postfix Expression (13m 20s)."
+        },
+        {
+          "time": "24m 18s",
+          "seconds": 0,
+          "title": "Exp 6a: Circular Queue using Array",
+          "url": "https://www.youtube.com/watch?v=dn01XST9-bI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dn01XST9-bI",
+          "category": "1. Linear Data Structures",
+          "description": "Jenny's Lectures CS IT — 4.4 Circular Queue in Data Structure (24m 18s)."
+        },
+        {
+          "time": "14m 59s",
+          "seconds": 0,
+          "title": "Exp 6b: Array Implementation of Queue",
+          "url": "https://www.youtube.com/watch?v=okr-XE8yTO8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/okr-XE8yTO8",
+          "category": "1. Linear Data Structures",
+          "description": "mycodeschool — Data structures: Array implementation of Queue (14m 59s)."
+        },
+        {
+          "time": "16m 41s",
+          "seconds": 0,
+          "title": "Exp 7: Binary Search Tree (BST) Insert & Delete",
+          "url": "https://www.youtube.com/watch?v=cySVml6e_Fc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/cySVml6e_Fc",
+          "category": "2. Trees & Indexing",
+          "description": "Jenny's Lectures CS IT — 5.10 Binary Search Trees (16m 41s)."
+        },
+        {
+          "time": "43m 08s",
+          "seconds": 0,
+          "title": "Exp 8: AVL Tree Insertion & Rotations",
+          "url": "https://www.youtube.com/watch?v=jDM6_TnYIqE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/jDM6_TnYIqE",
+          "category": "2. Trees & Indexing",
+          "description": "Abdul Bari — 10.1 AVL Tree - Insertion and Rotations (43m 08s)."
+        },
+        {
+          "time": "6m 43s",
+          "seconds": 0,
+          "title": "Exp 9a: Lowest Common Ancestor (LCA)",
+          "url": "https://www.youtube.com/watch?v=gs2LMfuOR9k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/gs2LMfuOR9k",
+          "category": "2. Trees & Indexing",
+          "description": "NeetCode — Lowest Common Ancestor of a BST (6m 43s)."
+        },
+        {
+          "time": "18m 55s",
+          "seconds": 0,
+          "title": "Exp 9b: Implement Trie (Prefix Tree)",
+          "url": "https://www.youtube.com/watch?v=oobqoCJlHA0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/oobqoCJlHA0",
+          "category": "2. Trees & Indexing",
+          "description": "NeetCode — Implement Trie (Prefix Tree) (18m 55s)."
+        },
+        {
+          "time": "51m 08s",
+          "seconds": 0,
+          "title": "Exp 9c: Binary Heap, Heapify & Priority Queue",
+          "url": "https://www.youtube.com/watch?v=HqPJF2L5h9U",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HqPJF2L5h9U",
+          "category": "2. Trees & Indexing",
+          "description": "Abdul Bari — 2.6.3 Heap - Heap Sort - Heapify - Priority Queues (51m 08s)."
+        },
+        {
+          "time": "39m 41s",
+          "seconds": 0,
+          "title": "Exp 10: B-Trees and B+ Trees Indexing",
+          "url": "https://www.youtube.com/watch?v=aZjYr87r1b8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/aZjYr87r1b8",
+          "category": "2. Trees & Indexing",
+          "description": "Abdul Bari — 10.2 B Trees and B+ Trees (39m 41s)."
+        },
+        {
+          "time": "7m 23s",
+          "seconds": 0,
+          "title": "Exp 11a: Breadth First Search (BFS)",
+          "url": "https://www.youtube.com/watch?v=oDqjPvD54Ss",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/oDqjPvD54Ss",
+          "category": "3. Graph Algorithms",
+          "description": "WilliamFiset — Breadth First Search Algorithm (7m 23s)."
+        },
+        {
+          "time": "10m 20s",
+          "seconds": 0,
+          "title": "Exp 11b: Depth First Search (DFS)",
+          "url": "https://www.youtube.com/watch?v=7fujbpJ0LB4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7fujbpJ0LB4",
+          "category": "3. Graph Algorithms",
+          "description": "WilliamFiset — Depth First Search Algorithm (10m 20s)."
+        },
+        {
+          "time": "18m 35s",
+          "seconds": 0,
+          "title": "Exp 12a: Dijkstra Shortest Path Algorithm",
+          "url": "https://www.youtube.com/watch?v=XB4MIexjvY0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/XB4MIexjvY0",
+          "category": "3. Graph Algorithms",
+          "description": "Abdul Bari — 3.6 Dijkstra Algorithm (18m 35s)."
+        },
+        {
+          "time": "20m 12s",
+          "seconds": 0,
+          "title": "Exp 12b: Prim's & Kruskal's MST Algorithms",
+          "url": "https://www.youtube.com/watch?v=4ZlRH0eK-qQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/4ZlRH0eK-qQ",
+          "category": "3. Graph Algorithms",
+          "description": "Abdul Bari — 3.5 Prims and Kruskals Algorithms (20m 12s)."
+        },
+        {
+          "time": "12m 45s",
+          "seconds": 0,
+          "title": "Exp 13: Binary Search Algorithm",
+          "url": "https://www.youtube.com/watch?v=j5uXyPJ0Pew",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/j5uXyPJ0Pew",
+          "category": "4. Searching, Sorting & Hashing",
+          "description": "mycodeschool — What is binary search (12m 45s)."
+        },
+        {
+          "time": "20m 23s",
+          "seconds": 0,
+          "title": "Exp 14a: Merge Sort Algorithm",
+          "url": "https://www.youtube.com/watch?v=mB5HXBb_HY8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/mB5HXBb_HY8",
+          "category": "4. Searching, Sorting & Hashing",
+          "description": "Abdul Bari — 2.7.2 Merge Sort Algorithm (20m 23s)."
+        },
+        {
+          "time": "13m 42s",
+          "seconds": 0,
+          "title": "Exp 14b: QuickSort Algorithm",
+          "url": "https://www.youtube.com/watch?v=7h1s2SojIRw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7h1s2SojIRw",
+          "category": "4. Searching, Sorting & Hashing",
+          "description": "Abdul Bari — 2.8.1 QuickSort Algorithm (13m 42s)."
+        },
+        {
+          "time": "11m 47s",
+          "seconds": 0,
+          "title": "Exp 15: Hash Tables — Separate Chaining",
+          "url": "https://www.youtube.com/watch?v=Av9kwXkuQFw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Av9kwXkuQFw",
+          "category": "4. Searching, Sorting & Hashing",
+          "description": "WilliamFiset — Hash table separate chaining source code (11m 47s)."
+        }
       ]
     },
     tamilVideo: {
