@@ -13,9 +13,6 @@ export interface CodingProblem {
   importanceRating: number;
   leetcodeUrl: string;
   gfgUrl?: string;
-  hackerrankUrl?: string;
-  codeforcesUrl?: string;
-  w3schoolsUrl?: string;
   takeUForwardUrl?: string;
   visualizerUrl?: string;
   productCompanies: string[];
@@ -28,7 +25,7 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     problemNumber: 167,
     title: "Two Sum II - Input Array Is Sorted",
     slug: "two-sum-ii-input-array-is-sorted",
-    sheet: ["top-interview-150", "leetcode-75"],
+    sheet: ["top-interview-150"],
     category: "Two Pointers",
     difficulty: "Medium",
     importanceRating: 9.9,
@@ -60,7 +57,7 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     problemNumber: 15,
     title: "3Sum",
     slug: "3sum",
-    sheet: ["top-interview-150", "leetcode-75"],
+    sheet: ["top-interview-150"],
     category: "Two Pointers",
     difficulty: "Medium",
     importanceRating: 9.9,
@@ -85,6 +82,136 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     visualizerUrl: "/visualizer/two-pointers",
     productCompanies: ["Facebook", "Amazon", "Microsoft", "Google", "Apple"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant"]
+  },
+  {
+    id: "merge-sorted-array",
+    problemNumber: 88,
+    title: "Merge Sorted Array",
+    slug: "merge-sorted-array",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Easy",
+    importanceRating: 9.6,
+    leetcodeUrl: "https://leetcode.com/problems/merge-sorted-array/",
+    productCompanies: ["Facebook","Microsoft","Amazon","Google","Apple","Bloomberg"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Cognizant","Accenture"]
+  },
+  {
+    id: "remove-element",
+    problemNumber: 27,
+    title: "Remove Element",
+    slug: "remove-element",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Easy",
+    importanceRating: 8.6,
+    leetcodeUrl: "https://leetcode.com/problems/remove-element/",
+    productCompanies: ["Amazon","Microsoft","Google","Facebook"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Capgemini"]
+  },
+  {
+    id: "remove-duplicates-from-sorted-array",
+    problemNumber: 26,
+    title: "Remove Duplicates from Sorted Array",
+    slug: "remove-duplicates-from-sorted-array",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Easy",
+    importanceRating: 9.2,
+    leetcodeUrl: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    productCompanies: ["Facebook","Amazon","Microsoft","Google","Apple"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Cognizant","Accenture"]
+  },
+  {
+    id: "remove-duplicates-from-sorted-array-ii",
+    problemNumber: 80,
+    title: "Remove Duplicates from Sorted Array II",
+    slug: "remove-duplicates-from-sorted-array-ii",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Medium",
+    importanceRating: 8.9,
+    leetcodeUrl: "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    productCompanies: ["Facebook","Amazon","Microsoft","Google"],
+    serviceCompanies: ["TCS","Infosys","Cognizant"]
+  },
+  {
+    id: "majority-element",
+    problemNumber: 169,
+    title: "Majority Element",
+    slug: "majority-element",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Easy",
+    importanceRating: 9.4,
+    leetcodeUrl: "https://leetcode.com/problems/majority-element/",
+    productCompanies: ["Amazon","Google","Microsoft","Apple","Facebook"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Cognizant","Accenture"]
+  },
+  {
+    id: "rotate-array",
+    problemNumber: 189,
+    title: "Rotate Array",
+    slug: "rotate-array",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Medium",
+    importanceRating: 9.5,
+    leetcodeUrl: "https://leetcode.com/problems/rotate-array/",
+    productCompanies: ["Amazon","Microsoft","Apple","Google","Bloomberg"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Cognizant","Accenture"]
+  },
+  {
+    id: "best-time-to-buy-and-sell-stock",
+    problemNumber: 121,
+    title: "Best Time to Buy and Sell Stock",
+    slug: "best-time-to-buy-and-sell-stock",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Easy",
+    importanceRating: 9.9,
+    leetcodeUrl: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    productCompanies: ["Amazon","Facebook","Microsoft","Google","Apple","Bloomberg","Goldman Sachs"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Cognizant","Accenture","Capgemini"]
+  },
+  {
+    id: "best-time-to-buy-and-sell-stock-ii",
+    problemNumber: 122,
+    title: "Best Time to Buy and Sell Stock II",
+    slug: "best-time-to-buy-and-sell-stock-ii",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Medium",
+    importanceRating: 9.4,
+    leetcodeUrl: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    productCompanies: ["Amazon","Facebook","Microsoft","Google","Bloomberg"],
+    serviceCompanies: ["TCS","Infosys","Wipro","Cognizant"]
+  },
+  {
+    id: "jump-game",
+    problemNumber: 55,
+    title: "Jump Game",
+    slug: "jump-game",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Medium",
+    importanceRating: 9.6,
+    leetcodeUrl: "https://leetcode.com/problems/jump-game/",
+    productCompanies: ["Amazon","Microsoft","Google","Facebook","Apple","DoorDash"],
+    serviceCompanies: ["TCS Digital","Infosys","Cognizant","Accenture"]
+  },
+  {
+    id: "jump-game-ii",
+    problemNumber: 45,
+    title: "Jump Game II",
+    slug: "jump-game-ii",
+    sheet: ["top-interview-150"],
+    category: "Array / String",
+    difficulty: "Medium",
+    importanceRating: 9.5,
+    leetcodeUrl: "https://leetcode.com/problems/jump-game-ii/",
+    productCompanies: ["Amazon","Google","Microsoft","Facebook","Apple"],
+    serviceCompanies: ["TCS Digital","Infosys","Cognizant"]
   },
   {
     id: "h-index",
