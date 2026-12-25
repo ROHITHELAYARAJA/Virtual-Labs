@@ -219,7 +219,7 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Data Science & Analytics 18+ Hour Master Course (Tamil)",
+        title: "Data Science & Machine Learning 18+ Hour Master Course (Tamil)",
         url: "https://www.youtube.com/watch?v=k6HOBjkUkE4",
         embedUrl: "https://www.youtube-nocookie.com/embed/k6HOBjkUkE4",
         language: "Tamil",
