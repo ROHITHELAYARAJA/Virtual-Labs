@@ -224,13 +224,13 @@ function ResourcesPageContent() {
         {/* Editorial Header */}
         <header className="mb-8 pb-6 border-b border-border space-y-2.5 max-w-4xl">
           <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-            Curated In-App Academic Vault
+            Curated Academic Vault
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground font-heading">
             Department Resource Vault
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-3xl">
-            Direct in-app access to verified academic study materials, official institutional laboratory manuals, video masterclasses, and interactive virtual laboratories.
+            Study guides, laboratory manuals, curated video playlists, and interactive virtual laboratories.
           </p>
         </header>
 
@@ -279,7 +279,8 @@ function ResourcesPageContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredResources.map((res, idx) => {
             const targetUrl =
-              res.type === "Virtual Lab"
+              res.type === "Virtual Lab" ||
+              (res.type === "Lab Manual" && res.fileUrl.startsWith("/labs/"))
                 ? res.fileUrl
                 : `/resources/${getResourceId(res)}`;
 
@@ -445,7 +446,11 @@ function ResourcesPageContent() {
                 {/* Actions Footer */}
                 <div className="p-4 bg-muted/40 border-t border-border flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono">
-                    <span>Instructor: {selectedVideo.provider}</span>
+                    <span>
+                      {selectedVideo.provider === "YouTube Video"
+                        ? "Source: YouTube"
+                        : `Instructor: ${selectedVideo.provider}`}
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-2">
