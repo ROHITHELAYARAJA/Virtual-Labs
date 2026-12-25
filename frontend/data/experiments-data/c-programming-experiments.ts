@@ -16,9 +16,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop a C program to calculate the distance between two points using the distance formula.",
       "objective": "To develop a C program to calculate the distance between two points using the distance formula.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Distance Between Two Points",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=2722",
+      "videoTitle": "C Programming: Working With Numbers & Math Formulas",
+      "videoChannel": "freeCodeCamp.org",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -95,9 +95,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write a C program to convert temperature from Fahrenheit to Celsius and vice versa.",
       "objective": "To write a C program to convert temperature from Fahrenheit to Celsius and vice versa.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Temperature Conversion (Fahrenheit to Celsius and Vice Versa)",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=6801",
+      "videoTitle": "C Programming: If Statements & Branching (Temperature Conversion)",
+      "videoChannel": "freeCodeCamp.org",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -175,9 +175,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop a C program to count the number of zeros and ones in a given binary number.",
       "objective": "To develop a C program to count the number of zeros and ones in a given binary number.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Count Zeros and Ones in a Binary Number",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=8983",
+      "videoTitle": "C Programming: While Loops & Digit Counting",
+      "videoChannel": "freeCodeCamp.org",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -256,9 +256,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write a C program to check whether a given number is an Armstrong number.",
       "objective": "To write a C program to check whether a given number is an Armstrong number.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Armstrong Number Check",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=10211",
+      "videoTitle": "C Programming: For Loops & Armstrong Number Logic",
+      "videoChannel": "freeCodeCamp.org",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -337,9 +337,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement swapping of two numbers using: (a) Call by Value, and (b) Call by Reference.",
       "objective": "To implement swapping of two numbers using: (a) Call by Value, and (b) Call by Reference.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Swapping of Two Numbers using Call by Value and Call by Reference",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HEiPxjVR8CU",
+      "videoTitle": "Call By Value & Call By Reference in C",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -416,9 +416,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop recursive programs to: (a) generate the Fibonacci series, and (b) find the GCD of two numbers.",
       "objective": "To develop recursive programs to: (a) generate the Fibonacci series, and (b) find the GCD of two numbers.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Recursive Programs: Fibonacci Series and GCD of Two Numbers",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/kepBmgvWNDw",
+      "videoTitle": "Recursion in C (Fibonacci & GCD Fundamentals)",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -495,9 +495,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement matrix addition, matrix multiplication, and transpose of a matrix using 2D arrays.",
       "objective": "To implement matrix addition, matrix multiplication, and transpose of a matrix using 2D arrays.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Matrix Addition, Multiplication, and Transpose using 2D Arrays",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/aAFP5wsmH2k",
+      "videoTitle": "C Program for Matrix Multiplication (2D Arrays)",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -575,9 +575,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write a program to: (a) find the largest and smallest elements, (b) interchange the largest and smallest elements, and (c) count duplicate elements in an array.",
       "objective": "To write a program to: (a) find the largest and smallest elements, (b) interchange the largest and smallest elements, and (c) count duplicate elements in an array.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Largest, Smallest, Interchange, and Duplicate Count in an Array",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0?start=5189",
+      "videoTitle": "C Programming: 1D Arrays (Min, Max, Interchange & Duplicates)",
+      "videoChannel": "freeCodeCamp.org",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -656,9 +656,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement string operations: (a) palindrome checking, (b) reverse a string, and (c) extract the last N characters from a string.",
       "objective": "To implement string operations: (a) palindrome checking, (b) reverse a string, and (c) extract the last N characters from a string.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: String Operations: Palindrome Checking, Reverse a String, Extract Last N Characters",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/IlqiTmcK1Eg",
+      "videoTitle": "Basics of String Literals & String Operations in C",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -736,9 +736,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop a program using malloc(), calloc(), realloc(), and free() for dynamic array creation and manipulation.",
       "objective": "To develop a program using malloc(), calloc(), realloc(), and free() for dynamic array creation and manipulation.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Dynamic Array Creation and Manipulation using malloc(), calloc(), realloc(), and free()",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/Vch7_YeGKH4",
+      "videoTitle": "Dynamic Memory Allocation using malloc() in C",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -816,9 +816,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To use structures to store and display student information such as Roll Number, Name, Department, and Marks.",
       "objective": "To use structures to store and display student information such as Roll Number, Name, Department, and Marks.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Structures to Store and Display Student Information",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/e9OXqEPF-5M",
+      "videoTitle": "Structs in C (Student Information Records)",
+      "videoChannel": "Bro Code",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -895,9 +895,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop a program to compute a person's age using structures and user-defined functions.",
       "objective": "To develop a program to compute a person's age using structures and user-defined functions.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Compute a Person's Age using Structures and User-Defined Functions",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/16P51olKuzk",
+      "videoTitle": "Structures and Functions in C (Age Calculator)",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -975,9 +975,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write a C program to: (a) create a file, (b) write data to the file, (c) read data from the file, and (d) append data to the file.",
       "objective": "To write a C program to: (a) create a file, (b) write data to the file, (c) read data from the file, and (d) append data to the file.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: File Handling: Create, Write, Read, and Append Data to a File",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HHJpXRyNh-k",
+      "videoTitle": "File Handling in C: Writing to a File",
+      "videoChannel": "Jenny's Lectures CS IT",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -1055,9 +1055,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To develop a file-based application to store employee details and evaluate performance based on predefined criteria.",
       "objective": "To develop a file-based application to store employee details and evaluate performance based on predefined criteria.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: File-Based Application to Store Employee Details and Evaluate Performance",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/YYLpsfe9LQ4",
+      "videoTitle": "File Handling in C: Reading from a File",
+      "videoChannel": "Jenny's Lectures CS IT",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
@@ -1135,9 +1135,9 @@ export const C_PROGRAMMING_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create a mini application using file handling to: (a) add products, (b) update stock, (c) search products, and (d) generate inventory reports.",
       "objective": "To create a mini application using file handling to: (a) add products, (b) update stock, (c) search products, and (d) generate inventory reports.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/KJgsSFOSQv0",
-      "videoTitle": "C Programming: Mini Inventory Management Application using File Handling",
-      "videoChannel": "AI&DS Virtual Labs",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/UqB4EgUxapM",
+      "videoTitle": "C Writing Files (Inventory Mini Application)",
+      "videoChannel": "Bro Code",
       "prerequisites": [
         "Basic Computing Concepts",
         "C Syntax Fundamentals"
