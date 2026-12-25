@@ -1312,6 +1312,193 @@ export function SqlCompiler({
       const db = dbRef.current;
       if (!db || engineStatus !== "ready") return;
 
+      setIsExecuting(true);
+      setIsDrawerOpen(true);
+
+      const start = performance.now();
+      const results = executeSqlStatements(db, codeToRun);
+      const elapsed = Number((performance.now() - start).toFixed(2));
+
+      setQueryResults(results);
+      setTotalRunMs(elapsed);
+      refreshSchema(db);
+      setActiveBottomTab("results");
+      setIsExecuting(false);
+    },
+    [engineStatus, refreshSchema]
+  );
+
+  const handleRunSql = useCallback(() => {
+    runSql(sqlCode);
+  }, [runSql, sqlCode]);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      handleRunSql();
+    }
+  };
+
+  const handleEditorScroll = () => {
+    if (textareaRef.current && lineNumbersRef.current) {
+      lineNumbersRef.current.scrollTop = textareaRef.current.scrollTop;
+    }
+  };
+
+  const handleResetDb = useCallback(() => {
+    const SQL = sqlStaticRef.current;
+    if (!SQL) {
+      void initializeEngine();
+      return;
+    }
+
+    const start = performance.now();
+    const freshDb = seedNewDatabase(SQL);
+    if (dbRef.current) {
+      dbRef.current.close();
+    }
+    dbRef.current = freshDb;
+    const liveObjects = readLiveSchema(freshDb);
+    setSchema(liveObjects);
+    setExpandedObjects({ Students: true, Departments: true });
+    const elapsed = Number((performance.now() - start).toFixed(2));
+    setQueryResults([
+      {
+        statement: "RESET DATABASE (PRAGMA foreign_keys = ON)",
+        type: "OTHER",
+        executionTimeMs: elapsed,
+        message: `Database reset and re-seeded with ${liveObjects.length} tables (Departments, Students, Courses, Enrollments).`,
+      },
+    ]);
+    setTotalRunMs(elapsed);
+    setIsDrawerOpen(true);
+    setActiveBottomTab("results");
+  }, [initializeEngine]);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(sqlCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  };
+
+  const handleExportCsv = (result: QueryResult, idx: number) => {
+    if (!result.columns || !result.rows || result.rows.length === 0) return;
+    const header = result.columns.map((c) => escapeCsvCell(c)).join(",");
+    const body = result.rows.map((row) => row.map((cell) => escapeCsvCell(cell)).join(","));
+    const csv = [header, ...body].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `sqlite_result_${idx + 1}_${Date.now()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const toggleObjectExpanded = (name: string) => {
+    setExpandedObjects((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
+
+  const handleQuickSelect = (objName: string) => {
+    const query = `SELECT * FROM "${escapeSqliteIdent(objName)}" LIMIT 25;`;
+    setSqlCode(query);
+    runSql(query);
+  };
+
+  const lines = useMemo(() => sqlCode.split("\n"), [sqlCode]);
+
+  const tableCount = useMemo(() => schema.filter((o) => o.type === "table").length, [schema]);
+  const viewCount = useMemo(() => schema.filter((o) => o.type === "view").length, [schema]);
+  const totalTableRows = useMemo(
+    () =>
+      schema
+        .filter((o) => o.type === "table")
+        .reduce((sum, obj) => sum + (obj.rowCount ?? 0), 0),
+    [schema]
+  );
+
+  const errorCount = useMemo(() => queryResults.filter((r) => Boolean(r.error)).length, [queryResults]);
+
+  const firstTabularResultIdx = useMemo(
+    () => queryResults.findIndex((r) => r.columns && r.rows && r.rows.length > 0),
+    [queryResults]
+  );
+
+  const getBadgeClass = (res: QueryResult): string => {
+    if (res.error) {
+      return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30";
+    }
+    if (res.type === "SELECT" || res.type === "PRAGMA" || res.type === "EXPLAIN") {
+      return "bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 border-[#2563EB]/30";
+    }
+    if (res.type === "INSERT" || res.type === "UPDATE" || res.type === "DELETE") {
+      return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30";
+    }
+    return "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30";
+  };
+
+  return (
+    <div className="w-full rounded-none border border-border bg-card shadow-sm overflow-hidden flex flex-col font-sans">
+      {/* 1. STUDIO HEADER (#0F172A + #2563EB) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#0F172A] text-white border-b border-slate-800">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen((open) => !open)}
+            className="inline-flex items-center justify-center h-8 w-8 rounded-none border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 hover:text-white transition-colors shrink-0"
+            title={isSidebarOpen ? "Hide Schema Browser" : "Show Schema Browser"}
+            aria-label={isSidebarOpen ? "Hide Schema Browser" : "Show Schema Browser"}
+          >
+            {isSidebarOpen ? (
+              <PanelLeftClose className="h-4 w-4" />
+            ) : (
+              <PanelLeftOpen className="h-4 w-4" />
+            )}
+          </button>
+
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <DatabaseIcon className="h-4 w-4 text-[#60A5FA] shrink-0" />
+              <span className="text-sm font-semibold tracking-tight truncate">{title}</span>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#2563EB]/20 text-[#93C5FD] border border-[#2563EB]/40 rounded-none shrink-0">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    engineStatus === "ready"
+                      ? "bg-emerald-400"
+                      : engineStatus === "loading"
+                        ? "bg-amber-400 animate-pulse"
+                        : "bg-rose-400"
+                  }`}
+                />
+                {engineStatus === "ready"
+                  ? "SQLite 3 WASM · MySQL 8.0 Compat"
+                  : engineStatus === "loading"
+                    ? "Loading WASM"
+                    : "Engine Error"}
+              </span>
+            </div>
+            {subtitle && (
+              <p className="text-[11px] text-slate-400 truncate mt-0.5 hidden sm:block">
+                {subtitle}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-slate-300 pr-2 border-r border-slate-700">
+            <span>{tableCount} tables</span>
+            {viewCount > 0 && (
+              <>
+                <span className="text-slate-600">•</span>
+                <span>{viewCount} view{viewCount === 1 ? "" : "s"}</span>
+              </>
             )}
             <span className="text-slate-600">•</span>
             <span className="text-[#93C5FD]">{totalTableRows} rows</span>
@@ -1364,147 +1551,30 @@ export function SqlCompiler({
         </div>
       </div>
 
+      {/* Engine Compatibility & Sandbox Scope Strip */}
+      <div className="flex items-start gap-2 px-4 py-1.5 bg-[#2563EB]/5 dark:bg-slate-900/80 border-b border-border text-[11px] text-slate-700 dark:text-slate-300">
+        <Info className="h-3.5 w-3.5 text-[#2563EB] shrink-0 mt-0.5" />
+        <p className="leading-snug">
+          Runs locally in-browser on{" "}
+          <span className="font-semibold text-foreground">SQLite 3 WASM</span> with{" "}
+          <span className="font-semibold text-foreground">MySQL 8.0 compatibility</span> for common
+          scalar functions (<code className="font-mono text-[10px]">VERSION</code>,{" "}
+          <code className="font-mono text-[10px]">DATABASE</code>,{" "}
+          <code className="font-mono text-[10px]">NOW</code>,{" "}
+          <code className="font-mono text-[10px]">CONCAT</code>,{" "}
+          <code className="font-mono text-[10px]">IF</code>, date/string helpers) and DDL/inspection
+          commands (<code className="font-mono text-[10px]">SHOW DATABASES/TABLES</code>,{" "}
+          <code className="font-mono text-[10px]">DESCRIBE</code>,{" "}
+          <code className="font-mono text-[10px]">AUTO_INCREMENT</code>,{" "}
+          <code className="font-mono text-[10px]">ENGINE=InnoDB</code>). Sandbox limits: no stored
+          routines (<code className="font-mono text-[10px]">PROCEDURE</code>/
+          <code className="font-mono text-[10px]">DELIMITER</code>), network triggers, or user
+          privilege statements (<code className="font-mono text-[10px]">GRANT</code>/
+          <code className="font-mono text-[10px]">REVOKE</code>).
+        </p>
+      </div>
+
       {/* Engine Load Error Banner */}
-      {engineStatus === "error" && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-rose-500/10 border-b border-rose-500/30 text-rose-700 dark:text-rose-400 text-xs">
-          <div className="flex items-center gap-2 min-w-0">
-            <AlertCircle className="h-4 w-4 shrink-0" />
-            <span className="font-mono break-all">
-              Failed to initialize SQLite 3 WebAssembly: {engineError}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => void initializeEngine()}
-            className="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-none text-xs transition-colors"
-          >
-            Retry
-          </button>
-        </div>
-      )}
-
-      {/* 2. BODY: LIVE SCHEMA BROWSER SIDEBAR + EDITOR & RESULTS */}
-      <div className="flex flex-col lg:flex-row min-h-[500px] w-full">
-        {/* Live Schema Browser Sidebar */}
-        {isSidebarOpen && (
-          <aside className="w-full lg:w-64 xl:w-72 shrink-0 border-b lg:border-b-0 lg:border-r border-border bg-slate-50/70 dark:bg-[#0F172A]/60 flex flex-col max-h-64 lg:max-h-none">
-            <div className="flex items-center justify-between px-3.5 py-2 border-b border-border bg-card">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-                <DatabaseIcon className="h-3.5 w-3.5 text-[#2563EB]" />
-                Schema Browser
-              </span>
-              <span className="text-[10px] font-mono text-muted-foreground">
-                FK: ON
-              </span>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-2 space-y-1">
-              {engineStatus === "loading" ? (
-                <div className="flex items-center gap-2 p-3 text-xs text-muted-foreground">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2563EB]" />
-                  <span>Initializing SQLite schema…</span>
-                </div>
-              ) : schema.length === 0 ? (
-                <div className="p-3 text-xs text-muted-foreground text-center">
-                  No tables or views found.
-                </div>
-              ) : (
-                schema.map((obj) => {
-                  const isExpanded = Boolean(expandedObjects[obj.name]);
-                  const isView = obj.type === "view";
-
-                  return (
-                    <div key={`${obj.type}:${obj.name}`} className="border border-border/70 bg-card rounded-none">
-                      <div className="flex items-center justify-between gap-1 px-2 py-1.5 hover:bg-muted/50 transition-colors">
-                        <button
-                          type="button"
-                          onClick={() => toggleObjectExpanded(obj.name)}
-                          className="flex items-center gap-1.5 min-w-0 flex-1 text-left"
-                        >
-                          {isExpanded ? (
-                            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                          ) : (
-                            <ChevronRight className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                          )}
-                          {isView ? (
-                            <Eye className="h-3.5 w-3.5 text-amber-500 shrink-0" />
-                          ) : (
-                            <TableIcon className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-                          )}
-                          <span className="text-xs font-mono font-semibold text-foreground truncate">
-                            {obj.name}
-                          </span>
-                        </button>
-
-                        <div className="flex items-center gap-1 shrink-0">
-                          <span className="text-[10px] font-mono px-1 py-0.5 bg-muted text-muted-foreground rounded-none">
-                            {isView ? "VIEW" : obj.rowCount ?? "—"}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => handleQuickSelect(obj.name)}
-                            disabled={engineStatus !== "ready"}
-                            className="p-0.5 text-muted-foreground hover:text-[#2563EB] disabled:opacity-40 transition-colors"
-                            title={`Query ${obj.name}`}
-                            aria-label={`Query ${obj.name}`}
-                          >
-                            <Play className="h-3 w-3" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {isExpanded && (
-                        <div className="border-t border-border/60 bg-slate-50/60 dark:bg-slate-950/40 divide-y divide-border/40">
-                          {obj.columns.map((col) => (
-                            <div
-                              key={`${obj.name}:${col.name}`}
-                              className="flex items-center justify-between gap-2 px-3 py-1 text-[11px] font-mono"
-                            >
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                {col.pk ? (
-                                  <KeyRound
-                                    className="h-3 w-3 text-amber-500 shrink-0"
-                                    aria-label="Primary key"
-                                  />
-                                ) : col.isFk ? (
-                                  <Link2
-                                    className="h-3 w-3 text-[#2563EB] shrink-0"
-                                    aria-label="Foreign key"
-                                  />
-                                ) : (
-                                  <span className="w-3 shrink-0" />
-                                )}
-                                <span
-                                  className={`truncate ${
-                                    col.pk ? "font-bold text-foreground" : "text-foreground/85"
-                                  }`}
-                                >
-                                  {col.name}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-1 shrink-0">
-                                <span className="text-[10px] text-[#2563EB] dark:text-blue-400">
-                                  {col.type}
-                                </span>
-                                {col.notNull && !col.pk && (
-                                  <span
-                                    className="text-[9px] text-muted-foreground"
-                                    title="NOT NULL"
-                                  >
-                                    NN
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </aside>
         )}
 
         {/* Right Workspace: Editor + Results Drawer */}
