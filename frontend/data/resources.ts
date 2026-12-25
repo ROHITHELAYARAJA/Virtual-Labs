@@ -490,7 +490,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/ml-w3schools',
     description: 'Linear regression, polynomial regression, KNN classification, train-test splitting, and evaluation metrics in Python.',
-    downloadCount: 1530,
     tags: ['Machine Learning', 'Scikit-Learn', 'Regression', 'KNN']
   },
   {
@@ -503,7 +502,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/ai-search-gfg',
     description: 'Evaluation function f(n) = g(n) + h(n), admissible heuristics, 8-puzzle Manhattan solver, and Greedy Best-First Search.',
-    downloadCount: 1140,
     tags: ['AI', 'A* Search', 'Heuristics', '8-Puzzle']
   },
   {
@@ -516,7 +514,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/ai-minimax-gfg',
     description: 'Minimax decision rules, zero-sum game trees, branch pruning conditions (alpha >= beta), and Tic-Tac-Toe engine.',
-    downloadCount: 1090,
     tags: ['AI', 'Minimax', 'Alpha-Beta Pruning', 'Game Theory']
   },
   {
@@ -529,7 +526,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/ai-w3schools-python',
     description: 'Priority queues, state-space representations, heuristic cost functions, and CSP backtracking algorithms in Python.',
-    downloadCount: 1280,
     tags: ['AI', 'Python', 'Priority Queue', 'CSP']
   },
   {
@@ -542,7 +538,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dl-lab-manual',
     description: 'Department lab manual with neural network architectures, CNN image classifiers, LSTMs, and transfer learning experiments.',
-    downloadCount: 1320,
     tags: ['Lab Manual', 'Deep Learning', 'AI', 'CNN', 'LSTM', 'VSB Engineering College']
   },
 
@@ -556,7 +551,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/data-science-numpy-gfg',
     description: 'Contiguous memory ndarray layout, vectorization vs loops, broadcasting rules, matrix math, and boolean masking.',
-    downloadCount: 1410,
     tags: ['Data Science', 'NumPy', 'Vectorization', 'Broadcasting']
   },
   {
@@ -569,7 +563,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/data-science-pandas-gfg',
     description: 'DataFrame structures, missing value imputation (fillna, dropna), group-by split-apply-combine, and pivot tables.',
-    downloadCount: 1520,
     tags: ['Data Science', 'Pandas', 'Data Cleaning', 'GroupBy']
   },
   {
@@ -582,7 +575,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/data-science-stats-gfg',
     description: 'Null and alternative hypotheses, p-value decision rule, two-sample Z/T-tests, F-distribution, and One-Way ANOVA.',
-    downloadCount: 1290,
     tags: ['Data Science', 'Statistics', 'Hypothesis Testing', 'Z-Test', 'T-Test', 'ANOVA']
   },
   {
@@ -595,7 +587,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/data-science-w3schools',
     description: 'Hands-on tutorial for NumPy math functions, Pandas data exploration, and publication-ready Matplotlib graphs.',
-    downloadCount: 1610,
     tags: ['Data Science', 'Matplotlib', 'Pandas']
   },
   {
@@ -608,7 +599,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/business-analytics-manual',
     description: 'Official laboratory manual covering statistical modeling, Z-test, T-test, ANOVA, data preprocessing, and predictive regression forecasting.',
-    downloadCount: 1440,
     tags: ['Lab Manual', 'Business Analytics', 'Data Science', 'ANOVA', 'VSB Engineering College']
   },
 
@@ -622,7 +612,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/big-data-hadoop-gfg',
     description: 'Characteristics of Big Data (5 V\'s), HDFS NameNode/DataNode architecture, block replication, and MapReduce WordCount.',
-    downloadCount: 1120,
     tags: ['Big Data', 'Hadoop', 'HDFS', 'MapReduce']
   },
   {
@@ -635,7 +624,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/big-data-spark-gfg',
     description: 'In-memory distributed computing, RDD transformations vs actions, Spark SQL DataFrames, and lazy evaluation engine.',
-    downloadCount: 1260,
     tags: ['Big Data', 'Spark', 'PySpark', 'RDD', 'Spark SQL']
   },
   {
@@ -648,7 +636,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/big-data-mongodb-w3schools',
     description: 'JSON document model, BSON data types, CRUD queries, multi-stage aggregation pipelines ($match, $group, $sort).',
-    downloadCount: 1330,
     tags: ['MongoDB', 'NoSQL', 'Aggregation', 'JSON']
   },
   {
@@ -661,7 +648,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/bigdata-lab-manual',
     description: 'Hadoop cluster setup guide, MapReduce job submissions, PySpark DataFrame analytics, and Hive data warehousing lab exercises.',
-    downloadCount: 890,
     tags: ['Lab Manual', 'Hadoop', 'Spark', 'Hive', 'VSB Engineering College']
   },
 
@@ -675,7 +661,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/cloud-computing-gfg',
     description: 'IaaS, PaaS, SaaS delivery models, public/private deployment models, hypervisors, and elastic cloud scalability.',
-    downloadCount: 1180,
     tags: ['Cloud', 'IaaS', 'PaaS', 'SaaS', 'Virtualization']
   },
   {
@@ -688,7 +673,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/cloud-docker-gfg',
     description: 'Container virtualization vs VMs, Dockerfile syntax, layer caching, Docker Compose, and Kubernetes pod architectures.',
-    downloadCount: 1420,
     tags: ['Docker', 'DevOps', 'Containers', 'Kubernetes']
   },
   {
@@ -701,7 +685,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/cloud-w3schools-aws',
     description: 'AWS EC2 compute provisioning, S3 bucket storage policies, IAM roles, and event-driven AWS Lambda microservices.',
-    downloadCount: 1390,
     tags: ['AWS', 'EC2', 'S3', 'Lambda', 'Serverless']
   },
   {
