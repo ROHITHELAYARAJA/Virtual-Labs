@@ -16,9 +16,9 @@ export const CSM_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create a Cloud Organization in AWS with Role-Based Access Control, Organizational Units (OUs), Service Control Policies (SCPs), and cross-account IAM roles.",
       "objective": "To create a Cloud Organization in AWS with Role-Based Access Control, Organizational Units (OUs), Service Control Policies (SCPs), and cross-account IAM roles.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-      "videoTitle": "Cloud Service Management: Cloud Organization & Multi-Account Governance with Role-Based Access Control (RBAC)",
-      "videoChannel": "Cloud Architecture & DevOps Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/0IcWtL_LzIw",
+      "videoTitle": "AWS Organizations Explained | Multi-Account Management, SCPs, OUs & Billing Demo",
+      "videoChannel": "Our Cloud School",
       "prerequisites": [
         "Cloud Computing Fundamentals",
         "Basic Networking & Security"
@@ -84,9 +84,9 @@ export const CSM_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create a cost-model for a 3-tier web application using AWS Pricing Calculator, evaluate resource utilization, and perform cost-benefit analysis comparing On-Demand vs Reserved vs Spot instances.",
       "objective": "To create a cost-model for a 3-tier web application using AWS Pricing Calculator, evaluate resource utilization, and perform cost-benefit analysis comparing On-Demand vs Reserved vs Spot instances.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-      "videoTitle": "Cloud Service Management: Web Application Cloud Cost-Modeling and Total Cost of Ownership (TCO) Analysis",
-      "videoChannel": "Cloud Architecture & DevOps Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/umjkAGtFqlw",
+      "videoTitle": "AWS Pricing Calculator Tutorial | Estimate Your Cloud Costs with Ease",
+      "videoChannel": "Digital Cloud Academy",
       "prerequisites": [
         "Cloud Computing Fundamentals",
         "Basic Networking & Security"
@@ -152,9 +152,9 @@ export const CSM_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create CloudWatch metric alarms for compute instances, configure CPU utilization and memory thresholds, and integrate Amazon SNS topic notifications.",
       "objective": "To create CloudWatch metric alarms for compute instances, configure CPU utilization and memory thresholds, and integrate Amazon SNS topic notifications.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-      "videoTitle": "Cloud Service Management: Cloud Infrastructure Resource Monitoring and CloudWatch Metric Alarms",
-      "videoChannel": "Cloud Architecture & DevOps Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/3qXSHMTZPKM",
+      "videoTitle": "AWS CloudWatch Explained | Metrics, Alarms & Monitoring AWS Resources",
+      "videoChannel": "CloudWolf AWS",
       "prerequisites": [
         "Cloud Computing Fundamentals",
         "Basic Networking & Security"
@@ -220,9 +220,9 @@ export const CSM_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To create AWS Budgets and Billing alerts for your Cloud Organization, setting budget limits and proactive email alerts when actual or forecasted cost exceeds 80%.",
       "objective": "To create AWS Budgets and Billing alerts for your Cloud Organization, setting budget limits and proactive email alerts when actual or forecasted cost exceeds 80%.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-      "videoTitle": "Cloud Service Management: Cloud Organization Billing Alerts, Budgets, and Cost Threshold Enforcements",
-      "videoChannel": "Cloud Architecture & DevOps Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/O0sofGVT7uw",
+      "videoTitle": "AWS Budgets Tutorial - Setup Alerts for AWS Billing",
+      "videoChannel": "Amazon Web Services",
       "prerequisites": [
         "Cloud Computing Fundamentals",
         "Basic Networking & Security"
@@ -288,9 +288,9 @@ export const CSM_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To compare cloud costs for a simple web application architecture across AWS, Microsoft Azure, and Google Cloud Platform (GCP) and recommend the most cost-effective cloud provider.",
       "objective": "To compare cloud costs for a simple web application architecture across AWS, Microsoft Azure, and Google Cloud Platform (GCP) and recommend the most cost-effective cloud provider.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-      "videoTitle": "Cloud Service Management: Multi-Cloud Cost Benchmarking across AWS, Azure, and GCP for Web Applications",
-      "videoChannel": "Cloud Architecture & DevOps Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/CAsbLNSb9Cs",
+      "videoTitle": "Cloud Computing Services Explained: AWS vs Azure vs Google Cloud, Prices & Free Tiers",
+      "videoChannel": "ClayDesk E-Learning",
       "prerequisites": [
         "Cloud Computing Fundamentals",
         "Basic Networking & Security"
