@@ -2302,13 +2302,13 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Java Master Series Playlist (English)",
-        url: "https://www.youtube.com/playlist?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5",
-        language: "English",
-        channel: "Telusko",
-        videoCount: "16 Chapters",
-        description: "Complete Java programming from core fundamentals to OOP, exception handling, and Collections."
+        "title": "Java Master Series Playlist (English)",
+        "url": "https://www.youtube.com/playlist?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLsyeobzWxl7pe_IiTfNyr55kwJPWbgxB5",
+        "language": "English",
+        "channel": "Telusko",
+        "videoCount": "Full Playlist",
+        "description": "Complete Java programming from core fundamentals to OOP, exception handling, Collections, Streams, and JDBC."
       },
       {
         title: "Java OOP Complete Tutorial in Tamil",
