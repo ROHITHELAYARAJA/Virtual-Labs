@@ -700,22 +700,22 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Computer Networks Complete Lectures Playlist (English)",
-        url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx",
-        language: "English",
-        channel: "Neso Academy",
-        videoCount: "Full Playlist Series",
-        description: "OSI model, TCP/IP architecture, socket programming, flow control, and routing protocols."
+        "title": "Computer Networks Complete Lectures Playlist (English)",
+        "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx",
+        "channel": "Neso Academy",
+        "language": "English",
+        "videoCount": "Full Playlist Series",
+        "description": "OSI model, TCP/IP suite, flow control, error detection, routing algorithms, and transport protocols."
       },
       {
-        title: "Computer Networks Tutorial Course (Tamil)",
-        url: "https://www.youtube.com/watch?v=yiIpBNBl4bc",
-        embedUrl: "https://www.youtube-nocookie.com/embed/yiIpBNBl4bc",
-        language: "Tamil",
-        channel: "Tamil Networks Track",
-        videoCount: "15 Chapters",
-        description: "OSI 7 layers, IP subnets, routing algorithms, and socket communication in Tamil."
+        "title": "Computer Networks Full Course — 19h 31m (Tamil)",
+        "url": "https://www.youtube.com/watch?v=zD8wohsegTA",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/zD8wohsegTA",
+        "channel": "code io - Tamil",
+        "language": "Tamil",
+        "videoCount": "19h 31m Complete Syllabus",
+        "description": "Full Tamil CN syllabus covering OSI, TCP/IP, ARP/RARP, CRC, IPv4/CIDR, ICMP, DVR, LSR, UDP, TCP, Congestion Control, HTTP, and DNS."
       }
     ],
     semester: "Semester 4",
