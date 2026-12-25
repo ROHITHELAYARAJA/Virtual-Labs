@@ -476,48 +476,56 @@ export function CodingSheetsView() {
       {/* ============================================================== */}
       <Card className="border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60 p-3.5 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
+          <div className="flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 shrink-0">
               <Globe className="h-4 w-4" />
             </span>
             <div>
-              <h4 className="text-xs font-bold text-foreground">Integrated Practice &amp; Coding Platforms</h4>
-              <p className="text-[11px] text-muted-foreground">Practice directly on global competitive programming and tutorial hubs:</p>
+              <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                Curated Practice &amp; Reference Hubs
+              </h4>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Submit solutions on LeetCode and explore open-source multi-language explanations:
+              </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-border bg-card">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-400 dark:hover:border-amber-500"
+            >
               <a href="https://leetcode.com/studyplan/" target="_blank" rel="noopener noreferrer">
-                <span className="text-[#FFA116] font-bold">LC</span> LeetCode
+                <span className="text-amber-600 dark:text-amber-400 font-bold font-mono">LC</span>
+                LeetCode Study Plans
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
             </Button>
 
-            <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-border bg-card">
-              <a href="https://www.hackerrank.com/dashboard" target="_blank" rel="noopener noreferrer">
-                <span className="text-[#00EA64] font-bold">HR</span> HackerRank
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-500"
+            >
+              <a href="https://github.com/doocs/leetcode" target="_blank" rel="noopener noreferrer">
+                <Code2 className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                doocs/leetcode
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
             </Button>
 
-            <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-border bg-card">
-              <a href="https://codeforces.com/" target="_blank" rel="noopener noreferrer">
-                <span className="text-[#1F8ACB] font-bold">CF</span> Codeforces
-                <ExternalLink className="h-3 w-3 opacity-60" />
-              </a>
-            </Button>
-
-            <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-border bg-card">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-500"
+            >
               <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">
-                <span className="text-[#2F8D46] font-bold">GFG</span> GeeksforGeeks
-                <ExternalLink className="h-3 w-3 opacity-60" />
-              </a>
-            </Button>
-
-            <Button asChild variant="outline" size="sm" className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-border bg-card">
-              <a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener noreferrer">
-                <span className="text-[#04AA6D] font-bold">W3</span> W3Schools
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">GFG</span>
+                GeeksforGeeks
                 <ExternalLink className="h-3 w-3 opacity-60" />
               </a>
             </Button>
@@ -526,50 +534,70 @@ export function CodingSheetsView() {
       </Card>
 
       {/* ============================================================== */}
-      {/* 3. METRICS BREAKDOWN & SEARCH / FILTER CONTROLS                */}
+      {/* 3. METRICS BREAKDOWN & FILTER CONTROLS                         */}
       {/* ============================================================== */}
       <div className="space-y-3">
-        {/* Difficulty Breakdown Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3 rounded-2xl bg-card border border-border/80 shadow-xs space-y-1">
-            <span className="text-[10px] font-bold uppercase text-muted-foreground font-mono">Total Problems</span>
-            <div className="flex items-baseline justify-between">
-              <span className="text-lg sm:text-xl font-black text-foreground font-mono">{stats.total}</span>
-              <span className="text-xs text-muted-foreground font-mono">{stats.solved} done</span>
+          <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-xs space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+              Total Problems
+            </span>
+            <div className="flex items-baseline justify-between font-mono tabular-nums">
+              <span className="text-xl font-black text-slate-900 dark:text-slate-50">
+                {stats.total}
+              </span>
+              <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                {stats.solved} solved
+              </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-card border border-emerald-500/20 shadow-xs space-y-1">
-            <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 font-mono">Easy Level</span>
-            <div className="flex items-baseline justify-between">
-              <span className="text-lg sm:text-xl font-black text-emerald-500 font-mono">
-                {stats.easySolved} / {stats.easyTotal}
+          <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900/60 shadow-xs space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-mono">
+              Easy
+            </span>
+            <div className="flex items-baseline justify-between font-mono tabular-nums">
+              <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+                {stats.easySolved}
+                <span className="text-xs font-semibold text-emerald-600/50 dark:text-emerald-400/50">
+                  {" "}/ {stats.easyTotal}
+                </span>
               </span>
-              <span className="text-xs text-emerald-600/70 font-mono">
+              <span className="text-xs text-emerald-700/80 dark:text-emerald-300/80">
                 {stats.easyTotal > 0 ? Math.round((stats.easySolved / stats.easyTotal) * 100) : 0}%
               </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-card border border-amber-500/20 shadow-xs space-y-1">
-            <span className="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400 font-mono">Medium Level</span>
-            <div className="flex items-baseline justify-between">
-              <span className="text-lg sm:text-xl font-black text-amber-500 font-mono">
-                {stats.medSolved} / {stats.medTotal}
+          <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-amber-900/60 shadow-xs space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 font-mono">
+              Medium
+            </span>
+            <div className="flex items-baseline justify-between font-mono tabular-nums">
+              <span className="text-xl font-black text-amber-600 dark:text-amber-400">
+                {stats.medSolved}
+                <span className="text-xs font-semibold text-amber-600/50 dark:text-amber-400/50">
+                  {" "}/ {stats.medTotal}
+                </span>
               </span>
-              <span className="text-xs text-amber-600/70 font-mono">
+              <span className="text-xs text-amber-700/80 dark:text-amber-300/80">
                 {stats.medTotal > 0 ? Math.round((stats.medSolved / stats.medTotal) * 100) : 0}%
               </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-card border border-rose-500/20 shadow-xs space-y-1">
-            <span className="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400 font-mono">Hard Level</span>
-            <div className="flex items-baseline justify-between">
-              <span className="text-lg sm:text-xl font-black text-rose-500 font-mono">
-                {stats.hardSolved} / {stats.hardTotal}
+          <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/60 shadow-xs space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 font-mono">
+              Hard
+            </span>
+            <div className="flex items-baseline justify-between font-mono tabular-nums">
+              <span className="text-xl font-black text-rose-600 dark:text-rose-400">
+                {stats.hardSolved}
+                <span className="text-xs font-semibold text-rose-600/50 dark:text-rose-400/50">
+                  {" "}/ {stats.hardTotal}
+                </span>
               </span>
-              <span className="text-xs text-rose-600/70 font-mono">
+              <span className="text-xs text-rose-700/80 dark:text-rose-300/80">
                 {stats.hardTotal > 0 ? Math.round((stats.hardSolved / stats.hardTotal) * 100) : 0}%
               </span>
             </div>
@@ -577,42 +605,61 @@ export function CodingSheetsView() {
         </div>
 
         {/* Filter Controls Bar */}
-        <Card className="border-border/80 bg-card p-3.5 rounded-2xl shadow-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-            {/* Search Input */}
-            <div className="relative sm:col-span-2 lg:col-span-5">
-              <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+        <Card className="border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 p-3.5 rounded-2xl shadow-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+            <div className="relative sm:col-span-2 lg:col-span-4">
+              <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <Input
-                placeholder="Search problem, #number, or company (Google, TCS)..."
+                placeholder="Search title, #number, topic, or company..."
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="pl-9 text-xs rounded-xl bg-muted/30 border-border/80 h-9"
+                className="pl-9 text-xs rounded-xl bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 h-9 focus-visible:ring-indigo-500"
               />
             </div>
 
-            {/* Topic Filter */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-2">
               <select
                 value={selectedCategory}
                 onChange={(e) => {
                   setSelectedCategory(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-xl bg-muted/30 border border-border/80 px-3 text-xs text-foreground font-mono focus:outline-hidden"
+                className="w-full h-9 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-2.5 text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
               >
                 <option value="ALL">All Topics ({sheetProblems.length})</option>
-                {categories.filter((c) => c !== "ALL").map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
+                {categories
+                  .filter((c) => c !== "ALL")
+                  .map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
               </select>
             </div>
 
-            {/* Difficulty Filter */}
+            <div className="lg:col-span-2">
+              <select
+                value={selectedCompany}
+                onChange={(e) => {
+                  setSelectedCompany(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="w-full h-9 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-2.5 text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
+              >
+                <option value="ALL">All Companies</option>
+                {companies
+                  .filter((c) => c !== "ALL")
+                  .map((comp) => (
+                    <option key={comp} value={comp}>
+                      {comp}
+                    </option>
+                  ))}
+              </select>
+            </div>
+
             <div className="lg:col-span-2">
               <select
                 value={selectedDifficulty}
@@ -620,7 +667,7 @@ export function CodingSheetsView() {
                   setSelectedDifficulty(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-xl bg-muted/30 border border-border/80 px-3 text-xs text-foreground font-mono focus:outline-hidden"
+                className="w-full h-9 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-2.5 text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
               >
                 <option value="ALL">All Difficulties</option>
                 <option value="Easy">Easy</option>
@@ -629,42 +676,55 @@ export function CodingSheetsView() {
               </select>
             </div>
 
-            {/* Status Filter */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 flex items-center gap-1.5">
               <select
                 value={selectedStatus}
                 onChange={(e) => {
                   setSelectedStatus(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full h-9 rounded-xl bg-muted/30 border border-border/80 px-3 text-xs text-foreground font-mono focus:outline-hidden"
+                className="w-full h-9 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 px-2.5 text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
               >
                 <option value="ALL">All Statuses</option>
-                <option value="SOLVED">✅ Solved Only</option>
-                <option value="UNSOLVED">⏳ Unsolved Only</option>
-                <option value="STARRED">📌 Bookmarked for Revision</option>
+                <option value="SOLVED">Solved Only</option>
+                <option value="UNSOLVED">Unsolved Only</option>
+                <option value="STARRED">Starred Only</option>
               </select>
+
+              {hasActiveFilters && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={resetFilters}
+                  title="Reset all filters"
+                  className="h-9 px-2 rounded-xl text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 shrink-0"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </Button>
+              )}
             </div>
           </div>
         </Card>
       </div>
 
       {/* ============================================================== */}
-      {/* 4. MASTER STRUCTURED INTERACTIVE PRACTICE TABLE                */}
+      {/* 4. MASTER INTERACTIVE PRACTICE TABLE                           */}
       {/* ============================================================== */}
-      <Card className="border-border/80 bg-card rounded-2xl shadow-sm overflow-hidden">
-        {/* Table Header with Pagination & View Options */}
-        <div className="p-3.5 sm:p-4 border-b border-border/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-bold text-sm sm:text-base font-heading text-foreground">
+      <Card className="border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden">
+        <div className="p-3.5 sm:p-4 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h3 className="font-bold text-sm sm:text-base font-heading text-slate-900 dark:text-slate-50">
               {currentMeta.title}
             </h3>
-            <Badge variant="outline" className="text-xs font-mono">
-              Showing {paginatedProblems.length} of {filteredProblems.length} filtered ({sheetProblems.length} total)
+            <Badge
+              variant="outline"
+              className="text-[11px] font-mono tabular-nums border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300"
+            >
+              {paginatedProblems.length} / {filteredProblems.length} shown ({sheetProblems.length} total)
             </Badge>
           </div>
 
-          {/* Quick Page Size & Navigation Capsule */}
           <div className="flex items-center gap-2 self-end sm:self-auto">
             <div className="flex items-center gap-1 text-xs text-muted-foreground font-mono mr-2">
               <span>Per page:</span>
