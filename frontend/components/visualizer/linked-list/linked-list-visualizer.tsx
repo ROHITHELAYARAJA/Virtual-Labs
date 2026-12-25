@@ -9,11 +9,11 @@ import { MultiLangCodeViewer } from "@/components/visualizer/code/multi-lang-cod
 import { useLinkedList } from "@/hooks/use-linked-list"
 import { ListType } from "./types"
 
-const LIST_TYPES: { value: ListType; label: string }[] = [
-  { value: 'SLL', label: 'SLL' },
-  { value: 'DLL', label: 'DLL' },
-  { value: 'CSLL', label: 'CSLL' },
-  { value: 'CDLL', label: 'CDLL' },
+const LIST_TYPES: { value: ListType; label: string; subtitle: string }[] = [
+  { value: 'SLL', label: 'SLL', subtitle: 'Singly Linked' },
+  { value: 'DLL', label: 'DLL', subtitle: 'Doubly Linked' },
+  { value: 'CSLL', label: 'CSLL', subtitle: 'Circular Singly' },
+  { value: 'CDLL', label: 'CDLL', subtitle: 'Circular Doubly' },
 ]
 
 const LINKED_LIST_CODE_SNIPPETS = {
@@ -233,32 +233,71 @@ interface LinkedListVisualizerProps {
 
 export function LinkedListVisualizer({ content }: LinkedListVisualizerProps) {
   return (
-    <div className="container mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">Linked List</h1>
-        <p className="text-muted-foreground">
-          A dynamic data structure with nodes connected through references.
-        </p>
-      </div>
+    <div className="container mx-auto space-y-5 min-w-0">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">
+            <span className="inline-flex items-center gap-1" aria-hidden="true">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+            </span>
+            <span>Core Data Structure</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-heading text-[#0F172A] dark:text-[#F8FAFC]">
+            Linked List
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Pointer-connected nodes across singly, doubly, and circular layouts.
+          </p>
+        </div>
 
-      <Tabs defaultValue="SLL" className="w-full space-y-6">
-        <TabsList className="grid w-full grid-cols-6 max-w-2xl">
-          {LIST_TYPES.map(type => (
-            <TabsTrigger key={type.value} value={type.value}>
-              {type.label}
+        <div className="flex items-center gap-1.5 flex-wrap font-mono text-[11px] shrink-0">
+          <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-[#4F46E5] border border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25 font-semibold">
+            SLL · DLL
+          </span>
+          <span className="px-2 py-0.5 rounded-md bg-amber-50 text-[#B45309] border border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25 font-semibold">
+            CSLL · CDLL
+          </span>
+        </div>
+      </header>
+
+      <Tabs defaultValue="SLL" className="w-full space-y-5">
+        <div className="overflow-x-auto pb-1">
+          <TabsList className="inline-flex h-10 w-auto min-w-max items-center gap-1 rounded-lg bg-slate-100/90 dark:bg-slate-900 p-1 border border-slate-200/90 dark:border-slate-800">
+            {LIST_TYPES.map(type => (
+              <TabsTrigger
+                key={type.value}
+                value={type.value}
+                title={type.subtitle}
+                className="px-3.5 py-1.5 text-xs font-mono font-semibold rounded-md text-slate-600 dark:text-slate-400 data-[state=active]:bg-white dark:data-[state=active]:bg-slate-800 data-[state=active]:text-[#4F46E5] dark:data-[state=active]:text-indigo-300 data-[state=active]:shadow-xs"
+              >
+                {type.label}
+              </TabsTrigger>
+            ))}
+            <span className="mx-1 h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
+            <TabsTrigger
+              value="code"
+              className="px-3.5 py-1.5 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400 data-[state=active]:bg-white dark:data-[state=active]:bg-slate-800 data-[state=active]:text-[#059669] dark:data-[state=active]:text-emerald-300 data-[state=active]:shadow-xs whitespace-nowrap"
+            >
+              Multi-Lang Code
             </TabsTrigger>
-          ))}
-          <TabsTrigger value="code">Multi-Lang Code</TabsTrigger>
-          <TabsTrigger value="explanation">Info</TabsTrigger>
-        </TabsList>
+            <TabsTrigger
+              value="explanation"
+              className="px-3.5 py-1.5 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400 data-[state=active]:bg-white dark:data-[state=active]:bg-slate-800 data-[state=active]:text-[#B45309] dark:data-[state=active]:text-amber-300 data-[state=active]:shadow-xs"
+            >
+              Info
+            </TabsTrigger>
+          </TabsList>
+        </div>
 
         {LIST_TYPES.map(type => (
-          <TabsContent key={type.value} value={type.value} className="space-y-6">
+          <TabsContent key={type.value} value={type.value} className="mt-0 space-y-5">
             <LinkedListContent type={type.value} />
           </TabsContent>
         ))}
 
-        <TabsContent value="code" className="space-y-6">
+        <TabsContent value="code" className="mt-0 space-y-6">
           <MultiLangCodeViewer
             title="Linked List Implementation (SLL, DLL, Circular)"
             subtitle="Pointer/Reference based dynamic memory chain operations in Java, Python, and C++."
@@ -266,7 +305,7 @@ export function LinkedListVisualizer({ content }: LinkedListVisualizerProps) {
           />
         </TabsContent>
 
-        <TabsContent value="explanation" className="prose prose-invert max-w-none">
+        <TabsContent value="explanation" className="mt-0 prose dark:prose-invert max-w-none">
           <MarkdownContent content={content} />
         </TabsContent>
       </Tabs>
@@ -291,9 +330,9 @@ function LinkedListContent({ type }: { type: ListType }) {
   } = useLinkedList(type)
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-      <div className="xl:col-span-1 space-y-6">
-        <LinkedListControls 
+    <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+      <div className="xl:col-span-4 space-y-4">
+        <LinkedListControls
           onInsertFront={insertFront}
           onInsertBack={insertBack}
           onDeleteFront={deleteFront}
@@ -307,8 +346,8 @@ function LinkedListContent({ type }: { type: ListType }) {
         />
         <LinkedListOperations operations={operations} />
       </div>
-      <div className="xl:col-span-2">
-        <LinkedListDisplay 
+      <div className="xl:col-span-8 min-w-0">
+        <LinkedListDisplay
           list={list}
           highlightedNodes={animationState.highlightedNodes}
           message={animationState.message}
