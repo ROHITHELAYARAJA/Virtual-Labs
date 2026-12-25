@@ -1254,29 +1254,320 @@ export const LABS_DATA: Lab[] = [
     iconName: "Cpu",
     tags: ["CPU Scheduling", "System Calls", "Semaphores", "Banker's Algorithm", "Paging", "Disk Scheduling"],
     bannerGradient: "from-cyan-700 via-blue-950 to-slate-950",
-    videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
+    videoUrl: "https://www.youtube-nocookie.com/embed/yK1uBHPdp30",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      title: "Operating Systems Complete Laboratory Video Tutorials (15 Experiments)",
-      description: "Hands-on UNIX POSIX system calls, CPU scheduling policies (FCFS, SJF, Priority, Round Robin), IPC pipes/shared memory, semaphores, Banker's Algorithm, paging, and disk scheduling.",
-      duration: "15 Experiment Tutorials (Full Course)",
-      channel: "Operating Systems Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Linux Terminal & Shell Commands", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8", category: "1. System Calls & OS Basics", description: "Navigating directory hierarchies, file permissions, pipes, grep, and shell redirection." },
-        { time: "Exp 2", seconds: 1200, title: "Exp 2: POSIX Process Calls (fork, exec, wait, exit)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=1200s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=1200", category: "1. System Calls & OS Basics", description: "Process spawning, PID tracking, zombie and orphan process handling in C." },
-        { time: "Exp 3", seconds: 2400, title: "Exp 3: Inter-Process Communication using IPC Pipes", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=2400s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=2400", category: "1. System Calls & OS Basics", description: "Unidirectional and bidirectional data streaming between parent and child processes." },
-        { time: "Exp 4", seconds: 3600, title: "Exp 4: Shared Memory IPC Simulation (shmget, shmat)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=3600", category: "1. System Calls & OS Basics", description: "Fastest IPC mechanism using shared memory segments and memory detachment." },
-        { time: "Exp 5", seconds: 4800, title: "Exp 5: First-Come First-Served (FCFS) CPU Scheduling", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=4800s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=4800", category: "2. CPU Scheduling", description: "Non-preemptive queue scheduling, Gantt charts, waiting and turnaround times." },
-        { time: "Exp 6", seconds: 0, title: "Exp 6: Shortest Job First (SJF) Preemptive & Non-preemptive", url: "https://www.youtube.com/watch?v=VCIVXPoiLpU", embedUrl: "https://www.youtube-nocookie.com/embed/VCIVXPoiLpU", category: "2. CPU Scheduling", description: "Optimal average waiting time scheduling and Shortest Remaining Time First (SRTF)." },
-        { time: "Exp 7", seconds: 6000, title: "Exp 7: Round Robin (RR) Time-Slice Scheduling", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=6000s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=6000", category: "2. CPU Scheduling", description: "Preemptive time quantum slicing, ready queue cycling, and context switching overhead." },
-        { time: "Exp 8", seconds: 7200, title: "Exp 8: Priority-Based CPU Scheduling", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=7200s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=7200", category: "2. CPU Scheduling", description: "Static and dynamic priority scheduling, aging techniques, and starvation avoidance." },
-        { time: "Exp 9", seconds: 8400, title: "Exp 9: Producer-Consumer Problem using Semaphores", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=8400s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=8400", category: "3. Synchronization & Deadlocks", description: "Bounded buffer coordination using mutex, empty, and full POSIX semaphores." },
-        { time: "Exp 10", seconds: 9600, title: "Exp 10: Dining Philosophers Synchronization Problem", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=9600s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=9600", category: "3. Synchronization & Deadlocks", description: "Deadlock-free resource allocation and circular wait prevention." },
-        { time: "Exp 11", seconds: 0, title: "Exp 11: Banker's Algorithm for Deadlock Avoidance", url: "https://www.youtube.com/watch?v=T0FXvTHcYi4", embedUrl: "https://www.youtube-nocookie.com/embed/T0FXvTHcYi4", category: "3. Synchronization & Deadlocks", description: "Allocation, Max, and Need matrices with safe sequence verification." },
-        { time: "Exp 12", seconds: 10800, title: "Exp 12: Memory Allocation (First Fit, Best Fit, Worst Fit)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=10800s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=10800", category: "4. Memory & Disk Management", description: "Variable partition placement algorithms and internal/external fragmentation analysis." },
-        { time: "Exp 13", seconds: 12000, title: "Exp 13: Page Replacement Algorithms (FIFO, LRU, Optimal)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=12000s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=12000", category: "4. Memory & Disk Management", description: "Virtual memory page faults, Belady's anomaly, and least recently used replacement." },
-        { time: "Exp 14", seconds: 13200, title: "Exp 14: Disk Scheduling (FCFS, SSTF, SCAN, C-SCAN)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=13200s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=13200", category: "4. Memory & Disk Management", description: "Total head movement calculation and elevator algorithm optimization." },
-        { time: "Exp 15", seconds: 14400, title: "Exp 15: File Allocation Strategies (Sequential, Indexed, Linked)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=14400s", embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8?start=14400", category: "4. Memory & Disk Management", description: "Direct disk block addressing, index blocks, and linked block pointers." }
+      "url": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30",
+      "title": "Operating Systems Complete English Lecture Suite (CS3461 — 15 Experiments)",
+      "description": "Comprehensive English Operating Systems laboratory suite combining freeCodeCamp.org's 24h 51m full course with MIT 6.004, Neso Academy, Jacob Sorber, CodeVault, Computerphile, David Bombal, Sudhakar Atchala, Education 4u, CodeLucky, and Jenny's Lectures.",
+      "duration": "34 Verified Chapters (incl. 24h 51m full course)",
+      "channel": "freeCodeCamp.org, Neso Academy, Jacob Sorber, MIT & More",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Course Overview: Operating Systems Fundamentals (Full Course)",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30",
+          "category": "1. OS Foundations & Linux Setup",
+          "description": "freeCodeCamp.org — Operating Systems Course for Beginners (24h 51m): Welcome and roadmap covering processes, CPU scheduling, synchronization, deadlocks, memory, and file systems."
+        },
+        {
+          "time": "Foundations",
+          "seconds": 0,
+          "title": "Introduction to Operating Systems Architecture",
+          "url": "https://www.youtube.com/watch?v=vBURTt97EkA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/vBURTt97EkA",
+          "category": "1. OS Foundations & Linux Setup",
+          "description": "Neso Academy — Introduction to Operating Systems (16m 45s): OS goals, kernel mode vs user mode, and system architecture."
+        },
+        {
+          "time": "MIT L19",
+          "seconds": 0,
+          "title": "MIT 6.004 L19: Operating Systems & Virtualization",
+          "url": "https://www.youtube.com/watch?v=Dj2hN_pFA8w",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Dj2hN_pFA8w",
+          "category": "1. OS Foundations & Linux Setup",
+          "description": "Silvina Hanono Wachman — MIT 6.004 L19: Operating Systems (50m 27s): MIT university lecture on processes, traps, and OS abstractions."
+        },
+        {
+          "time": "Exp 1",
+          "seconds": 0,
+          "title": "Exp 1: Dual Boot Windows & Ubuntu Linux (UEFI/GPT)",
+          "url": "https://www.youtube.com/watch?v=UTqDuWHbZkw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/UTqDuWHbZkw",
+          "category": "1. OS Foundations & Linux Setup",
+          "description": "David Bombal — Dual Boot Windows and Ubuntu Linux in 10 Minutes (2026) (16m 17s): Creating bootable USB, disk partitioning, and GRUB2 UEFI dual-boot setup."
+        },
+        {
+          "time": "Exp 2",
+          "seconds": 0,
+          "title": "Exp 2: UNIX Commands & Bash Shell Scripting",
+          "url": "https://www.youtube.com/watch?v=tK9Oc6AEnR4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/tK9Oc6AEnR4",
+          "category": "1. OS Foundations & Linux Setup",
+          "description": "freeCodeCamp.org — Bash Scripting Tutorial for Beginners (47m 57s): Variables, conditionals, loops, piping, redirection, and POSIX shell automation."
+        },
+        {
+          "time": "Exp 3",
+          "seconds": 0,
+          "title": "Exp 3: Process System Calls — fork() & exec()",
+          "url": "https://www.youtube.com/watch?v=IFEFVXvjiHY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/IFEFVXvjiHY",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Neso Academy — fork() and exec() System Calls (20m 34s): Process creation, address-space replacement, and execution trees."
+        },
+        {
+          "time": "Exp 3b",
+          "seconds": 0,
+          "title": "Exp 3b: Creating New Processes with fork() in C",
+          "url": "https://www.youtube.com/watch?v=ss1-REMJ9GA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ss1-REMJ9GA",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Jacob Sorber — Creating new processes with fork()! (6m 21s): Hands-on C demo of parent/child PID branching with fork()."
+        },
+        {
+          "time": "Exp 3c",
+          "seconds": 0,
+          "title": "Exp 3c: wait() System Call Program in C",
+          "url": "https://www.youtube.com/watch?v=eSoOghJZm-c",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eSoOghJZm-c",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "DexTutor — wait System Call Program in C (12m 41s): Synchronizing parent waiting and reaping child exit status in C."
+        },
+        {
+          "time": "Exp 3d",
+          "seconds": 0,
+          "title": "Exp 3d: Avoiding Zombie Processes with wait()",
+          "url": "https://www.youtube.com/watch?v=_5SCtRNnf9U",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/_5SCtRNnf9U",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Jacob Sorber — How to keep your child from becoming a zombie process (C example)? (10m 45s): Preventing zombie processes in C using wait()/waitpid()."
+        },
+        {
+          "time": "Exp 4a",
+          "seconds": 0,
+          "title": "Exp 4a: CPU Scheduling — First-Come First-Served (FCFS)",
+          "url": "https://www.youtube.com/watch?v=7DoP1L9nAAs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7DoP1L9nAAs",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Neso Academy — Scheduling Algorithms - First Come First Served (FCFS) (17m 00s): Gantt charts, waiting time, turnaround time, and convoy effect."
+        },
+        {
+          "time": "Exp 4b",
+          "seconds": 0,
+          "title": "Exp 4b: CPU Scheduling — Shortest Job First (SJF)",
+          "url": "https://www.youtube.com/watch?v=t0g9b3SJECg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/t0g9b3SJECg",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Neso Academy — Scheduling Algorithms - Shortest Job First (SJF) (28m 47s): Non-preemptive SJF and preemptive SRTF with worked examples."
+        },
+        {
+          "time": "Exp 4c",
+          "seconds": 0,
+          "title": "Exp 4c: CPU Scheduling — Priority Scheduling",
+          "url": "https://www.youtube.com/watch?v=yKD3pcFvGmY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yKD3pcFvGmY",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Neso Academy — Scheduling Algorithms - Priority Scheduling (17m 11s): Priority queues, starvation, and aging solutions."
+        },
+        {
+          "time": "Exp 4d",
+          "seconds": 0,
+          "title": "Exp 4d: CPU Scheduling — Round Robin (RR)",
+          "url": "https://www.youtube.com/watch?v=YzBBJYfwdi8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/YzBBJYfwdi8",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Neso Academy — Scheduling Algorithms - Round Robin Scheduling (15m 16s): Time-quantum preemption, ready queue cycling, and fairness."
+        },
+        {
+          "time": "Exp 5a",
+          "seconds": 0,
+          "title": "Exp 5a: IPC — Pipes & Named Pipes (FIFOs)",
+          "url": "https://www.youtube.com/watch?v=dhFkwGRSVGk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dhFkwGRSVGk",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Jacob Sorber — Using Pipes and Named Pipes to get your programs working together. (4m 06s): Anonymous and named pipes for inter-process data streams in C."
+        },
+        {
+          "time": "Exp 5b",
+          "seconds": 0,
+          "title": "Exp 5b: IPC — Shared Memory with mmap in C",
+          "url": "https://www.youtube.com/watch?v=rPV6b8BUwxM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/rPV6b8BUwxM",
+          "category": "2. Processes, Scheduling & IPC",
+          "description": "Jacob Sorber — Simple Shared Memory in C (mmap) (2m 17s): Mapping shared memory segments across processes in Linux."
+        },
+        {
+          "time": "Exp 6a",
+          "seconds": 0,
+          "title": "Exp 6a: Semaphores Explained with C Example",
+          "url": "https://www.youtube.com/watch?v=ukM_zzrIeXs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ukM_zzrIeXs",
+          "category": "3. Synchronization, Deadlocks & Threads",
+          "description": "Jacob Sorber — What is a semaphore? How do they work? (Example in C) (13m 26s): Atomic wait/post operations and counting semaphores in POSIX C."
+        },
+        {
+          "time": "Exp 6b",
+          "seconds": 0,
+          "title": "Exp 6b: Producer-Consumer Problem using Semaphores",
+          "url": "https://www.youtube.com/watch?v=r2Hec8YBfXA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/r2Hec8YBfXA",
+          "category": "3. Synchronization, Deadlocks & Threads",
+          "description": "CppNuts — Producer Consumer using Semaphore In C++ (6m 15s): Bounded-buffer synchronization using semaphore signaling."
+        },
+        {
+          "time": "Exp 7",
+          "seconds": 0,
+          "title": "Exp 7: Banker's Algorithm for Deadlock Avoidance",
+          "url": "https://www.youtube.com/watch?v=T0FXvTHcYi4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/T0FXvTHcYi4",
+          "category": "3. Synchronization, Deadlocks & Threads",
+          "description": "Computer Science — Banker's Algorithm explained (10m 02s): Allocation, Max, Need matrices and safe sequence verification."
+        },
+        {
+          "time": "Exp 8",
+          "seconds": 0,
+          "title": "Exp 8: Deadlock Detection Algorithm (Multiple Instances)",
+          "url": "https://www.youtube.com/watch?v=13qiXk63MaM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/13qiXk63MaM",
+          "category": "3. Synchronization, Deadlocks & Threads",
+          "description": "Sudhakar Atchala — Deadlock Detection part 2 |   multiple instances of each resource type | Banker's algorithm (12m 38s): Detecting deadlocked processes with Allocation/Request matrices."
+        },
+        {
+          "time": "Exp 9a",
+          "seconds": 0,
+          "title": "Exp 9a: POSIX Threads & Mutex Locks (pthread_mutex)",
+          "url": "https://www.youtube.com/watch?v=oq29KUy29iQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/oq29KUy29iQ",
+          "category": "3. Synchronization, Deadlocks & Threads",
+          "description": "CodeVault — What is a mutex in C? (pthread_mutex) (9m 18s): Preventing race conditions in multi-threaded C programs using mutex locks."
+        },
+        {
+          "time": "Exp 9b",
+          "seconds": 0,
+          "title": "Exp 9b: Thread Safety, Speed & Lock Contention",
+          "url": "https://www.youtube.com/watch?v=9axu8CUvOKY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9axu8CUvOKY",
+          "category": "3. Synchronization, Deadlocks & Threads",
+          "description": "Jacob Sorber — Safety and Speed Issues with Threads. (pthreads, mutex, locks) (9m 12s): Performance and correctness trade-offs with pthreads and mutexes."
+        },
+        {
+          "time": "Exp 10",
+          "seconds": 0,
+          "title": "Exp 10: Virtual Memory & Paging Fundamentals",
+          "url": "https://www.youtube.com/watch?v=5lFnKYCZT5o",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5lFnKYCZT5o",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "Computerphile — What's Virtual Memory? - Computerphile (22m 40s): Logical-to-physical address translation, pages, frames, and page tables."
+        },
+        {
+          "time": "Exp 10b",
+          "seconds": 0,
+          "title": "Exp 10b: Page Table Structure & Mapping",
+          "url": "https://www.youtube.com/watch?v=hEIAva8ARQM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/hEIAva8ARQM",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "Darshan University — 5.09 - Page Table Structure (6m 29s): Hierarchical/multi-level page tables and valid/dirty bits."
+        },
+        {
+          "time": "Exp 11",
+          "seconds": 0,
+          "title": "Exp 11: Contiguous Memory Allocation (First, Best, Worst Fit)",
+          "url": "https://www.youtube.com/watch?v=IMV_0-uDiQI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/IMV_0-uDiQI",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "CodeLucky — Memory Allocation Strategies: First Fit, Best Fit, Worst Fit Explained! (5m 58s): Partition allocation strategies and external fragmentation."
+        },
+        {
+          "time": "Exp 12",
+          "seconds": 0,
+          "title": "Exp 12: Page Replacement — FIFO, LRU & Optimal",
+          "url": "https://www.youtube.com/watch?v=DXU7SqsYDvg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/DXU7SqsYDvg",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "Jenny's Lectures CS IT — Lec29 Page Replacement Algorithms | LRU and optimal | Operating Systems (16m 18s): Worked numerical examples comparing page faults across LRU and Optimal."
+        },
+        {
+          "time": "Exp 13",
+          "seconds": 0,
+          "title": "Exp 13: Directory Structures (Single, Two-Level, Tree)",
+          "url": "https://www.youtube.com/watch?v=DKzSGo9b28Q",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/DKzSGo9b28Q",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "OnlineTeacher — Operating System : Directory Structure, single level, two level , tree structured (7m 22s): File namespace organization: flat, two-level, and hierarchical tree directories."
+        },
+        {
+          "time": "Exp 14",
+          "seconds": 0,
+          "title": "Exp 14: File Allocation — Contiguous, Linked & Indexed",
+          "url": "https://www.youtube.com/watch?v=K-BAelpzNC8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/K-BAelpzNC8",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "CodeLucky — File Allocation Methods: Contiguous, Linked & Indexed Explained! (7m 55s): Comparing disk block allocation methods and inode index tables."
+        },
+        {
+          "time": "Exp 15",
+          "seconds": 0,
+          "title": "Exp 15: Disk Scheduling — FCFS, SSTF, SCAN, C-SCAN & LOOK",
+          "url": "https://www.youtube.com/watch?v=xnDXeSEeac4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/xnDXeSEeac4",
+          "category": "4. Memory, Files & Disk Management",
+          "description": "Sudhakar Atchala — Disk Scheduling Algorithms One-Shot | FCFS, SSTF, SCAN, C-SCAN, LOOK & C-LOOK with Examples | OS (24m 16s): One-shot worked examples computing total seek head movement."
+        },
+        {
+          "time": "1:28:56",
+          "seconds": 5336,
+          "title": "Full Course: Process Management",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30&t=5336s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30?start=5336",
+          "category": "5. freeCodeCamp 25h OS Full Course Chapters",
+          "description": "freeCodeCamp.org (Kshitij Sharma) — Official chapter at 1:28:56."
+        },
+        {
+          "time": "2:47:34",
+          "seconds": 10054,
+          "title": "Full Course: CPU Scheduling",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30&t=10054s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30?start=10054",
+          "category": "5. freeCodeCamp 25h OS Full Course Chapters",
+          "description": "freeCodeCamp.org (Kshitij Sharma) — Official chapter at 2:47:34."
+        },
+        {
+          "time": "6:12:23",
+          "seconds": 22343,
+          "title": "Full Course: Process Synchronization",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30&t=22343s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30?start=22343",
+          "category": "5. freeCodeCamp 25h OS Full Course Chapters",
+          "description": "freeCodeCamp.org (Kshitij Sharma) — Official chapter at 6:12:23."
+        },
+        {
+          "time": "12:32:14",
+          "seconds": 45134,
+          "title": "Full Course: Deadlock",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30&t=45134s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30?start=45134",
+          "category": "5. freeCodeCamp 25h OS Full Course Chapters",
+          "description": "freeCodeCamp.org (Kshitij Sharma) — Official chapter at 12:32:14."
+        },
+        {
+          "time": "14:20:29",
+          "seconds": 51629,
+          "title": "Full Course: Memory Management",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30&t=51629s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30?start=51629",
+          "category": "5. freeCodeCamp 25h OS Full Course Chapters",
+          "description": "freeCodeCamp.org (Kshitij Sharma) — Official chapter at 14:20:29."
+        },
+        {
+          "time": "21:20:28",
+          "seconds": 76828,
+          "title": "Full Course: File Management",
+          "url": "https://www.youtube.com/watch?v=yK1uBHPdp30&t=76828s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30?start=76828",
+          "category": "5. freeCodeCamp 25h OS Full Course Chapters",
+          "description": "freeCodeCamp.org (Kshitij Sharma) — Official chapter at 21:20:28."
+        }
       ]
     },
     tamilVideo: {
