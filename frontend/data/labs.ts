@@ -2962,46 +2962,434 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-emerald-700 via-teal-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
-      title: "DBMS & SQL Complete Laboratory Video Suite (10 Experiments)",
-      description: "Master relational schema design, advanced SQL queries, joins, subqueries, PL/SQL cursors, stored procedures, triggers, and ACID transactions.",
-      duration: "10 Experiment Tutorials (Full Course)",
-      channel: "Database Management Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: SQL DDL: CREATE, ALTER, DROP & Primary Keys", url: "https://www.youtube.com/watch?v=7S_tz1z_5bA", embedUrl: "https://www.youtube-nocookie.com/embed/7S_tz1z_5bA", category: "1. Relational DDL/DML & Queries", description: "Table definition, primary/foreign key constraints, and schema modifications." },
-        { time: "Exp 2", seconds: 0, title: "Exp 2: SQL DML: INSERT, UPDATE, DELETE & Constraints", url: "https://www.youtube.com/watch?v=ztHopE5Wnpc", embedUrl: "https://www.youtube-nocookie.com/embed/ztHopE5Wnpc", category: "1. Relational DDL/DML & Queries", description: "Data manipulation, check constraints, default values, and cascade operations." },
-        { time: "Exp 3", seconds: 1800, title: "Exp 3: Complex SELECT Queries, GROUP BY & HAVING", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=1800", category: "1. Relational DDL/DML & Queries", description: "Aggregate functions (COUNT, SUM, AVG), grouping sets, and post-aggregation filtering." },
-        { time: "Exp 4", seconds: 0, title: "Exp 4: SQL Joins: INNER, LEFT, RIGHT, FULL OUTER", url: "https://www.youtube.com/watch?v=9yeOJ0ZMUYw", embedUrl: "https://www.youtube-nocookie.com/embed/9yeOJ0ZMUYw", category: "1. Relational DDL/DML & Queries", description: "Multi-table relational joins, cross joins, and non-equi joins." },
-        { time: "Exp 5", seconds: 3600, title: "Exp 5: Nested Subqueries & Correlated Subqueries", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=3600", category: "1. Relational DDL/DML & Queries", description: "Subqueries in WHERE, FROM, SELECT clauses and row-by-row correlated evaluations." },
-        { time: "Exp 6", seconds: 0, title: "Exp 6: Views, Materialized Views & B-Tree Indexes", url: "https://www.youtube.com/watch?v=coOTEc-0OGw", embedUrl: "https://www.youtube-nocookie.com/embed/coOTEc-0OGw", category: "2. Views, Indexes & Normalization", description: "Virtual views, security abstraction, and B-Tree index acceleration." },
-        { time: "Exp 7", seconds: 0, title: "Exp 7: Relational Normalization (1NF to BCNF)", url: "https://www.youtube.com/watch?v=UrYLYV7WSHM", embedUrl: "https://www.youtube-nocookie.com/embed/UrYLYV7WSHM", category: "2. Views, Indexes & Normalization", description: "Functional dependencies, partial dependencies, transitive dependencies, and lossless decomposition." },
-        { time: "Exp 8", seconds: 5400, title: "Exp 8: PL/SQL Block Structures & Control Flow", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=5400", category: "3. PL/SQL & Transactions", description: "Anonymous blocks, declaration sections, conditional IF-THEN, and WHILE loops." },
-        { time: "Exp 9", seconds: 7200, title: "Exp 9: Explicit Cursors & Parameterized Stored Procedures", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=7200s", embedUrl: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=7200", category: "3. PL/SQL & Transactions", description: "Cursor OPEN, FETCH, CLOSE lifecycle and reusable stored procedures." },
-        { time: "Exp 10", seconds: 9000, title: "Exp 10: Database Triggers & ACID Transactions", url: "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=9000s", embedUrl: "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=9000", category: "3. PL/SQL & Transactions", description: "BEFORE/AFTER row-level triggers, COMMIT, ROLLBACK, and SAVEPOINT controls." }
+      "url": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY",
+      "title": "DBMS & SQL Complete English Suite (AD8303 — 15 Experiments)",
+      "description": "Verified English DBMS & SQL suite combining freeCodeCamp.org SQL (4h 20m) & Database Design (8h 07m) and Programming with Mosh (3h 10m) exact chapters with focused tutorials by ByteByteGo, Techdose, Alex The Analyst, Socratica, Bro Code, and nuve.",
+      "duration": "4h 20m Core Course + 11 Focused Modules (20 Chapters)",
+      "channel": "freeCodeCamp.org, Mosh, Bro Code, Alex The Analyst, Socratica & ByteByteGo",
+      "timestamps": [
+        {
+          "time": "3:42:12",
+          "seconds": 13332,
+          "title": "Exp 1a: ER Diagrams Introduction",
+          "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=13332s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=13332",
+          "description": "freeCodeCamp.org — SQL Tutorial (4h 20m)."
+        },
+        {
+          "time": "4:08:34",
+          "seconds": 14914,
+          "title": "Exp 1b: Converting ER Diagrams to Schemas",
+          "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=14914s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=14914",
+          "description": "freeCodeCamp.org — Mapping ER entities/relationships to tables."
+        },
+        {
+          "time": "5:35:14",
+          "seconds": 20114,
+          "title": "Exp 2: Database Normalization (1NF, 2NF, 3NF)",
+          "url": "https://www.youtube.com/watch?v=ztHopE5Wnpc&t=20114s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ztHopE5Wnpc?start=20114",
+          "description": "freeCodeCamp.org — Database Design Course (8h 07m)."
+        },
+        {
+          "time": "4m 57s",
+          "seconds": 0,
+          "title": "Exp 3a: ACID Properties in Databases",
+          "url": "https://www.youtube.com/watch?v=GAe5oB742dw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GAe5oB742dw",
+          "category": "1. Schema Design & Theory",
+          "description": "ByteByteGo — ACID Properties in Databases With Examples (4m 57s)."
+        },
+        {
+          "time": "8m 48s",
+          "seconds": 0,
+          "title": "Exp 3b: BASE Properties & CAP Trade-offs",
+          "url": "https://www.youtube.com/watch?v=l8SoqbLNN7Q",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/l8SoqbLNN7Q",
+          "category": "1. Schema Design & Theory",
+          "description": "Techdose — BASE properties in DBMS (8m 48s)."
+        },
+        {
+          "time": "1:15:49",
+          "seconds": 4549,
+          "title": "Exp 4: DDL — Creating & Altering Tables",
+          "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=4549s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=4549",
+          "description": "freeCodeCamp.org — CREATE TABLE and schema definitions."
+        },
+        {
+          "time": "1:48:11",
+          "seconds": 6491,
+          "title": "Exp 5: DML — INSERT, UPDATE & DELETE",
+          "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=6491s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=6491",
+          "description": "freeCodeCamp.org — Modifying relational records."
+        },
+        {
+          "time": "5m 54s",
+          "seconds": 0,
+          "title": "Exp 6: DELETE vs DROP vs TRUNCATE in SQL",
+          "url": "https://www.youtube.com/watch?v=2lToaeFbAxQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2lToaeFbAxQ",
+          "category": "2. DDL, DML & Constraints",
+          "description": "learn by doing it — DELETE vs DROP vs TRUNCATE comparison (5m 54s)."
+        },
+        {
+          "time": "1:38:17",
+          "seconds": 5897,
+          "title": "Exp 7: SQL Constraints (PK, FK, UNIQUE, CHECK)",
+          "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=5897s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=5897",
+          "description": "freeCodeCamp.org — Enforcing relational integrity."
+        },
+        {
+          "time": "0:38:18",
+          "seconds": 2298,
+          "title": "Exp 8a: WHERE, AND, OR & NOT Filtering",
+          "url": "https://www.youtube.com/watch?v=7S_tz1z_5bA&t=2298s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7S_tz1z_5bA?start=2298",
+          "description": "Programming with Mosh — SQL Course for Beginners (3h 10m)."
+        },
+        {
+          "time": "0:51:38",
+          "seconds": 3098,
+          "title": "Exp 8b: IN, BETWEEN, LIKE & ORDER BY",
+          "url": "https://www.youtube.com/watch?v=7S_tz1z_5bA&t=3098s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7S_tz1z_5bA?start=3098",
+          "description": "Programming with Mosh — IN, BETWEEN, LIKE & ORDER BY clauses."
+        },
+        {
+          "time": "3m 31s",
+          "seconds": 0,
+          "title": "Exp 9: Aggregate Functions, GROUP BY & HAVING",
+          "url": "https://www.youtube.com/watch?v=tYBOMw7Ob8E",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/tYBOMw7Ob8E",
+          "category": "3. Queries, Joins & Analytics",
+          "description": "Alex The Analyst — Having Clause (3m 31s)."
+        },
+        {
+          "time": "13m 28s",
+          "seconds": 0,
+          "title": "Exp 10: SQL Window Functions (ROW_NUMBER, RANK, DENSE_RANK)",
+          "url": "https://www.youtube.com/watch?v=7NBt0V8ebGk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7NBt0V8ebGk",
+          "category": "3. Queries, Joins & Analytics",
+          "description": "Alex The Analyst — Window Functions in MySQL (13m 28s)."
+        },
+        {
+          "time": "10m 26s",
+          "seconds": 0,
+          "title": "Exp 11a: SQL Joins Explained (INNER/LEFT/RIGHT/FULL)",
+          "url": "https://www.youtube.com/watch?v=9yeOJ0ZMUYw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9yeOJ0ZMUYw",
+          "category": "3. Queries, Joins & Analytics",
+          "description": "Socratica — SQL Joins Explained (10m 26s)."
+        },
+        {
+          "time": "3:11:49",
+          "seconds": 11509,
+          "title": "Exp 11b: Nested Subqueries",
+          "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY&t=11509s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HXV3zeQKqGY?start=11509",
+          "description": "freeCodeCamp.org — Nested Queries section."
+        },
+        {
+          "time": "6m 02s",
+          "seconds": 0,
+          "title": "Exp 12a: SQL Views",
+          "url": "https://www.youtube.com/watch?v=wciubfRhvtM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/wciubfRhvtM",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "Bro Code — MySQL VIEWS are awesome (6m 02s)."
+        },
+        {
+          "time": "6m 25s",
+          "seconds": 0,
+          "title": "Exp 12b: SQL Indexes & Performance",
+          "url": "https://www.youtube.com/watch?v=t0grczCICMk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/t0grczCICMk",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "Bro Code — MySQL INDEXES are awesome (6m 25s)."
+        },
+        {
+          "time": "8m 02s",
+          "seconds": 0,
+          "title": "Exp 13: MySQL Stored Procedures",
+          "url": "https://www.youtube.com/watch?v=oagHZwY9JJY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/oagHZwY9JJY",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "Bro Code — MySQL STORED PROCEDURES (8m 02s)."
+        },
+        {
+          "time": "1m 52s",
+          "seconds": 0,
+          "title": "Exp 14: Transactions & SAVEPOINT Partial Rollback",
+          "url": "https://www.youtube.com/watch?v=X59LqlzEqlY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/X59LqlzEqlY",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "nuve — SAVEPOINT: undo just part of it (1m 52s)."
+        },
+        {
+          "time": "16m 50s",
+          "seconds": 0,
+          "title": "Exp 15: MySQL Triggers (BEFORE/AFTER)",
+          "url": "https://www.youtube.com/watch?v=jVbj72YO-8s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/jVbj72YO-8s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "Bro Code — MySQL TRIGGERS (16m 50s)."
+        }
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/wsYx5qOP_bI",
-      title: "Database Management Systems Full Course in Tamil",
-      description: "Complete Tamil DBMS tutorial covering SQL DDL/DML, joins, subqueries, relational normal forms, and PL/SQL programming.",
-      duration: "8h 15m (15 Chapters)",
-      channel: "Tamil Tech Tutorial",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "DBMS Architecture & Relational Concepts", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI", category: "Database Foundations" },
-        { time: "22:15", seconds: 1335, title: "Entity-Relationship (ER) Modeling & Diagrams", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=1335s", category: "Database Foundations" },
-        { time: "50:40", seconds: 3040, title: "SQL DDL: CREATE, ALTER, DROP & Primary Keys", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=3040s", category: "SQL & Integrity" },
-        { time: "1:20:10", seconds: 4810, title: "SQL DML: INSERT, UPDATE, DELETE Constraints", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=4810s", category: "SQL & Integrity" },
-        { time: "1:55:30", seconds: 6930, title: "Complex SELECT Queries, GROUP BY & HAVING", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=6930s", category: "Queries & Joins" },
-        { time: "2:32:45", seconds: 9165, title: "SQL Joins (INNER, LEFT, RIGHT, FULL OUTER)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=9165s", category: "Queries & Joins" },
-        { time: "3:08:20", seconds: 11300, title: "Correlated Subqueries & Nested Queries", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=11300s", category: "Queries & Joins" },
-        { time: "3:45:50", seconds: 13550, title: "Normalization (1NF, 2NF, 3NF & BCNF)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=13550s", category: "Normalization" },
-        { time: "4:18:15", seconds: 15495, title: "Views, Materialized Views & B-Tree Indexes", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=15495s", category: "Views & Indexes" },
-        { time: "4:52:40", seconds: 17560, title: "PL/SQL Block Structure & Control Flow", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=17560s", category: "PL/SQL Programming" },
-        { time: "5:28:10", seconds: 19690, title: "Explicit & Parameterized Cursors with Loops", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=19690s", category: "PL/SQL Programming" },
-        { time: "6:02:35", seconds: 21755, title: "Stored Procedures, Functions & Packages", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=21755s", category: "Procedures & Triggers" },
-        { time: "6:38:50", seconds: 23930, title: "Database Triggers (BEFORE, AFTER, INSTEAD OF)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=23930s", category: "Procedures & Triggers" },
-        { time: "7:12:15", seconds: 25935, title: "ACID Transactions (COMMIT, ROLLBACK, SAVEPOINT)", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=25935s", category: "Transactions" },
-        { time: "7:45:00", seconds: 27900, title: "Concurrency Control & Lock-Based Protocols", url: "https://www.youtube.com/watch?v=wsYx5qOP_bI&t=27900s", category: "Transactions" }
+      "url": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0",
+      "title": "SQL & DBMS Complete Course in Tamil (7h 54m — code io - Tamil)",
+      "description": "Verified Tamil DBMS & SQL suite built around code io - Tamil's 7h 54m full course (exact chapters covering DDL/DML, constraints, joins, views, indexes, subqueries, group by, window functions, stored procedures, triggers, normalization, and ER diagrams) plus Logic First Tamil (Stored Procedures/Functions/Cursors), Hareesh Rajendran (ACID/CAP), Tutor Joe's (DROP/DELETE, Transactions), 4G Silver Academy (Normalization/BCNF), and NIC IT ACADEMY (PL/SQL).",
+      "duration": "7h 54m 06s Core + 5 Focused Modules (28 Chapters)",
+      "channel": "code io - Tamil, Logic First Tamil, Tutor Joe's & More",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Introduction to DBMS & SQL",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0"
+        },
+        {
+          "time": "7:32:41",
+          "seconds": 27161,
+          "title": "Exp 1: ER Diagram",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=27161s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=27161"
+        },
+        {
+          "time": "6:48:14",
+          "seconds": 24494,
+          "title": "Exp 2a: Normalization (code io - Tamil)",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=24494s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=24494"
+        },
+        {
+          "time": "11m 08s",
+          "seconds": 0,
+          "title": "Exp 2b: Normalization 1NF, 2NF, 3NF, BCNF",
+          "url": "https://www.youtube.com/watch?v=iuXwecl_2nQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iuXwecl_2nQ",
+          "category": "1. Schema Design & Theory",
+          "description": "4G Silver Academy தமிழ் — Normalization in Tamil (11m 08s)."
+        },
+        {
+          "time": "7m 24s",
+          "seconds": 0,
+          "title": "Exp 2c: BCNF Deep Dive in Tamil",
+          "url": "https://www.youtube.com/watch?v=1fkBC9caWJQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1fkBC9caWJQ",
+          "category": "1. Schema Design & Theory",
+          "description": "GV Space — Boyce Codd Normal Form in Tamil (7m 24s)."
+        },
+        {
+          "time": "0:02:29",
+          "seconds": 149,
+          "title": "Exp 3a: ACID Properties (Hareesh Rajendran)",
+          "url": "https://www.youtube.com/watch?v=mDFXzRBpJTI&t=149s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/mDFXzRBpJTI?start=149",
+          "description": "Hareesh Rajendran — DBMS Complete Course in Tamil (46m)."
+        },
+        {
+          "time": "0:41:32",
+          "seconds": 2492,
+          "title": "Exp 3b: CAP Theorem (Hareesh Rajendran)",
+          "url": "https://www.youtube.com/watch?v=mDFXzRBpJTI&t=2492s",
+          "category": "1. Schema Design & Theory",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/mDFXzRBpJTI?start=2492",
+          "description": "Hareesh Rajendran — CAP Theorem in Tamil."
+        },
+        {
+          "time": "0:17:22",
+          "seconds": 1042,
+          "title": "Exp 4a: CREATE, DROP & ALTER Database",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=1042s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=1042"
+        },
+        {
+          "time": "0:28:00",
+          "seconds": 1680,
+          "title": "Exp 4b: CREATE, RENAME & ALTER Table",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=1680s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=1680"
+        },
+        {
+          "time": "0:44:02",
+          "seconds": 2642,
+          "title": "Exp 5a: INSERT Rows",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=2642s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=2642"
+        },
+        {
+          "time": "1:08:41",
+          "seconds": 4121,
+          "title": "Exp 5b: UPDATE & DELETE Queries",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=4121s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=4121"
+        },
+        {
+          "time": "3:20:43",
+          "seconds": 12043,
+          "title": "Exp 6: DROP vs DELETE Table (Tutor Joe's)",
+          "url": "https://www.youtube.com/watch?v=19KHUg7_peQ&t=12043s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/19KHUg7_peQ?start=12043",
+          "description": "Tutor Joe's Stanley — Complete MySQL Tutorial in Tamil (9h 34m)."
+        },
+        {
+          "time": "1:31:20",
+          "seconds": 5480,
+          "title": "Exp 7: Constraints, PK, AUTO_INCREMENT & FK",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=5480s",
+          "category": "2. DDL, DML & Constraints",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=5480"
+        },
+        {
+          "time": "0:56:25",
+          "seconds": 3385,
+          "title": "Exp 8a: SELECT & WHERE Clause",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=3385s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=3385"
+        },
+        {
+          "time": "3:26:38",
+          "seconds": 12398,
+          "title": "Exp 8b: Wildcards, ORDER BY & LIMIT",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=12398s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=12398"
+        },
+        {
+          "time": "5:10:53",
+          "seconds": 18653,
+          "title": "Exp 9: GROUP BY & HAVING",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=18653s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=18653"
+        },
+        {
+          "time": "5:23:42",
+          "seconds": 19422,
+          "title": "Exp 10: SQL Window Functions",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=19422s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=19422"
+        },
+        {
+          "time": "2:40:45",
+          "seconds": 9645,
+          "title": "Exp 11a: Joins & Self Joins",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=9645s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=9645"
+        },
+        {
+          "time": "4:57:03",
+          "seconds": 17823,
+          "title": "Exp 11b: Subqueries",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=17823s",
+          "category": "3. Queries, Joins & Analytics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=17823"
+        },
+        {
+          "time": "4:26:46",
+          "seconds": 16006,
+          "title": "Exp 12a: Views in SQL",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=16006s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=16006"
+        },
+        {
+          "time": "4:40:12",
+          "seconds": 16812,
+          "title": "Exp 12b: Indexes in SQL",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=16812s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=16812"
+        },
+        {
+          "time": "5:52:52",
+          "seconds": 21172,
+          "title": "Exp 13a: Stored Procedures (code io - Tamil)",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=21172s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=21172"
+        },
+        {
+          "time": "1h 26m 46s",
+          "seconds": 0,
+          "title": "Exp 13b: Stored Procedure, Function & Cursor",
+          "url": "https://www.youtube.com/watch?v=EGx_7MGWZnE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/EGx_7MGWZnE",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "Logic First Tamil — SQL Intermediate Course (1h 26m 46s)."
+        },
+        {
+          "time": "1h 25m 07s",
+          "seconds": 0,
+          "title": "Exp 13c: Oracle PL/SQL Tutorial in Tamil",
+          "url": "https://www.youtube.com/watch?v=yTxmoDLy_7I",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yTxmoDLy_7I",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "NIC IT ACADEMY — PLSQL Tutorial for beginners in Tamil (1h 25m 07s)."
+        },
+        {
+          "time": "1:21:46",
+          "seconds": 4906,
+          "title": "Exp 14a: ROLLBACK in SQL (code io - Tamil)",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=4906s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=4906"
+        },
+        {
+          "time": "7:44:00",
+          "seconds": 27840,
+          "title": "Exp 14b: AutoCommit, Commit & Rollback (Tutor Joe's)",
+          "url": "https://www.youtube.com/watch?v=19KHUg7_peQ&t=27840s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/19KHUg7_peQ?start=27840",
+          "description": "Tutor Joe's Stanley — Transactions in MySQL Tamil."
+        },
+        {
+          "time": "6:31:57",
+          "seconds": 23517,
+          "title": "Exp 15a: Triggers in SQL (code io - Tamil)",
+          "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0&t=23517s",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0?start=23517"
+        },
+        {
+          "time": "10m 24s",
+          "seconds": 0,
+          "title": "Exp 15b: PL/SQL Triggers in Tamil",
+          "url": "https://www.youtube.com/watch?v=DruwTbUa3_o",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/DruwTbUa3_o",
+          "category": "4. Views, Indexes & Procedural SQL",
+          "description": "Learn Code Today தமிழ் — Triggers Introduction in PL/SQL (10m 24s)."
+        }
       ]
     },
     playlists: [
