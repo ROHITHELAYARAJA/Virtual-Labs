@@ -898,74 +898,74 @@ export function CodingSheetsView() {
                         </div>
                       </td>
 
-                      {/* Topic Category */}
                       <td className="py-2.5 px-3">
-                        <span className="px-2 py-0.5 rounded-md bg-muted/60 text-[10px] font-mono border border-border/50 text-foreground font-medium whitespace-nowrap">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-[10px] font-mono border border-slate-200/80 dark:border-slate-700/70 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                           {problem.category}
                         </span>
                       </td>
 
-                      {/* Difficulty Level */}
                       <td className="py-2.5 px-2.5 text-center">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase inline-block ${
                             problem.difficulty === "Easy"
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70"
                               : problem.difficulty === "Medium"
-                              ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30"
-                              : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30"
+                              ? "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70"
+                              : "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/70"
                           }`}
                         >
                           {problem.difficulty}
                         </span>
                       </td>
 
-                      {/* Importance Rating (7.0 - 9.9) */}
-                      <td className="py-2.5 px-2 text-center font-mono font-bold">
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-muted/40 text-foreground text-[10px]">
-                          <span>{problem.importanceRating.toFixed(1)}</span>
+                      <td className="py-2.5 px-2 text-center font-mono tabular-nums font-bold">
+                        <span
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] ${
+                            problem.importanceRating >= 9.5
+                              ? "bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/60"
+                              : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                          }`}
+                        >
+                          {problem.importanceRating.toFixed(1)}
                         </span>
                       </td>
 
-                      {/* Product-Based Companies Column */}
                       <td className="py-2.5 px-3">
-                        <div className="flex flex-wrap gap-1 max-w-[200px]">
+                        <div className="flex flex-wrap gap-1 max-w-[190px]">
                           {problem.productCompanies.slice(0, 3).map((comp, idx) => (
                             <span
                               key={idx}
-                              className="px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 text-[9px] font-mono font-medium"
+                              className="px-1.5 py-0.5 rounded bg-indigo-50/80 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60 text-[9px] font-mono font-medium"
                             >
                               {comp}
                             </span>
                           ))}
                           {problem.productCompanies.length > 3 && (
-                            <span className="px-1 py-0.2 rounded bg-muted text-muted-foreground text-[8px] font-mono">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-mono tabular-nums">
                               +{problem.productCompanies.length - 3}
                             </span>
                           )}
                         </div>
                       </td>
 
-                      {/* Service-Based Companies Column */}
                       <td className="py-2.5 px-3">
-                        <div className="flex flex-wrap gap-1 max-w-[160px]">
+                        <div className="flex flex-wrap gap-1 max-w-[155px]">
                           {problem.serviceCompanies.slice(0, 2).map((comp, idx) => (
                             <span
                               key={idx}
-                              className="px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 text-[9px] font-mono font-medium"
+                              className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800/90 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 text-[9px] font-mono font-medium"
                             >
                               {comp}
                             </span>
                           ))}
                           {problem.serviceCompanies.length > 2 && (
-                            <span className="px-1 py-0.2 rounded bg-muted text-muted-foreground text-[8px] font-mono">
+                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[9px] font-mono tabular-nums">
                               +{problem.serviceCompanies.length - 2}
                             </span>
                           )}
                         </div>
                       </td>
 
-                      {/* Direct Platform Links (LeetCode, GFG, HackerRank, W3Schools) */}
                       <td className="py-2.5 px-2 text-center">
                         <div className="inline-flex items-center gap-1">
                           {problem.takeUForwardUrl && (
@@ -973,8 +973,8 @@ export function CodingSheetsView() {
                               href={problem.takeUForwardUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              title="TakeUForward Striver Article & Video Tutorial"
-                              className="px-1.5 py-0.5 rounded hover:bg-rose-500/10 text-rose-500 font-bold font-mono text-[9px] border border-rose-500/20 transition-colors"
+                              title="TakeUForward Article"
+                              className="px-1.5 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:hover:bg-amber-950/70 dark:text-amber-300 font-bold font-mono text-[9px] border border-amber-200/80 dark:border-amber-800/60 transition-colors"
                             >
                               TUF
                             </a>
@@ -985,51 +985,34 @@ export function CodingSheetsView() {
                               target="_blank"
                               rel="noopener noreferrer"
                               title="GeeksforGeeks Tutorial"
-                              className="px-1.5 py-0.5 rounded hover:bg-emerald-500/10 text-emerald-600 font-bold font-mono text-[9px] border border-emerald-500/20 transition-colors"
+                              className="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 dark:text-emerald-300 font-bold font-mono text-[9px] border border-emerald-200/80 dark:border-emerald-800/60 transition-colors"
                             >
                               GFG
                             </a>
                           )}
-                          {problem.hackerrankUrl && (
+                          {!problem.takeUForwardUrl && !problem.gfgUrl && (
                             <a
-                              href={problem.hackerrankUrl}
+                              href={problem.leetcodeUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              title="HackerRank Challenge"
-                              className="px-1.5 py-0.5 rounded hover:bg-emerald-500/10 text-[#00EA64] font-bold font-mono text-[9px] border border-emerald-500/25 transition-colors"
+                              title="Solve on LeetCode"
+                              className="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 font-bold font-mono text-[9px] border border-slate-200 dark:border-slate-700 transition-colors"
                             >
-                              HR
-                            </a>
-                          )}
-
-                          {/* W3Schools SQL Tutorial */}
-                          {problem.w3schoolsUrl && (
-                            <a
-                              href={problem.w3schoolsUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title="W3Schools SQL Tutorial"
-                              className="px-1.5 py-0.5 rounded hover:bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold font-mono text-[9px] border border-teal-500/25 transition-colors"
-                            >
-                              W3S
+                              LC
                             </a>
                           )}
                         </div>
                       </td>
 
-                      {/* Notes Modal Action Button */}
                       <td className="py-2.5 px-3 text-center">
                         <button
                           type="button"
-                          onClick={() => setActiveNoteProblem(problem)}
-                          className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-mono font-semibold border transition-all cursor-pointer ${
-                            hasNotes
-                              ? "bg-primary/10 text-primary border-primary/40 hover:bg-primary/20 shadow-xs"
-                              : "bg-muted/30 text-muted-foreground border-border/70 hover:text-foreground hover:bg-muted"
-                          }`}
+                          onClick={() => openSolutionDrawer(problem, "solution")}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                          title="Open Notes & Solution (doocs)"
                         >
-                          <FileText className="h-3 w-3" />
-                          <span>{hasNotes ? "Notes (1)" : "Notes"}</span>
+                          <BookOpen className="h-3 w-3" />
+                          <span>Guide</span>
                         </button>
                       </td>
                     </tr>
@@ -1042,8 +1025,8 @@ export function CodingSheetsView() {
 
         {/* Bottom Pagination Bar */}
         {totalPages > 1 && pageSize !== -1 && (
-          <div className="p-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
-            <span className="font-mono">
+          <div className="p-3 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-900/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span className="font-mono tabular-nums">
               Page {validPage} of {totalPages} ({filteredProblems.length} questions)
             </span>
 
@@ -1053,7 +1036,7 @@ export function CodingSheetsView() {
                 size="sm"
                 disabled={validPage <= 1}
                 onClick={() => setCurrentPage(1)}
-                className="h-7 w-7 p-0 rounded-lg"
+                className="h-7 w-7 p-0 rounded-lg border-slate-200 dark:border-slate-700"
                 title="First Page"
               >
                 <ChevronsLeft className="h-3.5 w-3.5" />
@@ -1063,22 +1046,20 @@ export function CodingSheetsView() {
                 size="sm"
                 disabled={validPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="h-7 w-7 p-0 rounded-lg"
+                className="h-7 w-7 p-0 rounded-lg border-slate-200 dark:border-slate-700"
                 title="Previous Page"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </Button>
-
-              <span className="font-mono px-2 text-foreground font-bold">
+              <span className="font-mono tabular-nums px-2 text-slate-900 dark:text-slate-100 font-bold">
                 {validPage}
               </span>
-
               <Button
                 variant="outline"
                 size="sm"
                 disabled={validPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="h-7 w-7 p-0 rounded-lg"
+                className="h-7 w-7 p-0 rounded-lg border-slate-200 dark:border-slate-700"
                 title="Next Page"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1088,7 +1069,7 @@ export function CodingSheetsView() {
                 size="sm"
                 disabled={validPage >= totalPages}
                 onClick={() => setCurrentPage(totalPages)}
-                className="h-7 w-7 p-0 rounded-lg"
+                className="h-7 w-7 p-0 rounded-lg border-slate-200 dark:border-slate-700"
                 title="Last Page"
               >
                 <ChevronsRight className="h-3.5 w-3.5" />
@@ -1098,7 +1079,407 @@ export function CodingSheetsView() {
         )}
       </Card>
 
-      {/* Notes Dialog Modal */}
+      {/* ============================================================== */}
+      {/* 5. INTERACTIVE NOTES & SOLUTION (DOOCS) DRAWER                 */}
+      {/* ============================================================== */}
+      <Sheet
+        open={Boolean(activeSolutionProblem)}
+        onOpenChange={(open) => {
+          if (!open) setActiveSolutionProblem(null);
+        }}
+      >
+        <SheetContent
+          side="right"
+          className="w-full sm:max-w-2xl overflow-y-auto bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-0 flex flex-col"
+        >
+          {activeSolutionProblem && (
+            <>
+              {/* Sticky Drawer Header */}
+              <div className="sticky top-0 z-10 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 p-5 space-y-3">
+                <SheetHeader className="space-y-2 text-left pr-6">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] font-mono uppercase bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800"
+                    >
+                      Notes &amp; Solution (doocs)
+                    </Badge>
+                    <Badge
+                      variant="outline"
+                      className="text-[10px] font-mono tabular-nums border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                    >
+                      #{activeSolutionProblem.problemNumber}
+                    </Badge>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase ${
+                        activeSolutionProblem.difficulty === "Easy"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/70"
+                          : activeSolutionProblem.difficulty === "Medium"
+                          ? "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/70"
+                          : "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/70"
+                      }`}
+                    >
+                      {activeSolutionProblem.difficulty}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-600 dark:text-slate-300">
+                      {activeSolutionProblem.category}
+                    </span>
+                  </div>
+                  <SheetTitle className="text-lg sm:text-xl font-bold font-heading text-slate-900 dark:text-slate-50">
+                    {activeSolutionProblem.title}
+                  </SheetTitle>
+                  <SheetDescription className="sr-only">
+                    Study notes, key intuition, complexity analysis, and multi-language reference solutions sourced from doocs/leetcode.
+                  </SheetDescription>
+                </SheetHeader>
+
+                {/* Quick Status & External Link Actions */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => toggleProblemCompleted(activeSolutionProblem.id)}
+                    className={`h-8 text-xs font-semibold gap-1.5 rounded-xl ${
+                      completedSet.has(activeSolutionProblem.id)
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800"
+                        : "border-slate-200 dark:border-slate-700"
+                    }`}
+                  >
+                    {completedSet.has(activeSolutionProblem.id) ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                    ) : (
+                      <Circle className="h-3.5 w-3.5" />
+                    )}
+                    {completedSet.has(activeSolutionProblem.id) ? "Solved" : "Mark Solved"}
+                  </Button>
+
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => toggleProblemStarred(activeSolutionProblem.id)}
+                    className={`h-8 text-xs font-semibold gap-1.5 rounded-xl ${
+                      starredSet.has(activeSolutionProblem.id)
+                        ? "bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800"
+                        : "border-slate-200 dark:border-slate-700"
+                    }`}
+                  >
+                    <Bookmark
+                      className={`h-3.5 w-3.5 ${
+                        starredSet.has(activeSolutionProblem.id) ? "fill-amber-500" : ""
+                      }`}
+                    />
+                    {starredSet.has(activeSolutionProblem.id) ? "Starred" : "Star"}
+                  </Button>
+
+                  <Button
+                    asChild
+                    size="sm"
+                    className="h-8 text-xs font-semibold gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+                  >
+                    <a
+                      href={activeSolutionProblem.leetcodeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open on LeetCode
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </Button>
+
+                  {activeDoocsSolution?.githubUrl && (
+                    <Button
+                      asChild
+                      size="sm"
+                      variant="outline"
+                      className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-slate-200 dark:border-slate-700"
+                    >
+                      <a
+                        href={activeDoocsSolution.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub Source
+                        <ExternalLink className="h-3 w-3 opacity-60" />
+                      </a>
+                    </Button>
+                  )}
+                </div>
+
+                {/* Drawer Tabs */}
+                <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setDrawerTab("solution")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      drawerTab === "solution"
+                        ? "bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                    }`}
+                  >
+                    <Code2 className="h-3.5 w-3.5" />
+                    Approach &amp; Solution
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerTab("notes")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      drawerTab === "notes"
+                        ? "bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                    }`}
+                  >
+                    <FileText className="h-3.5 w-3.5" />
+                    Personal Notes
+                    {notesMap[activeSolutionProblem.id]?.note && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Drawer Body */}
+              <div className="p-5 space-y-5 flex-1">
+                {drawerTab === "solution" ? (
+                  doocsLoading ? (
+                    <div className="py-12 text-center space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="h-6 w-6 mx-auto rounded-full border-2 border-indigo-600 border-t-transparent animate-spin" />
+                      <p className="font-mono">Loading study notes &amp; verified solutions…</p>
+                    </div>
+                  ) : activeDoocsSolution ? (
+                    <>
+                      {/* Approach & Complexity Strip */}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          {activeDoocsSolution.approach}
+                        </span>
+                        {activeDoocsSolution.timeComplexity && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/70 text-[11px] font-mono tabular-nums font-semibold text-emerald-700 dark:text-emerald-300">
+                            <Clock className="h-3 w-3" />
+                            Time: {activeDoocsSolution.timeComplexity}
+                          </span>
+                        )}
+                        {activeDoocsSolution.spaceComplexity && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono tabular-nums font-semibold text-slate-700 dark:text-slate-300">
+                            <HardDrive className="h-3 w-3" />
+                            Space: {activeDoocsSolution.spaceComplexity}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Key Intuition Callout */}
+                      {activeDoocsSolution.intuition && (
+                        <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/60 space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
+                            <Lightbulb className="h-3.5 w-3.5" />
+                            Key Intuition
+                          </div>
+                          <p className="text-xs leading-relaxed text-amber-950/90 dark:text-amber-100/85">
+                            {activeDoocsSolution.intuition}
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Approach Summary */}
+                      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
+                          <BookOpen className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                          Solution Summary
+                        </div>
+                        <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                          {activeDoocsSolution.summary}
+                        </p>
+                      </div>
+
+                      {/* Multi-Language Reference Code */}
+                      {availableLanguages.length > 0 && (
+                        <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-md">
+                          <div className="flex items-center justify-between gap-2 px-3 py-2 bg-slate-900 border-b border-slate-800">
+                            <div className="flex flex-wrap items-center gap-1">
+                              {availableLanguages.map((lang) => (
+                                <button
+                                  key={lang}
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedLang(lang);
+                                    setCopiedCode(false);
+                                  }}
+                                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
+                                    selectedLang === lang
+                                      ? "bg-indigo-600 text-white"
+                                      : "text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+                                  }`}
+                                >
+                                  {LANGUAGE_LABELS[lang]}
+                                </button>
+                              ))}
+                            </div>
+
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              onClick={() =>
+                                handleCopyCode(activeDoocsSolution.code[selectedLang] || "")
+                              }
+                              className="h-7 px-2.5 text-[11px] font-mono text-slate-300 hover:text-white hover:bg-slate-800 gap-1"
+                            >
+                              {copiedCode ? (
+                                <>
+                                  <Check className="h-3 w-3 text-emerald-400" />
+                                  Copied
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3 w-3" />
+                                  Copy
+                                </>
+                              )}
+                            </Button>
+                          </div>
+
+                          <pre className="p-4 text-[11.5px] leading-relaxed font-mono text-slate-100 overflow-x-auto max-h-[420px]">
+                            <code>{activeDoocsSolution.code[selectedLang]}</code>
+                          </pre>
+                        </div>
+                      )}
+
+                      {/* Attribution Footer */}
+                      <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span>
+                          Reference explanation &amp; code adapted from{" "}
+                          <a
+                            href="https://github.com/doocs/leetcode"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                          >
+                            doocs/leetcode
+                          </a>
+                          .
+                        </span>
+                        <a
+                          href={activeDoocsSolution.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-indigo-600 dark:text-indigo-400 hover:underline"
+                        >
+                          View full multi-language README
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+                      <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                        No cached solution guide found for this problem.
+                      </p>
+                      <a
+                        href="https://github.com/doocs/leetcode"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                      >
+                        Browse doocs/leetcode on GitHub
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+                  )
+                ) : (
+                  <div className="space-y-4">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                          Your Revision Notes &amp; Edge Cases
+                        </label>
+                        {notesMap[activeSolutionProblem.id]?.timestamp && (
+                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                            Updated{" "}
+                            {new Date(
+                              notesMap[activeSolutionProblem.id].timestamp
+                            ).toLocaleDateString()}
+                          </span>
+                        )}
+                      </div>
+                      <Textarea
+                        value={drawerNoteText}
+                        onChange={(e) => setDrawerNoteText(e.target.value)}
+                        placeholder="Write your own approach, dry-run examples, pitfalls, and time/space tradeoffs..."
+                        rows={10}
+                        className="font-mono text-xs leading-relaxed bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-xl focus-visible:ring-indigo-500"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setDrawerNoteText("");
+                          saveProblemNote(activeSolutionProblem.id, "");
+                        }}
+                        className="text-xs text-slate-500 hover:text-rose-600 gap-1"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        Clear
+                      </Button>
+
+                      <Button
+                        type="button"
+                        size="sm"
+                        onClick={handleSaveDrawerNote}
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold gap-1.5 text-xs rounded-xl"
+                      >
+                        {drawerNoteSaved ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            Saved
+                          </>
+                        ) : (
+                          <>
+                            <Save className="h-3.5 w-3.5" />
+                            Save Notes
+                          </>
+                        )}
+                      </Button>
+                    </div>
+
+                    {/* Target companies reference inside notes tab */}
+                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">
+                        Tagged Companies
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeSolutionProblem.productCompanies.map((c, i) => (
+                          <span
+                            key={`p-${i}`}
+                            className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-[10px] font-mono text-indigo-700 dark:text-indigo-300"
+                          >
+                            {c}
+                          </span>
+                        ))}
+                        {activeSolutionProblem.serviceCompanies.map((c, i) => (
+                          <span
+                            key={`s-${i}`}
+                            className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-mono text-slate-700 dark:text-slate-300"
+                          >
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
+
+      {/* Existing Quick Notes Dialog Modal */}
       <NotesDialog
         isOpen={Boolean(activeNoteProblem)}
         onClose={() => setActiveNoteProblem(null)}
