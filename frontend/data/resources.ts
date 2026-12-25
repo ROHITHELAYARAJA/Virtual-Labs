@@ -697,7 +697,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/cloud-lab-manual',
     description: 'Step-by-step instructions for AWS EC2 instance launch, S3 bucket policy setup, Dockerfile creation, docker-compose orchestration, and K8s Pods.',
-    downloadCount: 960,
     tags: ['Lab Manual', 'AWS', 'Docker', 'Kubernetes', 'VSB Engineering College']
   },
 
@@ -711,7 +710,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/networks-architecture-gfg',
     description: 'Encapsulation and decapsulation, headers, CRC error detection, Sliding Window flow control, and IP subnetting.',
-    downloadCount: 1240,
     tags: ['Networks', 'OSI Model', 'TCP/IP', 'CRC']
   },
   {
@@ -724,7 +722,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/networks-sockets-gfg',
     description: 'Berkeley sockets API, TCP 3-way handshake, reliable byte stream vs UDP datagram, and multi-client echo server in C.',
-    downloadCount: 1310,
     tags: ['Networks', 'Sockets', 'TCP', 'UDP', 'Client-Server']
   },
   {
@@ -737,7 +734,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/networks-routing-gfg',
     description: 'Link-state shortest path routing, Bellman-Ford distance vector updates, count-to-infinity problem, and routing tables.',
-    downloadCount: 1170,
     tags: ['Networks', 'Routing', 'Dijkstra', 'Distance Vector']
   },
   {
@@ -750,7 +746,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/networks-w3schools',
     description: 'IPv4 vs IPv6 addressing, CIDR notation, subnet masks, DNS resolution, and HTTP/HTTPS protocol mechanics.',
-    downloadCount: 1450,
     tags: ['Networks', 'Subnetting', 'IPv4', 'CIDR', 'DNS']
   },
   {
@@ -763,7 +758,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'PDF Manual',
     fileUrl: '/labs/computer-networks',
     description: 'C and Python network socket programming, Wireshark packet capture analysis, simulation of CSMA/CD, and routing table implementations.',
-    downloadCount: 1010,
     tags: ['Lab Manual', 'Networks', 'Sockets', 'Wireshark']
   },
 
@@ -777,7 +771,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/c-programming-guide',
     description: 'Compilation phases, data types, control flow, functions, call-by-value vs call-by-reference, and arrays.',
-    downloadCount: 1680,
     tags: ['C Programming', 'Functions', 'Compilation', 'Arrays']
   },
   {
@@ -790,7 +783,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/c-pointers-gfg',
     description: 'Pointer arithmetic, dereferencing, heap memory (malloc, calloc, realloc, free), memory leaks, and linked structs.',
-    downloadCount: 1590,
     tags: ['C Programming', 'Pointers', 'Dynamic Memory', 'Malloc', 'Structs']
   },
   {
@@ -803,7 +795,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/c-programming-w3schools',
     description: 'Interactive syntax reference, operators, loops, string functions, file operations (fopen, fread, fwrite), and header files.',
-    downloadCount: 1820,
     tags: ['C Programming', 'Syntax', 'File IO', 'Strings']
   },
   {
@@ -816,7 +807,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/c-programming-lab-manual',
     description: 'Official department laboratory manual with control statements, arrays, matrix operations, pointers, and file management.',
-    downloadCount: 1530,
     tags: ['Lab Manual', 'C Programming', 'Pointers', 'Structures', 'VSB Engineering College']
   },
 
@@ -830,7 +820,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/java-oop-gfg',
     description: 'The 4 pillars of OOP: Encapsulation, Inheritance (extends), Polymorphism (overloading/overriding), and Abstraction.',
-    downloadCount: 1720,
     tags: ['Java', 'OOP', 'Inheritance', 'Polymorphism', 'Abstraction']
   },
   {
@@ -843,7 +832,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/java-collections-gfg',
     description: 'List, Set, Map hierarchies, ArrayList vs LinkedList, HashMap hashing collisions, TreeSet Red-Black trees, and Generics.',
-    downloadCount: 1490,
     tags: ['Java', 'Collections', 'Generics', 'HashMap', 'ArrayList']
   },
   {
@@ -856,7 +844,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/java-oop-w3schools',
     description: 'Class syntax, constructors, access modifiers (public, private, protected), abstract classes vs interfaces, try-catch-finally.',
-    downloadCount: 1640,
     tags: ['Java', 'Classes', 'Interfaces', 'Exceptions']
   },
   {
@@ -869,7 +856,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/oops-java-manual',
     description: 'Official laboratory manual covering 4 pillars of OOP, interfaces, packages, exception handling, and multithreading.',
-    downloadCount: 1470,
     tags: ['Lab Manual', 'Java', 'OOP', 'Multithreading', 'VSB Engineering College']
   },
 
@@ -883,7 +869,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/python-basics-gfg',
     description: 'Dynamic typing, mutable vs immutable types, list comprehensions, dictionary hashing, tuple unpacking, and generators.',
-    downloadCount: 1850,
     tags: ['Python', 'Basics', 'List Comprehensions', 'Dictionaries']
   },
   {
@@ -896,7 +881,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/python-oop-gfg',
     description: 'Classes, __init__, self parameter, inheritance, Method Resolution Order (MRO), operator overloading, and decorators.',
-    downloadCount: 1580,
     tags: ['Python', 'OOP', 'Dunder Methods', 'Decorators', 'MRO']
   },
   {
@@ -909,7 +893,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/python-w3schools',
     description: 'Clean Python syntax cheatsheet, built-in functions, lambda expressions, module imports, and file operations.',
-    downloadCount: 1910,
     tags: ['Python', 'Syntax', 'Modules', 'Lambda']
   }
 ];
