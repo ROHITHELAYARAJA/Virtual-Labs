@@ -1,25 +1,47 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Code2, Layers, Monitor, CheckCircle2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  Building2,
+  Code2,
+  Layers,
+  Search,
+  X,
+} from "lucide-react";
+import { LABS_DATA } from "@/data/labs";
 
 const LAB_SLIDES = [
   {
     src: "/vsb-labs/lab-4.jpg",
     title: "Interactive Coding Studio",
+    caption: "In-browser practical environment",
   },
   {
     src: "/vsb-labs/lab-1.jpg",
     title: "Computing Labs I – VI",
+    caption: "Department workstation bays",
   },
   {
     src: "/vsb-labs/lab-2.jpg",
     title: "Faculty-Guided Practicals",
+    caption: "Structured laboratory coursework",
   },
 ];
 
+const SEMESTER_JUMPS = [
+  { label: "All Labs", tabLabel: "All" },
+  { label: "Sem I", tabLabel: "Sem I" },
+  { label: "Sem II", tabLabel: "Sem II" },
+  { label: "Sem III", tabLabel: "Sem III" },
+  { label: "Sem IV", tabLabel: "Sem IV" },
+  { label: "Sem V", tabLabel: "Sem V" },
+];
+
 export function HeroObjectives() {
+  const router = useRouter();
   const [activeSlide, setActiveSlide] = useState(0);
   const current = LAB_SLIDES[activeSlide];
 
