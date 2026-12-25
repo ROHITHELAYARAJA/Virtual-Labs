@@ -50,18 +50,20 @@ export function VideoTimeline({
   }, [timestamps]);
 
   const filteredTimestamps = useMemo(() => {
-    return timestamps.filter((item) => {
-      const matchesSearch =
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.time.includes(searchQuery) ||
-        (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (item.category && item.category.toLowerCase().includes(searchQuery.toLowerCase()));
+    return timestamps
+      .map((item, originalIdx) => ({ item, originalIdx }))
+      .filter(({ item }) => {
+        const matchesSearch =
+          item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.time.includes(searchQuery) ||
+          (item.description && item.description.toLowerCase().includes(searchQuery.toLowerCase())) ||
+          (item.category && item.category.toLowerCase().includes(searchQuery.toLowerCase()));
 
-      const matchesCat =
-        selectedCategory === "ALL" || item.category === selectedCategory;
+        const matchesCat =
+          selectedCategory === "ALL" || item.category === selectedCategory;
 
-      return matchesSearch && matchesCat;
-    });
+        return matchesSearch && matchesCat;
+      });
   }, [timestamps, searchQuery, selectedCategory]);
 
   const activeTimestamp = activeTimestampIdx !== null ? timestamps[activeTimestampIdx] : null;
@@ -257,13 +259,12 @@ export function VideoTimeline({
             : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-h-[480px] overflow-y-auto pr-1"
         }`}
       >
-        {filteredTimestamps.map((item) => {
-          const originalIdx = timestamps.findIndex((t) => t.title === item.title && t.time === item.time);
+        {filteredTimestamps.map(({ item, originalIdx }) => {
           const isSelected = activeTimestampIdx === originalIdx;
 
           return (
             <div
-              key={`${item.time}-${item.title}`}
+              key={`${originalIdx}-${item.time}-${item.title}`}
               onClick={() => onSelectTimestamp(item.seconds, originalIdx, item)}
               className={`group p-3.5 rounded-md border text-left cursor-pointer transition-colors flex flex-col justify-between relative ${
                 isSelected
