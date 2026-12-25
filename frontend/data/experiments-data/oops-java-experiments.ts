@@ -16,9 +16,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To create a Java program to store student details and calculate total marks, average marks, and grade.",
     "objective": "To create a Java program to store student details and calculate total marks, average marks, and grade.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 1: Store Student Details and Calculate Total, Average, and Grade",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=792",
+    "videoTitle": "Java Data Types & Student Record Input/Output",
+    "videoChannel": "freeCodeCamp.org",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -96,9 +96,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To develop a Java application to create bank accounts and perform deposit, withdrawal, and balance enquiry operations.",
     "objective": "To develop a Java application to create bank accounts and perform deposit, withdrawal, and balance enquiry operations.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 2: Bank Account Application (Deposit, Withdrawal, and Balance Enquiry)",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=12518",
+    "videoTitle": "Java Object Oriented Programming: Bank Account Model",
+    "videoChannel": "freeCodeCamp.org",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -177,9 +177,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To create a product catalog using classes and objects to store product name, price, and stock details.",
     "objective": "To create a product catalog using classes and objects to store product name, price, and stock details.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 3: Product Catalog Using Classes and Objects",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=12518",
+    "videoTitle": "Java Classes & Objects: Product Catalog Design",
+    "videoChannel": "freeCodeCamp.org",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -255,9 +255,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To calculate gross salary, deductions, and net salary using operators and input/output statements.",
     "objective": "To calculate gross salary, deductions, and net salary using operators and input/output statements.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 4: Gross Salary, Deductions, and Net Salary Calculation",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=1227",
+    "videoTitle": "Java Operators & Payroll Salary Calculation",
+    "videoChannel": "freeCodeCamp.org",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -336,9 +336,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To use conditional statements to check minimum balance and withdrawal eligibility.",
     "objective": "To use conditional statements to check minimum balance and withdrawal eligibility.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 5: Minimum Balance and Withdrawal Eligibility Checker",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=5713",
+    "videoTitle": "Java Conditional Statements: Withdrawal Eligibility",
+    "videoChannel": "freeCodeCamp.org",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -416,9 +416,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To implement OTP generation and verification using loops and decision-making statements.",
     "objective": "To implement OTP generation and verification using loops and decision-making statements.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 6: OTP Generation and Verification Using Loops and Decisions",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/A74TOX803D0?start=8865",
+    "videoTitle": "Java Loops & Decisions: OTP Verification",
+    "videoChannel": "freeCodeCamp.org",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -496,9 +496,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To demonstrate classes, constructors, inheritance, and method overriding to generate employee payroll details.",
     "objective": "To demonstrate classes, constructors, inheritance, and method overriding to generate employee payroll details.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 7: Classes, Constructors, Inheritance, and Method Overriding (Employee Payroll)",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/GTP5lVEKXaU",
+    "videoTitle": "Learn Java Inheritance in 9 Minutes (Employee Payroll)",
+    "videoChannel": "Bro Code",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -576,9 +576,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To implement inheritance for Student, Faculty, and Course classes.",
     "objective": "To implement inheritance for Student, Faculty, and Course classes.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 8: Inheritance Hierarchy for Student, Faculty, and Course Classes",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/hx_DRanBRRM",
+    "videoTitle": "Learn Java Method Overriding in 4 Minutes",
+    "videoChannel": "Bro Code",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -655,9 +655,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To implement recursive functions (Factorial and Fibonacci) and demonstrate method overloading and overriding.",
     "objective": "To implement recursive functions (Factorial and Fibonacci) and demonstrate method overloading and overriding.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 9: Recursive Functions (Factorial & Fibonacci) and Overloading/Overriding",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/nhnAx79gxCM",
+    "videoTitle": "Learn Java Overloaded Methods in 6 Minutes",
+    "videoChannel": "Bro Code",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -734,9 +734,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To perform matrix addition, subtraction, transpose, and multiplication.",
     "objective": "To perform matrix addition, subtraction, transpose, and multiplication.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 10: Matrix Addition, Subtraction, Transpose, and Multiplication",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34?start=3527",
+    "videoTitle": "Multi-Dimensional Arrays & Matrix Operations in Java",
+    "videoChannel": "Programming with Mosh",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -813,9 +813,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To print the elements of a 2D matrix in Spiral Order and Wave Order.",
     "objective": "To print the elements of a 2D matrix in Spiral Order and Wave Order.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 11: Print 2D Matrix in Spiral Order and Wave Order",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/BJnMZNwUk1M",
+    "videoTitle": "Spiral Matrix Traversal Algorithm (LeetCode 54)",
+    "videoChannel": "NeetCode",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -893,9 +893,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To implement Anagram checking, substring Pattern Matching, and Kadane's Algorithm for maximum subarray sum.",
     "objective": "To implement Anagram checking, substring Pattern Matching, and Kadane's Algorithm for maximum subarray sum.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 12: Implement Anagram Checking, Pattern Matching, and Kadane's Algorithm",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/5WZl3MMT0Eg",
+    "videoTitle": "Maximum Subarray - Kadane's Algorithm (LeetCode 53)",
+    "videoChannel": "NeetCode",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -970,9 +970,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To demonstrate user-defined custom exceptions and file handling (FileWriter & BufferedReader) in Java.",
     "objective": "To demonstrate user-defined custom exceptions and file handling (FileWriter & BufferedReader) in Java.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 13: Custom Exceptions and File Read/Write Operations",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/V_jVp6WdW0Y",
+    "videoTitle": "Custom Exceptions in Java (#81)",
+    "videoChannel": "Telusko",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -1050,9 +1050,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To demonstrate Java Collection Framework, Lambda Expressions, and Stream API for data processing.",
     "objective": "To demonstrate Java Collection Framework, Lambda Expressions, and Stream API for data processing.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 14: Java Collections (ArrayList, HashSet, HashMap), Lambdas, and Stream API",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/f5j1TaJlc0w",
+    "videoTitle": "Functional Programming with Java Streams API",
+    "videoChannel": "Amigoscode",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
@@ -1129,9 +1129,9 @@ export const OOPS_JAVA_EXPERIMENTS: Experiment[] = [
   "sections": {
     "introduction": "To develop a JDBC-based CRUD application for Student Management System using MySQL database.",
     "objective": "To develop a JDBC-based CRUD application for Student Management System using MySQL database.",
-    "videoUrl": "https://www.youtube-nocookie.com/embed/eIrMbAQSU34",
-    "videoTitle": "Java OOP: Exp 15: JDBC-Based CRUD Application (Student Management System)",
-    "videoChannel": "Java Programming Master Academy",
+    "videoUrl": "https://www.youtube-nocookie.com/embed/y_YxwyYRJek",
+    "videoTitle": "16.1 JDBC | Java Database Connectivity Tutorial",
+    "videoChannel": "Telusko",
     "prerequisites": [
       "Core Java Syntax",
       "OOP Principles"
