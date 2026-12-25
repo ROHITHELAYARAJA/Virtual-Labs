@@ -305,6 +305,7 @@ function PrimaryNavSection({ tabParam }: { tabParam: string | null }) {
         {navItems.map((item) => {
           const isActive = isNavItemActive(item.url);
           const Icon = item.icon;
+          const style = TONE_STYLES[item.tone];
 
           return (
             <Link
@@ -313,27 +314,29 @@ function PrimaryNavSection({ tabParam }: { tabParam: string | null }) {
               prefetch={true}
               className={`group flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-[13px] font-medium border transition-colors ${
                 isActive
-                  ? "bg-accent text-primary border-primary/25 font-semibold"
-                  : "border-transparent text-sidebar-foreground/85 hover:bg-accent/60 hover:text-primary"
+                  ? style.activeRow
+                  : `border-transparent text-[#0F172A]/80 dark:text-slate-200/85 ${style.hoverRow}`
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Icon
                   className={`h-4 w-4 shrink-0 transition-colors ${
                     isActive
-                      ? "text-primary"
-                      : "text-muted-foreground group-hover:text-primary"
+                      ? style.activeIcon
+                      : `text-slate-500 dark:text-slate-400 ${style.hoverIcon}`
                   }`}
                 />
                 <span className="truncate font-heading">{item.title}</span>
               </div>
 
               {item.badge ? (
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-accent text-primary border border-primary/20 shrink-0">
+                <span
+                  className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border shrink-0 ${style.badge}`}
+                >
                   {item.badge}
                 </span>
               ) : isActive ? (
-                <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${style.dot}`} />
               ) : null}
             </Link>
           );
@@ -352,6 +355,7 @@ function SidebarCategorySection({ category }: { category: SidebarCategory }) {
   const pathname = usePathname();
   const hasActiveItem = category.items.some((item) => pathname === item.url);
   const [isOpen, setIsOpen] = useState(hasActiveItem);
+  const style = TONE_STYLES[category.tone];
 
   useEffect(() => {
     if (hasActiveItem) {
@@ -367,23 +371,28 @@ function SidebarCategorySection({ category }: { category: SidebarCategory }) {
         aria-expanded={isOpen}
         className={`group flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
           hasActiveItem
-            ? "bg-accent/70 text-primary font-semibold"
-            : "text-sidebar-foreground/85 hover:bg-accent/60 hover:text-primary"
+            ? style.activeHeader
+            : "text-[#0F172A]/80 dark:text-slate-200/85 hover:bg-slate-200/55 hover:text-[#0F172A] dark:hover:bg-slate-800/70 dark:hover:text-[#F8FAFC]"
         }`}
       >
         <div className="flex items-center gap-2 min-w-0">
+          <span
+            className={`h-1.5 w-1.5 rounded-full shrink-0 transition-opacity ${style.dot} ${
+              hasActiveItem ? "opacity-100" : "opacity-65 group-hover:opacity-100"
+            }`}
+          />
           <span className="truncate font-heading">{category.title}</span>
           <span
             className={`inline-flex items-center justify-center rounded px-1.5 py-0.5 text-[10px] font-mono tabular-nums border shrink-0 ${
               hasActiveItem
-                ? "bg-accent text-primary border-primary/25"
-                : "bg-muted text-muted-foreground border-border"
+                ? style.activeCount
+                : "bg-slate-100 text-slate-600 border-slate-200/80 dark:bg-slate-800/70 dark:text-slate-400 dark:border-slate-700/80"
             }`}
           >
             {category.items.length}
           </span>
         </div>
-        <span className="text-muted-foreground group-hover:text-foreground transition-colors shrink-0">
+        <span className="text-slate-400 group-hover:text-[#0F172A] dark:group-hover:text-slate-200 transition-colors shrink-0">
           {isOpen ? (
             <ChevronDown className="h-3.5 w-3.5" />
           ) : (
@@ -393,7 +402,11 @@ function SidebarCategorySection({ category }: { category: SidebarCategory }) {
       </button>
 
       {isOpen && (
-        <div className="mt-1 space-y-0.5 pl-2.5 ml-2.5 border-l border-sidebar-border">
+        <div
+          className={`mt-1 space-y-0.5 pl-2.5 ml-3 border-l ${
+            hasActiveItem ? style.activeRail : "border-slate-200/90 dark:border-slate-800"
+          }`}
+        >
           {category.items.map((item) => {
             const isActive = pathname === item.url;
             const Icon = item.icon;
