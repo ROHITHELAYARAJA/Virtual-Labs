@@ -474,27 +474,228 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/yiIpBNBl4bc",
-      title: "Computer Networks Full Course in Tamil",
-      description: "Complete Tamil tutorial covering OSI layers, TCP/IP, IP addressing, routing algorithms, socket programming, and Wireshark analysis.",
-      duration: "8h 30m (15 Chapters)",
-      channel: "Tamil Networks Track",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "OSI 7-Layer Model & Architecture", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc", category: "Network Models" },
-        { time: "24:30", seconds: 1470, title: "Physical Layer & Transmission Media", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=1470s", category: "Network Models" },
-        { time: "52:15", seconds: 3135, title: "Data Link Layer Framing & Bit Stuffing", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=3135s", category: "Data Link Layer" },
-        { time: "1:22:40", seconds: 4960, title: "CRC Error Detection & Hamming Code", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=4960s", category: "Data Link Layer" },
-        { time: "1:54:10", seconds: 6850, title: "Flow Control: Stop-and-Wait & Sliding Window", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=6850s", category: "Data Link Layer" },
-        { time: "2:28:35", seconds: 8915, title: "IPv4 Addressing & Subnet Masks (CIDR)", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=8915s", category: "Network Layer" },
-        { time: "3:04:20", seconds: 11060, title: "ARP & RARP Protocol Simulation", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=11060s", category: "Network Layer" },
-        { time: "3:38:50", seconds: 13130, title: "Distance Vector Routing (Bellman-Ford)", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=13130s", category: "Routing Protocols" },
-        { time: "4:12:15", seconds: 15135, title: "Link State Routing (Dijkstra Algorithm)", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=15135s", category: "Routing Protocols" },
-        { time: "4:48:40", seconds: 17320, title: "Transport Layer: TCP vs UDP Protocols", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=17320s", category: "Transport Layer" },
-        { time: "5:22:10", seconds: 19330, title: "TCP 3-Way Handshake & Flow Control", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=19330s", category: "Transport Layer" },
-        { time: "5:56:30", seconds: 21390, title: "Socket Programming: TCP Client-Server", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=21390s", category: "Socket Programming" },
-        { time: "6:28:15", seconds: 23295, title: "UDP Socket Programming & DNS Resolution", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=23295s", category: "Socket Programming" },
-        { time: "7:02:40", seconds: 25360, title: "Application Protocols: HTTP, DNS & DHCP", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=25360s", category: "Application Layer" },
-        { time: "7:36:00", seconds: 27360, title: "Packet Sniffing with Wireshark & tcpdump", url: "https://www.youtube.com/watch?v=yiIpBNBl4bc&t=27360s", category: "Network Analysis" }
+      "url": "https://www.youtube-nocookie.com/embed/zD8wohsegTA",
+      "title": "Computer Networks Complete Tamil Lecture Suite (AD8581 — code io - Tamil + Labs)",
+      "description": "Complete Tamil Computer Networks lecture suite built on code io - Tamil's 19h 31m full course plus focused Tamil lab modules covering Wireshark, Python/Java sockets, CRC, ARP/RARP, TCP vs UDP, DVR, LSR, Congestion Control, DNS, and Subnetting.",
+      "duration": "24 Modules (incl. 19h 31m full course)",
+      "channel": "code io - Tamil, Rubik's Hacker, PyTechTamil, 4G Silver Academy தமிழ் & More",
+      "timestamps": [
+        {
+          "time": "TA 1",
+          "seconds": 0,
+          "title": "Ep 1: Introduction to Networking (Tamil)",
+          "url": "https://www.youtube.com/watch?v=yiIpBNBl4bc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yiIpBNBl4bc",
+          "category": "1. Networking Basics & Models (Tamil)",
+          "description": "code io - Tamil — Introduction to Networking | Computer Networks - Ep 1 | Tamil | code io - Tamil (14m 21s): Standalone Ep 1 introduction to computer networks."
+        },
+        {
+          "time": "TA 2",
+          "seconds": 0,
+          "title": "Ep 4: OSI Model — 7 Layers Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=DTQ8_AO7Tfg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/DTQ8_AO7Tfg",
+          "category": "1. Networking Basics & Models (Tamil)",
+          "description": "code io - Tamil — OSI Model Explained 7 Layers | Computer Networks - Ep 4 | Tamil | code io - Tamil (25m 04s): Detailed walkthrough of all 7 OSI layers."
+        },
+        {
+          "time": "TA 3",
+          "seconds": 0,
+          "title": "Ep 13: TCP/IP Protocol Suite (Tamil)",
+          "url": "https://www.youtube.com/watch?v=IPPB8T0IMHA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/IPPB8T0IMHA",
+          "category": "1. Networking Basics & Models (Tamil)",
+          "description": "code io - Tamil — TCP/IP Protocol Suite | Computer Networks - Ep 13 | Tamil | code io - Tamil (10m 34s): TCP/IP layered architecture mapped to OSI."
+        },
+        {
+          "time": "TA 4",
+          "seconds": 0,
+          "title": "IP, MAC, ARP, Subnetting & Routing Basics (Tamil)",
+          "url": "https://www.youtube.com/watch?v=rlPs2dy2AVk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/rlPs2dy2AVk",
+          "category": "1. Networking Basics & Models (Tamil)",
+          "description": "Simply Byte - Tamil — Networking Basics Explained in Tamil | IP Address, MAC Address, ARP, Subnetting & Routing (11m 19s): Beginner overview tying together IP, MAC, ARP, and routing."
+        },
+        {
+          "time": "TA 5",
+          "seconds": 0,
+          "title": "Ep 17: ARP & RARP Protocols (Tamil)",
+          "url": "https://www.youtube.com/watch?v=EXp_MtHdvsM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/EXp_MtHdvsM",
+          "category": "2. Data Link, Error Control & Addressing (Tamil)",
+          "description": "code io - Tamil — Address Resolution Protocol (ARP & RARP) | Computer Networks - Ep 17 | code io - Tamil (14m 47s): Address Resolution Protocol and Reverse ARP."
+        },
+        {
+          "time": "TA 6",
+          "seconds": 0,
+          "title": "Ep 19: Flow Control — Stop-and-Wait & Sliding Window (Tamil)",
+          "url": "https://www.youtube.com/watch?v=w1nSFuQdQP8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/w1nSFuQdQP8",
+          "category": "2. Data Link, Error Control & Addressing (Tamil)",
+          "description": "code io - Tamil — Flow Control Stop & Wait, Piggy Banking Sliding Window | Computer Networks - Ep 19 | code io - Tamil (19m 42s): Stop-and-wait, piggybacking, and sliding window protocols."
+        },
+        {
+          "time": "TA 7",
+          "seconds": 0,
+          "title": "Cyclic Redundancy Check (CRC) Error Detection (Tamil)",
+          "url": "https://www.youtube.com/watch?v=X4QFQ20GY-4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/X4QFQ20GY-4",
+          "category": "2. Data Link, Error Control & Addressing (Tamil)",
+          "description": "BECAUSE — Cyclic Redundancy Check Part 1 in Tamil (15m 58s): Polynomial division and CRC remainder calculation."
+        },
+        {
+          "time": "TA 8",
+          "seconds": 0,
+          "title": "IPv4 Subnetting & CIDR Calculation (Tamil)",
+          "url": "https://www.youtube.com/watch?v=c6ENgy21hyI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/c6ENgy21hyI",
+          "category": "2. Data Link, Error Control & Addressing (Tamil)",
+          "description": "Learn Tech — Subnetting | Networking Tutorial | Tamil (23m 52s): Subnet masks, network IDs, and host ranges."
+        },
+        {
+          "time": "TA 9",
+          "seconds": 0,
+          "title": "Ep 37: Distance Vector Routing & Bellman-Ford (Tamil)",
+          "url": "https://www.youtube.com/watch?v=S6RkhsIMJHc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/S6RkhsIMJHc",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "code io - Tamil — Distance Vector Routing, Bellman Ford, Unicast Routing | Computer Networks - Ep 37 | code io - Tamil (29m 36s): Routing table updates, Bellman-Ford, and count-to-infinity."
+        },
+        {
+          "time": "TA 10",
+          "seconds": 0,
+          "title": "Ep 38: Link State Routing & Path Vector (Tamil)",
+          "url": "https://www.youtube.com/watch?v=FNIiTmiLmRQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/FNIiTmiLmRQ",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "code io - Tamil — Link State Routing, Path Vector Routing | Computer Networks - Ep 38 | code io - Tamil (25m 41s): Link-state advertisements, OSPF, and Dijkstra shortest path."
+        },
+        {
+          "time": "TA 11",
+          "seconds": 0,
+          "title": "Dijkstra's Algorithm for Link State Routing (Tamil)",
+          "url": "https://www.youtube.com/watch?v=NlNHk3xA5Qc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/NlNHk3xA5Qc",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "Karthigai Selvi S — Linked State Routing (Dijkstra's Algorithm)  -  Tamil (8m 54s): Step-by-step shortest path tree example."
+        },
+        {
+          "time": "TA 12",
+          "seconds": 0,
+          "title": "Ep 44: UDP — User Datagram Protocol (Tamil)",
+          "url": "https://www.youtube.com/watch?v=6XMFtsLwk1c",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/6XMFtsLwk1c",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "code io - Tamil — UDP User Datagram Protocol | Transport Layer Protocols | Computer Networks - Ep 44 | code io - Tamil (21m 46s): Connectionless UDP header format and use cases."
+        },
+        {
+          "time": "TA 13",
+          "seconds": 0,
+          "title": "Ep 45: TCP — Services, Segments & Header Format (Tamil)",
+          "url": "https://www.youtube.com/watch?v=PsU_mElQYS8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/PsU_mElQYS8",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "code io - Tamil — TCP Explained, Services, Segments & TCP Header Format | Computer Networks - Ep 45 | code io - Tamil (22m 40s): TCP headers, ports, sequence numbers, and ACKs."
+        },
+        {
+          "time": "TA 14",
+          "seconds": 0,
+          "title": "TCP vs UDP Differences (Tamil)",
+          "url": "https://www.youtube.com/watch?v=-5DRsP9ru68",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-5DRsP9ru68",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "Simple Networkings — #05 TCP vs UDP Tamil | TCP vs UDP Differences in Tamil | TCP and UDP Explained Tamil (8m 30s): Side-by-side comparison of reliability, speed, and headers."
+        },
+        {
+          "time": "TA 15",
+          "seconds": 0,
+          "title": "Ep 49: TCP Congestion Management & Avoidance (Tamil)",
+          "url": "https://www.youtube.com/watch?v=gY8cW5ttdF0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/gY8cW5ttdF0",
+          "category": "3. Routing & Transport Protocols (Tamil)",
+          "description": "code io - Tamil — TCP Congestion Management & Avoidance | Computer Networks - Ep 49 | code io - Tamil (26m 55s): Slow start, congestion avoidance, and window backoff."
+        },
+        {
+          "time": "TA 16",
+          "seconds": 0,
+          "title": "Ep 62: DNS — Domain Name System (Tamil)",
+          "url": "https://www.youtube.com/watch?v=MV9tu1STBWo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/MV9tu1STBWo",
+          "category": "4. Application Layer, Sockets & Wireshark (Tamil)",
+          "description": "code io - Tamil — DNS Domain Name System | Computer Networks - Ep 62 | code io - Tamil (44m 59s): DNS hierarchy, resolvers, and record lookup flow."
+        },
+        {
+          "time": "TA 17",
+          "seconds": 0,
+          "title": "Socket Programming with Python (Tamil)",
+          "url": "https://www.youtube.com/watch?v=5I7VnenOu34",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5I7VnenOu34",
+          "category": "4. Application Layer, Sockets & Wireshark (Tamil)",
+          "description": "PyTechTamil — What is a socket explained in Tamil | socket programming with python in Tamil (14m 05s): Creating client-server sockets in Python."
+        },
+        {
+          "time": "TA 18",
+          "seconds": 0,
+          "title": "Socket Programming — TCP Network Programming (Tamil)",
+          "url": "https://www.youtube.com/watch?v=kbMLCtqRF7k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/kbMLCtqRF7k",
+          "category": "4. Application Layer, Sockets & Wireshark (Tamil)",
+          "description": "code io - Tamil — What is Socket Programming ? | Network Programming -1 | Advanced Java | Tamil | code io (19m 52s): Sockets, IP/port binding, and TCP stream communication."
+        },
+        {
+          "time": "TA 19",
+          "seconds": 0,
+          "title": "Socket Programming — UDP Datagrams (Tamil)",
+          "url": "https://www.youtube.com/watch?v=PywQ5gNP-bw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/PywQ5gNP-bw",
+          "category": "4. Application Layer, Sockets & Wireshark (Tamil)",
+          "description": "code io - Tamil — Socket Programming - UDP | Network Programming -2 | Advanced Java | Tamil | code io (12m 31s): Datagram socket programming for UDP clients and servers."
+        },
+        {
+          "time": "TA 20",
+          "seconds": 0,
+          "title": "Capturing TCP & UDP Packets with Wireshark (Tamil)",
+          "url": "https://www.youtube.com/watch?v=lkdhR4BjFoc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/lkdhR4BjFoc",
+          "category": "4. Application Layer, Sockets & Wireshark (Tamil)",
+          "description": "Rubik's Hacker — Capturing TCP & UDP Packets - Wireshark - Traffic Capturing | [ தமிழில் ] (9m 51s): Live traffic capture and packet inspection in Wireshark."
+        },
+        {
+          "time": "5:15:55",
+          "seconds": 18955,
+          "title": "Full Course: CRC, Single/Burst Errors & Parity (Tamil)",
+          "url": "https://www.youtube.com/watch?v=zD8wohsegTA&t=18955s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zD8wohsegTA?start=18955",
+          "category": "5. code io 19.5h CN Full Course Chapters",
+          "description": "code io - Tamil — Official chapter at 05:15:55 (of 19:31:10)."
+        },
+        {
+          "time": "10:09:46",
+          "seconds": 36586,
+          "title": "Full Course: ICMPv4 (ping / traceroute protocol) (Tamil)",
+          "url": "https://www.youtube.com/watch?v=zD8wohsegTA&t=36586s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zD8wohsegTA?start=36586",
+          "category": "5. code io 19.5h CN Full Course Chapters",
+          "description": "code io - Tamil — Official chapter at 10:09:46 (of 19:31:10)."
+        },
+        {
+          "time": "14:12:48",
+          "seconds": 51168,
+          "title": "Full Course: TCP Flow Control & Sliding Window (Tamil)",
+          "url": "https://www.youtube.com/watch?v=zD8wohsegTA&t=51168s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zD8wohsegTA?start=51168",
+          "category": "5. code io 19.5h CN Full Course Chapters",
+          "description": "code io - Tamil — Official chapter at 14:12:48 (of 19:31:10)."
+        },
+        {
+          "time": "16:07:20",
+          "seconds": 58040,
+          "title": "Full Course: HTTP, HTTPS, SSL/TLS & Cookies (Tamil)",
+          "url": "https://www.youtube.com/watch?v=zD8wohsegTA&t=58040s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zD8wohsegTA?start=58040",
+          "category": "5. code io 19.5h CN Full Course Chapters",
+          "description": "code io - Tamil — Official chapter at 16:07:20 (of 19:31:10)."
+        }
       ]
     },
     playlists: [
