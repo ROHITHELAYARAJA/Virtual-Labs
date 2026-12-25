@@ -2939,7 +2939,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.2,
     leetcodeUrl: "https://leetcode.com/problems/article-views-i/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_distinct.asp",
     productCompanies: ["Amazon", "Google", "Facebook"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant"]
   },
@@ -2953,7 +2952,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.0,
     leetcodeUrl: "https://leetcode.com/problems/invalid-tweets/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/func_sqlserver_len.asp",
     productCompanies: ["Twitter", "Facebook", "Amazon"],
     serviceCompanies: ["TCS", "Infosys", "Wipro"]
   },
@@ -2967,7 +2965,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.6,
     leetcodeUrl: "https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_join_left.asp",
     productCompanies: ["Amazon", "Microsoft", "Facebook"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant", "Accenture"]
   },
@@ -2981,7 +2978,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.4,
     leetcodeUrl: "https://leetcode.com/problems/product-sales-analysis-i/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_join.asp",
     productCompanies: ["Amazon", "Microsoft", "Google"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant"]
   },
