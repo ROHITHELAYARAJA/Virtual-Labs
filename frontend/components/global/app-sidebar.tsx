@@ -54,11 +54,14 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 
+type AccentTone = "indigo" | "emerald" | "amber" | "slate";
+
 interface PrimaryNavItem {
   title: string;
   url: string;
   icon: LucideIcon;
   badge?: string;
+  tone: AccentTone;
 }
 
 interface SidebarTopicItem {
@@ -70,35 +73,121 @@ interface SidebarTopicItem {
 
 interface SidebarCategory {
   title: string;
+  tone: Exclude<AccentTone, "slate">;
   items: SidebarTopicItem[];
 }
+
+const TONE_STYLES: Record<
+  AccentTone,
+  {
+    activeRow: string;
+    activeIcon: string;
+    hoverRow: string;
+    hoverIcon: string;
+    badge: string;
+    dot: string;
+    activeHeader: string;
+    activeCount: string;
+    activeRail: string;
+  }
+> = {
+  indigo: {
+    activeRow:
+      "bg-indigo-50 text-[#4F46E5] border-indigo-200/90 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/30 font-semibold",
+    activeIcon: "text-[#4F46E5] dark:text-indigo-300",
+    hoverRow:
+      "hover:bg-slate-200/55 hover:text-[#0F172A] dark:hover:bg-slate-800/70 dark:hover:text-[#F8FAFC]",
+    hoverIcon: "group-hover:text-[#4F46E5] dark:group-hover:text-indigo-300",
+    badge:
+      "bg-indigo-50 text-[#4F46E5] border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/30",
+    dot: "bg-[#4F46E5] dark:bg-indigo-400",
+    activeHeader:
+      "bg-indigo-50/80 text-[#0F172A] dark:bg-indigo-500/10 dark:text-[#F8FAFC] font-semibold",
+    activeCount:
+      "bg-indigo-100/80 text-[#4F46E5] border-indigo-200/90 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-400/30",
+    activeRail: "border-indigo-200 dark:border-indigo-500/30",
+  },
+  emerald: {
+    activeRow:
+      "bg-emerald-50 text-[#047857] border-emerald-200/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30 font-semibold",
+    activeIcon: "text-[#059669] dark:text-emerald-300",
+    hoverRow:
+      "hover:bg-slate-200/55 hover:text-[#0F172A] dark:hover:bg-slate-800/70 dark:hover:text-[#F8FAFC]",
+    hoverIcon: "group-hover:text-[#059669] dark:group-hover:text-emerald-300",
+    badge:
+      "bg-emerald-50 text-[#047857] border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30",
+    dot: "bg-[#059669] dark:bg-emerald-400",
+    activeHeader:
+      "bg-emerald-50/80 text-[#0F172A] dark:bg-emerald-500/10 dark:text-[#F8FAFC] font-semibold",
+    activeCount:
+      "bg-emerald-100/80 text-[#047857] border-emerald-200/90 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-400/30",
+    activeRail: "border-emerald-200 dark:border-emerald-500/30",
+  },
+  amber: {
+    activeRow:
+      "bg-amber-50 text-[#B45309] border-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30 font-semibold",
+    activeIcon: "text-[#D97706] dark:text-amber-300",
+    hoverRow:
+      "hover:bg-slate-200/55 hover:text-[#0F172A] dark:hover:bg-slate-800/70 dark:hover:text-[#F8FAFC]",
+    hoverIcon: "group-hover:text-[#D97706] dark:group-hover:text-amber-300",
+    badge:
+      "bg-amber-50 text-[#B45309] border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30",
+    dot: "bg-[#D97706] dark:bg-amber-400",
+    activeHeader:
+      "bg-amber-50/80 text-[#0F172A] dark:bg-amber-500/10 dark:text-[#F8FAFC] font-semibold",
+    activeCount:
+      "bg-amber-100/80 text-[#B45309] border-amber-200/90 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/30",
+    activeRail: "border-amber-200 dark:border-amber-500/30",
+  },
+  slate: {
+    activeRow:
+      "bg-slate-200/80 text-[#0F172A] border-slate-300 dark:bg-slate-800 dark:text-[#F8FAFC] dark:border-slate-700 font-semibold",
+    activeIcon: "text-[#0F172A] dark:text-[#F8FAFC]",
+    hoverRow:
+      "hover:bg-slate-200/55 hover:text-[#0F172A] dark:hover:bg-slate-800/70 dark:hover:text-[#F8FAFC]",
+    hoverIcon: "group-hover:text-[#0F172A] dark:group-hover:text-[#F8FAFC]",
+    badge:
+      "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    dot: "bg-[#0F172A] dark:bg-slate-200",
+    activeHeader:
+      "bg-slate-200/60 text-[#0F172A] dark:bg-slate-800/60 dark:text-[#F8FAFC] font-semibold",
+    activeCount:
+      "bg-slate-200 text-[#0F172A] border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
+    activeRail: "border-slate-300 dark:border-slate-700",
+  },
+};
 
 const navItems: PrimaryNavItem[] = [
   {
     title: "Virtual Lab",
     url: "/",
     icon: Home,
+    tone: "slate",
   },
   {
     title: "DSA Visualization",
     url: "/dsa-visualization",
     icon: BrainCircuit,
     badge: "Core",
+    tone: "indigo",
   },
   {
     title: "DSA Practice Sheets",
     url: "/dsa-visualization?tab=sheets",
     icon: FileText,
+    tone: "amber",
   },
   {
     title: "Complexity Matrix",
     url: "/visualizer/complexity-matrix",
     icon: BarChart3,
+    tone: "emerald",
   },
   {
     title: "Online Compiler",
     url: "/compiler",
     icon: Terminal,
+    tone: "slate",
   },
 ];
 
@@ -184,14 +273,14 @@ const appliedSystemsAndLld: SidebarTopicItem[] = [
 ];
 
 const sidebarCategories: SidebarCategory[] = [
-  { title: "Complexity & Analysis", items: complexityAnalysis },
-  { title: "Data Structures", items: dataStructures },
-  { title: "Sorting Simulators", items: sortingAlgorithms },
-  { title: "Searching & Patterns", items: algorithmicPatterns },
-  { title: "Recursion Studio", items: recursionAndBacktracking },
-  { title: "Graph Algorithms", items: graphAlgorithms },
-  { title: "DP & Greedy", items: dynamicProgrammingGreedy },
-  { title: "Applied Systems & LLD", items: appliedSystemsAndLld },
+  { title: "Complexity & Analysis", tone: "emerald", items: complexityAnalysis },
+  { title: "Data Structures", tone: "indigo", items: dataStructures },
+  { title: "Sorting Simulators", tone: "amber", items: sortingAlgorithms },
+  { title: "Searching & Patterns", tone: "indigo", items: algorithmicPatterns },
+  { title: "Recursion Studio", tone: "amber", items: recursionAndBacktracking },
+  { title: "Graph Algorithms", tone: "emerald", items: graphAlgorithms },
+  { title: "DP & Greedy", tone: "indigo", items: dynamicProgrammingGreedy },
+  { title: "Applied Systems & LLD", tone: "amber", items: appliedSystemsAndLld },
 ];
 
 function PrimaryNavSection({ tabParam }: { tabParam: string | null }) {
@@ -208,8 +297,8 @@ function PrimaryNavSection({ tabParam }: { tabParam: string | null }) {
   };
 
   return (
-    <div className="space-y-1.5 px-2.5 py-3 border-b border-sidebar-border">
-      <div className="px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+    <div className="space-y-1.5 px-2.5 py-3 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div className="px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
         Navigation
       </div>
       <nav aria-label="Primary navigation" className="space-y-0.5">
