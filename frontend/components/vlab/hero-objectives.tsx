@@ -264,32 +264,58 @@ export function HeroObjectives() {
                 <span>Explore Labs</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-
               <Link
                 href="/compiler"
-                className="inline-flex items-center gap-2 rounded-md border border-primary/40 bg-white dark:bg-card text-primary hover:bg-accent px-4 py-2.5 text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-background text-foreground hover:border-primary/40 hover:text-primary hover:bg-accent px-4 h-10 text-sm font-medium transition-colors"
               >
                 <Code2 className="h-4 w-4" aria-hidden="true" />
                 <span>Online Compiler</span>
               </Link>
-
               <Link
                 href="/dsa-visualization"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-white dark:bg-card hover:border-primary/40 hover:text-primary hover:bg-accent px-4 py-2.5 text-sm font-medium text-foreground transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-background text-foreground hover:border-primary/40 hover:text-primary hover:bg-accent px-4 h-10 text-sm font-medium transition-colors"
               >
                 <Layers className="h-4 w-4" aria-hidden="true" />
                 <span>DSA Visualizer</span>
               </Link>
             </div>
+
+            {/* Verified Curriculum Summary (derived from LABS_DATA) */}
+            <dl className="pt-4 border-t border-border flex flex-wrap items-center gap-x-7 gap-y-2 text-sm">
+              <div className="flex items-baseline gap-1.5">
+                <dt className="text-muted-foreground">Labs</dt>
+                <dd className="font-mono font-semibold text-foreground tabular-nums">
+                  {LABS_DATA.length}
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="text-muted-foreground">Experiments</dt>
+                <dd className="font-mono font-semibold text-foreground tabular-nums">
+                  {totalExperiments}
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="text-muted-foreground">Semesters</dt>
+                <dd className="font-mono font-semibold text-foreground">
+                  I – V
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="text-muted-foreground">Compiler</dt>
+                <dd className="font-mono font-semibold text-foreground">
+                  Java · Py · C++ · C
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          {/* Right: Real VSBEC Laboratory Photo Showcase */}
-          <div className="lg:col-span-6 space-y-2.5">
-            <div className="rounded-xl overflow-hidden border border-border bg-white dark:bg-card shadow-xs">
+          {/* Right: Real VSBEC Laboratory Photography */}
+          <div className="lg:col-span-5 space-y-2.5">
+            <div className="rounded-xl overflow-hidden border border-border bg-background shadow-xs">
               <div className="aspect-[16/10] w-full overflow-hidden bg-muted">
                 <img
                   src={current.src}
-                  alt={current.title}
+                  alt={`${current.title} — V.S.B. Engineering College`}
                   className="w-full h-full object-cover"
                 />
               </div>
