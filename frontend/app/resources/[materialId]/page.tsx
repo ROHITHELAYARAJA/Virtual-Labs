@@ -440,27 +440,30 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       {material.complexityAnalysis.timeComplexity}
                     </span>
                   </div>
-                  <div className="p-4 bg-muted/40 rounded-md border border-border space-y-1">
-                    <span className="text-muted-foreground block text-xs font-sans">Space Complexity Profile</span>
-                    <span className="font-bold text-primary text-sm sm:text-base">
+                  <div className="p-3.5 bg-muted/40 rounded-md border border-border space-y-0.5">
+                    <span className="text-muted-foreground block text-xs font-sans">
+                      Space Complexity
+                    </span>
+                    <span className="font-semibold text-primary text-sm">
                       {material.complexityAnalysis.spaceComplexity}
                     </span>
                   </div>
                 </div>
                 {material.complexityAnalysis.notes && (
-                  <p className="text-xs text-muted-foreground italic px-1">{material.complexityAnalysis.notes}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {material.complexityAnalysis.notes}
+                  </p>
                 )}
               </div>
             </section>
 
-            {/* 6. MULTI-LANGUAGE CODE LAB */}
-            <section id="code-lab" className="space-y-4">
+            {/* Code Examples */}
+            <section id="code-lab" className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border">
                 <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 font-heading">
-                  6. Multi-Language Source Code Lab
+                  {sectionIndex("code-lab")}. Code Examples
                 </h2>
 
-                {/* Language Switcher — Underline Tabs */}
                 <div className="flex items-center gap-4 -mb-px">
                   {codeLanguages.map((lang) => (
                     <button
@@ -479,13 +482,11 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                 </div>
               </div>
 
-              {/* Code Editor Box */}
-              <div className="relative rounded-lg overflow-hidden border border-border bg-[#0A0A0A] text-neutral-100 font-mono text-xs sm:text-sm">
-                <div className="flex items-center justify-between px-5 py-3 bg-[#141414] border-b border-neutral-800 text-xs text-neutral-400">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold uppercase text-white font-mono">{currentLang} Standard Implementation</span>
-                  </div>
-
+              <div className="rounded-lg overflow-hidden border border-border bg-[#0A0A0A] text-neutral-100 font-mono text-xs sm:text-sm">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#141414] border-b border-neutral-800 text-xs text-neutral-400">
+                  <span className="font-semibold uppercase text-white">
+                    {currentLang}
+                  </span>
                   <Button
                     size="sm"
                     variant="outline"
@@ -494,31 +495,32 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                   >
                     {copiedCode ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-white" />
+                        <Check className="h-3.5 w-3.5" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3.5 w-3.5" />
-                        <span>Copy Code</span>
+                        <span>Copy</span>
                       </>
                     )}
                   </Button>
                 </div>
 
-                <pre className="p-6 overflow-x-auto leading-relaxed max-h-[600px] font-mono">
-                  <code>{material.codeSnippets[currentLang] || "// Code snippet not available for this language."}</code>
+                <pre className="p-5 overflow-x-auto leading-relaxed max-h-[560px] font-mono">
+                  <code>
+                    {material.codeSnippets[currentLang] || "// Code snippet not available for this language."}
+                  </code>
                 </pre>
               </div>
             </section>
 
-            {/* 7. VIVA VOCE & INTERVIEW Q&A */}
-            <section id="viva-bank" className="space-y-4">
+            {/* Viva Q&A */}
+            <section id="viva-bank" className="space-y-3">
               <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                7. University Examination &amp; Technical Viva Bank
+                {sectionIndex("viva-bank")}. Viva Q&amp;A
               </h2>
-
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {material.vivaQuestions.map((viva, qIdx) => {
                   const isExpanded = expandedVivaIdx === qIdx;
                   return (
@@ -527,27 +529,26 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                       className="rounded-lg bg-card border border-border shadow-none transition-colors cursor-pointer hover:border-primary/40 overflow-hidden"
                       onClick={() => setExpandedVivaIdx(isExpanded ? null : qIdx)}
                     >
-                      <CardHeader className="p-5 flex flex-row items-start justify-between gap-4">
+                      <CardHeader className="p-4 flex flex-row items-start justify-between gap-4">
                         <div className="space-y-1 flex-1">
-                          <span className="text-xs font-mono tabular-nums text-primary font-semibold">
-                            Question 0{qIdx + 1}
+                          <span className="text-[11px] font-mono tabular-nums text-primary font-semibold">
+                            Q{String(qIdx + 1).padStart(2, "0")}
                           </span>
-                          <CardTitle className="text-sm sm:text-base font-bold text-foreground font-heading leading-snug">
+                          <CardTitle className="text-sm font-bold text-foreground font-heading leading-snug">
                             {viva.question}
                           </CardTitle>
                         </div>
-                        <Button variant="ghost" size="sm" className="h-7 w-7 p-0 rounded-md shrink-0">
-                          <ChevronRight className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90 text-primary" : "text-muted-foreground"}`} />
-                        </Button>
+                        <ChevronRight
+                          className={`h-4 w-4 shrink-0 mt-1 transition-transform duration-200 ${
+                            isExpanded ? "rotate-90 text-primary" : "text-muted-foreground"
+                          }`}
+                        />
                       </CardHeader>
                       {isExpanded && (
-                        <CardContent className="p-5 pt-0 border-t border-border bg-muted/30">
-                          <div className="pt-3 text-xs sm:text-sm text-foreground/90 leading-relaxed font-sans space-y-1">
-                            <span className="font-semibold text-primary block text-[11px] font-mono uppercase tracking-wider">
-                              Verified Academic Answer
-                            </span>
-                            <p className="leading-relaxed">{viva.answer}</p>
-                          </div>
+                        <CardContent className="p-4 pt-3 border-t border-border bg-muted/30">
+                          <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                            {viva.answer}
+                          </p>
                         </CardContent>
                       )}
                     </Card>
@@ -556,57 +557,30 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               </div>
             </section>
 
-            {/* 8. REAL-WORLD APPLICATIONS */}
-            <section id="applications" className="space-y-4">
+            {/* Personal Study Notes */}
+            <section id="scratchpad" className="space-y-3">
               <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                8. Real-World Engineering Applications
+                {sectionIndex("scratchpad")}. My Notes
               </h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {material.realWorldApplications.map((app, aIdx) => (
-                  <div
-                    key={aIdx}
-                    className="p-4 rounded-lg bg-card border border-border text-xs sm:text-sm text-foreground font-medium flex items-start gap-3"
-                  >
-                    <span className="font-mono text-xs text-primary mt-0.5 shrink-0">—</span>
-                    <span>{app}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* 9. STUDENT STUDY SCRATCHPAD */}
-            <section id="scratchpad" className="space-y-4">
-              <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                9. My Personal Study Scratchpad
-              </h2>
-
-              <Card className="rounded-lg bg-card border border-border shadow-none p-6 space-y-4">
-                <div className="space-y-1">
-                  <h4 className="font-bold text-sm text-foreground font-heading">
-                    Persistent Revision Notes
-                  </h4>
-                  <p className="text-xs text-muted-foreground">
-                    Any notes, formulas, or reminders you write here are automatically saved to your browser session.
-                  </p>
-                </div>
-
+              <Card className="rounded-lg bg-card border border-border shadow-none p-5 space-y-3">
+                <p className="text-xs text-muted-foreground">
+                  Saved locally in your browser for quick revision.
+                </p>
                 <Textarea
-                  rows={8}
+                  rows={5}
                   value={studentNotes}
                   onChange={(e) => setStudentNotes(e.target.value)}
-                  placeholder="Write your personal study summary, notes, or examination pointers here..."
-                  className="w-full text-sm font-sans p-4 rounded-md bg-background border-border focus:ring-1 focus:ring-primary focus:border-primary leading-relaxed"
+                  placeholder="Write your revision notes or key formulas here..."
+                  className="w-full text-sm font-sans p-3.5 rounded-md bg-background border-border focus:ring-1 focus:ring-primary focus:border-primary leading-relaxed"
                 />
-
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-muted-foreground font-mono tabular-nums">
-                    {studentNotes.length} characters
+                    {studentNotes.length} chars
                   </span>
                   <div className="flex items-center gap-2">
                     {savedNoteMsg && (
                       <span className="text-xs text-primary font-medium flex items-center gap-1">
-                        <Check className="h-3.5 w-3.5" /> Notes Saved
+                        <Check className="h-3.5 w-3.5" /> Saved
                       </span>
                     )}
                     <Button
@@ -621,35 +595,32 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               </Card>
             </section>
 
-            {/* BOTTOM CALLOUT: SIMULATOR & RELATED */}
-            <div className="p-6 sm:p-8 rounded-lg bg-card border border-border flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="space-y-2 text-center sm:text-left">
-                <span className="text-xs font-mono uppercase font-semibold text-primary tracking-widest">
-                  Hands-On Interactive Practice
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground font-heading">
-                  Ready to test your practical understanding?
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-                  Jump directly into our visualizer engine to step through algorithms with animated memory pointers and live execution testcases.
-                </p>
-              </div>
+            {/* Minimal Bottom Navigation */}
+            <div className="pt-6 border-t border-border flex flex-wrap items-center justify-between gap-3">
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md border-border text-foreground hover:bg-muted gap-1.5"
+                asChild
+              >
+                <Link href="/resources">
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Back to Resource Vault</span>
+                </Link>
+              </Button>
 
-              <div className="flex items-center gap-3 shrink-0">
-                {material.simulatorUrl && (
-                  <Button size="lg" className="h-10 px-5 font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-2" asChild>
-                    <Link href={material.simulatorUrl}>
-                      <Play className="h-4 w-4" />
-                      <span>Open Virtual Lab</span>
-                    </Link>
-                  </Button>
-                )}
-                <Button size="lg" variant="outline" className="h-10 px-5 font-medium rounded-md border-border text-foreground hover:bg-muted" asChild>
-                  <Link href="/resources">
-                    <span>Back to Vault</span>
+              {material.simulatorUrl && (
+                <Button
+                  size="sm"
+                  className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5"
+                  asChild
+                >
+                  <Link href={material.simulatorUrl}>
+                    <Play className="h-3.5 w-3.5" />
+                    <span>Open Virtual Lab</span>
                   </Link>
                 </Button>
-              </div>
+              )}
             </div>
           </div>
         </div>
