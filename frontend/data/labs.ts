@@ -964,28 +964,210 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ",
-      title: "Machine Learning Masterclass in Tamil & Bilingual Track",
-      description: "Complete machine learning series covering supervised learning, Candidate Elimination, ID3 Decision Trees, Backpropagation, Naïve Bayes, Bayesian Networks, EM vs K-Means, and k-NN.",
-      duration: "8h 15m (16 Chapters)",
-      channel: "Machine Learning Tamil",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Introduction to Machine Learning Paradigms", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ", category: "ML Foundations" },
-        { time: "12:45", seconds: 765, title: "Supervised vs Unsupervised vs Reinforcement Learning", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=765s", category: "ML Foundations" },
-        { time: "28:10", seconds: 1690, title: "Feature Engineering & Data Preprocessing", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=1690s", category: "ML Foundations" },
-        { time: "45:20", seconds: 2720, title: "Find-S Algorithm & Concept Space", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=2720s", category: "Concept Learning" },
-        { time: "1:08:15", seconds: 4095, title: "Candidate Elimination Algorithm & Version Spaces", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=4095s", category: "Concept Learning" },
-        { time: "1:35:40", seconds: 5740, title: "Decision Tree Representation & ID3 Algorithm", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=5740s", category: "Decision Trees" },
-        { time: "2:05:10", seconds: 7510, title: "Entropy, Information Gain & Overfitting Avoidance", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=7510s", category: "Decision Trees" },
-        { time: "2:38:25", seconds: 9505, title: "Multilayer Perceptrons & Forward Propagation", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=9505s", category: "Neural Networks" },
-        { time: "3:15:50", seconds: 11750, title: "Backpropagation Algorithm & Gradient Descent", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=11750s", category: "Neural Networks" },
-        { time: "3:52:10", seconds: 13930, title: "Naïve Bayes Classifier & Laplace Smoothing", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=13930s", category: "Probabilistic Models" },
-        { time: "4:25:35", seconds: 15935, title: "Bayesian Belief Networks & Disease Diagnosis", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=15935s", category: "Probabilistic Models" },
-        { time: "5:02:40", seconds: 18160, title: "Expectation Maximization (EM) vs K-Means", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=18160s", category: "Clustering & Instance" },
-        { time: "5:36:15", seconds: 20175, title: "K-Nearest Neighbors (k-NN) Classification", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=20175s", category: "Clustering & Instance" },
-        { time: "6:08:50", seconds: 22130, title: "Locally Weighted Regression (LWR)", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=22130s", category: "Clustering & Instance" },
-        { time: "6:42:20", seconds: 24140, title: "Model Evaluation: Cross-Validation & ROC Curves", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=24140s", category: "Model Evaluation" },
-        { time: "7:15:00", seconds: 26100, title: "End-to-End ML Pipeline & Model Deployment", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=26100s", category: "Model Evaluation" }
+      "url": "https://www.youtube-nocookie.com/embed/eSLT-WvTrj0",
+      "title": "Deep Learning Complete Tamil Lecture Suite (AD8481)",
+      "description": "Complete Tamil Deep Learning lecture suite featuring UNIQ Technologies, Sivanu Jan, Adi Explains, Data Science with Keerthi, AI with Akash, Murugan Tech World, BTree Systems, Aaivu, Codehunters Academy, and KaaShiv InfoTech.",
+      "duration": "22 Verified Tamil DL Modules",
+      "channel": "UNIQ Technologies, Adi Explains, Sivanu Jan, Data Science with Keerthi & More",
+      "timestamps": [
+        {
+          "time": "TA 1",
+          "seconds": 0,
+          "title": "Deep Learning Basics Full Course (Tamil)",
+          "url": "https://www.youtube.com/watch?v=eSLT-WvTrj0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eSLT-WvTrj0",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "UNIQ Technologies — Deep Learning Basics You Should Known in 2025 | Deep Learning Tutorial for Beginners | in தமிழ் (1h 33m): 1h 33m Tamil introduction covering ANN, CNN, RNN, TensorFlow & Keras."
+        },
+        {
+          "time": "TA 2",
+          "seconds": 0,
+          "title": "Deep Learning vs Machine Learning (Tamil)",
+          "url": "https://www.youtube.com/watch?v=deMXkt-nuIs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/deMXkt-nuIs",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "KaaShiv InfoTech — 🧠 Deep Learning VS 🤖 Machine Learning | Deep Learning Tutorial for Beginners in Tamil #deeplearning (6m 22s): When and why deep neural networks outperform classical ML."
+        },
+        {
+          "time": "TA 3",
+          "seconds": 0,
+          "title": "Artificial Neural Network (ANN) Basics (Tamil)",
+          "url": "https://www.youtube.com/watch?v=TdwZ9IDPpvs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/TdwZ9IDPpvs",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "Sivanu Jan — Artificial Neural Network in Tamil | Neural Network Tamil #2 (5m 58s): Perceptrons, weights, bias, and hidden-layer forward pass."
+        },
+        {
+          "time": "TA 4",
+          "seconds": 0,
+          "title": "Backpropagation & Training Neural Networks (Tamil)",
+          "url": "https://www.youtube.com/watch?v=9m-nb31oBhg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9m-nb31oBhg",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "Adi Explains — Backpropagation in Deep learning | Train a neural network | Deep learning for beginners | in Tamil (34m 05s): Loss functions, gradient descent, and backpropagation math."
+        },
+        {
+          "time": "TA 5",
+          "seconds": 0,
+          "title": "Introduction to TensorFlow (Tamil)",
+          "url": "https://www.youtube.com/watch?v=GExi5PDCjyg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GExi5PDCjyg",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "Sivanu Jan — What is Tensorflow in Tamil | Deep Learning Tutorial Tamil (10m 10s): Tensors, graphs, and TensorFlow deep learning workflow."
+        },
+        {
+          "time": "TA 6",
+          "seconds": 0,
+          "title": "Neural Network Code: TensorFlow + Keras + Python (Tamil)",
+          "url": "https://www.youtube.com/watch?v=XiH1qcEr9bQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/XiH1qcEr9bQ",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "SomethingTalk1 -  AI Meets Engineering Thinking — Neural Network Code in Tamil | TensorFlow + Keras + Python Explained | Discussion with Ashok (19m 43s): Hands-on Python coding of a neural network with Keras."
+        },
+        {
+          "time": "TA 7",
+          "seconds": 0,
+          "title": "PyTorch Tutorial for Beginners (Tamil)",
+          "url": "https://www.youtube.com/watch?v=CTl3Nr-9-Ko",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/CTl3Nr-9-Ko",
+          "category": "1. Foundations & Frameworks (Tamil)",
+          "description": "Sivanu Jan — Pytorch Tutorial for beginners Tamil | Pytorch Tutorial in Tamil #1 (15m 51s): Getting started with PyTorch tensors and autograd."
+        },
+        {
+          "time": "TA 8",
+          "seconds": 0,
+          "title": "Types of Neural Networks: FNN, CNN & RNN (Tamil)",
+          "url": "https://www.youtube.com/watch?v=g6KrVPLxOto",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/g6KrVPLxOto",
+          "category": "2. CNN & Transfer Learning (Tamil)",
+          "description": "Codehunters Academy — 🧠 Types of Neural Networks Explained in Tamil | FNN, CNN & RNN Made Simple (18m 39s): Architectural comparison across feedforward, convolutional, and recurrent nets."
+        },
+        {
+          "time": "TA 9",
+          "seconds": 0,
+          "title": "CNN Explained: Convolution, Filters, Stride & Padding (Tamil)",
+          "url": "https://www.youtube.com/watch?v=GM1Px6btcVU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GM1Px6btcVU",
+          "category": "2. CNN & Transfer Learning (Tamil)",
+          "description": "Adi Explains — CNN Explained in Tamil | Learn Convolution, Filters, Stride & Padding | Deep Learning | Adi Explains (27m 31s): Step-by-step convolution arithmetic and pooling layers."
+        },
+        {
+          "time": "TA 10",
+          "seconds": 0,
+          "title": "CNN Architecture — Anna Univ AD3501 (Tamil)",
+          "url": "https://www.youtube.com/watch?v=wZeA60XmNfE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/wZeA60XmNfE",
+          "category": "2. CNN & Transfer Learning (Tamil)",
+          "description": "Murugan Tech World — Convolutional Neural Network(CNN) in deep learning tamil||AD3501||AI&DS||Anna university. (9m 15s): Exam-aligned CNN walkthrough for AI&DS students."
+        },
+        {
+          "time": "TA 11",
+          "seconds": 0,
+          "title": "Transfer Learning Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=utOegnU6xek",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/utOegnU6xek",
+          "category": "2. CNN & Transfer Learning (Tamil)",
+          "description": "Aaivu — Transfer Learning in Tamil | Machine Learning | Subendrarajah Shangavi (9m 38s): Reusing pretrained neural networks for downstream vision/NLP tasks."
+        },
+        {
+          "time": "TA 12",
+          "seconds": 0,
+          "title": "Recurrent Neural Networks (RNN) Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=QJs4HDIY7P0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/QJs4HDIY7P0",
+          "category": "3. RNN, LSTM & Seq2Seq NLP (Tamil)",
+          "description": "Adi Explains — RNN in Tamil | Recurrent Neural Networks Explained | Deep Learning Tamil Tutorial (27m 50s): Hidden states, sequence recurrence, and language modeling."
+        },
+        {
+          "time": "TA 13",
+          "seconds": 0,
+          "title": "LSTM Networks Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=0jUfBUEFCjU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/0jUfBUEFCjU",
+          "category": "3. RNN, LSTM & Seq2Seq NLP (Tamil)",
+          "description": "Adi Explains — What is LSTM? | LSTM Explained in Tamil | Deep Learning Tamil Tutorial for Beginners | Adi Explains (12m 55s): Cell state and forget/input/output gates in Tamil."
+        },
+        {
+          "time": "TA 14",
+          "seconds": 0,
+          "title": "LSTM Deep Dive — Part 1 (Tamil)",
+          "url": "https://www.youtube.com/watch?v=LJW4YWFSyRI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/LJW4YWFSyRI",
+          "category": "3. RNN, LSTM & Seq2Seq NLP (Tamil)",
+          "description": "Chill and Grow — Deep Learning in Tamil | LSTM 1 | Deep Learning for Beginners | Part 12 (8m 34s): Additional Tamil intuition on long short-term memory cells."
+        },
+        {
+          "time": "TA 15",
+          "seconds": 0,
+          "title": "Encoder-Decoder (Seq2Seq) Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=SM_wuF53TCI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/SM_wuF53TCI",
+          "category": "3. RNN, LSTM & Seq2Seq NLP (Tamil)",
+          "description": "Data Science with Keerthi — Encoder Decoder (Seq2Seq) Explained Tamil | Deep Learning | NLP Tutorial #neuralnetworks #aiintamil (23m 15s): Context vectors and sequence-to-sequence translation architecture."
+        },
+        {
+          "time": "TA 16",
+          "seconds": 0,
+          "title": "Attention Mechanism — Theory, Math & Intuition (Tamil)",
+          "url": "https://www.youtube.com/watch?v=gr5rcgAMe2Y",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/gr5rcgAMe2Y",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "Data Science with Keerthi — Attention Mechanism | Complete Theory + Mathematics + Intuition | Tamil #deeplearning #aiintamil (19m 13s): Why attention fixes the Seq2Seq bottleneck, with full equations."
+        },
+        {
+          "time": "TA 17",
+          "seconds": 0,
+          "title": "Autoencoders Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=m_FiMEg5coE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/m_FiMEg5coE",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "Adi Explains — Autoencoders Explained in Tamil | Machine Learning & Deep Learning Concepts | Adi Explains (20m 25s): Vanilla, sparse, denoising, and variational autoencoders."
+        },
+        {
+          "time": "TA 18",
+          "seconds": 0,
+          "title": "Autoencoder Project: Image Compression (Tamil)",
+          "url": "https://www.youtube.com/watch?v=MHAZixwf1so",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/MHAZixwf1so",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "Adi Explains — Image Compression Project in Tamil | Autoencoder |  Deep Learning Tutorial in Tamil | Adi Explains (17m 57s): Hands-on autoencoder compression project walkthrough."
+        },
+        {
+          "time": "TA 19",
+          "seconds": 0,
+          "title": "Complete Transformer Architecture Tutorial (Tamil)",
+          "url": "https://www.youtube.com/watch?v=t7AsJJ-yff0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/t7AsJJ-yff0",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "AI with Akash — 🔥 Complete Transformer Tutorial | Explained in Tamil | Basics to Advanced | ChatGPT | Claude | GenAI (3h 15m): 3h 15m Tamil masterclass: self-attention, QKV, GPT, MoE, and LLMs."
+        },
+        {
+          "time": "TA 20",
+          "seconds": 0,
+          "title": "GPT Decoder-Only Transformer from Scratch (Tamil)",
+          "url": "https://www.youtube.com/watch?v=k9X59y_D4Zk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/k9X59y_D4Zk",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "Data Science with Keerthi — GPT Architecture from Scratch | Decoder-Only Transformer,  Masked Attention in Tamil #beginners (28m 49s): Causal masked attention and decoder blocks explained in Tamil."
+        },
+        {
+          "time": "TA 21",
+          "seconds": 0,
+          "title": "Generative Adversarial Networks (GAN) Explained (Tamil)",
+          "url": "https://www.youtube.com/watch?v=3Goc7AV3bFI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/3Goc7AV3bFI",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "BTree Systems — Generative Adversarial Networks In Tamil | GAN Explained In Tamil (12m 44s): Generator vs Discriminator minimax game and synthetic image generation."
+        },
+        {
+          "time": "TA 22",
+          "seconds": 0,
+          "title": "GAN — Anna Univ AD3501 Unit 5 (Tamil)",
+          "url": "https://www.youtube.com/watch?v=7WhgDiZLLZ8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7WhgDiZLLZ8",
+          "category": "4. Autoencoders, Transformers & GANs (Tamil)",
+          "description": "Murugan Tech World — Generative Adversarial Network (GAN) in deep learning tamil||AD3501||Unit-5||AI&DS||Anna university. (8m 37s): Curriculum-aligned GAN deep learning lecture in Tamil."
+        }
       ]
     },
     playlists: [
