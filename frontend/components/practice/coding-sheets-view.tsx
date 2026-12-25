@@ -1,21 +1,29 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   CodingProblem,
   CODING_PROBLEMS,
   CODING_SHEETS_META,
-  SheetType,
-  DifficultyLevel
+  SheetType
 } from "@/data/coding-sheets";
+import type { DoocsLanguage, DoocsSolution } from "@/data/doocs-solutions";
 import { useAuth } from "@/context/auth-context";
 import { NotesDialog } from "@/components/practice/notes-dialog";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription
+} from "@/components/ui/sheet";
 import {
   CheckCircle2,
   Circle,
@@ -24,23 +32,69 @@ import {
   Search,
   BookOpen,
   FileText,
-  Trophy,
-  Filter,
-  Layers,
-  Code2,
-  Database,
-  Building2,
   Zap,
   Globe,
-  Terminal,
-  BookmarkCheck,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  Code2,
+  Copy,
   Check,
-  Edit3
+  Clock,
+  HardDrive,
+  Lightbulb,
+  RotateCcw,
+  Save,
+  Sparkles,
+  Trash2
 } from "lucide-react";
+
+const LANGUAGE_LABELS: Record<DoocsLanguage, string> = {
+  python: "Python 3",
+  java: "Java",
+  cpp: "C++",
+  sql: "MySQL"
+};
+
+const SHEET_ACCENTS: Record<
+  SheetType,
+  {
+    activeBorder: string;
+    activeBadge: string;
+    activeDot: string;
+    bar: string;
+    tag: string;
+  }
+> = {
+  "top-interview-150": {
+    activeBorder:
+      "border-indigo-600 dark:border-indigo-500 ring-2 ring-indigo-500/20 shadow-md shadow-indigo-950/5",
+    activeBadge:
+      "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/80",
+    activeDot: "bg-indigo-600 dark:bg-indigo-400",
+    bar: "[&>div]:bg-indigo-600 dark:[&>div]:bg-indigo-500",
+    tag: "Core DSA"
+  },
+  "leetcode-75": {
+    activeBorder:
+      "border-emerald-600 dark:border-emerald-500 ring-2 ring-emerald-500/20 shadow-md shadow-emerald-950/5",
+    activeBadge:
+      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/80",
+    activeDot: "bg-emerald-600 dark:bg-emerald-400",
+    bar: "[&>div]:bg-emerald-600 dark:[&>div]:bg-emerald-500",
+    tag: "High-Signal"
+  },
+  "sql-50": {
+    activeBorder:
+      "border-amber-500 dark:border-amber-400 ring-2 ring-amber-500/20 shadow-md shadow-amber-950/5",
+    activeBadge:
+      "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/80",
+    activeDot: "bg-amber-500 dark:bg-amber-400",
+    bar: "[&>div]:bg-amber-500 dark:[&>div]:bg-amber-400",
+    tag: "Database SQL"
+  }
+};
 
 export function CodingSheetsView() {
   const [mounted, setMounted] = useState(false);
@@ -62,9 +116,93 @@ export function CodingSheetsView() {
 
   const [activeNoteProblem, setActiveNoteProblem] = useState<CodingProblem | null>(null);
 
-  const completedSet = useMemo(() => new Set(student?.completedProblems || []), [student?.completedProblems]);
-  const starredSet = useMemo(() => new Set(student?.starredProblems || []), [student?.starredProblems]);
-  const notesMap = useMemo(() => student?.problemNotes || {}, [student?.problemNotes]);
+  // Doocs Notes & Solution Drawer state (lazy-loaded on first open)
+  const [activeSolutionProblem, setActiveSolutionProblem] = useState<CodingProblem | null>(null);
+  const [drawerTab, setDrawerTab] = useState<"solution" | "notes">("solution");
+  const [doocsData, setDoocsData] = useState<Record<string, DoocsSolution> | null>(null);
+  const [doocsLoading, setDoocsLoading] = useState(false);
+  const [selectedLang, setSelectedLang] = useState<DoocsLanguage>("python");
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [drawerNoteText, setDrawerNoteText] = useState("");
+  const [drawerNoteSaved, setDrawerNoteSaved] = useState(false);
+  const doocsLoadStarted = useRef(false);
+
+  const completedSet = useMemo(
+    () => new Set(mounted ? student?.completedProblems || [] : []),
+    [mounted, student?.completedProblems]
+  );
+  const starredSet = useMemo(
+    () => new Set(mounted ? student?.starredProblems || [] : []),
+    [mounted, student?.starredProblems]
+  );
+  const notesMap = useMemo(
+    () => (mounted ? student?.problemNotes || {} : {}),
+    [mounted, student?.problemNotes]
+  );
+
+  // Load doocs solutions bundle on demand when drawer opens
+  useEffect(() => {
+    if (!activeSolutionProblem || doocsData || doocsLoadStarted.current) return;
+    doocsLoadStarted.current = true;
+    setDoocsLoading(true);
+    import("@/data/doocs-solutions")
+      .then((mod) => {
+        setDoocsData(mod.DOOCS_SOLUTIONS);
+      })
+      .finally(() => {
+        setDoocsLoading(false);
+      });
+  }, [activeSolutionProblem, doocsData]);
+
+  const activeDoocsSolution = useMemo(() => {
+    if (!activeSolutionProblem || !doocsData) return null;
+    return doocsData[activeSolutionProblem.slug] || null;
+  }, [activeSolutionProblem, doocsData]);
+
+  const availableLanguages = useMemo<DoocsLanguage[]>(() => {
+    if (!activeDoocsSolution) return [];
+    const order: DoocsLanguage[] = activeSolutionProblem?.sheet.includes("sql-50")
+      ? ["sql", "python"]
+      : ["python", "java", "cpp", "sql"];
+    return order.filter((lang) => Boolean(activeDoocsSolution.code[lang]));
+  }, [activeDoocsSolution, activeSolutionProblem]);
+
+  useEffect(() => {
+    if (availableLanguages.length > 0 && !availableLanguages.includes(selectedLang)) {
+      setSelectedLang(availableLanguages[0]);
+    }
+  }, [availableLanguages, selectedLang]);
+
+  useEffect(() => {
+    if (!activeSolutionProblem) return;
+    setDrawerNoteText(notesMap[activeSolutionProblem.id]?.note || "");
+    setDrawerNoteSaved(false);
+    setCopiedCode(false);
+  }, [activeSolutionProblem, notesMap]);
+
+  const openSolutionDrawer = (problem: CodingProblem, initialTab: "solution" | "notes" = "solution") => {
+    setActiveSolutionProblem(problem);
+    setDrawerTab(initialTab);
+    setCopiedCode(false);
+    setDrawerNoteSaved(false);
+  };
+
+  const handleCopyCode = async (codeText: string) => {
+    try {
+      await navigator.clipboard.writeText(codeText);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
+  };
+
+  const handleSaveDrawerNote = () => {
+    if (!activeSolutionProblem) return;
+    saveProblemNote(activeSolutionProblem.id, drawerNoteText);
+    setDrawerNoteSaved(true);
+    setTimeout(() => setDrawerNoteSaved(false), 1500);
+  };
 
   const sheetProblems = useMemo(() => {
     return CODING_PROBLEMS.filter((p) => p.sheet.includes(activeSheet));
@@ -75,6 +213,37 @@ export function CodingSheetsView() {
     sheetProblems.forEach((p) => set.add(p.category));
     return ["ALL", ...Array.from(set)];
   }, [sheetProblems]);
+
+  const companies = useMemo(() => {
+    const counts = new Map<string, number>();
+    sheetProblems.forEach((p) => {
+      const seen = new Set([...p.productCompanies, ...p.serviceCompanies]);
+      seen.forEach((c) => counts.set(c, (counts.get(c) || 0) + 1));
+    });
+    return [
+      "ALL",
+      ...Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 18)
+        .map(([name]) => name)
+    ];
+  }, [sheetProblems]);
+
+  const hasActiveFilters =
+    searchQuery.trim().length > 0 ||
+    selectedCategory !== "ALL" ||
+    selectedDifficulty !== "ALL" ||
+    selectedStatus !== "ALL" ||
+    selectedCompany !== "ALL";
+
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("ALL");
+    setSelectedDifficulty("ALL");
+    setSelectedStatus("ALL");
+    setSelectedCompany("ALL");
+    setCurrentPage(1);
+  };
 
   const filteredProblems = useMemo(() => {
     return sheetProblems.filter((p) => {
@@ -89,13 +258,8 @@ export function CodingSheetsView() {
         if (!matchesTitle && !matchesCat && !matchesNum && !matchesCompany) return false;
       }
 
-      if (selectedCategory !== "ALL" && p.category !== selectedCategory) {
-        return false;
-      }
-
-      if (selectedDifficulty !== "ALL" && p.difficulty !== selectedDifficulty) {
-        return false;
-      }
+      if (selectedCategory !== "ALL" && p.category !== selectedCategory) return false;
+      if (selectedDifficulty !== "ALL" && p.difficulty !== selectedDifficulty) return false;
 
       if (selectedStatus === "SOLVED" && !completedSet.has(p.id)) return false;
       if (selectedStatus === "UNSOLVED" && completedSet.has(p.id)) return false;
@@ -124,7 +288,6 @@ export function CodingSheetsView() {
   const totalItems = filteredProblems.length;
   const effectivePageSize = pageSize === -1 ? totalItems : pageSize;
   const totalPages = Math.max(1, Math.ceil(totalItems / (effectivePageSize || 1)));
-
   const validPage = Math.min(Math.max(1, currentPage), totalPages);
 
   const paginatedProblems = useMemo(() => {
@@ -178,88 +341,129 @@ export function CodingSheetsView() {
   }, [sheetProblems, completedSet, starredSet]);
 
   const currentMeta = CODING_SHEETS_META[activeSheet];
+  const currentAccent = SHEET_ACCENTS[activeSheet];
 
   return (
     <div className="space-y-6">
       {/* ============================================================== */}
-      {/* 1. HERO HEADER & SHEET SELECTOR TABS                           */}
+      {/* 1. HERO HEADER & STUDY PLAN SELECTOR                           */}
       {/* ============================================================== */}
       <div className="space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <Badge variant="outline" className="text-xs font-mono uppercase bg-[#1e88e5]/10 text-[#1e88e5] border-[#1e88e5]/30">
-                DSA Coding Practice &amp; Interview Roadmaps
-              </Badge>
-              <Badge variant="secondary" className="text-xs font-mono">
-                Official Department Curriculum
-              </Badge>
+        <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-br from-slate-50 via-white to-indigo-50/40 dark:from-slate-950 dark:via-slate-900/95 dark:to-indigo-950/30 p-5 sm:p-6 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge
+                  variant="outline"
+                  className="text-[11px] font-mono uppercase tracking-wide bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800"
+                >
+                  Official LeetCode Study Plans
+                </Badge>
+                <Badge
+                  variant="outline"
+                  className="text-[11px] font-mono bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/80"
+                >
+                  <Sparkles className="h-3 w-3 mr-1" />
+                  doocs/leetcode Notes &amp; Solutions
+                </Badge>
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-black font-heading tracking-tight text-slate-900 dark:text-slate-50">
+                Master Coding Interview Sheets
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+                Verified 100% parity with official Top Interview 150, LeetCode 75, and Top SQL 50 manifests — enriched with key intuition, complexity analysis, multi-language reference solutions, company tags, bookmarks, and personal revision notes.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black font-heading tracking-tight text-foreground">
-              Master Coding Interview Sheets
-            </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-3xl mt-1">
-              Structured interview practice roadmaps with Product (Tier-1) &amp; Service companies tags, difficulty ratings (7.0 - 9.9), revision bookmarks, personal notes taking, and direct problem links.
-            </p>
-          </div>
 
-          {/* Quick Stats Capsule */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-card border border-border/80 shadow-xs flex items-center gap-4 sm:gap-5 min-w-[240px]">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-muted-foreground block font-mono">
-                Sheet Progress
-              </span>
-              <span className="text-xl sm:text-2xl font-black text-foreground font-mono">
-                {stats.solved} / {stats.total}
-              </span>
-            </div>
-            <div className="flex-1 space-y-1.5">
-              <div className="flex justify-between text-xs font-bold font-mono">
-                <span className="text-[#1e88e5]">{stats.percent}% Completed</span>
-                <span className="text-amber-500 font-normal flex items-center gap-1">
-                  <Bookmark className="h-3 w-3 fill-current" /> {stats.starredCount} Saved
+            {/* Progress Capsule */}
+            <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col gap-3 min-w-[270px] shrink-0">
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block font-mono">
+                    Active Sheet Progress
+                  </span>
+                  <span className="text-2xl font-black text-slate-900 dark:text-slate-50 font-mono tabular-nums">
+                    {stats.solved}
+                    <span className="text-sm font-semibold text-slate-400 dark:text-slate-500">
+                      {" "}/ {stats.total}
+                    </span>
+                  </span>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold font-mono tabular-nums bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800">
+                  {stats.percent}%
                 </span>
               </div>
-              <Progress value={stats.percent} className="h-2 bg-muted accent-[#1e88e5]" />
+              <Progress
+                value={stats.percent}
+                className={`h-2 bg-slate-200/80 dark:bg-slate-800 ${currentAccent.bar}`}
+              />
+              <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  {stats.total - stats.solved} remaining
+                </span>
+                <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
+                  <Bookmark className="h-3 w-3 fill-current" />
+                  {stats.starredCount} starred
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
         {/* Master Sheet Switcher Tabs */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {(["top-interview-150", "leetcode-75", "sql-50"] as SheetType[]).map((sheetKey) => {
             const meta = CODING_SHEETS_META[sheetKey];
+            const accent = SHEET_ACCENTS[sheetKey];
             const isActive = activeSheet === sheetKey;
+            const sheetCount = CODING_PROBLEMS.filter((p) => p.sheet.includes(sheetKey)).length;
+            const sheetSolved = CODING_PROBLEMS.filter(
+              (p) => p.sheet.includes(sheetKey) && completedSet.has(p.id)
+            ).length;
+
             return (
               <button
                 key={sheetKey}
+                type="button"
                 onClick={() => {
                   setActiveSheet(sheetKey);
                   setSelectedCategory("ALL");
+                  setSelectedCompany("ALL");
                   setCurrentPage(1);
                 }}
-                className={`p-3.5 sm:p-4 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer ${
+                className={`p-4 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between gap-2.5 cursor-pointer ${
                   isActive
-                    ? "bg-card border-[#1e88e5] shadow-md ring-2 ring-[#1e88e5]/20"
-                    : "bg-card/50 border-border/70 hover:border-border hover:bg-card"
+                    ? `bg-white dark:bg-slate-900 ${accent.activeBorder}`
+                    : "bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/80 dark:border-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-900/70"
                 }`}
               >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <Badge
-                      variant="outline"
-                      className={`text-[10px] font-mono font-bold ${
-                        isActive ? "bg-[#1e88e5]/10 text-[#1e88e5] border-[#1e88e5]/30" : "text-muted-foreground"
-                      }`}
-                    >
-                      {meta.badge}
-                    </Badge>
+                <div className="flex items-center justify-between gap-2">
+                  <Badge
+                    variant="outline"
+                    className={`text-[10px] font-mono font-bold uppercase tracking-wide ${
+                      isActive
+                        ? accent.activeBadge
+                        : "text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700"
+                    }`}
+                  >
+                    {accent.tag} · {sheetCount} Qs
+                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-mono font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+                      {sheetSolved}/{sheetCount}
+                    </span>
                     {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-[#1e88e5]" />
+                      <span className={`h-2 w-2 rounded-full ${accent.activeDot}`} />
                     )}
                   </div>
-                  <h3 className="font-bold text-sm text-foreground">{meta.title}</h3>
-                  <p className="text-xs text-muted-foreground line-clamp-1">{meta.description}</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-slate-50">
+                    {meta.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                    {meta.description}
+                  </p>
                 </div>
               </button>
             );
@@ -268,9 +472,9 @@ export function CodingSheetsView() {
       </div>
 
       {/* ============================================================== */}
-      {/* 2. LEARNING & CODING PLATFORMS INTEGRATION BAR (NO TUF)         */}
+      {/* 2. VERIFIED STUDY & PRACTICE HUBS BAR                          */}
       {/* ============================================================== */}
-      <Card className="border-border/80 bg-gradient-to-r from-card via-muted/20 to-card p-3.5 sm:p-4 rounded-2xl shadow-xs">
+      <Card className="border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60 p-3.5 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="p-2 rounded-xl bg-primary/10 text-primary shrink-0">
