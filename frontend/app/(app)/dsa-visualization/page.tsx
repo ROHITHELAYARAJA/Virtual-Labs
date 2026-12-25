@@ -515,16 +515,20 @@ export default function DSAVisualizationPage() {
                           >
                             <div className="space-y-2.5">
                               {/* Card Top Row */}
-                              <div className="flex items-start justify-between gap-3">
+                              <div className="flex items-start justify-between gap-2.5">
                                 <Link
                                   href={item.href}
-                                  className="flex items-center gap-3 min-w-0 flex-1"
+                                  className="flex items-center gap-2.5 min-w-0 flex-1"
                                   title={`Open ${item.name}`}
                                 >
-                                  <div className="p-2 rounded-md bg-accent text-primary border border-primary/15 shrink-0">
+                                  <div
+                                    className={`p-2 rounded-md border shrink-0 ${tone.iconBox}`}
+                                  >
                                     <Icon className="h-4 w-4" />
                                   </div>
-                                  <h3 className="text-base font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-1 font-heading">
+                                  <h3
+                                    className={`text-[15px] font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] transition-colors line-clamp-1 font-heading ${tone.titleHover}`}
+                                  >
                                     {item.name}
                                   </h3>
                                 </Link>
@@ -544,8 +548,8 @@ export default function DSAVisualizationPage() {
                                   }
                                   className={`p-1.5 rounded-md border transition-colors shrink-0 cursor-pointer ${
                                     isDone
-                                      ? "bg-primary text-primary-foreground border-primary"
-                                      : "border-border text-muted-foreground hover:border-primary/40 hover:text-primary"
+                                      ? "bg-[#059669] text-white border-[#059669] hover:bg-emerald-700"
+                                      : "border-slate-200 dark:border-slate-700 text-slate-400 hover:border-[#059669]/50 hover:text-[#059669]"
                                   }`}
                                 >
                                   {isDone ? (
@@ -556,42 +560,52 @@ export default function DSAVisualizationPage() {
                                 </button>
                               </div>
 
-                              {/* Card Description */}
+                              {/* Tight Card Description */}
                               <Link
                                 href={item.href}
                                 className="block"
                                 title={`Open ${item.name}`}
                               >
-                                <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed line-clamp-2">
+                                <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-snug line-clamp-2">
                                   {item.description}
                                 </p>
                               </Link>
+
+                              {/* Scannable Complexity Pills */}
+                              <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+                                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">
+                                  T: {item.timeComplexity}
+                                </span>
+                                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-mono text-slate-600 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70">
+                                  S: {item.spaceComplexity}
+                                </span>
+                              </div>
                             </div>
 
                             {/* Card Bottom Actions */}
-                            <div className="pt-3.5 border-t border-border flex items-center justify-between gap-2">
+                            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                               <Button
                                 type="button"
                                 size="sm"
                                 variant="outline"
                                 onClick={() => setActiveQuizTopic(item)}
-                                className="h-8 px-3 text-xs font-medium gap-1.5 rounded-md border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+                                className="h-8 px-2.5 text-xs font-medium gap-1.5 rounded-md border-amber-200/80 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 text-[#B45309] dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-500/20 transition-colors cursor-pointer"
                                 title={`Take 5-question assessment on ${item.name}`}
                               >
-                                <Award className="h-3.5 w-3.5 text-primary" />
-                                <span>5-Q Quiz</span>
+                                <Award className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                                <span>Quiz</span>
                               </Button>
 
                               <Button
                                 asChild
                                 size="sm"
-                                className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground transition-colors group/btn cursor-pointer"
+                                className="h-8 px-3 text-xs font-semibold gap-1.5 rounded-md bg-[#4F46E5] hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white transition-colors group/btn cursor-pointer"
                               >
                                 <Link
                                   href={item.href}
                                   title={`Open ${item.name} visualizer`}
                                 >
-                                  <span>Open Visualizer</span>
+                                  <span>Visualize</span>
                                   <ArrowRight className="h-3.5 w-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
                                 </Link>
                               </Button>
@@ -611,19 +625,20 @@ export default function DSAVisualizationPage() {
       {/* Interactive 5-Question DSA Assessment Modal */}
       {activeQuizTopic && (
         <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0F172A]/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setActiveQuizTopic(null)}
         >
           <div
-            className="w-full max-w-4xl bg-card border border-border rounded-lg shadow-xl overflow-hidden my-8"
+            className="w-full max-w-4xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl overflow-hidden my-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-border bg-muted/40 flex items-center justify-between gap-3">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/90 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 flex-wrap min-w-0">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-accent text-primary border border-primary/20 text-xs font-mono">
-                  <Award className="h-3.5 w-3.5" /> 5-Question Assessment
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-50 text-[#B45309] border border-amber-200/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30 text-xs font-mono font-semibold">
+                  <Award className="h-3.5 w-3.5 text-[#D97706] dark:text-amber-400" />
+                  5-Q Quiz
                 </span>
-                <span className="font-semibold text-sm text-foreground font-heading truncate">
+                <span className="font-bold text-sm text-[#0F172A] dark:text-[#F8FAFC] font-heading truncate">
                   {activeQuizTopic.name}
                 </span>
               </div>
@@ -633,7 +648,7 @@ export default function DSAVisualizationPage() {
                 size="sm"
                 onClick={() => setActiveQuizTopic(null)}
                 aria-label="Close assessment modal"
-                className="h-8 w-8 p-0 rounded-md text-muted-foreground hover:text-foreground shrink-0"
+                className="h-8 w-8 p-0 rounded-md text-slate-500 hover:text-[#0F172A] dark:hover:text-[#F8FAFC] shrink-0"
               >
                 <X className="h-4 w-4" />
               </Button>
