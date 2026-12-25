@@ -223,14 +223,14 @@ export const LABS_DATA: Lab[] = [
         url: "https://www.youtube.com/watch?v=k6HOBjkUkE4",
         embedUrl: "https://www.youtube-nocookie.com/embed/k6HOBjkUkE4",
         language: "Tamil",
-        channel: "AI Coach John",
-        videoCount: "21 Chapters",
-        description: "Python, Pandas, Data Cleaning, Visualization, Statistics, Regression, and Deployment."
+        channel: "AI Coach John (Tamil)",
+        videoCount: "18h 20m (18 Technical Chapters)",
+        description: "Python, Pandas, Data Cleaning, Visualization, Statistics, Hypothesis Testing, Regression, Streamlit & K-Means."
       },
       {
-        title: "Python Data Science, NumPy & Pandas Complete Tutorial (English)",
-        url: "https://www.youtube.com/watch?v=QUT1VHiLmmI",
-        embedUrl: "https://www.youtube-nocookie.com/embed/QUT1VHiLmmI",
+        title: "Data Analyst Bootcamp (SQL, Tableau, Power BI, Python, Excel, Pandas)",
+        url: "https://www.youtube.com/watch?v=PSNXoAs2FtQ",
+        embedUrl: "https://www.youtube-nocookie.com/embed/PSNXoAs2FtQ",
         language: "English",
         channel: "FreeCodeCamp",
         videoCount: "Full Course",
