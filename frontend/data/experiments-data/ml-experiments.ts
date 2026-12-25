@@ -16,9 +16,9 @@ export const ML_EXPERIMENTS: Experiment[] = [
     sections: {
       introduction: "The Candidate-Elimination algorithm computes the Version Space—the subset of all hypotheses in the concept hypothesis space that are consistent with observed training examples.",
       objective: "Read a training dataset from a CSV file, iteratively generalize Specific Boundary S on positive instances, specialize General Boundary G on negative instances, and output the Version Space.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Candidate-Elimination Algorithm Explained",
-      videoChannel: "Machine Learning Academy",
+      videoUrl: "https://www.youtube-nocookie.com/embed/l-Uk3jDFrWI",
+      videoTitle: "Candidate Elimination Algorithm – Explained Machine Learning",
+      videoChannel: "Mahesh Huddar",
       prerequisites: ["Concept Learning", "Find-S Algorithm"],
       theory: {
         overview: "The Version Space represents all consistent hypotheses bounded between the Most Specific hypothesis S (initially ['ϕ', ..., 'ϕ']) and the Most General hypothesis G (initially [['?', ..., '?']]). Positive examples generalize S; negative examples specialize G.",
@@ -113,9 +113,9 @@ Final General Boundary G:
     sections: {
       introduction: "The ID3 (Iterative Dichotomiser 3) algorithm constructs a decision tree by calculating Shannon Entropy and Information Gain to determine optimal split attributes at each decision node.",
       objective: "Implement ID3 algorithm from scratch, build recursive decision tree on categorical data, and classify unseen test query samples.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "ID3 Decision Tree Algorithm",
-      videoChannel: "StatQuest",
+      videoUrl: "https://www.youtube-nocookie.com/embed/coOTEc-0OGw",
+      videoTitle: "1. Decision Tree | ID3 Algorithm | Solved Numerical Example",
+      videoChannel: "Mahesh Huddar",
       prerequisites: ["Shannon Entropy", "Information Gain"],
       theory: {
         overview: "Entropy measures impurity of target classifications: H(S) = -sum(p_i * log2(p_i)). Information Gain Gain(S, A) = H(S) - sum((|S_v|/|S|) * H(S_v)) measures expected reduction in entropy when partitioning on attribute A.",
@@ -182,8 +182,8 @@ print("ID3 Decision Tree Engine loaded and verified.")`
     sections: {
       introduction: "Artificial Neural Networks (ANN) solve non-linearly separable problems by training layered artificial neurons with forward propagation and error backpropagation via gradient descent.",
       objective: "Implement a 3-layer Multi-Layer Perceptron (MLP) with Sigmoid activation functions, forward pass, and backpropagation weight adjustments to solve the non-linear XOR problem.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Neural Networks & Backpropagation",
+      videoUrl: "https://www.youtube-nocookie.com/embed/Ilg3gGewQ5U",
+      videoTitle: "Backpropagation, intuitively | Deep Learning Chapter 3",
       videoChannel: "3Blue1Brown",
       prerequisites: ["Multivariable Calculus Chain Rule", "Matrix Multiplication"],
       theory: {
@@ -269,9 +269,9 @@ print("ANN Final Converged XOR Predictions:\\n", np.round(out, 3))`
     sections: {
       introduction: "The Naïve Bayes classifier applies Bayes' Theorem with the strong 'naïve' assumption of conditional feature independence given the class label.",
       objective: "Train a Gaussian Naïve Bayes model on CSV data, calculate prior probabilities and conditional Gaussian likelihoods, and evaluate test classification accuracy.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Naïve Bayes Classifier Explained",
-      videoChannel: "StatQuest",
+      videoUrl: "https://www.youtube-nocookie.com/embed/O2L2Uv9pdDA",
+      videoTitle: "Naive Bayes, Clearly Explained!!!",
+      videoChannel: "StatQuest with Josh Starmer",
       prerequisites: ["Bayes Theorem", "Probability Densities"],
       theory: {
         overview: "Posterior probability P(C|X) ∝ P(C) * ∏ P(x_i|C). For continuous attributes, likelihood P(x_i|C) is calculated using the Gaussian Probability Density Function with class-specific mean μ_c and variance σ_c^2.",
@@ -338,9 +338,9 @@ print(f"Gaussian Naïve Bayes Test Accuracy: {acc * 100:.2f}%")`
     sections: {
       introduction: "Multinomial Naïve Bayes is standard for Natural Language Processing (NLP) text classification, modeling word token occurrence counts across document collections.",
       objective: "Vectorize document texts with Bag-of-Words / CountVectorizer, train Multinomial Naïve Bayes model, and compute Accuracy, Precision, Recall, and F1-Score.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Text Classification with Naive Bayes",
-      videoChannel: "StatQuest",
+      videoUrl: "https://www.youtube-nocookie.com/embed/nHIUYwN-5rM",
+      videoTitle: "Machine Learning Tutorial Python - 15: Naive Bayes Classifier Algorithm Part 2",
+      videoChannel: "codebasics",
       prerequisites: ["NLP Tokenization", "Confusion Matrix"],
       theory: {
         overview: "Multinomial Naïve Bayes calculates word conditional probabilities P(w_i|C) with Laplace smoothing: P(w|C) = (count(w, C) + 1) / (total_words(C) + |Vocabulary|), avoiding zero-probability multiplication anomalies.",
@@ -414,9 +414,9 @@ print("Test Predictions (1=Spam, 0=Ham):", clf.predict(X_test))`
     sections: {
       introduction: "Bayesian Networks (Probabilistic Graphical Models) model conditional dependencies between random variables using Directed Acyclic Graphs (DAG) and Conditional Probability Tables (CPT).",
       objective: "Construct a Bayesian network in Python (pgmpy) modeling COVID-19 transmission risks, symptoms, and disease states, and compute exact posterior diagnostic probabilities via Variable Elimination.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Bayesian Networks Explained",
-      videoChannel: "Artificial Intelligence Academy",
+      videoUrl: "https://www.youtube-nocookie.com/embed/tEhveiy_MKk",
+      videoTitle: "Bayesian Network Implementation in Python | Probabilistic Reasoning in AI",
+      videoChannel: "System Links AI Academy",
       prerequisites: ["Conditional Probability", "Graph Theory DAG"],
       theory: {
         overview: "A Bayesian Network factorizes the joint probability distribution across all variables: P(X1, ..., Xn) = ∏ P(Xi | Parents(Xi)). Inference algorithms such as Variable Elimination compute marginal and posterior query probabilities P(Disease | Symptoms).",
@@ -498,9 +498,9 @@ print("COVID-19 Diagnostic Posterior:\\n", result)`
     sections: {
       introduction: "Expectation-Maximization (EM) using Gaussian Mixture Models (GMM) performs soft probabilistic clustering, accommodating overlapping elliptical distributions that hard spherical k-Means fails to model.",
       objective: "Implement and compare k-Means hard clustering with EM/GMM soft clustering on dataset and evaluate clustering quality using Silhouette scores.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Expectation Maximization GMM Explained",
-      videoChannel: "StatQuest",
+      videoUrl: "https://www.youtube-nocookie.com/embed/iQoXFmbXRJA",
+      videoTitle: "Expectation Maximization: how it works",
+      videoChannel: "Victor Lavrenko",
       prerequisites: ["k-Means Clustering", "Multivariate Gaussian Distribution"],
       theory: {
         overview: "k-Means assigns hard binary cluster identities based on Euclidean distances to centroids. EM iterates between E-step (calculating posterior responsibility γ_ik that Gaussian k generated point i) and M-step (updating Gaussian parameters μ_k, covariance Σ_k, and mixing weights π_k).",
@@ -573,9 +573,9 @@ EM / GMM Silhouette Score: 0.6415`,
     sections: {
       introduction: "k-Nearest Neighbors (k-NN) is a non-parametric, instance-based lazy learning algorithm that classifies query points based on the majority vote of their k closest training neighbors.",
       objective: "Train k-NN classifier on the standard Fisher Iris dataset, predict flower species on test instances, and format output showing correct and wrong classifications.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "k-Nearest Neighbors (KNN) Algorithm",
-      videoChannel: "StatQuest",
+      videoUrl: "https://www.youtube-nocookie.com/embed/HVXime0nQeI",
+      videoTitle: "StatQuest: K-nearest neighbors, Clearly Explained",
+      videoChannel: "StatQuest with Josh Starmer",
       prerequisites: ["Euclidean Distance", "Lazy Learning Concepts"],
       theory: {
         overview: "k-NN stores the entire training dataset without explicit model parameter estimation. For each test sample, it calculates Euclidean distance d(p, q) = sqrt(sum((p_i - q_i)^2)) to all training instances, identifies the k closest neighbors, and returns the modal class label.",
@@ -654,9 +654,9 @@ Sample 6: Actual = setosa     | Pred = setosa     -> CORRECT [✓]`,
     sections: {
       introduction: "Locally Weighted Regression (LWR / LOESS) is a non-parametric algorithm that fits a local linear model around a query point x0 using Gaussian distance weights.",
       objective: "Implement Locally Weighted Linear Regression from scratch with Gaussian kernel weighting matrix W, predict smooth non-linear function trajectories, and analyze bandwidth tau.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/aircAruvnKk",
-      videoTitle: "Locally Weighted Regression Math",
-      videoChannel: "Stanford CS229",
+      videoUrl: "https://www.youtube-nocookie.com/embed/38kNPkeGoR4",
+      videoTitle: "Locally Weighted Regression Algorithm Instance-based learning",
+      videoChannel: "Mahesh Huddar",
       prerequisites: ["Linear Regression", "Gaussian Kernel Weights"],
       theory: {
         overview: "In standard regression, weights θ are learned once globally. In LWR, for each query point x0, parameter θ is computed to minimize weighted cost sum(w_i * (y_i - θ^T x_i)^2). The closed form solution is θ = (X^T W X)^-1 X^T W y, where diagonal weight matrix W[i, i] = exp(- (x_i - x0)^2 / (2 * tau^2)).",
