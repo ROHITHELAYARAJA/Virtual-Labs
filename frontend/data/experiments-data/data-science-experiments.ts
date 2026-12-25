@@ -16,9 +16,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To explore the analytical features of MS-Excel including worksheet formatting, cell referencing, mathematical formulas, and data arrangement.",
       "objective": "To explore the analytical features of MS-Excel including worksheet formatting, cell referencing, mathematical formulas, and data arrangement.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Explore the Features of MS-Excel for Business Analytics",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/O1QfG5SXRkM",
+      "videoTitle": "Learn 80% of Data Analysis in Excel in Just 12 Minutes",
+      "videoChannel": "Kenji Explains",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -85,9 +85,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To perform numerical functions (MAX, MIN, AVG, SUM, SQRT, ROUND) and import/export business data across CSV, JSON, and XLSX formats.",
       "objective": "To perform numerical functions (MAX, MIN, AVG, SUM, SQRT, ROUND) and import/export business data across CSV, JSON, and XLSX formats.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Excel Numerical Functions and Multi-Format Data Import/Export",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/Y8xhrUa3KH4",
+      "videoTitle": "Excel Formulas and Functions | Full Course",
+      "videoChannel": "Kevin Stratvert",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -154,9 +154,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To compute descriptive statistics including Mean, Median, Mode, Variance, Standard Deviation, Skewness, and Kurtosis for business forecasting.",
       "objective": "To compute descriptive statistics including Mean, Median, Mode, Variance, Standard Deviation, Skewness, and Kurtosis for business forecasting.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Statistical Operations: Central Tendency, Dispersion, Skewness & Kurtosis",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/SplCk-t1BeA",
+      "videoTitle": "Descriptive Statistics: FULL Tutorial - Mean, Median, Mode, Variance & SD (With Examples)",
+      "videoChannel": "Grad Coach",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -223,9 +223,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To conduct hypothesis testing using One-Sample Z-Test, Independent Student's T-Test, and One-Way ANOVA to evaluate statistical significance.",
       "objective": "To conduct hypothesis testing using One-Sample Z-Test, Independent Student's T-Test, and One-Way ANOVA to evaluate statistical significance.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Parametric and Non-Parametric Hypothesis Testing: Z-test, T-test & ANOVA",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/7DeLV4Bw8gk",
+      "videoTitle": "T-test, Z-test, and ANOVA Test in Excel",
+      "videoChannel": "Earl James Soriano",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -292,9 +292,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To perform data cleaning, handle missing values using mean/median imputation, and normalize feature values using Min-Max scaling and Z-score standardization.",
       "objective": "To perform data cleaning, handle missing values using mean/median imputation, and normalize feature values using Min-Max scaling and Z-score standardization.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Data Pre-Processing: Handling Missing Data & Feature Normalization",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/P_iMSYQnqac",
+      "videoTitle": "Handling Missing Data Easily Explained | Machine Learning",
+      "videoChannel": "Krish Naik",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -361,9 +361,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To apply Principal Component Analysis (PCA) and Singular Value Decomposition (SVD) on high-dimensional business data for variance extraction.",
       "objective": "To apply Principal Component Analysis (PCA) and Singular Value Decomposition (SVD) on high-dimensional business data for variance extraction.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Dimensionality Reduction using PCA, Kernel PCA, and SVD",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/FgakZw6K1QQ",
+      "videoTitle": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+      "videoChannel": "StatQuest with Josh Starmer",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -430,9 +430,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To perform bivariate correlation analysis and multivariate regression on organizational performance metrics.",
       "objective": "To perform bivariate correlation analysis and multivariate regression on organizational performance metrics.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Bivariate and Multivariate Analysis on Business Datasets",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/JG8GRlMjp3c",
+      "videoTitle": "Tutorial 22 - Univariate, Bivariate and Multivariate Analysis - Part 1 (EDA)",
+      "videoChannel": "Krish Naik",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -499,9 +499,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To explore business charting functions: box plots, violin plots, pair plots, and interactive scatter matrices.",
       "objective": "To explore business charting functions: box plots, violin plots, pair plots, and interactive scatter matrices.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Advanced Data Visualization and Plotting Functions",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/6GUZXDef2U0",
+      "videoTitle": "Seaborn Tutorial : Seaborn Full Course",
+      "videoChannel": "Derek Banas",
       "prerequisites": [
         "Basic Probability & Statistics",
         "Spreadsheets or Python"
@@ -568,9 +568,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Get familiar with the Power BI Desktop interface — Report, Data, and Model views, and its core building blocks.",
       "objective": "Get familiar with the Power BI Desktop interface — Report, Data, and Model views, and its core building blocks.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Explore the Features of Power BI Desktop",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/VaOhNqNtGGE",
+      "videoTitle": "Power BI Tutorial for Beginners",
+      "videoChannel": "Kevin Stratvert",
       "prerequisites": [
         "Spreadsheets or Basic Analytics",
         "Data Visualisation Concepts"
@@ -635,9 +635,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Use Power Query within Power BI to connect to, clean, and load a dataset for reporting.",
       "objective": "Use Power Query within Power BI to connect to, clean, and load a dataset for reporting.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Prepare & Load Data",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/MMdcczmULrU",
+      "videoTitle": "Power Query - Beginner to PRO Masterclass in 30 minutes",
+      "videoChannel": "Chandoo",
       "prerequisites": [
         "Data Types & Delimiters",
         "Power BI Desktop Basics"
@@ -702,9 +702,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Define relationships between multiple loaded tables to build a coherent data model (e.g. star schema) for reporting.",
       "objective": "Define relationships between multiple loaded tables to build a coherent data model (e.g. star schema) for reporting.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Develop the Data Model",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/4ePNrdxWtY0",
+      "videoTitle": "Learn Data Modelling & Star Schema for Power BI in 20 minutes",
+      "videoChannel": "Chandoo",
       "prerequisites": [
         "Primary & Foreign Keys",
         "Relational Schema Design"
@@ -769,9 +769,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Write DAX (Data Analysis Expressions) measures and calculated columns to derive custom metrics from the data model.",
       "objective": "Write DAX (Data Analysis Expressions) measures and calculated columns to derive custom metrics from the data model.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Perform DAX Calculations",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/waG_JhBgUpM",
+      "videoTitle": "How to use Power BI DAX - Tutorial",
+      "videoChannel": "Kevin Stratvert",
       "prerequisites": [
         "Star Schema Data Model",
         "Filter Context Concepts"
@@ -836,9 +836,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Lay out visuals (charts, tables, KPIs, slicers) on a report page to answer specific business questions.",
       "objective": "Lay out visuals (charts, tables, KPIs, slicers) on a report page to answer specific business questions.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Design a Report",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/OmW9YvxSl1E",
+      "videoTitle": "Power BI Tutorial for Beginners (Step-by-Step in 30 Minutes)",
+      "videoChannel": "Guy in a Cube",
       "prerequisites": [
         "DAX Measures",
         "Visual Design Best Practices"
@@ -903,9 +903,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Pin key visuals into a consolidated dashboard view for at-a-glance monitoring and analysis.",
       "objective": "Pin key visuals into a consolidated dashboard view for at-a-glance monitoring and analysis.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Create a Dashboard and Perform Data Analysis",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/i3AR0gt9SHA",
+      "videoTitle": "Make an Incredible Finance KPI Dashboard with Power BI in 20 minutes",
+      "videoChannel": "Chandoo",
       "prerequisites": [
         "Multi-page Report Design",
         "KPI Metrics & Target Benchmarks"
@@ -970,9 +970,9 @@ export const DATA_SCIENCE_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "Apply the full analytics workflow (data prep, statistics, visualization, Power BI reporting) to a real dataset — campus recruitment — and present findings.",
       "objective": "Apply the full analytics workflow (data prep, statistics, visualization, Power BI reporting) to a real dataset — campus recruitment — and present findings.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/vmEHCJofslg",
-      "videoTitle": "Business Analytics: Presentation of a Case Study — Campus Recruitment Analysis",
-      "videoChannel": "Data Science & Business Analytics Suite",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/926yLGSK8bs",
+      "videoTitle": "Campus Placement Prediction Using Machine Learning | End-to-End Project",
+      "videoChannel": "Data Thinkers",
       "prerequisites": [
         "Descriptive & Inferential Statistics",
         "Machine Learning Classification",
