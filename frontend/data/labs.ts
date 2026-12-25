@@ -4496,40 +4496,336 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-purple-700 via-indigo-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      title: "Artificial Intelligence I Complete Laboratory Suite (8 Experiments)",
-      description: "Master Policy Iteration, Value Iteration, Q-Learning, Depth First Search, Greedy Best First Search, Minimax Search, and Bayesian Networks.",
-      duration: "5 Experiment Tutorials (Full Course)",
-      channel: "AI & Intelligent Agents Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Uninformed State-Space Search (BFS & DFS)", url: "https://www.youtube.com/watch?v=5NgNicANyqM", embedUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM", category: "1. State Space Search", description: "Breadth-first and depth-first search on graph representations." },
-        { time: "Exp 2", seconds: 0, title: "Exp 2: A* Search with Manhattan Heuristic (8-Puzzle)", url: "https://www.youtube.com/watch?v=PzEWHH2v3TE", embedUrl: "https://www.youtube-nocookie.com/embed/PzEWHH2v3TE", category: "1. State Space Search", description: "Heuristic evaluation f(n) = g(n) + h(n) on 8-puzzle sliding tiles." },
-        { time: "Exp 3", seconds: 0, title: "Exp 3: Minimax Algorithm & Alpha-Beta Pruning", url: "https://www.youtube.com/watch?v=l-hh51ncgDI", embedUrl: "https://www.youtube-nocookie.com/embed/l-hh51ncgDI", category: "2. Adversarial Search", description: "Two-player zero-sum game trees and alpha-beta branch pruning optimization." },
-        { time: "Exp 4", seconds: 0, title: "Exp 4: Backtracking CSP Solver for N-Queens", url: "https://www.youtube.com/watch?v=xFv_Hl4B83A", embedUrl: "https://www.youtube-nocookie.com/embed/xFv_Hl4B83A", category: "3. CSP & Inference", description: "Constraint satisfaction problem solving with recursive backtracking." },
-        { time: "Exp 5", seconds: 0, title: "Exp 5: Propositional Logic & Expert System Inference", url: "https://www.youtube.com/watch?v=2ePf9rue1Ao", embedUrl: "https://www.youtube-nocookie.com/embed/2ePf9rue1Ao", category: "3. CSP & Inference", description: "Forward and backward chaining rule-based inference engines." }
+      "url": "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
+      "title": "Harvard CS50's Artificial Intelligence with Python & AI I Lab Tutorials (English)",
+      "description": "Full CS50 AI university course paired with dedicated topic walkthroughs for DFS, Greedy Best-First Search, A* Search, Minimax & Alpha-Beta Pruning, N-Queens CSP Backtracking, Forward/Backward Chaining, Bayesian Networks (construction & Variable Elimination), MDP Policy/Value Iteration, and Q-Learning.",
+      "duration": "11h 51m (CS50 AI Full Course) + 11 Topic Deep-Dives",
+      "channel": "freeCodeCamp.org & AI Educators",
+      "timestamps": [
+        {
+          "time": "00:02:26",
+          "seconds": 146,
+          "title": "CS50 AI: Search (DFS, BFS, Greedy, A*, Minimax)",
+          "url": "https://www.youtube.com/watch?v=5NgNicANyqM&t=146s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5NgNicANyqM?start=146",
+          "category": "1. State Space Search",
+          "description": "Uninformed and informed search, heuristics, and adversarial game search in Python."
+        },
+        {
+          "time": "Exp 1",
+          "seconds": 0,
+          "title": "Depth First Search (DFS) Algorithm",
+          "url": "https://www.youtube.com/watch?v=7fujbpJ0LB4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7fujbpJ0LB4",
+          "category": "1. State Space Search",
+          "description": "Depth-first graph traversal with stack/recursion and visited-set cycle checks (WilliamFiset)."
+        },
+        {
+          "time": "Exp 2",
+          "seconds": 0,
+          "title": "Greedy Best-First Search Solved Example",
+          "url": "https://www.youtube.com/watch?v=GVvN0ikNekw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GVvN0ikNekw",
+          "category": "1. State Space Search",
+          "description": "Informed heuristic expansion f(n) = h(n) worked step-by-step (Mahesh Huddar)."
+        },
+        {
+          "time": "Exp 3",
+          "seconds": 0,
+          "title": "A* Search Algorithm & Heuristic Example",
+          "url": "https://www.youtube.com/watch?v=PzEWHH2v3TE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/PzEWHH2v3TE",
+          "category": "1. State Space Search",
+          "description": "A* evaluation f(n) = g(n) + h(n) with worked informed search trace (Education 4u)."
+        },
+        {
+          "time": "Exp 4",
+          "seconds": 0,
+          "title": "Minimax Algorithm & Alpha-Beta Pruning",
+          "url": "https://www.youtube.com/watch?v=l-hh51ncgDI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/l-hh51ncgDI",
+          "category": "2. Adversarial Search",
+          "description": "Two-player zero-sum game trees and alpha-beta branch pruning optimization (Sebastian Lague)."
+        },
+        {
+          "time": "Exp 5",
+          "seconds": 0,
+          "title": "N-Queens Backtracking & CSP",
+          "url": "https://www.youtube.com/watch?v=xFv_Hl4B83A",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/xFv_Hl4B83A",
+          "category": "3. CSP & Knowledge Inference",
+          "description": "Constraint satisfaction problem solving with recursive backtracking (Abdul Bari)."
+        },
+        {
+          "time": "01:51:55",
+          "seconds": 6715,
+          "title": "CS50 AI: Knowledge & Propositional Logic",
+          "url": "https://www.youtube.com/watch?v=5NgNicANyqM&t=6715s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5NgNicANyqM?start=6715",
+          "category": "3. CSP & Knowledge Inference",
+          "description": "Propositional logic, knowledge bases, model checking, and resolution inference."
+        },
+        {
+          "time": "Exp 6",
+          "seconds": 0,
+          "title": "Forward & Backward Chaining in AI",
+          "url": "https://www.youtube.com/watch?v=FRpWxaivJ3k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/FRpWxaivJ3k",
+          "category": "3. CSP & Knowledge Inference",
+          "description": "Data-driven forward chaining vs goal-driven backward chaining rule engines (Simplilearn)."
+        },
+        {
+          "time": "Exp 7",
+          "seconds": 0,
+          "title": "First-Order Logic Forward & Backward Chaining",
+          "url": "https://www.youtube.com/watch?v=2UJV1nmjNGw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2UJV1nmjNGw",
+          "category": "3. CSP & Knowledge Inference",
+          "description": "Solved example of forward and backward chaining in predicate logic (Mahesh Huddar)."
+        },
+        {
+          "time": "03:39:39",
+          "seconds": 13179,
+          "title": "CS50 AI: Uncertainty & Bayesian Networks",
+          "url": "https://www.youtube.com/watch?v=5NgNicANyqM&t=13179s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5NgNicANyqM?start=13179",
+          "category": "4. Probabilistic Reasoning",
+          "description": "Conditional probability, Bayes' rule, Bayesian networks, sampling, and Markov models."
+        },
+        {
+          "time": "Exp 8",
+          "seconds": 0,
+          "title": "Bayesian Belief Network Construction (Burglar Alarm)",
+          "url": "https://www.youtube.com/watch?v=hEZjPZ-Ze0A",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/hEZjPZ-Ze0A",
+          "category": "4. Probabilistic Reasoning",
+          "description": "Building DAG topology and Conditional Probability Tables for Burglar Alarm BBN (Mahesh Huddar)."
+        },
+        {
+          "time": "Exp 9",
+          "seconds": 0,
+          "title": "Bayesian Network Inference using Variable Elimination",
+          "url": "https://www.youtube.com/watch?v=dkeUDOzoC30",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dkeUDOzoC30",
+          "category": "4. Probabilistic Reasoning",
+          "description": "Exact inference in Bayes' nets via factor multiplication and variable elimination (NPTEL IIT Delhi)."
+        },
+        {
+          "time": "05:34:08",
+          "seconds": 20048,
+          "title": "CS50 AI: Optimization & Constraint Satisfaction",
+          "url": "https://www.youtube.com/watch?v=5NgNicANyqM&t=20048s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5NgNicANyqM?start=20048",
+          "category": "5. Optimization & RL",
+          "description": "Local search, linear programming, and constraint satisfaction algorithms."
+        },
+        {
+          "time": "07:18:52",
+          "seconds": 26332,
+          "title": "CS50 AI: Learning (Supervised & Reinforcement Learning)",
+          "url": "https://www.youtube.com/watch?v=5NgNicANyqM&t=26332s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5NgNicANyqM?start=26332",
+          "category": "5. Optimization & RL",
+          "description": "Introduction to reinforcement learning, Markov decision processes, and Q-learning."
+        },
+        {
+          "time": "Exp 10",
+          "seconds": 0,
+          "title": "MDP: Policy Iteration, Value Iteration & Dynamic Programming",
+          "url": "https://www.youtube.com/watch?v=sJIFUTITfBc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/sJIFUTITfBc",
+          "category": "5. Optimization & RL",
+          "description": "Model-based RL covering Bellman updates, policy iteration, and value iteration (Steve Brunton)."
+        },
+        {
+          "time": "Exp 11",
+          "seconds": 0,
+          "title": "Value Iteration & Q-Learning in Gridworld",
+          "url": "https://www.youtube.com/watch?v=gDbkart1LLg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/gDbkart1LLg",
+          "category": "5. Optimization & RL",
+          "description": "Step-by-step Gridworld walkthrough for value iteration and Q-learning (Mahesh Huddar)."
+        },
+        {
+          "time": "Exp 12",
+          "seconds": 0,
+          "title": "Q-Learning Explained: Model-Free Reinforcement Learning",
+          "url": "https://www.youtube.com/watch?v=kEGAMppyWkQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/kEGAMppyWkQ",
+          "category": "5. Optimization & RL",
+          "description": "Temporal difference updates, Q-tables, and epsilon-greedy exploration (AssemblyAI)."
+        }
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/QGAuolgCTHE",
-      title: "Artificial Intelligence Complete Course in Tamil",
-      description: "Full AI course in Tamil covering state space search, A* heuristic algorithms, Minimax game theory, CSP solvers, and knowledge representation.",
-      duration: "7h 30m (14 Chapters)",
-      channel: "AI Tamil Course",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Introduction to AI & Agent Architectures", url: "https://www.youtube.com/watch?v=QGAuolgCTHE", category: "AI Foundations" },
-        { time: "22:30", seconds: 1350, title: "Problem Formulation & State Space Search", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=1350s", category: "AI Foundations" },
-        { time: "48:15", seconds: 2895, title: "Uninformed Search: BFS & DFS Implementations", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=2895s", category: "Uninformed Search" },
-        { time: "1:18:40", seconds: 4720, title: "Uniform Cost Search & Iterative Deepening", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=4720s", category: "Uninformed Search" },
-        { time: "1:52:10", seconds: 6730, title: "Heuristic Functions & Greedy Best-First Search", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=6730s", category: "Informed Search" },
-        { time: "2:26:35", seconds: 8795, title: "A* Search Algorithm on 8-Puzzle Problem", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=8795s", category: "Informed Search" },
-        { time: "3:04:20", seconds: 11060, title: "Game Trees & Minimax Algorithm", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=11060s", category: "Adversarial Search" },
-        { time: "3:38:45", seconds: 13125, title: "Alpha-Beta Pruning Optimization", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=13125s", category: "Adversarial Search" },
-        { time: "4:14:10", seconds: 15250, title: "Constraint Satisfaction Problems (CSP)", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=15250s", category: "Constraint Satisfaction" },
-        { time: "4:48:30", seconds: 17310, title: "Backtracking CSP Solver & N-Queens Puzzle", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=17310s", category: "Constraint Satisfaction" },
-        { time: "5:22:15", seconds: 19335, title: "Propositional Logic & Truth Tables", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=19335s", category: "Knowledge & Inference" },
-        { time: "5:56:40", seconds: 21400, title: "First-Order Predicate Logic & Unification", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=21400s", category: "Knowledge & Inference" },
-        { time: "6:30:20", seconds: 23420, title: "Forward & Backward Chaining Inference Engines", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=23420s", category: "Knowledge & Inference" },
-        { time: "7:04:00", seconds: 25440, title: "Expert Systems Architecture & Rule Solvers", url: "https://www.youtube.com/watch?v=QGAuolgCTHE&t=25440s", category: "Knowledge & Inference" }
+      "url": "https://www.youtube-nocookie.com/embed/L7NikWh1dgk",
+      "title": "Artificial Intelligence Complete Lecture Series in Tamil",
+      "description": "Curated Tamil AI lectures covering BFS, DFS, UCS, IDDFS, Heuristics, Greedy Best-First Search, A* Search, Minimax & Alpha-Beta Pruning, CSP & N-Queens Backtracking, Propositional & Predicate Logic, Forward/Backward Chaining, Expert Systems, Bayesian Networks (construction & inference), and MDPs.",
+      "duration": "18 Curated Tamil Lectures (Search, CSP, Logic, Bayes & MDP)",
+      "channel": "CSE TAMIL (Deeba Kannan), 4G Silver Academy தமிழ் & Tamil AI Educators",
+      "timestamps": [
+        {
+          "time": "Mod 1",
+          "seconds": 0,
+          "title": "Uninformed Search: Breadth-First Search (BFS) in Tamil",
+          "url": "https://www.youtube.com/watch?v=L7NikWh1dgk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/L7NikWh1dgk",
+          "category": "Uninformed Search",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 2",
+          "seconds": 0,
+          "title": "Uninformed Search: Depth-First Search (DFS) in Tamil",
+          "url": "https://www.youtube.com/watch?v=tktQP5qU-Tg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/tktQP5qU-Tg",
+          "category": "Uninformed Search",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 3",
+          "seconds": 0,
+          "title": "Uniform Cost Search (UCS) in Tamil",
+          "url": "https://www.youtube.com/watch?v=MuyoaHv-eAI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/MuyoaHv-eAI",
+          "category": "Uninformed Search",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 4",
+          "seconds": 0,
+          "title": "Iterative Deepening (IDDFS) & Bidirectional Search in Tamil",
+          "url": "https://www.youtube.com/watch?v=40v0Vz1u54k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/40v0Vz1u54k",
+          "category": "Uninformed Search",
+          "description": "CSDesk — Iterative deepening and bidirectional state-space search."
+        },
+        {
+          "time": "Mod 5",
+          "seconds": 0,
+          "title": "Heuristic Functions & Informed Search in Tamil",
+          "url": "https://www.youtube.com/watch?v=xUApA4iCXjQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/xUApA4iCXjQ",
+          "category": "Informed Search",
+          "description": "CSE TAMIL — Heuristic evaluation concepts."
+        },
+        {
+          "time": "Mod 6",
+          "seconds": 0,
+          "title": "Greedy Best-First Search Algorithm in Tamil",
+          "url": "https://www.youtube.com/watch?v=ZPQQ9rhVdlQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ZPQQ9rhVdlQ",
+          "category": "Informed Search",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 7",
+          "seconds": 0,
+          "title": "A* Search Algorithm in Tamil",
+          "url": "https://www.youtube.com/watch?v=SiNqzMGmDE8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/SiNqzMGmDE8",
+          "category": "Informed Search",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 8",
+          "seconds": 0,
+          "title": "Adversarial Search: Minimax & Alpha-Beta Pruning in Tamil",
+          "url": "https://www.youtube.com/watch?v=fYvdDU1ee98",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fYvdDU1ee98",
+          "category": "Adversarial Search",
+          "description": "4G Silver Academy தமிழ் — Game trees, Minimax, and Alpha-Beta pruning."
+        },
+        {
+          "time": "Mod 9",
+          "seconds": 0,
+          "title": "Alpha-Beta Pruning Worked Example in Tamil",
+          "url": "https://www.youtube.com/watch?v=NHWGHO-uiX8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/NHWGHO-uiX8",
+          "category": "Adversarial Search",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 10",
+          "seconds": 0,
+          "title": "Constraint Satisfaction Problems (CSP) in Tamil",
+          "url": "https://www.youtube.com/watch?v=8PNovHgY9t4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/8PNovHgY9t4",
+          "category": "Constraint Satisfaction",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 11",
+          "seconds": 0,
+          "title": "Backtracking Solver: N-Queens Problem in Tamil",
+          "url": "https://www.youtube.com/watch?v=FyPAv2pXpC4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/FyPAv2pXpC4",
+          "category": "Constraint Satisfaction",
+          "description": "Dr. K Kalaivani — N-Queens backtracking tutorial in Tamil."
+        },
+        {
+          "time": "Mod 12",
+          "seconds": 0,
+          "title": "Propositional Logic & Truth Tables in Tamil",
+          "url": "https://www.youtube.com/watch?v=ABBsIJa5jm4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ABBsIJa5jm4",
+          "category": "Knowledge & Inference",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 13",
+          "seconds": 0,
+          "title": "First-Order Predicate Logic in Tamil",
+          "url": "https://www.youtube.com/watch?v=ocN6psqTEuw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ocN6psqTEuw",
+          "category": "Knowledge & Inference",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 14",
+          "seconds": 0,
+          "title": "Forward & Backward Chaining Inference in Tamil",
+          "url": "https://www.youtube.com/watch?v=Rzh906gvz9I",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Rzh906gvz9I",
+          "category": "Knowledge & Inference",
+          "description": "DEEBA KANNAN — Forward and backward chaining rule-based inference."
+        },
+        {
+          "time": "Mod 15",
+          "seconds": 0,
+          "title": "Expert System Architecture in Tamil",
+          "url": "https://www.youtube.com/watch?v=iaqBMjGyhww",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iaqBMjGyhww",
+          "category": "Knowledge & Inference",
+          "description": "CSE TAMIL — Knowledge base, inference engine, and user interface."
+        },
+        {
+          "time": "Mod 16",
+          "seconds": 0,
+          "title": "Bayesian Belief Network Construction in Tamil",
+          "url": "https://www.youtube.com/watch?v=DDXfGOI1WHs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/DDXfGOI1WHs",
+          "category": "Probabilistic Reasoning",
+          "description": "CSE TAMIL — Deeba Kannan."
+        },
+        {
+          "time": "Mod 17",
+          "seconds": 0,
+          "title": "Bayesian Network Exact & Approximate Inference in Tamil",
+          "url": "https://www.youtube.com/watch?v=x1nctePxyN8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/x1nctePxyN8",
+          "category": "Probabilistic Reasoning",
+          "description": "4G Silver Academy தமிழ் — Exact and approximate probabilistic inference."
+        },
+        {
+          "time": "Mod 18",
+          "seconds": 0,
+          "title": "Markov Decision Processes (MDP) in Tamil",
+          "url": "https://www.youtube.com/watch?v=t2UOeBwBBl8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/t2UOeBwBBl8",
+          "category": "Reinforcement Learning",
+          "description": "World tech tamil channel — MDP foundations for reinforcement learning."
+        }
       ]
     },
     playlists: [
