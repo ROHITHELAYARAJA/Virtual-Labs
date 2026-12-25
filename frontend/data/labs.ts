@@ -1571,28 +1571,237 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      title: "Operating Systems Full Course Tutorial in Tamil & English",
-      description: "Comprehensive operating systems tutorial covering CPU scheduling, memory management, semaphore synchronization, deadlock handling, and page replacement policies.",
-      duration: "8h 45m (16 Chapters)",
-      channel: "Operating Systems Academy",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Operating System Architecture & Kernel Concepts", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8", category: "OS Core" },
-        { time: "20:15", seconds: 1215, title: "Linux Terminal & Shell Commands", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=1215s", category: "OS Core" },
-        { time: "45:30", seconds: 2730, title: "POSIX System Calls (fork, exec, wait, exit)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=2730s", category: "OS Core" },
-        { time: "1:15:40", seconds: 4540, title: "Process Lifecycle & CPU Scheduling Metrics", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=4540s", category: "CPU Scheduling" },
-        { time: "1:46:10", seconds: 6370, title: "FCFS and SJF Scheduling Algorithms", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=6370s", category: "CPU Scheduling" },
-        { time: "2:18:25", seconds: 8305, title: "Round Robin & Priority Scheduling", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=8305s", category: "CPU Scheduling" },
-        { time: "2:52:40", seconds: 10360, title: "Inter-Process Communication: Pipes & Shared Memory", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=10360s", category: "IPC & Sync" },
-        { time: "3:26:15", seconds: 12375, title: "Critical Section Problem & Race Conditions", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=12375s", category: "IPC & Sync" },
-        { time: "4:01:30", seconds: 14490, title: "Semaphores & Mutex Locks in POSIX", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=14490s", category: "IPC & Sync" },
-        { time: "4:34:50", seconds: 16490, title: "Producer-Consumer & Readers-Writers", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=16490s", category: "IPC & Sync" },
-        { time: "5:08:10", seconds: 18490, title: "Deadlock Detection & Prevention Principles", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=18490s", category: "Deadlocks" },
-        { time: "5:42:35", seconds: 20555, title: "Banker's Algorithm Safety Vector Simulation", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=20555s", category: "Deadlocks" },
-        { time: "6:18:20", seconds: 22700, title: "Memory Management, Paging & TLB Translation", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=22700s", category: "Memory Management" },
-        { time: "6:52:45", seconds: 24765, title: "Page Replacement (FIFO, LRU, Optimal)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=24765s", category: "Memory Management" },
-        { time: "7:26:10", seconds: 26770, title: "Disk Head Scheduling (FCFS, SSTF, SCAN)", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=26770s", category: "Disk & Storage" },
-        { time: "7:58:00", seconds: 28680, title: "File Systems Architecture & Inode Allocation", url: "https://www.youtube.com/watch?v=bkSWJJZNgf8&t=28680s", category: "Disk & Storage" }
+      "url": "https://www.youtube-nocookie.com/embed/4X9wUKunoYA",
+      "title": "Operating Systems Complete Tamil Lecture Suite (CS3461)",
+      "description": "Complete Tamil Operating Systems modules covering dual-boot Ubuntu installation, Linux shell scripting, fork/exec/wait system calls, CPU scheduling (FCFS, SJF, RR), IPC, Semaphores & Producer-Consumer, Banker's deadlock avoidance, Deadlock Detection & RAG, Multithreading, Memory Allocation (First/Best/Worst Fit), Page Replacement (FIFO/LRU/Optimal), Directories, File Allocation, and Disk Scheduling (FCFS/SSTF/SCAN/C-SCAN/LOOK).",
+      "duration": "25 Verified Tamil Modules",
+      "channel": "4G Silver Academy தமிழ், CSTheoryTamil, BECAUSE, Murugan Tech World & More",
+      "timestamps": [
+        {
+          "time": "TA 1",
+          "seconds": 0,
+          "title": "OS Structure & Fundamentals (Tamil)",
+          "url": "https://www.youtube.com/watch?v=bZyszKmgz2c",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/bZyszKmgz2c",
+          "category": "1. OS Foundations & Shell (Tamil)",
+          "description": "4G Silver Academy தமிழ் — Structure of Operating Systems in Tamil | CS3451 in Tamil Introduction to Operating Systems in Tamil (7m 33s): Operating system structures aligned to Anna University CS3451."
+        },
+        {
+          "time": "TA 2",
+          "seconds": 0,
+          "title": "Exp 1: Dual Boot Windows & Ubuntu Linux (Tamil)",
+          "url": "https://www.youtube.com/watch?v=XZqC7x23EGI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/XZqC7x23EGI",
+          "category": "1. OS Foundations & Shell (Tamil)",
+          "description": "A2D Channel — ஒரே PC-ல் இரண்டு OS போடுவது எப்படி? | Windows and Linux Ubuntu in Single PC | A2D Basics (14m 00s): Installing Windows and Ubuntu Linux on a single PC with disk partitioning."
+        },
+        {
+          "time": "TA 3",
+          "seconds": 0,
+          "title": "Exp 2: Linux Shell Scripting Fundamentals (Tamil)",
+          "url": "https://www.youtube.com/watch?v=QMginnlriKU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/QMginnlriKU",
+          "category": "1. OS Foundations & Shell (Tamil)",
+          "description": "Learn With Mithran — Introduction to Shell Scripting in Tamil | Linux Part 3 | Feat. Greens Technologies (53m 26s): UNIX shell scripting basics, variables, and Linux commands."
+        },
+        {
+          "time": "TA 4",
+          "seconds": 0,
+          "title": "System Calls Overview (Tamil)",
+          "url": "https://www.youtube.com/watch?v=5ZB70YKVA2M",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5ZB70YKVA2M",
+          "category": "1. OS Foundations & Shell (Tamil)",
+          "description": "Last Bench listener — System Call in Operating System | Lecture - 3 in Tamil (16m 14s): User mode vs kernel mode system call interfaces."
+        },
+        {
+          "time": "TA 5",
+          "seconds": 0,
+          "title": "Exp 3: Process System Calls — fork, exec, getpid, wait, exit (OS Lab)",
+          "url": "https://www.youtube.com/watch?v=-2HxuuJe8ug",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-2HxuuJe8ug",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "Cyber CodeX — EX NO:3-Process Management using System Calls | Fork, Exec,Getpid,Exit, Wait,Close | AL3452 - OS Lab (9m 54s): Complete Anna University OS Lab Ex 3 walkthrough (AL3452)."
+        },
+        {
+          "time": "TA 6",
+          "seconds": 0,
+          "title": "Exp 3b: exec() System Call OS Lab Demo",
+          "url": "https://www.youtube.com/watch?v=XitlEUm6YiY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/XitlEUm6YiY",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "Quick Through — exec system call  | os cs8461 | 4th sem of cse | operating system lab | QT (5m 05s): Focused OS Lab demo on the exec() family of system calls."
+        },
+        {
+          "time": "TA 7",
+          "seconds": 0,
+          "title": "Exp 3c: Process Tree & fork() in C (Tamil)",
+          "url": "https://www.youtube.com/watch?v=rJr-96NaPp0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/rJr-96NaPp0",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "CODE WITH  - VITHU — Process Tree in C | Tamil | CWV | @codewithvithu (26m 41s): Building and tracing fork() process trees in C."
+        },
+        {
+          "time": "TA 8",
+          "seconds": 0,
+          "title": "Operations on Processes (Tamil)",
+          "url": "https://www.youtube.com/watch?v=62qyJy_sfkY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/62qyJy_sfkY",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "Learn ToDay — Operations on processes in operating system in tamil (30m 50s): Process creation, termination, and lifecycle transitions."
+        },
+        {
+          "time": "TA 9",
+          "seconds": 0,
+          "title": "Exp 4: CPU Scheduling — FCFS, SJF & Round Robin (Tamil)",
+          "url": "https://www.youtube.com/watch?v=4X9wUKunoYA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/4X9wUKunoYA",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "Murugan Tech World — FCFS, SJF & Round Robin CPU Scheduling Algorithms Explained Tamil |CS3451 CB3401 OS Operating System (9m 02s): Overview and comparison of FCFS, SJF, and Round Robin scheduling."
+        },
+        {
+          "time": "TA 10",
+          "seconds": 0,
+          "title": "Exp 4a: FCFS CPU Scheduling Problem (Tamil)",
+          "url": "https://www.youtube.com/watch?v=IiCBQqCep7M",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/IiCBQqCep7M",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "Murugan Tech World — FCFS in CPU scheduling in operating system tamil|| OS || Anna university reg-2025. (8m 08s): First-Come First-Served worked scheduling problem."
+        },
+        {
+          "time": "TA 11",
+          "seconds": 0,
+          "title": "Exp 4b: Round Robin CPU Scheduling (Tamil)",
+          "url": "https://www.youtube.com/watch?v=UjYDeoIRrlI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/UjYDeoIRrlI",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "Murugan Tech World — Round Robin in CPU scheduling in operating system tamil||CS25C11||Anna University regulation 2025. (8m 17s): Preemptive Round Robin time-quantum calculation."
+        },
+        {
+          "time": "TA 12",
+          "seconds": 0,
+          "title": "Exp 4c: CPU Scheduling Solved Problems (Tamil)",
+          "url": "https://www.youtube.com/watch?v=5dL33_KNack",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/5dL33_KNack",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "4G Silver Academy தமிழ் — CPU Scheduling Process Problem in Tamil | Introduction to Operating Systems in Tamil CS3451 Unit 2 (13m 07s): Waiting time and turnaround time problem walkthrough."
+        },
+        {
+          "time": "TA 13",
+          "seconds": 0,
+          "title": "Exp 5: Inter-Process Communication (IPC) (Tamil)",
+          "url": "https://www.youtube.com/watch?v=8j-pTIvGEIA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/8j-pTIvGEIA",
+          "category": "2. Processes, Scheduling & IPC (Tamil)",
+          "description": "BECAUSE — 2.5 Inter Process Communication in Tamil (25m 21s): Shared memory and message-passing IPC models in OS."
+        },
+        {
+          "time": "TA 14",
+          "seconds": 0,
+          "title": "Exp 6a: Semaphores in Operating Systems (Tamil)",
+          "url": "https://www.youtube.com/watch?v=qwLl8FWBioo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/qwLl8FWBioo",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "CSTheoryTamil — Semaphores in தமிழ் - operating system complete tutorial in தமிழ் (8m 16s): Wait/signal atomic operations and synchronization primitives."
+        },
+        {
+          "time": "TA 15",
+          "seconds": 0,
+          "title": "Exp 6b: Producer-Consumer Problem (Tamil)",
+          "url": "https://www.youtube.com/watch?v=zWGERyhAjHs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zWGERyhAjHs",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "CSTheoryTamil — producer consumer problem in தமிழ்- operating system complete tutorial in தமிழ் (9m 35s): Bounded-buffer synchronization with semaphores."
+        },
+        {
+          "time": "TA 16",
+          "seconds": 0,
+          "title": "Exp 7: Banker's Algorithm — Deadlock Avoidance (Tamil)",
+          "url": "https://www.youtube.com/watch?v=RQnsMwZeOVU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/RQnsMwZeOVU",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "4G Silver Academy தமிழ் — Banker's Algorithm in Tamil | Introduction to Operating System in Tamil | CS3451 in Tamil | Unit 2 (20m 28s): Need matrix, safety algorithm, and safe sequence calculation."
+        },
+        {
+          "time": "TA 17",
+          "seconds": 0,
+          "title": "Exp 8a: Resource Allocation Graph (RAG) (Tamil)",
+          "url": "https://www.youtube.com/watch?v=UoiHBH86RLs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/UoiHBH86RLs",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "CSTheoryTamil — Resource Allocation Graph (RAG) in தமிழ் - operating system complete tutorial in தமிழ் (7m 30s): Modeling resource dependencies and detecting cycles in RAG."
+        },
+        {
+          "time": "TA 18",
+          "seconds": 0,
+          "title": "Exp 8b: Deadlock Detection Algorithm (Tamil)",
+          "url": "https://www.youtube.com/watch?v=4AJcyPGKs-s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/4AJcyPGKs-s",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "BECAUSE — 2.21 Deadlock Detection in Tamil (15m 04s): Single- and multi-instance deadlock detection."
+        },
+        {
+          "time": "TA 19",
+          "seconds": 0,
+          "title": "Exp 8c: Deadlock Detection Solved Problems (Tamil)",
+          "url": "https://www.youtube.com/watch?v=ST1moJjOAmc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ST1moJjOAmc",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "Terrace Out — Operating System | #29 | Deadlock Detection Problems | Tamil (7m 19s): Worked numerical problem for deadlock detection."
+        },
+        {
+          "time": "TA 20",
+          "seconds": 0,
+          "title": "Exp 9: Multithreading in Operating Systems (Tamil)",
+          "url": "https://www.youtube.com/watch?v=FLXeKf_f9MQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/FLXeKf_f9MQ",
+          "category": "3. Sync, Deadlocks & Threads (Tamil)",
+          "description": "BECAUSE — 2.6 Multithreading in Tamil (17m 22s): User/kernel threads, multithreading models, and concurrency."
+        },
+        {
+          "time": "TA 21",
+          "seconds": 0,
+          "title": "Exp 11: First Fit, Best Fit, Worst Fit Memory Allocation (Tamil)",
+          "url": "https://www.youtube.com/watch?v=Tnqi1cyARjs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Tnqi1cyARjs",
+          "category": "4. Memory, Files & Disk (Tamil)",
+          "description": "4G Silver Academy தமிழ் — First Fit, Best Fit, Worst Fit Algorithm in Tamil | Introduction to Operating System in Tamil Unit 3 (12m 42s): Dynamic contiguous memory allocation and fragmentation."
+        },
+        {
+          "time": "TA 22",
+          "seconds": 0,
+          "title": "Exp 12: Page Replacement — FIFO, LRU, Optimal (Tamil)",
+          "url": "https://www.youtube.com/watch?v=1YcPlLssNsQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1YcPlLssNsQ",
+          "category": "4. Memory, Files & Disk (Tamil)",
+          "description": "4G Silver Academy தமிழ் — Page Replacement Algorithms in Tamil | FIFO, LRU, Optimal in Tamil Introduction to Operating Systems (10m 16s): Comparing page faults across FIFO, LRU, and Optimal."
+        },
+        {
+          "time": "TA 23",
+          "seconds": 0,
+          "title": "Exp 13: Directory Structures in OS (Tamil)",
+          "url": "https://www.youtube.com/watch?v=l2mVvkTnnng",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/l2mVvkTnnng",
+          "category": "4. Memory, Files & Disk (Tamil)",
+          "description": "4G Silver Academy தமிழ் — Directory in Tamil | Types of Directory in OS in Tamil | Introduction to Operating Systems in Tamil  (7m 15s): Single-level, two-level, tree-structured, and graph directories."
+        },
+        {
+          "time": "TA 24",
+          "seconds": 0,
+          "title": "Exp 14: File Allocation Methods (Tamil)",
+          "url": "https://www.youtube.com/watch?v=dVOPPtd7n3s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/dVOPPtd7n3s",
+          "category": "4. Memory, Files & Disk (Tamil)",
+          "description": "CSTheoryTamil — File allocation methods - os complete playlist in தமிழ் (7m 35s): Contiguous, linked, and indexed disk block allocation."
+        },
+        {
+          "time": "TA 25",
+          "seconds": 0,
+          "title": "Exp 15: Disk Scheduling — FCFS, SSTF, SCAN, C-SCAN, LOOK (Tamil)",
+          "url": "https://www.youtube.com/watch?v=MSyFZmxIqcQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/MSyFZmxIqcQ",
+          "category": "4. Memory, Files & Disk (Tamil)",
+          "description": "4G Silver Academy தமிழ் — Disk Scheduling in Tamil | FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK in Tamil | CS3451 in Tamil Unit 4 (15m 34s): Complete seek-distance calculations across all disk schedulers."
+        }
       ]
     },
     playlists: [
