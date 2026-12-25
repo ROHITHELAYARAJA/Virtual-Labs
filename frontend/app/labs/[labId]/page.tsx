@@ -1008,10 +1008,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             : null;
                         const baseEnglishUrl =
                           selectedEnglishVideoUrl || lab.englishVideo?.url || lab.videoUrl;
-                        const iframeEnglishSrc =
-                          englishVideoTime > 0
-                            ? `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}start=${englishVideoTime}&autoplay=1`
-                            : baseEnglishUrl;
+                        const iframeEnglishSrc = buildIframeSrc(
+                          baseEnglishUrl,
+                          englishVideoTime,
+                          activeEnglishTimestampIdx !== null
+                        );
 
                         return (
                           <div className="space-y-4">
@@ -1083,10 +1084,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                             ? lab.tamilVideo.timestamps[activeTamilTimestampIdx]
                             : null;
                         const baseTamilUrl = selectedTamilVideoUrl || lab.tamilVideo.url;
-                        const iframeTamilSrc =
-                          tamilVideoTime > 0
-                            ? `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}start=${tamilVideoTime}&autoplay=1`
-                            : baseTamilUrl;
+                        const iframeTamilSrc = buildIframeSrc(
+                          baseTamilUrl,
+                          tamilVideoTime,
+                          activeTamilTimestampIdx !== null
+                        );
 
                         return (
                           <div className="space-y-4">
@@ -1201,10 +1203,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           : null;
                       const baseEnglishUrl =
                         selectedEnglishVideoUrl || lab.englishVideo?.url || lab.videoUrl;
-                      const iframeEnglishSrc =
-                        englishVideoTime > 0
-                          ? `${baseEnglishUrl}${baseEnglishUrl.includes("?") ? "&" : "?"}start=${englishVideoTime}&autoplay=1`
-                          : baseEnglishUrl;
+                      const iframeEnglishSrc = buildIframeSrc(
+                        baseEnglishUrl,
+                        englishVideoTime,
+                        activeEnglishTimestampIdx !== null
+                      );
 
                       return (
                         <div className="space-y-5">
@@ -1286,10 +1289,11 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
                           ? lab.tamilVideo.timestamps[activeTamilTimestampIdx]
                           : null;
                       const baseTamilUrl = selectedTamilVideoUrl || lab.tamilVideo.url;
-                      const iframeTamilSrc =
-                        tamilVideoTime > 0
-                          ? `${baseTamilUrl}${baseTamilUrl.includes("?") ? "&" : "?"}start=${tamilVideoTime}&autoplay=1`
-                          : baseTamilUrl;
+                      const iframeTamilSrc = buildIframeSrc(
+                        baseTamilUrl,
+                        tamilVideoTime,
+                        activeTamilTimestampIdx !== null
+                      );
 
                       return (
                         <div className="space-y-5">
