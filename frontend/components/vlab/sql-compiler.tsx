@@ -786,199 +786,269 @@ function splitTopLevelCommas(body: string): string[] {
     if (ch === "(") depth += 1;
     else if (ch === ")" && depth > 0) depth -= 1;
     else if (ch === "," && depth === 0) {
-          } else if (stmtType === "TRIGGER") {
-            message = "Trigger created successfully.";
-          } else if (stmtType === "INDEX") {
-            message = "Index created successfully.";
-          } else if (stmtType === "TRANSACTION") {
-            message = "Transaction statement executed.";
-          } else if (stmtType === "PRAGMA") {
-            message = "PRAGMA applied.";
-          }
-
-          results.push({
-            statement: displaySql,
-            type: stmtType,
-            rowsModified,
-            executionTimeMs,
-            message,
-          });
-        }
-      } catch (err) {
-        const executionTimeMs = Number((performance.now() - execStart).toFixed(2));
-        results.push({
-          statement: displaySql,
-          type: stmtType,
-          executionTimeMs,
-          error: formatErrorMessage(err),
-        });
-        break;
-      }
+      parts.push(body.slice(start, i));
+      start = i + 1;
     }
-  } finally {
-    const closeable = iterator as typeof iterator & { return?: () => unknown };
-    if (!exhausted && typeof closeable.return === "function") {
-      closeable.return();
-    }
+    i += 1;
   }
 
-  if (results.length === 0) {
+  parts.push(body.slice(start));
+  return parts;
+}
+
+function findMatchingCloseParen(sql: string, openParenIdx: number): number {
+  let depth = 0;
+  let i = openParenIdx;
+
+  while (i < sql.length) {
+    const ch = sql[i];
+    const next = sql[i + 1];
+
+    if (ch === "-" && next === "-") {
+      const nl = sql.indexOf("\n", i + 2);
+      i = nl === -1 ? sql.length : nl + 1;
+      continue;
+    }
+
+    if (ch === "/" && next === "*") {
+      const close = sql.indexOf("*/", i + 2);
+      i = close === -1 ? sql.length : close + 2;
+      continue;
+    }
+
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const quote = ch;
+      i += 1;
+      while (i < sql.length) {
+        if (quote === "'" && sql[i] === "\\" && i + 1 < sql.length) {
+          i += 2;
+          continue;
+        }
+        if (sql[i] === quote) {
+          if (sql[i + 1] === quote) {
+            i += 2;
+            continue;
+          }
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === "(") depth += 1;
+    else if (ch === ")") {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+    i += 1;
+  }
+
+  return -1;
+}
+
+function normalizeMysqlDataTypes(segment: string): string {
+  return segment
+    .replace(/\b(?:BIG|MEDIUM|SMALL|TINY)?INT\s*\(\s*\d+\s*\)/gi, "INTEGER")
+    .replace(/\b(?:BIG|MEDIUM|SMALL|TINY)INT\b/gi, "INTEGER")
+    .replace(/\bUNSIGNED\b/gi, "")
+    .replace(/\bDOUBLE(?:\s+PRECISION)?\b/gi, "REAL")
+    .replace(/\bDATETIME(?:\s*\(\s*\d+\s*\))?\b/gi, "TEXT")
+    .replace(/\bON\s+UPDATE\s+CURRENT_TIMESTAMP(?:\s*\(\s*\))?\b/gi, "");
+}
+
+function stripMysqlTableOptions(suffix: string): string {
+  const cleaned = suffix
+    .replace(/\bENGINE\s*=\s*[A-Za-z0-9_]+/gi, "")
+    .replace(/\bAUTO_INCREMENT\s*=\s*\d+/gi, "")
+    .replace(/\b(?:DEFAULT\s+)?(?:CHARSET|CHARACTER\s+SET)\s*=?\s*[A-Za-z0-9_-]+/gi, "")
+    .replace(/\b(?:DEFAULT\s+)?COLLATE\s*=?\s*[A-Za-z0-9_-]+/gi, "")
+    .replace(/\bROW_FORMAT\s*=\s*[A-Za-z0-9_]+/gi, "")
+    .replace(/\bAVG_ROW_LENGTH\s*=\s*\d+/gi, "")
+    .replace(/\bCHECKSUM\s*=\s*\d+/gi, "")
+    .replace(/\bKEY_BLOCK_SIZE\s*=\s*\d+/gi, "")
+    .replace(/\bPACK_KEYS\s*=\s*[A-Za-z0-9_]+/gi, "")
+    .replace(/\bSTATS_PERSISTENT\s*=\s*\d+/gi, "")
+    .replace(/\bCOMMENT\s*=?\s*'(?:\\'|''|[^'])*'/gi, "")
+    .replace(/\bCOMPRESSION\s*=\s*'(?:\\'|''|[^'])*'/gi, "")
+    .replace(/,/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return cleaned ? ` ${cleaned}` : "";
+}
+
+function normalizeCreateTableStatement(stmt: string): string {
+  const headerMatch = stmt.match(
+    /^CREATE\s+(?:(?:TEMP|TEMPORARY)\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:`[^`]+`|"[^"]+"|[A-Za-z0-9_.$]+)\s*\(/i
+  );
+  if (!headerMatch) return stmt;
+
+  const openParenIdx = headerMatch[0].length - 1;
+  const closeParenIdx = findMatchingCloseParen(stmt, openParenIdx);
+  if (closeParenIdx === -1) return stmt;
+
+  const prefix = stmt.slice(0, openParenIdx + 1);
+  const body = stmt.slice(openParenIdx + 1, closeParenIdx);
+  const suffix = stripMysqlTableOptions(stmt.slice(closeParenIdx + 1));
+
+  const rawDefs = splitTopLevelCommas(body);
+  const tablePkCols = new Map<string, number>();
+
+  rawDefs.forEach((def, idx) => {
+    const clean = stripLeadingSqlComments(def).trim();
+    const pkMatch = clean.match(
+      /^PRIMARY\s+KEY\s*\(\s*(?:`([^`]+)`|"([^"]+)"|([A-Za-z0-9_$-]+))\s*\)\s*$/i
+    );
+    if (pkMatch) {
+      const colName = (pkMatch[1] ?? pkMatch[2] ?? pkMatch[3]).toLowerCase();
+      tablePkCols.set(colName, idx);
+    }
+  });
+
+  const droppedIndices = new Set<number>();
+  const normalizedDefs = rawDefs.map((rawDef) => {
+    const leadingLen = rawDef.length - rawDef.trimStart().length;
+    const leadingWs = rawDef.slice(0, leadingLen);
+    const trailingLen = rawDef.length - rawDef.trimEnd().length;
+    const trailingWs = trailingLen > 0 ? rawDef.slice(rawDef.length - trailingLen) : "";
+    const trimmedDef = rawDef.trim();
+    if (!trimmedDef) return rawDef;
+
+    let def = scanSqlSegments(trimmedDef, normalizeMysqlDataTypes)
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\s+([,)])/g, "$1")
+      .trim();
+
+    const colMatch = stripLeadingSqlComments(def).match(
+      /^(?:`([^`]+)`|"([^"]+)"|([A-Za-z0-9_$-]+))\s+([\s\S]+)$/
+    );
+
+    if (colMatch) {
+      const colIdent = (colMatch[1] ?? colMatch[2] ?? colMatch[3]).toLowerCase();
+      const isTableConstraint = /^(?:constraint|primary|unique|foreign|check|index|key)$/i.test(colIdent);
+
+      if (!isTableConstraint && /\bAUTO_INCREMENT\b/i.test(def)) {
+        const inlinePk = /\bPRIMARY\s+KEY\b/i.test(def);
+        const tablePkIdx = tablePkCols.get(colIdent);
+
+        if (inlinePk || tablePkIdx !== undefined) {
+          if (tablePkIdx !== undefined && !inlinePk) {
+            droppedIndices.add(tablePkIdx);
+          }
+          const colTokenMatch = def.match(/^((?:`[^`]+`|"[^"]+"|[A-Za-z0-9_$-]+)\s+)([\s\S]+)$/);
+          if (colTokenMatch) {
+            const rest = colTokenMatch[2]
+              .replace(/\b(?:INTEGER|INT)\b/gi, "")
+              .replace(/\bNOT\s+NULL\b/gi, "")
+              .replace(/\bAUTO_INCREMENT\b/gi, "")
+              .replace(/\bPRIMARY\s+KEY\b/gi, "")
+              .replace(/[ \t]{2,}/g, " ")
+              .trim();
+            def = `${colTokenMatch[1]}INTEGER PRIMARY KEY AUTOINCREMENT${rest ? ` ${rest}` : ""}`;
+          }
+        } else {
+          def = def.replace(/\bAUTO_INCREMENT\b/gi, "AUTOINCREMENT");
+        }
+      }
+    }
+
+    return `${leadingWs}${def}${trailingWs}`;
+  });
+
+  const keptDefs = normalizedDefs.filter((_, idx) => !droppedIndices.has(idx));
+  return `${prefix}${keptDefs.join(",")})${suffix}`;
+}
+
+function normalizeMysqlToSqlite(sql: string): string {
+  const rawStatements = splitSqlStatements(sql);
+  const output: string[] = [];
+
+  for (const raw of rawStatements) {
+    const clean = stripLeadingSqlComments(raw).trim();
+    if (!clean) continue;
+
+    if (/^CREATE\s+(?:DATABASE|SCHEMA)\b/i.test(clean)) {
+      continue;
+    }
+
+    if (/^USE\s+(?:`[^`]+`|"[^"]+"|[A-Za-z0-9_$-]+)\s*$/i.test(clean)) {
+      continue;
+    }
+
+    if (/^SHOW\s+(?:DATABASES|SCHEMAS)\s*$/i.test(clean)) {
+      output.push(`SELECT '${MYSQL_COMPAT_DB_NAME}' AS "Database";`);
+      continue;
+    }
+
+    if (/^SHOW\s+(?:FULL\s+)?TABLES(?:\s+(?:FROM|IN)\s+(?:`[^`]+`|"[^"]+"|[A-Za-z0-9_$-]+))?\s*$/i.test(clean)) {
+      output.push(
+        `SELECT name AS Tables_in_${MYSQL_COMPAT_DB_NAME} FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name;`
+      );
+      continue;
+    }
+
+    const inspectMatch =
+      clean.match(/^(?:DESCRIBE|DESC)\s+(?:`([^`]+)`|"([^"]+)"|([A-Za-z0-9_$-]+))\s*$/i) ??
+      clean.match(
+        /^SHOW\s+(?:FULL\s+)?(?:COLUMNS|FIELDS)\s+FROM\s+(?:`([^`]+)`|"([^"]+)"|([A-Za-z0-9_$-]+))(?:\s+(?:FROM|IN)\s+(?:`[^`]+`|"[^"]+"|[A-Za-z0-9_$-]+))?\s*$/i
+      );
+    if (inspectMatch) {
+      const tableName = (inspectMatch[1] ?? inspectMatch[2] ?? inspectMatch[3]).replace(/'/g, "''");
+      output.push(
+        `SELECT name AS Field, type AS Type, CASE WHEN "notnull"=1 THEN 'NO' ELSE 'YES' END AS "Null", CASE WHEN pk>0 THEN 'PRI' ELSE '' END AS "Key", dflt_value AS "Default" FROM pragma_table_info('${tableName}');`
+      );
+      continue;
+    }
+
+    let normalized = scanSqlSegments(clean, (segment) =>
+      segment.replace(/\bCURRENT_TIMESTAMP\s*\(\s*\)/gi, "CURRENT_TIMESTAMP")
+    );
+
+    if (/^CREATE\s+(?:(?:TEMP|TEMPORARY)\s+)?TABLE\b/i.test(normalized)) {
+      normalized = normalizeCreateTableStatement(normalized);
+    } else if (/^ALTER\s+TABLE\b/i.test(normalized)) {
+      normalized = scanSqlSegments(normalized, (segment) =>
+        normalizeMysqlDataTypes(segment).replace(/\bAUTO_INCREMENT\b/gi, "AUTOINCREMENT")
+      );
+    }
+
+    output.push(`${normalized.trim()};`);
+  }
+
+  return output.join("\n").trim();
+}
+
+function executeSqlStatements(db: Database, sqlScript: string): QueryResult[] {
+  const trimmed = normalizeMysqlToSqlite(sqlScript);
+  if (!trimmed) {
     return [
       {
-        statement: compactStatement(trimmed),
+        statement: "(empty editor)",
         type: "OTHER",
         executionTimeMs: 0,
-        message: "No executable SQL statements found.",
+        message: "Enter one or more SQLite 3 statements to execute.",
       },
     ];
   }
 
-  return results;
-}
+  const results: QueryResult[] = [];
+  const iterator = db.iterateStatements(trimmed);
+  let exhausted = false;
 
-function seedNewDatabase(SQL: SqlJsStatic): Database {
-  const db = new SQL.Database();
-  db.run("PRAGMA foreign_keys = ON;");
-  db.run(SEED_SQL);
-  return db;
-}
+  try {
+    while (true) {
+      let stepResult: IteratorResult<ReturnType<Database["prepare"]>>;
+      const prepStart = performance.now();
 
-async function resolveInitSqlJs(): Promise<InitSqlJsStatic> {
-  const mod: unknown = await import("sql.js");
-  if (typeof mod === "function") return mod as InitSqlJsStatic;
-  if (mod && typeof mod === "object" && "default" in mod) {
-    const def = (mod as { default: unknown }).default;
-    if (typeof def === "function") return def as InitSqlJsStatic;
-    if (def && typeof def === "object" && "default" in def) {
-      const inner = (def as { default: unknown }).default;
-      if (typeof inner === "function") return inner as InitSqlJsStatic;
-    }
-  }
-  throw new Error("Unable to load sql.js initializer.");
-}
-
-// ============================================================================
-// MAIN COMPONENT
-// ============================================================================
-
-export function SqlCompiler({
-  title = "Interactive SQLite 3 Studio",
-  subtitle = "Real SQLite 3 WebAssembly engine with foreign keys, joins, views, triggers & transactions",
-  initialSql,
-  presetQueries = DEFAULT_DBMS_PRESETS,
-  currentExperimentId,
-}: SqlCompilerProps) {
-  const sqlStaticRef = useRef<SqlJsStatic | null>(null);
-  const dbRef = useRef<Database | null>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const lineNumbersRef = useRef<HTMLDivElement>(null);
-
-  const [engineStatus, setEngineStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [engineError, setEngineError] = useState<string | null>(null);
-  const [schema, setSchema] = useState<SchemaObject[]>([]);
-  const [expandedObjects, setExpandedObjects] = useState<Record<string, boolean>>({
-    Students: true,
-    Departments: true,
-  });
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
-  const [sqlCode, setSqlCode] = useState<string>(initialSql || DEFAULT_INITIAL_SQL);
-  const [queryResults, setQueryResults] = useState<QueryResult[]>([]);
-  const [activeBottomTab, setActiveBottomTab] = useState<"results" | "logs" | "presets">("results");
-  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(true);
-  const [isExecuting, setIsExecuting] = useState<boolean>(false);
-  const [copied, setCopied] = useState<boolean>(false);
-  const [totalRunMs, setTotalRunMs] = useState<number | null>(null);
-
-  const refreshSchema = useCallback((db: Database) => {
-    setSchema(readLiveSchema(db));
-  }, []);
-
-  const initializeEngine = useCallback(async () => {
-    setEngineStatus("loading");
-    setEngineError(null);
-    try {
-      const initSqlJs = await resolveInitSqlJs();
-      const SQL = await initSqlJs({
-        locateFile: () => "/sql-wasm.wasm",
-      });
-      sqlStaticRef.current = SQL;
-
-      const freshDb = seedNewDatabase(SQL);
-      if (dbRef.current) {
-        dbRef.current.close();
-      }
-      dbRef.current = freshDb;
-      refreshSchema(freshDb);
-      setEngineStatus("ready");
-      return freshDb;
-    } catch (err) {
-      setEngineError(formatErrorMessage(err));
-      setEngineStatus("error");
-      return null;
-    }
-  }, [refreshSchema]);
-
-  useEffect(() => {
-    let cancelled = false;
-    let mountedDb: Database | null = null;
-
-    async function boot() {
-      setEngineStatus("loading");
-      setEngineError(null);
       try {
-        const initSqlJs = await resolveInitSqlJs();
-        const SQL = await initSqlJs({
-          locateFile: () => "/sql-wasm.wasm",
-        });
-        if (cancelled) return;
-
-        sqlStaticRef.current = SQL;
-        mountedDb = seedNewDatabase(SQL);
-        if (cancelled) {
-          mountedDb.close();
-          mountedDb = null;
-          return;
-        }
-
-        if (dbRef.current && dbRef.current !== mountedDb) {
-          dbRef.current.close();
-        }
-        dbRef.current = mountedDb;
-        refreshSchema(mountedDb);
-        setEngineStatus("ready");
+        stepResult = iterator.next();
       } catch (err) {
-        if (!cancelled) {
-          setEngineError(formatErrorMessage(err));
-          setEngineStatus("error");
-        }
-      }
-    }
-
-    boot();
-
-    return () => {
-      cancelled = true;
-      if (mountedDb) {
-        mountedDb.close();
-        if (dbRef.current === mountedDb) {
-          dbRef.current = null;
-        }
-      }
-    };
-  }, [refreshSchema]);
-
-  useEffect(() => {
-    if (initialSql !== undefined) {
-      setSqlCode(initialSql || DEFAULT_INITIAL_SQL);
-    }
-  }, [initialSql]);
-
-  useEffect(() => {
-    if (currentExperimentId !== undefined) {
-      setQueryResults([]);
-      setTotalRunMs(null);
-    }
-  }, [currentExperimentId]);
+        exhausted = true;
+        const elapsed = Number((performance.now() - prepStart).toFixed(2));
+        const remaining = compactStatement(iterator.getRemainingSQL() || trimmed);
+        const preview = remaining.includes(";") ? remaining.slice(0, remaining.indexOf(";") + 1) : remaining;
 
   const runSql = useCallback(
     (codeToRun: string) => {
