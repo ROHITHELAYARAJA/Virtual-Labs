@@ -5226,40 +5226,264 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-teal-700 via-cyan-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
-      title: "Cloud Service Management & DevOps Video Suite (5 Experiments)",
-      description: "Provision scalable AWS EC2/S3 cloud infrastructure, Docker containerization, AWS Lambda serverless microservices, and Kubernetes orchestration.",
-      duration: "5 Experiment Tutorials (Full Course)",
-      channel: "Cloud & DevOps Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Provisioning Virtual Compute on AWS EC2", url: "https://www.youtube.com/watch?v=2LaAJq1lB1Q", embedUrl: "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q", category: "1. Infrastructure as a Service", description: "Launching EC2 instances, SSH key pairs, and security groups." },
-        { time: "Exp 2", seconds: 1800, title: "Exp 2: Scalable Storage & Bucket Policies on AWS S3", url: "https://www.youtube.com/watch?v=2LaAJq1lB1Q&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q?start=1800", category: "1. Infrastructure as a Service", description: "Object buckets, CORS configuration, and IAM bucket security policies." },
-        { time: "Exp 3", seconds: 0, title: "Exp 3: Docker Containerization & Dockerfile Creation", url: "https://www.youtube.com/watch?v=fqMOX6JJhGo", embedUrl: "https://www.youtube-nocookie.com/embed/fqMOX6JJhGo", category: "2. Containerization & DevOps", description: "Writing Dockerfiles, building lightweight images, and port publishing." },
-        { time: "Exp 4", seconds: 0, title: "Exp 4: Multi-Container Orchestration with Docker Compose", url: "https://www.youtube.com/watch?v=HG6yIjZapSA", embedUrl: "https://www.youtube-nocookie.com/embed/HG6yIjZapSA", category: "2. Containerization & DevOps", description: "Defining web app, database, and cache services in docker-compose.yml." },
-        { time: "Exp 5", seconds: 5400, title: "Exp 5: Serverless Microservices with AWS Lambda & Kubernetes", url: "https://www.youtube.com/watch?v=2LaAJq1lB1Q&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q?start=5400", category: "3. Serverless & Kubernetes", description: "Event-driven serverless triggers and Kubernetes pod deployments." }
+      "url": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
+      "title": "Cloud Computing, AWS, Docker & Kubernetes Complete Suite (English)",
+      "description": "Verified Edureka Cloud Computing chapters (EC2, S3, IAM, VPC) plus CS8811 governance/FinOps tutorials (AWS Organizations, Pricing Calculator, CloudWatch, Budgets, Multi-Cloud comparison) and Docker, Docker Compose, Lambda, and Kubernetes.",
+      "duration": "10h 17m (Edureka Course) + 9 Lab Deep-Dives",
+      "channel": "edureka!, Amazon Web Services, freeCodeCamp.org & Cloud Educators",
+      "timestamps": [
+        {
+          "time": "00:00",
+          "seconds": 0,
+          "title": "Cloud Service & Deployment Models Overview",
+          "url": "https://www.youtube.com/watch?v=2LaAJq1lB1Q",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q",
+          "category": "1. Cloud Foundations",
+          "description": "Introduction to Cloud Computing, IaaS/PaaS/SaaS, and deployment models (edureka!)."
+        },
+        {
+          "time": "2:47:08",
+          "seconds": 10028,
+          "title": "AWS EC2 Instances & Virtual Compute Provisioning",
+          "url": "https://www.youtube.com/watch?v=2LaAJq1lB1Q&t=10028s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q?start=10028",
+          "category": "1. Cloud Foundations",
+          "description": "Launching and configuring EC2 virtual servers (edureka!)."
+        },
+        {
+          "time": "3:22:39",
+          "seconds": 12159,
+          "title": "AWS S3 Object Storage, Versioning & Lifecycle Policies",
+          "url": "https://www.youtube.com/watch?v=2LaAJq1lB1Q&t=12159s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q?start=12159",
+          "category": "1. Cloud Foundations",
+          "description": "Buckets, versioning, cross-region replication, and lifecycle rules (edureka!)."
+        },
+        {
+          "time": "3:58:11",
+          "seconds": 14291,
+          "title": "AWS IAM, Roles & KMS Security",
+          "url": "https://www.youtube.com/watch?v=2LaAJq1lB1Q&t=14291s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q?start=14291",
+          "category": "1. Cloud Foundations",
+          "description": "Identity and access management policies and encryption keys (edureka!)."
+        },
+        {
+          "time": "4:43:30",
+          "seconds": 17010,
+          "title": "AWS Networking & Virtual Private Cloud (VPC)",
+          "url": "https://www.youtube.com/watch?v=2LaAJq1lB1Q&t=17010s",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/2LaAJq1lB1Q?start=17010",
+          "category": "1. Cloud Foundations",
+          "description": "Subnets, route tables, gateways, and VPC networking (edureka!)."
+        },
+        {
+          "time": "Exp 1",
+          "seconds": 0,
+          "title": "AWS Organizations: Multi-Account, OUs, SCPs & RBAC",
+          "url": "https://www.youtube.com/watch?v=0IcWtL_LzIw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/0IcWtL_LzIw",
+          "category": "2. Cloud Governance & FinOps",
+          "description": "Organizational Units, Service Control Policies, and consolidated billing (Our Cloud School)."
+        },
+        {
+          "time": "Exp 2",
+          "seconds": 0,
+          "title": "AWS Pricing Calculator & Cost Modeling",
+          "url": "https://www.youtube.com/watch?v=umjkAGtFqlw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/umjkAGtFqlw",
+          "category": "2. Cloud Governance & FinOps",
+          "description": "Estimating web application TCO and cloud resource budgets (Digital Cloud Academy)."
+        },
+        {
+          "time": "Exp 3",
+          "seconds": 0,
+          "title": "AWS CloudWatch Metrics & Alarms",
+          "url": "https://www.youtube.com/watch?v=3qXSHMTZPKM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/3qXSHMTZPKM",
+          "category": "2. Cloud Governance & FinOps",
+          "description": "Monitoring infrastructure metrics and configuring CloudWatch alarms (CloudWolf AWS)."
+        },
+        {
+          "time": "Exp 4",
+          "seconds": 0,
+          "title": "AWS Budgets & Billing Alerts Tutorial",
+          "url": "https://www.youtube.com/watch?v=O0sofGVT7uw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/O0sofGVT7uw",
+          "category": "2. Cloud Governance & FinOps",
+          "description": "Official AWS guide for setting budget thresholds and billing alerts (Amazon Web Services)."
+        },
+        {
+          "time": "Exp 5",
+          "seconds": 0,
+          "title": "AWS vs Azure vs Google Cloud Pricing & Services",
+          "url": "https://www.youtube.com/watch?v=CAsbLNSb9Cs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/CAsbLNSb9Cs",
+          "category": "2. Cloud Governance & FinOps",
+          "description": "Multi-cloud cost benchmarking and free-tier comparison (ClayDesk E-Learning)."
+        },
+        {
+          "time": "Docker",
+          "seconds": 0,
+          "title": "Docker Tutorial for Beginners (2h 10m)",
+          "url": "https://www.youtube.com/watch?v=fqMOX6JJhGo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/fqMOX6JJhGo",
+          "category": "3. Containers, Serverless & K8s",
+          "description": "Writing Dockerfiles, building images, volumes, and containers (freeCodeCamp.org)."
+        },
+        {
+          "time": "Compose",
+          "seconds": 0,
+          "title": "Docker Compose Multi-Container Tutorial (33m)",
+          "url": "https://www.youtube.com/watch?v=HG6yIjZapSA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/HG6yIjZapSA",
+          "category": "3. Containers, Serverless & K8s",
+          "description": "Defining multi-service applications in docker-compose.yml (Programming with Mosh)."
+        },
+        {
+          "time": "Lambda",
+          "seconds": 0,
+          "title": "AWS Lambda Serverless Beginners Tutorial",
+          "url": "https://www.youtube.com/watch?v=QuMy8acc6eQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/QuMy8acc6eQ",
+          "category": "3. Containers, Serverless & K8s",
+          "description": "Creating and deploying your first serverless AWS Lambda function (AWS with Jaymit)."
+        },
+        {
+          "time": "K8s",
+          "seconds": 0,
+          "title": "Kubernetes Tutorial for Beginners (4 Hours)",
+          "url": "https://www.youtube.com/watch?v=X48VuDVv0do",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/X48VuDVv0do",
+          "category": "3. Containers, Serverless & K8s",
+          "description": "Pods, services, deployments, ConfigMaps, and Kubernetes architecture (TechWorld with Nana)."
+        }
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/8CnuGPfmOPs",
-      title: "Cloud Computing & AWS Complete Tutorial in Tamil",
-      description: "Comprehensive Tamil tutorial covering AWS cloud foundations, EC2 computing instances, S3 storage, Docker containerization, and cloud deployment.",
-      duration: "7h 40m (14 Chapters)",
-      channel: "AWS Tamil Tutorial",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Cloud Computing Models (IaaS, PaaS, SaaS)", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs", category: "Cloud Concepts" },
-        { time: "20:45", seconds: 1245, title: "Cloud Virtualization & Elastic Scalability", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=1245s", category: "Cloud Concepts" },
-        { time: "48:20", seconds: 2900, title: "AWS Global Infrastructure: Regions & AZs", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=2900s", category: "AWS Core" },
-        { time: "1:22:15", seconds: 4935, title: "Provisioning Compute Instances with AWS EC2", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=4935s", category: "AWS Core" },
-        { time: "1:56:40", seconds: 7000, title: "AWS S3 Object Storage & Bucket Policies", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=7000s", category: "AWS Core" },
-        { time: "2:30:10", seconds: 9010, title: "Virtual Private Cloud (VPC) & Security Groups", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=9010s", category: "AWS Core" },
-        { time: "3:04:35", seconds: 11075, title: "IAM Roles, User Permissions & Policies", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=11075s", category: "AWS Core" },
-        { time: "3:40:20", seconds: 13220, title: "Docker Fundamentals & Container Architecture", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=13220s", category: "DevOps & Containers" },
-        { time: "4:15:45", seconds: 15345, title: "Writing Dockerfiles & Building Images", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=15345s", category: "DevOps & Containers" },
-        { time: "4:50:10", seconds: 17410, title: "Multi-Container Orchestration with Compose", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=17410s", category: "DevOps & Containers" },
-        { time: "5:26:30", seconds: 19590, title: "Serverless Architecture with AWS Lambda", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=19590s", category: "Serverless & K8s" },
-        { time: "6:02:15", seconds: 21735, title: "Kubernetes Architecture: Pods & Services", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=21735s", category: "Serverless & K8s" },
-        { time: "6:38:40", seconds: 23920, title: "Deploying Scalable Microservices on K8s", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=23920s", category: "Serverless & K8s" },
-        { time: "7:14:00", seconds: 26040, title: "CloudWatch Monitoring & CI/CD Pipelines", url: "https://www.youtube.com/watch?v=8CnuGPfmOPs&t=26040s", category: "Serverless & K8s" }
+      "url": "https://www.youtube-nocookie.com/embed/8CnuGPfmOPs",
+      "title": "Cloud Computing, AWS, Docker & Kubernetes in Tamil",
+      "description": "Genuine 2h 03m UNIQ Technologies Cloud Computing Full Course in Tamil paired with 12 standalone Tamil deep-dives covering AWS EC2, S3, VPC, Security Groups/NACLs, IAM, CloudWatch, Lambda, Docker, Dockerfile, Docker Compose, and Kubernetes.",
+      "duration": "2h 03m (Cloud Full Course) + 12 Standalone Tamil Modules",
+      "channel": "UNIQ Technologies, BTree Systems, Simply Byte - Tamil & SELVA Tech & ITOps",
+      "timestamps": [
+        {
+          "time": "00:00",
+          "seconds": 0,
+          "title": "Cloud Computing Full Course (2h 03m: IaaS/PaaS/SaaS) in Tamil",
+          "url": "https://www.youtube.com/watch?v=8CnuGPfmOPs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/8CnuGPfmOPs",
+          "category": "Cloud Concepts",
+          "description": "UNIQ Technologies — Cloud models, deployment types, and AWS basics (7419s total)."
+        },
+        {
+          "time": "Mod 2",
+          "seconds": 0,
+          "title": "AWS Full Course in One Video (6+ Hours) in Tamil",
+          "url": "https://www.youtube.com/watch?v=-kXMuf_EjQs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-kXMuf_EjQs",
+          "category": "AWS Core",
+          "description": "BTree Systems — End-to-end AWS EC2, IAM, VPC, S3, and EFS in Tamil."
+        },
+        {
+          "time": "Mod 3",
+          "seconds": 0,
+          "title": "AWS EC2 Full Course & Real-Time Deployment in Tamil",
+          "url": "https://www.youtube.com/watch?v=JMPz-tcqbCo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/JMPz-tcqbCo",
+          "category": "AWS Core",
+          "description": "Simply Byte - Tamil — EC2 virtual servers and deployment."
+        },
+        {
+          "time": "Mod 4",
+          "seconds": 0,
+          "title": "AWS S3 Object Storage Full Tutorial in Tamil",
+          "url": "https://www.youtube.com/watch?v=M8gNm7XrMDE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/M8gNm7XrMDE",
+          "category": "AWS Core",
+          "description": "BTree Systems — S3 buckets, versioning, static hosting, and policies."
+        },
+        {
+          "time": "Mod 5",
+          "seconds": 0,
+          "title": "AWS VPC Full Course: Subnets, Route Tables & NAT in Tamil",
+          "url": "https://www.youtube.com/watch?v=ljx5SVXVX78",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/ljx5SVXVX78",
+          "category": "AWS Core",
+          "description": "SELVA Tech & ITOps — Custom VPC architecture, IGW, and NAT gateway."
+        },
+        {
+          "time": "Mod 6",
+          "seconds": 0,
+          "title": "VPC Security Groups & Network ACLs in Tamil",
+          "url": "https://www.youtube.com/watch?v=VBIwHtLfMuM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/VBIwHtLfMuM",
+          "category": "AWS Core",
+          "description": "CourseJet — Configuring stateful Security Groups and stateless NACLs."
+        },
+        {
+          "time": "Mod 7",
+          "seconds": 0,
+          "title": "AWS IAM Complete Tutorial: Users, Roles & Policies in Tamil",
+          "url": "https://www.youtube.com/watch?v=GniNbcFhEto",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GniNbcFhEto",
+          "category": "AWS Security & Monitoring",
+          "description": "SELVA Tech & ITOps — IAM users, JSON policies, and cross-service roles."
+        },
+        {
+          "time": "Mod 8",
+          "seconds": 0,
+          "title": "AWS CloudWatch Explained & Hands-On in Tamil",
+          "url": "https://www.youtube.com/watch?v=Zyy-QhuRxiU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Zyy-QhuRxiU",
+          "category": "AWS Security & Monitoring",
+          "description": "Annwen Technology — Metrics, logs, and CloudWatch alarms in Tamil."
+        },
+        {
+          "time": "Mod 9",
+          "seconds": 0,
+          "title": "AWS Lambda Serverless Basics in Tamil",
+          "url": "https://www.youtube.com/watch?v=SdUsR57Rdu4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/SdUsR57Rdu4",
+          "category": "Serverless & K8s",
+          "description": "Simply Byte - Tamil — Serverless functions and AWS Lambda architecture."
+        },
+        {
+          "time": "Mod 10",
+          "seconds": 0,
+          "title": "Docker Tutorial for Beginners in Tamil",
+          "url": "https://www.youtube.com/watch?v=9_QAItNHRzU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9_QAItNHRzU",
+          "category": "DevOps & Containers",
+          "description": "Simply Byte - Tamil — Container basics and Docker introduction."
+        },
+        {
+          "time": "Mod 11",
+          "seconds": 0,
+          "title": "Dockerfile Tutorial & Custom Images in Tamil",
+          "url": "https://www.youtube.com/watch?v=U4KKITaFi4Y",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/U4KKITaFi4Y",
+          "category": "DevOps & Containers",
+          "description": "Simply Byte - Tamil — FROM, RUN, COPY, CMD instructions and image builds."
+        },
+        {
+          "time": "Mod 12",
+          "seconds": 0,
+          "title": "Docker Compose Multi-Container Full Course in Tamil",
+          "url": "https://www.youtube.com/watch?v=uDRo94gEUfA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/uDRo94gEUfA",
+          "category": "DevOps & Containers",
+          "description": "Simply Byte - Tamil — Defining multi-container apps in docker-compose.yml."
+        },
+        {
+          "time": "Mod 13",
+          "seconds": 0,
+          "title": "Kubernetes Full Course (4 Hours) in Tamil",
+          "url": "https://www.youtube.com/watch?v=KYk2H1Qgd5k",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KYk2H1Qgd5k",
+          "category": "Serverless & K8s",
+          "description": "SELVA Tech & ITOps — Pods, nodes, deployments, services, and K8s orchestration."
+        }
       ]
     },
     playlists: [
