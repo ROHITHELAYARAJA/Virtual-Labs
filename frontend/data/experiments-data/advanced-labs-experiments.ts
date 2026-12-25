@@ -18,9 +18,9 @@ export const ADVANCED_LABS_EXPERIMENTS: Experiment[] = [
         "This experiment is designed to demonstrate the policy iteration algorithm applied in a Gridworld setting. It offers an interactive platform where users can observe and analyze the evolution of policies at each iteration within the Markov Decision Process (MDP). Policy Iteration is like having a map and a compass in a territory where each crossroad is a decision point that leads to different paths with varying rewards. It methodically tests and refines each route, aiming to discover the most rewarding path through the set of decisions.",
       objective:
         "• Interactive Policy Visualization: Enable users to visually track policy changes in the Gridworld at each iteration.\n• Customizable MDP Dynamics: Allow users to modify the MDP dynamics, facilitating a deeper understanding of how policy adaptation occurs under different conditions.\n• Demonstrate Convergence: Clearly illustrate the process of convergence, showing how iterative policy refinement leads to optimal decision-making in the Gridworld.\n\nThe experiment is tailored for learners interested in reinforcement learning and decision theory, providing an engaging and educational exploration of policy iteration in a controlled, yet dynamic environment.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Policy Iteration & Reinforcement Learning in Gridworld",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/sJIFUTITfBc",
+      videoTitle: "Model Based Reinforcement Learning: Policy Iteration, Value Iteration, and Dynamic Programming",
+      videoChannel: "Steve Brunton",
       prerequisites: [
         "Markov Decision Processes (MDP)",
         "State and Action Spaces",
@@ -159,9 +159,9 @@ State (2,2): ← (V = 0.656)`,
         "Value Iteration is an essential Dynamic Programming algorithm for solving Markov Decision Processes. Unlike Policy Iteration which waits for policy evaluation to converge before improving the policy, Value Iteration combines policy evaluation and improvement into a single Bellman Optimality update per iteration.",
       objective:
         "Analyze the Bellman Optimality equation V_{k+1}(s) = max_a ∑ P(s'|s,a) [R + γV_k(s')], study convergence rates across discount factors, and extract optimal policies directly from optimal value functions.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Value Iteration & Bellman Optimality Equation",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/gDbkart1LLg",
+      videoTitle: "Part 1 Value Iteration Algorithm | Q-Learning Algorithm | Reinforcement Learning",
+      videoChannel: "Mahesh Huddar",
       prerequisites: [
         "Markov Decision Processes",
         "Bellman Optimality Principle",
@@ -224,9 +224,9 @@ State (2,2): ← (V = 0.656)`,
         "Q-Learning is a model-free, off-policy Temporal Difference reinforcement learning algorithm that learns the quality of state-action pairs without requiring prior knowledge of transition dynamics P(s'|s,a) or reward distributions.",
       objective:
         "Simulate agent interactions in an unknown environment, update the Q-table using TD errors Q(s,a) ← Q(s,a) + α [R + γ max_{a'} Q(s',a') - Q(s,a)], and analyze the exploration-exploitation tradeoff with ε-greedy policies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Model-Free Q-Learning Algorithm Explained",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/kEGAMppyWkQ",
+      videoTitle: "Q-Learning Explained - Reinforcement Learning Tutorial",
+      videoChannel: "AssemblyAI",
       prerequisites: ["Temporal Difference Learning", "Exploration vs Exploitation", "Markov Decision Processes"],
       theory: {
         overview:
@@ -274,9 +274,9 @@ State (2,2): ← (V = 0.656)`,
         "AI Depth First Search (DFS) is an uninformed state-space exploration technique that systematically traverses down paths to the deepest leaf before backtracking. In AI problem solving, DFS forms the foundation for constraint satisfaction and game tree algorithms.",
       objective:
         "Implement uninformed graph search using an explicit LIFO frontier, handle cycle detection with visited sets, and evaluate completeness and optimality tradeoffs.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Depth First Search in AI State Spaces",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/7fujbpJ0LB4",
+      videoTitle: "Depth First Search Algorithm | Graph Theory",
+      videoChannel: "WilliamFiset",
       prerequisites: ["Graph Representation", "State Space Formulation", "Stack Data Structure"],
       theory: {
         overview:
@@ -323,9 +323,9 @@ State (2,2): ← (V = 0.656)`,
         "Greedy Best First Search (GBFS) is an informed heuristic search strategy that evaluates candidate nodes solely based on their estimated proximity to the goal using a heuristic function f(n) = h(n).",
       objective:
         "Explore how heuristic information guides search direction, analyze situations where greedy choices lead to suboptimal solutions or susceptibility to dead-ends, and compare GBFS with A* search.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Greedy Best First Search vs A*",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/GVvN0ikNekw",
+      videoTitle: "Greedy Best First Search Algorithm Solved Example in Artificial Intelligence",
+      videoChannel: "Mahesh Huddar",
       prerequisites: ["Heuristic Functions", "Priority Queues", "Informed State-Space Search"],
       theory: {
         overview:
@@ -372,9 +372,9 @@ State (2,2): ← (V = 0.656)`,
         "Minimax Search is the cornerstone of adversarial game playing for deterministic, turn-based, two-player zero-sum games with perfect information (such as Tic-Tac-Toe, Chess, and Checkers).",
       objective:
         "Model zero-sum game trees with alternating MAX and MIN layers, compute minimax values by recursive backtracking, and integrate Alpha-Beta pruning to discard suboptimal game branches without loss of precision.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Minimax Algorithm & Alpha-Beta Pruning",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/l-hh51ncgDI",
+      videoTitle: "Algorithms Explained – Minimax and Alpha-Beta Pruning",
+      videoChannel: "Sebastian Lague",
       prerequisites: ["Game Trees", "Recursive Backtracking", "Zero-Sum Games"],
       theory: {
         overview:
@@ -423,9 +423,9 @@ State (2,2): ← (V = 0.656)`,
         "A Bayesian Network is a Directed Acyclic Graph (DAG) that represents uncertain domain knowledge using conditional probability distributions. It enables compact representation of the full joint probability distribution by exploiting conditional independence.",
       objective:
         "Construct Bayesian Networks from domain specifications (such as the classic Burglary-Earthquake-Alarm network), specify Conditional Probability Tables (CPTs), and verify d-separation and conditional independence properties.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Bayesian Networks Representation and Construction",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/hEZjPZ-Ze0A",
+      videoTitle: "Bayesian Belief Network (BBN) | Solved Numerical Example | Burglar Alarm System",
+      videoChannel: "Mahesh Huddar",
       prerequisites: ["Probability Axioms", "Conditional Probability & Bayes Rule", "Directed Acyclic Graphs (DAG)"],
       theory: {
         overview:
@@ -472,9 +472,9 @@ State (2,2): ← (V = 0.656)`,
         "Probabilistic inference in Bayesian Networks computes the posterior probability distribution for a query variable given observed evidence: P(Query | Evidence).",
       objective:
         "Implement exact inference by enumeration and variable elimination, study approximate inference via Markov Chain Monte Carlo (MCMC) and rejection sampling, and analyze computational hardness (NP-hard in general).",
-      videoUrl: "https://www.youtube-nocookie.com/embed/5NgNicANyqM",
-      videoTitle: "Probabilistic Inference in Bayesian Networks",
-      videoChannel: "Virtual Labs AI Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/dkeUDOzoC30",
+      videoTitle: "Bayesian Networks: Inference using Variable Elimination",
+      videoChannel: "NPTEL IIT Delhi",
       prerequisites: ["Bayesian Networks", "Bayes Rule", "Dynamic Programming & Factor Elimination"],
       theory: {
         overview:
