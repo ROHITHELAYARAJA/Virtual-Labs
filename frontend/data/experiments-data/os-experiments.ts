@@ -16,9 +16,9 @@ export const OS_EXPERIMENTS: Experiment[] = [
     sections: {
       introduction: "Operating System installation configures system bootloader firmware (BIOS/UEFI), disk partitioning schemes (GPT vs MBR), filesystems (ext4, NTFS), and device driver hardware abstraction layers.",
       objective: "Understand bootloader initialization, configure dual-boot GPT partition tables with root (/), swap, and boot EFI partitions, and install Ubuntu Linux alongside Windows.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Linux Installation & Disk Partitioning",
-      videoChannel: "NetworkChuck",
+      videoUrl: "https://www.youtube-nocookie.com/embed/UTqDuWHbZkw",
+      videoTitle: "Dual Boot Windows and Ubuntu Linux in 10 Minutes (2026)",
+      videoChannel: "David Bombal",
       prerequisites: ["Computer Hardware Basics", "BIOS/UEFI Configuration"],
       theory: {
         overview: "The UEFI firmware reads the EFI System Partition (ESP) on a GUID Partition Table (GPT) disk to load GRUB2 (Grand Unified Bootloader). GRUB loads the Linux kernel into memory, mounts the root filesystem in read-only mode, initializes device drivers, and starts systemd PID 1.",
@@ -79,9 +79,9 @@ sda
     sections: {
       introduction: "UNIX shell scripts automate system administration, file pipeline processing, stream redirection (stdin, stdout, stderr), and regex text transformations via standard POSIX utilities.",
       objective: "Master core shell commands (grep, sed, awk, find, cut, sort) and write automated Bash shell scripts with conditional logic, loops, and pipeline filters.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Linux Bash Scripting Fundamentals",
-      videoChannel: "FreeCodeCamp",
+      videoUrl: "https://www.youtube-nocookie.com/embed/tK9Oc6AEnR4",
+      videoTitle: "Bash Scripting Tutorial for Beginners",
+      videoChannel: "freeCodeCamp.org",
       prerequisites: ["Linux Command Line", "Basic Programming"],
       theory: {
         overview: "UNIX follows the design philosophy: 'Everything is a file' and small programs do one job well and compose via pipes (|). Standard file descriptors: stdin (0), stdout (1), stderr (2). Bash scripts execute within sub-shells using the #!/bin/bash shebang directive.",
@@ -145,9 +145,9 @@ echo "$LOG_DATA" | grep -v '^$' | awk '{print $1}' | sort | uniq -c | sort -nr`
     sections: {
       introduction: "System calls represent the programmatic interface between user-space applications and kernel-space hardware services for process lifecycle management.",
       objective: "Write C programs implementing fork(), exec(), getpid(), getppid(), wait(), exit(), and close() system calls to manage child process hierarchies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Linux Process System Calls (fork, exec, wait)",
-      videoChannel: "Jacob Sorber",
+      videoUrl: "https://www.youtube-nocookie.com/embed/IFEFVXvjiHY",
+      videoTitle: "fork() and exec() System Calls",
+      videoChannel: "Neso Academy",
       prerequisites: ["C Programming Pointers", "Kernel vs User Space"],
       theory: {
         overview: "fork() clones the calling process, duplicating memory pages via Copy-on-Write (COW). The child receives return value 0, while parent receives the child's PID. execvp() replaces the process memory image with a new binary executable. wait() blocks parent until child terminates.",
@@ -226,9 +226,9 @@ Hello from execvp system call!
     sections: {
       introduction: "CPU Scheduling algorithms determine the order in which ready processes are allocated CPU core execution time to minimize Average Waiting Time (AWT) and Turnaround Time (TAT).",
       objective: "Simulate and compare First-Come First-Served (FCFS), Shortest Job First (SJF), Priority Scheduling, and Round Robin (RR) with quantum preemption.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "CPU Scheduling Algorithms Explained",
-      videoChannel: "Operating Systems Lecture Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/7DoP1L9nAAs",
+      videoTitle: "Scheduling Algorithms - First Come First Served (FCFS)",
+      videoChannel: "Neso Academy",
       prerequisites: ["Process Control Block (PCB)", "Ready Queue"],
       theory: {
         overview: "Turnaround Time TAT = Completion Time (CT) - Arrival Time (AT). Waiting Time WT = TAT - Burst Time (BT). FCFS suffers from the convoy effect. SJF minimizes AWT but risks starvation of long bursts. Round Robin guarantees bounded response time via time quantum time-slicing.",
@@ -320,8 +320,8 @@ Average Waiting Time: 12.00`,
     sections: {
       introduction: "Inter-Process Communication (IPC) mechanisms enable isolated, memory-protected OS processes to synchronize and exchange data streams safely.",
       objective: "Implement unidirectional anonymous UNIX Pipes (pipe()), POSIX Shared Memory (shm_open(), mmap()), and POSIX Message Queues.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Linux IPC: Pipes & Shared Memory",
+      videoUrl: "https://www.youtube-nocookie.com/embed/dhFkwGRSVGk",
+      videoTitle: "Using Pipes and Named Pipes to get your programs working together.",
       videoChannel: "Jacob Sorber",
       prerequisites: ["Process System Calls", "Virtual Memory Paging"],
       theory: {
@@ -399,9 +399,9 @@ int main() {
     sections: {
       introduction: "Semaphores provide integer synchronization primitives supporting atomic wait (sem_wait / P) and signal (sem_post / V) operations to solve concurrency race conditions.",
       objective: "Implement thread-safe Producer-Consumer bounded-buffer synchronization using counting semaphores (empty, full) and a binary mutex semaphore.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Producer Consumer with Semaphores",
-      videoChannel: "Operating Systems Lecture Series",
+      videoUrl: "https://www.youtube-nocookie.com/embed/r2Hec8YBfXA",
+      videoTitle: "Producer Consumer using Semaphore In C++",
+      videoChannel: "CppNuts",
       prerequisites: ["POSIX Threads", "Race Conditions"],
       theory: {
         overview: "The bounded buffer has capacity N. Counting semaphore 'empty' initialized to N tracks vacant buffer slots; 'full' initialized to 0 tracks produced items; binary mutex ensures mutual exclusion on buffer insertion/extraction. Producer: sem_wait(&empty); sem_wait(&mutex); ... sem_post(&mutex); sem_post(&full).",
@@ -505,9 +505,9 @@ int main() {
     sections: {
       introduction: "Banker's Algorithm by Edsger Dijkstra is a deadlock avoidance algorithm that tests safety by simulating the allocation of predetermined maximum possible amounts of all resources.",
       objective: "Compute the Need matrix (Need = Max - Allocation), verify the Safe State invariant, and output a valid Safe Execution Sequence <P0, P1, ..., Pn-1>.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Banker's Algorithm Safe State Determination",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/T0FXvTHcYi4",
+      videoTitle: "Banker's Algorithm explained",
+      videoChannel: "Computer Science",
       prerequisites: ["Deadlock Coffman Conditions", "Matrix Algebra"],
       theory: {
         overview: "A state is safe if there exists at least one sequence of processes such that each process can satisfy its maximum resource need using available resources plus resources released by completed processes. Need[i][j] = Max[i][j] - Alloc[i][j].",
@@ -596,9 +596,9 @@ Safe Sequence: P1 -> P3 -> P4 -> P0 -> P2`,
     sections: {
       introduction: "Deadlock Detection algorithms inspect the instantaneous Resource-Allocation Graph / Request Matrix to detect deadlocked processes when allocation requests are granted immediately without avoidance checks.",
       objective: "Simulate Deadlock Detection on an active system, identify circular wait chains, and flag deadlocked process identifiers.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Deadlock Detection Algorithms",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/13qiXk63MaM",
+      videoTitle: "Deadlock Detection part 2 | multiple instances of each resource type",
+      videoChannel: "Sudhakar Atchala",
       prerequisites: ["Banker's Algorithm", "Resource Allocation Graphs"],
       theory: {
         overview: "Unlike avoidance algorithms using Max matrices, detection algorithms use actual outstanding Request[n][m] matrices. If any Finish[i] remains false after algorithm termination, process i is actively deadlocked.",
@@ -683,9 +683,9 @@ int main() {
     sections: {
       introduction: "POSIX Threads (pthreads) execute concurrent lightweight execution contexts sharing identical process memory, requiring Mutex locks to protect shared state from race conditions.",
       objective: "Create multi-threaded worker pools in C with pthread_create(), protect shared counter increments with pthread_mutex_lock(), and synchronize completion via pthread_join().",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "POSIX Threads & Mutex Locks in C",
-      videoChannel: "Jacob Sorber",
+      videoUrl: "https://www.youtube-nocookie.com/embed/oq29KUy29iQ",
+      videoTitle: "What is a mutex in C? (pthread_mutex)",
+      videoChannel: "CodeVault",
       prerequisites: ["C Pointers", "Atomic Operations"],
       theory: {
         overview: "Threads share the text, data, and heap segments but have distinct registers, program counters, and stack memory. Unsynchronized concurrent counter increments (temp = count; temp++; count = temp) suffer from lost update race conditions, prevented by pthread_mutex_t mutual exclusion.",
@@ -767,8 +767,8 @@ int main() {
     sections: {
       introduction: "Paging is a memory management scheme that eliminates external fragmentation by partitioning logical process memory into fixed-size Pages and physical RAM into Frames.",
       objective: "Implement a Page Table translation engine that translates 16-bit Virtual Addresses <Page Number, Offset> into Physical Addresses <Frame Number, Offset>.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Virtual Memory Paging & Address Translation",
+      videoUrl: "https://www.youtube-nocookie.com/embed/5lFnKYCZT5o",
+      videoTitle: "What's Virtual Memory? - Computerphile",
       videoChannel: "Computerphile",
       prerequisites: ["Binary Bit Shifts", "Memory Addressing"],
       theory: {
@@ -846,9 +846,9 @@ int main() {
     sections: {
       introduction: "Contiguous memory allocation algorithms search variable-sized free memory partitions to fulfill dynamic process heap memory requests.",
       objective: "Implement First Fit (first sufficient hole), Best Fit (smallest sufficient hole), and Worst Fit (largest available hole) memory allocation strategies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "First Fit, Best Fit, Worst Fit Allocation",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/IMV_0-uDiQI",
+      videoTitle: "Memory Allocation Strategies: First Fit, Best Fit, Worst Fit Explained!",
+      videoChannel: "CodeLucky",
       prerequisites: ["Contiguous Memory", "External Fragmentation"],
       theory: {
         overview: "First Fit allocates the first hole large enough (fastest). Best Fit allocates the smallest hole that is big enough, producing the smallest leftover fragment. Worst Fit allocates the largest hole, leaving the largest remaining usable fragment.",
@@ -933,9 +933,9 @@ P4	426		5`,
     sections: {
       introduction: "Page Replacement algorithms manage virtual memory swapping by selecting victim pages for eviction when physical RAM frame capacity is exhausted.",
       objective: "Simulate FIFO (First-In First-Out), LRU (Least Recently Used), and OPT (Belady's Optimal Page Replacement) algorithms and compute Page Fault frequencies.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Page Replacement: FIFO, LRU, Optimal",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/DXU7SqsYDvg",
+      videoTitle: "Lec29 Page Replacement Algorithms | LRU and optimal | Operating Systems",
+      videoChannel: "Jenny's Lectures CS IT",
       prerequisites: ["Paging Concepts", "Belady's Anomaly"],
       theory: {
         overview: "When a process references a page not present in RAM, a Page Fault occurs. FIFO evicts the oldest loaded page (susceptible to Belady's Anomaly). LRU evicts the page unreferenced for the longest past interval. Optimal evicts the page that will not be used for the longest future interval (theoretical benchmark).",
@@ -1042,9 +1042,9 @@ int main() {
     sections: {
       introduction: "File organization structures determine directory namespace organization and file path resolution within filesystems.",
       objective: "Simulate Flat Single-Level directory, Two-Level User File Directory (UFD/MFD), and Multi-Level Hierarchical Tree directory structures.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "File System Directory Structures",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/DKzSGo9b28Q",
+      videoTitle: "Operating System : Directory Structure, single level, two level, tree structured",
+      videoChannel: "OnlineTeacher",
       prerequisites: ["Tree Data Structures", "POSIX File Paths"],
       theory: {
         overview: "Single-level directory stores all files in a single flat directory (causes filename collisions). Two-level creates a Master File Directory (MFD) containing User File Directories (UFD). Hierarchical organization creates an N-ary tree supporting arbitrary subdirectories and relative/absolute path resolution.",
@@ -1121,9 +1121,9 @@ root.display()`
     sections: {
       introduction: "File allocation strategies define how disk physical sectors/blocks are assigned to files on storage volumes.",
       objective: "Simulate Contiguous/Sequential Allocation, Linked-List Allocation (FAT), and Indexed Allocation (UNIX Inodes).",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "File Allocation: Contiguous, Linked, Indexed",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/K-BAelpzNC8",
+      videoTitle: "File Allocation Methods: Contiguous, Linked & Indexed Explained!",
+      videoChannel: "CodeLucky",
       prerequisites: ["Disk Block Addressing", "Linked Lists"],
       theory: {
         overview: "Sequential allocation stores files in contiguous disk blocks (fast sequential I/O, but external fragmentation). Linked allocation chains blocks via pointers (no fragmentation, but slow random access). Indexed allocation allocates an Index Block storing direct disk pointers (UNIX Inode model).",
@@ -1196,9 +1196,9 @@ Block Pointer Table:
     sections: {
       introduction: "Disk Scheduling algorithms order pending block I/O requests to minimize physical read/write head seek distance and arm travel time on mechanical disk drives.",
       objective: "Simulate and calculate Total Head Movement (THM) for FCFS, SSTF (Shortest Seek Time First), SCAN (Elevator algorithm), C-SCAN, and LOOK.",
-      videoUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-      videoTitle: "Disk Scheduling: FCFS, SSTF, SCAN, C-SCAN",
-      videoChannel: "Gate Smashers",
+      videoUrl: "https://www.youtube-nocookie.com/embed/xnDXeSEeac4",
+      videoTitle: "Disk Scheduling Algorithms One-Shot | FCFS, SSTF, SCAN, C-SCAN, LOOK & C-LOOK",
+      videoChannel: "Sudhakar Atchala",
       prerequisites: ["Disk Geometry", "Seek Time & Latency"],
       theory: {
         overview: "Seek time is the dominant factor in disk I/O latency. FCFS services requests in arrival order. SSTF selects the request with minimum seek distance from current head position (risks starvation). SCAN moves arm in one direction to the end cylinder before reversing (Elevator). C-SCAN provides uniform waiting times by jumping back to start without servicing on return.",
