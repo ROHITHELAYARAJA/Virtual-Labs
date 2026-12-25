@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, use } from "react";
+import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LABS_DATA, VideoTimestamp } from "@/data/labs";
@@ -75,20 +75,46 @@ function LabDetailContent({ lab }: { lab: (typeof LABS_DATA)[number] }) {
   const [selectedMaterialResource, setSelectedMaterialResource] = useState<ResourceItem | null>(null);
   const [expandedWeek, setExpandedWeek] = useState<number | null>(1);
 
+  useEffect(() => {
+    setActiveEnglishTimestampIdx(null);
+    setSelectedEnglishVideoUrl(null);
+    setEnglishVideoTime(0);
+    setActiveTamilTimestampIdx(null);
+    setSelectedTamilVideoUrl(null);
+    setTamilVideoTime(0);
+  }, [lab.id]);
+
+  const toCleanYouTubeEmbed = (rawUrl?: string): string | null => {
+    if (!rawUrl) return null;
+    const match = rawUrl.match(/(?:embed\/|v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (match) {
+      return `https://www.youtube-nocookie.com/embed/${match[1]}`;
+    }
+    return rawUrl.split("?")[0];
+  };
+
+  const buildIframeSrc = (baseEmbed: string, seconds: number, hasSelectedChapter: boolean): string => {
+    const clean = toCleanYouTubeEmbed(baseEmbed) || baseEmbed.split("?")[0];
+    const params = new URLSearchParams({ rel: "0" });
+    if (seconds > 0) params.set("start", String(seconds));
+    if (hasSelectedChapter) params.set("autoplay", "1");
+    return `${clean}?${params.toString()}`;
+  };
+
   const handleSelectTamilTimestamp = (seconds: number, idx: number, item?: VideoTimestamp) => {
     setTamilVideoTime(seconds);
     setActiveTamilTimestampIdx(idx);
-    if (item?.embedUrl) {
-      setSelectedTamilVideoUrl(item.embedUrl);
-    }
+    const nextEmbed = toCleanYouTubeEmbed(item?.embedUrl || item?.url || lab.tamilVideo?.url);
+    setSelectedTamilVideoUrl(nextEmbed);
   };
 
   const handleSelectEnglishTimestamp = (seconds: number, idx: number, item?: VideoTimestamp) => {
     setEnglishVideoTime(seconds);
     setActiveEnglishTimestampIdx(idx);
-    if (item?.embedUrl) {
-      setSelectedEnglishVideoUrl(item.embedUrl);
-    }
+    const nextEmbed = toCleanYouTubeEmbed(
+      item?.embedUrl || item?.url || lab.englishVideo?.url || lab.videoUrl
+    );
+    setSelectedEnglishVideoUrl(nextEmbed);
   };
 
   const experiments = EXPERIMENTS_DATA.filter((e) => e.labId === lab.id);
