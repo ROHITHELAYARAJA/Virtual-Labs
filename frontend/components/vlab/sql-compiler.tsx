@@ -523,199 +523,269 @@ function concatWsMysqlValues(separator: SqlValue, values: SqlValue[]): string | 
   const sep = separator instanceof Uint8Array ? formatSqlValue(separator) : String(separator);
   const parts: string[] = [];
   for (const val of values) {
-  if (upper.startsWith("EXPLAIN")) return "EXPLAIN";
-  return "OTHER";
-}
-
-function isDmlType(type: QueryStatementType): boolean {
-  return type === "INSERT" || type === "UPDATE" || type === "DELETE";
-}
-
-function formatErrorMessage(err: unknown): string {
-  if (err instanceof Error && err.message) return err.message;
-  return String(err);
-}
-
-function formatSqlValue(value: SqlValue): string {
-  if (value === null || value === undefined) return "NULL";
-  if (value instanceof Uint8Array) {
-    const preview = Array.from(value.slice(0, 8))
-      .map((b) => b.toString(16).padStart(2, "0").toUpperCase())
-      .join(" ");
-    return `BLOB(${value.byteLength}B${value.byteLength > 0 ? `: ${preview}${value.byteLength > 8 ? "…" : ""}` : ""})`;
+    if (val !== null && val !== undefined) {
+      parts.push(val instanceof Uint8Array ? formatSqlValue(val) : String(val));
+    }
   }
-  return String(value);
+  return parts.join(sep);
 }
 
-function escapeCsvCell(value: SqlValue): string {
-  if (value === null || value === undefined) return "";
-  const str = value instanceof Uint8Array ? formatSqlValue(value) : String(value);
-  if (/[",\n\r]/.test(str)) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
+function isMysqlTruthy(cond: SqlValue): boolean {
+  if (cond === null || cond === undefined) return false;
+  if (typeof cond === "number") return cond !== 0;
+  if (typeof cond === "string") return cond !== "" && cond !== "0";
+  return Boolean(cond);
 }
 
-function readLiveSchema(db: Database): SchemaObject[] {
-  const catalogRes = db.exec(
-    "SELECT name, type FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY type ASC, name ASC;"
+function registerMysqlCompatFunctions(db: Database): void {
+  // Identity & server metadata
+  db.create_function("VERSION", () => MYSQL_COMPAT_VERSION);
+  db.create_function("DATABASE", () => MYSQL_COMPAT_DB_NAME);
+  db.create_function("SCHEMA", () => MYSQL_COMPAT_DB_NAME);
+  db.create_function("USER", () => MYSQL_COMPAT_USER);
+  db.create_function("CURRENT_USER", () => MYSQL_COMPAT_USER);
+
+  // Date & time functions
+  db.create_function("NOW", () => formatLocalTimestamp(new Date()));
+  db.create_function("CURRENT_TIMESTAMP", () => formatLocalTimestamp(new Date()));
+  db.create_function("SYSDATE", () => formatLocalTimestamp(new Date()));
+  db.create_function("CURDATE", () => formatLocalTimestamp(new Date()).slice(0, 10));
+  db.create_function("CURTIME", () => formatLocalTimestamp(new Date()).slice(11, 19));
+  db.create_function("YEAR", (d: SqlValue) => parseDateParts(d)?.year ?? null);
+  db.create_function("MONTH", (d: SqlValue) => parseDateParts(d)?.month ?? null);
+  db.create_function("DAY", (d: SqlValue) => parseDateParts(d)?.day ?? null);
+
+  // String helpers (sql.js uses func.length for SQLite arity matching; 7+ args fall back to SQLite 3.44+ built-ins)
+  db.create_function("CONCAT", (a: SqlValue) => concatMysqlValues([a]));
+  db.create_function("CONCAT", (a: SqlValue, b: SqlValue) => concatMysqlValues([a, b]));
+  db.create_function("CONCAT", (a: SqlValue, b: SqlValue, c: SqlValue) =>
+    concatMysqlValues([a, b, c])
   );
-  if (!catalogRes.length) return [];
+  db.create_function("CONCAT", (a: SqlValue, b: SqlValue, c: SqlValue, d: SqlValue) =>
+    concatMysqlValues([a, b, c, d])
+  );
+  db.create_function("CONCAT", (a: SqlValue, b: SqlValue, c: SqlValue, d: SqlValue, e: SqlValue) =>
+    concatMysqlValues([a, b, c, d, e])
+  );
+  db.create_function(
+    "CONCAT",
+    (a: SqlValue, b: SqlValue, c: SqlValue, d: SqlValue, e: SqlValue, f: SqlValue) =>
+      concatMysqlValues([a, b, c, d, e, f])
+  );
 
-  return catalogRes[0].values.map((row) => {
-    const name = String(row[0]);
-    const objType: "table" | "view" = String(row[1]) === "view" ? "view" : "table";
-    const safeName = escapeSqliteIdent(name);
+  db.create_function("CONCAT_WS", (sep: SqlValue, a: SqlValue) => concatWsMysqlValues(sep, [a]));
+  db.create_function("CONCAT_WS", (sep: SqlValue, a: SqlValue, b: SqlValue) =>
+    concatWsMysqlValues(sep, [a, b])
+  );
+  db.create_function("CONCAT_WS", (sep: SqlValue, a: SqlValue, b: SqlValue, c: SqlValue) =>
+    concatWsMysqlValues(sep, [a, b, c])
+  );
+  db.create_function(
+    "CONCAT_WS",
+    (sep: SqlValue, a: SqlValue, b: SqlValue, c: SqlValue, d: SqlValue) =>
+      concatWsMysqlValues(sep, [a, b, c, d])
+  );
+  db.create_function(
+    "CONCAT_WS",
+    (sep: SqlValue, a: SqlValue, b: SqlValue, c: SqlValue, d: SqlValue, e: SqlValue) =>
+      concatWsMysqlValues(sep, [a, b, c, d, e])
+  );
 
-    const colRes = db.exec(`PRAGMA table_info("${safeName}");`);
-    const fkCols = new Set<string>();
+  db.create_function("LEFT", (s: SqlValue, n: SqlValue) => {
+    if (s === null || s === undefined || n === null || n === undefined) return null;
+    const count = Math.trunc(Number(n));
+    if (!Number.isFinite(count) || count <= 0) return "";
+    const text = s instanceof Uint8Array ? formatSqlValue(s) : String(s);
+    return text.slice(0, count);
+  });
+  db.create_function("RIGHT", (s: SqlValue, n: SqlValue) => {
+    if (s === null || s === undefined || n === null || n === undefined) return null;
+    const count = Math.trunc(Number(n));
+    if (!Number.isFinite(count) || count <= 0) return "";
+    const text = s instanceof Uint8Array ? formatSqlValue(s) : String(s);
+    return text.slice(-count);
+  });
 
-    if (objType === "table") {
-      try {
-        const fkRes = db.exec(`PRAGMA foreign_key_list("${safeName}");`);
-        if (fkRes.length) {
-          for (const fkRow of fkRes[0].values) {
-            if (fkRow[3] !== null && fkRow[3] !== undefined) {
-              fkCols.add(String(fkRow[3]));
-            }
-          }
-        }
-      } catch {
-        // Ignore foreign_key_list errors on virtual/unusual tables
-      }
-    }
-
-    const columns: SchemaColumn[] = colRes.length
-      ? colRes[0].values.map((col) => {
-          const colName = String(col[1]);
-          return {
-            cid: Number(col[0]),
-            name: colName,
-            type: String(col[2] || "ANY").toUpperCase(),
-            notNull: Number(col[3]) === 1,
-            defaultValue: col[4] === null || col[4] === undefined ? null : String(col[4]),
-            pk: Number(col[5]) > 0,
-            isFk: fkCols.has(colName),
-          };
-        })
-      : [];
-
-    let rowCount: number | null = null;
-    try {
-      const countRes = db.exec(`SELECT COUNT(*) FROM "${safeName}";`);
-      if (countRes.length && countRes[0].values.length > 0) {
-        rowCount = Number(countRes[0].values[0][0]);
-      }
-    } catch {
-      rowCount = null;
-    }
-
-    return { name, type: objType, rowCount, columns };
+  // Control flow & math helpers
+  db.create_function("IF", (cond: SqlValue, whenTrue: SqlValue, whenFalse: SqlValue) =>
+    isMysqlTruthy(cond) ? whenTrue : whenFalse
+  );
+  db.create_function("IFNULL", (a: SqlValue, b: SqlValue) =>
+    a === null || a === undefined ? b : a
+  );
+  db.create_function("POW", (x: SqlValue, y: SqlValue) => {
+    if (x === null || x === undefined || y === null || y === undefined) return null;
+    const result = Math.pow(Number(x), Number(y));
+    return Number.isFinite(result) ? result : null;
   });
 }
 
-function normalizeMysqlToSqlite(sql: string): string {
-  return sql
-    .replace(/^\s*CREATE\s+DATABASE\b[^;]*;/gim, "")
-    .replace(/^\s*USE\s+[A-Za-z0-9_`"]+;/gim, "")
-    .replace(/\bSHOW\s+TABLES\s*;/gi, "SELECT name AS Tables FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%';")
-    .replace(/\b(?:INT|INTEGER)\s+AUTO_INCREMENT\s+PRIMARY\s+KEY\b/gi, "INTEGER PRIMARY KEY AUTOINCREMENT")
-    .replace(/\bAUTO_INCREMENT\b/gi, "AUTOINCREMENT")
-    .trim();
-}
+function scanSqlSegments(
+  sql: string,
+  transformCode: (segment: string) => string
+): string {
+  let out = "";
+  let codeStart = 0;
+  let i = 0;
 
-function executeSqlStatements(db: Database, sqlScript: string): QueryResult[] {
-  const trimmed = normalizeMysqlToSqlite(sqlScript);
-  if (!trimmed) {
-    return [
-      {
-        statement: "(empty editor)",
-        type: "OTHER",
-        executionTimeMs: 0,
-        message: "Enter one or more SQLite 3 statements to execute.",
-      },
-    ];
+  while (i < sql.length) {
+    const ch = sql[i];
+    const next = sql[i + 1];
+
+    if (ch === "-" && next === "-") {
+      out += transformCode(sql.slice(codeStart, i));
+      const nl = sql.indexOf("\n", i + 2);
+      const end = nl === -1 ? sql.length : nl + 1;
+      out += sql.slice(i, end);
+      i = end;
+      codeStart = i;
+      continue;
+    }
+
+    if (ch === "/" && next === "*") {
+      out += transformCode(sql.slice(codeStart, i));
+      const close = sql.indexOf("*/", i + 2);
+      const end = close === -1 ? sql.length : close + 2;
+      out += sql.slice(i, end);
+      i = end;
+      codeStart = i;
+      continue;
+    }
+
+    if (ch === "'" || ch === '"' || ch === "`") {
+      out += transformCode(sql.slice(codeStart, i));
+      const quote = ch;
+      let j = i + 1;
+      while (j < sql.length) {
+        if (quote === "'" && sql[j] === "\\" && j + 1 < sql.length) {
+          j += 2;
+          continue;
+        }
+        if (sql[j] === quote) {
+          if (sql[j + 1] === quote) {
+            j += 2;
+            continue;
+          }
+          j += 1;
+          break;
+        }
+        j += 1;
+      }
+      out += sql.slice(i, j);
+      i = j;
+      codeStart = i;
+      continue;
+    }
+
+    i += 1;
   }
 
-  const results: QueryResult[] = [];
-  const iterator = db.iterateStatements(trimmed);
-  let exhausted = false;
+  out += transformCode(sql.slice(codeStart));
+  return out;
+}
 
-  try {
-    while (true) {
-      let stepResult: IteratorResult<ReturnType<Database["prepare"]>>;
-      const prepStart = performance.now();
+function splitSqlStatements(sql: string): string[] {
+  const statements: string[] = [];
+  let start = 0;
+  let i = 0;
 
-      try {
-        stepResult = iterator.next();
-      } catch (err) {
-        exhausted = true;
-        const elapsed = Number((performance.now() - prepStart).toFixed(2));
-        const remaining = compactStatement(iterator.getRemainingSQL() || trimmed);
-        const preview = remaining.includes(";") ? remaining.slice(0, remaining.indexOf(";") + 1) : remaining;
-        results.push({
-          statement: preview || trimmed,
-          type: detectStatementType(preview || remaining),
-          executionTimeMs: elapsed,
-          error: formatErrorMessage(err),
-        });
-        break;
-      }
+  while (i < sql.length) {
+    const ch = sql[i];
+    const next = sql[i + 1];
 
-      if (stepResult.done) {
-        exhausted = true;
-        break;
-      }
+    if (ch === "-" && next === "-") {
+      const nl = sql.indexOf("\n", i + 2);
+      i = nl === -1 ? sql.length : nl + 1;
+      continue;
+    }
 
-      const stmt = stepResult.value;
-      const rawStmtSql = stmt.getSQL();
-      const displaySql = compactStatement(rawStmtSql);
-      const stmtType = detectStatementType(rawStmtSql);
-      const execStart = performance.now();
+    if (ch === "/" && next === "*") {
+      const close = sql.indexOf("*/", i + 2);
+      i = close === -1 ? sql.length : close + 2;
+      continue;
+    }
 
-      try {
-        const columns = stmt.getColumnNames();
-        const rows: SqlValue[][] = [];
-        let truncated = false;
-
-        while (stmt.step()) {
-          if (columns.length > 0) {
-            if (rows.length < MAX_COLLECTED_ROWS) {
-              rows.push(stmt.get());
-            } else {
-              truncated = true;
-            }
-          }
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const quote = ch;
+      i += 1;
+      while (i < sql.length) {
+        if (quote === "'" && sql[i] === "\\" && i + 1 < sql.length) {
+          i += 2;
+          continue;
         }
+        if (sql[i] === quote) {
+          if (sql[i + 1] === quote) {
+            i += 2;
+            continue;
+          }
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
 
-        const executionTimeMs = Number((performance.now() - execStart).toFixed(2));
-        const rowsModified = isDmlType(stmtType) ? db.getRowsModified() : undefined;
+    if (ch === ";") {
+      statements.push(sql.slice(start, i));
+      start = i + 1;
+    }
+    i += 1;
+  }
 
-        if (columns.length > 0) {
-          const rowLabel = `${rows.length} row${rows.length === 1 ? "" : "s"}`;
-          const note = truncated ? ` (capped at ${MAX_COLLECTED_ROWS.toLocaleString()} rows)` : "";
-          const modNote = rowsModified !== undefined ? `, ${rowsModified} modified` : "";
-          results.push({
-            statement: displaySql,
-            type: stmtType,
-            columns,
-            rows,
-            rowsModified,
-            executionTimeMs,
-            message: `Returned ${rowLabel}${note}${modNote}.`,
-          });
-        } else {
-          let message = "Statement executed successfully.";
-          if (rowsModified !== undefined) {
-            message = `Query OK — ${rowsModified} row${rowsModified === 1 ? "" : "s"} modified.`;
-          } else if (stmtType === "CREATE") {
-            message = "Object created successfully.";
-          } else if (stmtType === "ALTER") {
-            message = "Table schema altered successfully.";
-          } else if (stmtType === "DROP") {
-            message = "Object dropped successfully.";
-          } else if (stmtType === "VIEW") {
-            message = "View created successfully.";
+  if (start < sql.length) {
+    statements.push(sql.slice(start));
+  }
+
+  return statements;
+}
+
+function splitTopLevelCommas(body: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  let i = 0;
+
+  while (i < body.length) {
+    const ch = body[i];
+    const next = body[i + 1];
+
+    if (ch === "-" && next === "-") {
+      const nl = body.indexOf("\n", i + 2);
+      i = nl === -1 ? body.length : nl + 1;
+      continue;
+    }
+
+    if (ch === "/" && next === "*") {
+      const close = body.indexOf("*/", i + 2);
+      i = close === -1 ? body.length : close + 2;
+      continue;
+    }
+
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const quote = ch;
+      i += 1;
+      while (i < body.length) {
+        if (quote === "'" && body[i] === "\\" && i + 1 < body.length) {
+          i += 2;
+          continue;
+        }
+        if (body[i] === quote) {
+          if (body[i + 1] === quote) {
+            i += 2;
+            continue;
+          }
+          i += 1;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === "(") depth += 1;
+    else if (ch === ")" && depth > 0) depth -= 1;
+    else if (ch === "," && depth === 0) {
           } else if (stmtType === "TRIGGER") {
             message = "Trigger created successfully.";
           } else if (stmtType === "INDEX") {
