@@ -5168,13 +5168,13 @@ export const LABS_DATA: Lab[] = [
         "description": "Verified 24-video Tamil Big Data Analytics playlist covering Hadoop, HDFS, MapReduce, and ecosystem tools."
       },
       {
-        title: "Big Data Analytics & Hadoop Full Course (English)",
-        url: "https://www.youtube.com/watch?v=1vbXmCrkT3Y",
-        embedUrl: "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
-        language: "English",
-        channel: "Edureka",
-        videoCount: "Full Course",
-        description: "Distributed storage architecture, HDFS namenodes, MapReduce execution, and Apache Spark."
+        "title": "Big Data & Hadoop Full Course (English)",
+        "url": "https://www.youtube.com/watch?v=1vbXmCrkT3Y",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/1vbXmCrkT3Y",
+        "language": "English",
+        "channel": "edureka!",
+        "videoCount": "10h 27m Full Course",
+        "description": "Distributed storage architecture, HDFS NameNodes, MapReduce, Sqoop, and Apache HBase."
       }
     ],
     semester: "Semester 5",
