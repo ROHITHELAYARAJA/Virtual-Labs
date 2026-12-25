@@ -2991,7 +2991,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.7,
     leetcodeUrl: "https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_join_left.asp",
     productCompanies: ["Amazon", "Facebook", "Microsoft", "Google"],
     serviceCompanies: ["TCS", "Infosys", "Cognizant", "Accenture"]
   },
@@ -3005,7 +3004,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.8,
     leetcodeUrl: "https://leetcode.com/problems/rising-temperature/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/func_mysql_datediff.asp",
     productCompanies: ["Amazon", "Facebook", "Google", "Microsoft", "Apple", "Bloomberg"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant", "Accenture"]
   },
@@ -3084,7 +3082,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.4,
     leetcodeUrl: "https://leetcode.com/problems/not-boring-movies/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/sql_where.asp",
     productCompanies: ["Amazon", "Microsoft", "Google", "Apple"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant"]
   },
@@ -3462,7 +3459,6 @@ export const CODING_PROBLEMS: CodingProblem[] = [
     difficulty: "Easy",
     importanceRating: 9.4,
     leetcodeUrl: "https://leetcode.com/problems/fix-names-in-a-table/",
-    w3schoolsUrl: "https://www.w3schools.com/sql/func_mysql_concat.asp",
     productCompanies: ["Amazon", "Facebook", "Google"],
     serviceCompanies: ["TCS", "Infosys", "Wipro", "Cognizant"]
   },
