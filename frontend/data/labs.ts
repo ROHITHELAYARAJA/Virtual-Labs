@@ -3394,22 +3394,49 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "DBMS & SQL Complete Playlist (English)",
-        url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8C9XdK_kVpOe_r007",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLxCzCOWd7aiFAN6I8C9XdK_kVpOe_r007",
-        language: "English",
-        channel: "Gate Smashers",
-        videoCount: "15 Chapters",
-        description: "Relational algebra, normalization (1NF to BCNF), indexing, transactions, and concurrency."
+        "title": "DBMS Complete Playlist (English)",
+        "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y",
+        "language": "English",
+        "channel": "Gate Smashers",
+        "videoCount": "Full Playlist",
+        "description": "Relational algebra, ER diagrams, normalization (1NF to BCNF), indexing, transactions, and concurrency."
       },
       {
-        title: "DBMS & SQL Complete Course (Tamil)",
-        url: "https://www.youtube.com/watch?v=wsYx5qOP_bI",
-        embedUrl: "https://www.youtube-nocookie.com/embed/wsYx5qOP_bI",
-        language: "Tamil",
-        channel: "Tamil Tech Tutorial",
-        videoCount: "Full Course",
-        description: "Relational modeling, SQL queries, joins, and PL/SQL stored procedures in Tamil."
+        "title": "SQL & DBMS Full Course (Tamil)",
+        "url": "https://www.youtube.com/watch?v=-6KHvE78Fv0",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/-6KHvE78Fv0",
+        "language": "Tamil",
+        "channel": "code io - Tamil",
+        "videoCount": "7h 54m Full Course",
+        "description": "DDL/DML, constraints, joins, views, indexes, subqueries, window functions, stored procedures, triggers, normalization, and ER diagrams."
+      },
+      {
+        "title": "Complete MySQL Tutorial (Tamil)",
+        "url": "https://www.youtube.com/watch?v=19KHUg7_peQ",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/19KHUg7_peQ",
+        "language": "Tamil",
+        "channel": "Tutor Joe's Stanley",
+        "videoCount": "9h 34m Full Course",
+        "description": "End-to-end MySQL tutorial in Tamil covering DDL/DML, DROP vs DELETE, joins, constraints, commit/rollback, views, triggers, and stored procedures."
+      },
+      {
+        "title": "SQL Master Class for Data Engineers (Tamil)",
+        "url": "https://www.youtube.com/watch?v=JtaOmwnR6AM",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/JtaOmwnR6AM",
+        "language": "Tamil",
+        "channel": "Data Engineering",
+        "videoCount": "8h 27m Full Course",
+        "description": "DDL/DML/TCL/DCL, constraints, keys, window functions, indexing & EXPLAIN ANALYZE, normalization, and ACID in Tamil."
+      },
+      {
+        "title": "Stored Procedures, Functions & Cursors (Tamil)",
+        "url": "https://www.youtube.com/watch?v=EGx_7MGWZnE",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/EGx_7MGWZnE",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "1h 26m Intermediate Course",
+        "description": "IN/OUT/INOUT parameters, loops, deterministic functions, error handlers, and cursors in MySQL."
       }
     ],
     semester: "Semester 3",
