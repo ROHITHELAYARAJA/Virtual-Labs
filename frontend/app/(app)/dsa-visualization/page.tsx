@@ -382,10 +382,10 @@ export default function DSAVisualizationPage() {
             <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <Input
-                placeholder="Search algorithms or data structures..."
+                placeholder="Search topics or tags..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 text-xs pl-9 rounded-md font-sans bg-background border-border"
+                className="h-9 text-xs pl-9 rounded-md font-sans bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 focus-visible:ring-[#4F46E5]/30 focus-visible:border-[#4F46E5]"
               />
             </div>
 
@@ -396,6 +396,7 @@ export default function DSAVisualizationPage() {
             >
               {PHASE_FILTERS.map((phase) => {
                 const isActive = selectedPhase === phase.id;
+                const tone = TONE_CLASSES[phase.tone];
                 return (
                   <button
                     key={phase.id}
@@ -405,8 +406,8 @@ export default function DSAVisualizationPage() {
                     onClick={() => setSelectedPhase(phase.id)}
                     className={`pb-2 pt-1.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? "border-primary text-primary font-semibold"
-                        : "border-transparent text-muted-foreground hover:text-foreground"
+                        ? `${tone.tabActive} font-semibold`
+                        : "border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
                     }`}
                   >
                     {phase.label}
@@ -421,9 +422,9 @@ export default function DSAVisualizationPage() {
               onChange={(e) =>
                 setFilterState(e.target.value as "all" | "completed" | "pending")
               }
-              className="h-9 text-xs font-sans rounded-md border border-border bg-background px-3 text-foreground focus:outline-none focus:border-primary shrink-0 cursor-pointer"
+              className="h-9 text-xs font-sans rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-[#0F172A] dark:text-[#F8FAFC] focus:outline-none focus:border-[#4F46E5] shrink-0 cursor-pointer"
             >
-              <option value="all">All</option>
+              <option value="all">All Status</option>
               <option value="completed">Completed</option>
               <option value="pending">Pending</option>
             </select>
@@ -431,56 +432,74 @@ export default function DSAVisualizationPage() {
 
           {/* Sections & Topic Cards Grid */}
           {filteredSections.length === 0 ? (
-            <div className="rounded-lg border border-border bg-card p-10 text-center space-y-3">
-              <p className="text-sm font-medium text-foreground">
+            <div className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 p-10 text-center space-y-3">
+              <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
                 No matching topics found.
               </p>
-              <p className="text-xs text-muted-foreground">
-                Try adjusting your search terms, phase filter, or completion status.
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Adjust your search, phase tab, or status filter.
               </p>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={clearFilters}
-                className="h-8 px-3 text-xs rounded-md"
+                className="h-8 px-3 text-xs rounded-md border-slate-200 dark:border-slate-700"
               >
                 Clear Filters
               </Button>
             </div>
           ) : (
-            <div className="space-y-10">
-              {filteredSections.map((section) => {
+            <div className="space-y-9">
+              {filteredSections.map((section, sectionIndex) => {
                 const sectionDoneCount = section.items.filter(
                   (i) => completedMap[i.id]
                 ).length;
+                const sectionAllDone =
+                  section.items.length > 0 &&
+                  sectionDoneCount === section.items.length;
+                const tone = TONE_CLASSES[getSectionTone(section.id, sectionIndex)];
 
                 return (
-                  <section key={section.id} className="space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b border-border">
-                      <div className="space-y-0.5 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground font-heading">
-                            {section.title}
-                          </h2>
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-accent text-primary border border-primary/15">
-                            {section.badge}
-                          </span>
+                  <section key={section.id} className="space-y-3.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200/90 dark:border-slate-800">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className={`mt-1 h-5 w-1 rounded-full shrink-0 ${tone.bar}`}
+                        />
+                        <div className="space-y-0.5 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] font-heading">
+                              {section.title}
+                            </h2>
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${tone.badge}`}
+                            >
+                              {section.badge}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 line-clamp-1">
+                            {section.description}
+                          </p>
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {section.description}
-                        </p>
                       </div>
 
-                      <div className="text-xs font-mono tabular-nums text-muted-foreground shrink-0">
-                        <span className="font-semibold text-foreground">
+                      <div
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-mono tabular-nums shrink-0 ${
+                          sectionAllDone
+                            ? "bg-emerald-50 text-[#047857] border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25"
+                            : "bg-white text-slate-600 border-slate-200/80 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-800"
+                        }`}
+                      >
+                        <span className="font-bold text-current">
                           {sectionDoneCount}
-                        </span>{" "}
-                        / {section.items.length} completed
+                        </span>
+                        <span>/ {section.items.length}</span>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
                       {section.items.map((item) => {
                         const Icon = item.icon;
                         const isDone = !!completedMap[item.id];
@@ -488,9 +507,13 @@ export default function DSAVisualizationPage() {
                         return (
                           <article
                             key={item.id}
-                            className="group rounded-lg border border-border bg-card hover:border-primary/40 transition-colors p-5 flex flex-col justify-between gap-4"
+                            className={`group rounded-lg border bg-white dark:bg-slate-900/90 transition-all p-4 flex flex-col justify-between gap-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${
+                              isDone
+                                ? "border-emerald-200/90 dark:border-emerald-500/35"
+                                : `border-slate-200/90 dark:border-slate-800 ${tone.cardHover}`
+                            }`}
                           >
-                            <div className="space-y-3">
+                            <div className="space-y-2.5">
                               {/* Card Top Row */}
                               <div className="flex items-start justify-between gap-3">
                                 <Link
