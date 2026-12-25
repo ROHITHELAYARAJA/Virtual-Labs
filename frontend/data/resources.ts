@@ -293,7 +293,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Simulator',
     fileUrl: '/dsa-visualization',
     description: 'Animated step-by-step visualizer for Bubble/Quick/Merge Sort, Stack/Queue operations, and BST traversals.',
-    downloadCount: 5200,
     difficulty: 'Beginner',
     tags: ['DSA Visualizer', 'Animations', 'Sorting']
   },
@@ -308,7 +307,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dsa-complete-guide',
     description: 'Comprehensive academic guide to linear and non-linear data structures: Arrays, Linked Lists, Stacks, Queues, Trees, and Graph traversals.',
-    downloadCount: 1540,
     tags: ['DSA', 'Arrays', 'Linked List', 'Stacks', 'Queues']
   },
   {
@@ -321,7 +319,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dsa-trees-gfg',
     description: 'Binary Search Trees (BST), AVL balance factor rotations, Graph BFS/DFS, and Dijkstra shortest path algorithm.',
-    downloadCount: 1220,
     tags: ['Trees', 'AVL Tree', 'Graphs', 'BFS', 'DFS']
   },
   {
@@ -334,7 +331,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/dsa-java-w3schools',
     description: 'In-depth reference for Java ArrayList, LinkedList, HashMap, HashSet, Iterators, and computational complexity.',
-    downloadCount: 1480,
     tags: ['Java', 'Collections', 'ArrayList', 'HashMap']
   },
   {
@@ -347,7 +343,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dsa-lab-manual',
     description: 'Official department laboratory manual containing problem statements, Java code skeletons, test cases, and viva questions.',
-    downloadCount: 1250,
     tags: ['Lab Manual', 'Java', 'Data Structures', 'VSB Engineering College']
   },
 
@@ -361,7 +356,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/os-scheduling-gfg',
     description: 'Preemptive vs Non-Preemptive scheduling, FCFS, Shortest Job First (SJF), Round Robin (RR), and priority scheduling.',
-    downloadCount: 1380,
     tags: ['OS', 'Scheduling', 'FCFS', 'Round Robin', 'Gantt Chart']
   },
   {
@@ -374,7 +368,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/os-deadlocks-gfg',
     description: 'Mutex locks, counting semaphores, Producer-Consumer problem, Dining Philosophers, and Banker\'s safety state evaluation.',
-    downloadCount: 1190,
     tags: ['OS', 'Semaphores', 'Deadlock', 'Bankers Algorithm']
   },
   {
@@ -387,7 +380,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/os-linux-w3schools',
     description: 'Comprehensive guide for POSIX shell commands, system calls (fork, exec, wait), pipe IPC, and permissions.',
-    downloadCount: 1160,
     tags: ['Linux', 'Shell', 'POSIX', 'Fork']
   },
   {
@@ -400,7 +392,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'PDF Manual',
     fileUrl: '/labs/operating-systems',
     description: 'Complete lab guide covering fork(), pthread, semaphores, Banker\'s algorithm, and page replacement in C.',
-    downloadCount: 980,
     tags: ['Lab Manual', 'OS', 'C Programming']
   },
 
@@ -414,7 +405,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dbms-sql-guide',
     description: 'Relational schema definitions, INNER/LEFT/RIGHT/FULL OUTER JOINs, grouping aggregations, and PL/SQL triggers.',
-    downloadCount: 1650,
     tags: ['DBMS', 'SQL', 'Joins', 'PL/SQL', 'Triggers']
   },
   {
@@ -427,7 +417,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dbms-normalization-gfg',
     description: 'Functional dependencies, lossless join decomposition, 1NF, 2NF, 3NF, BCNF, and ACID transaction isolation levels.',
-    downloadCount: 1340,
     tags: ['DBMS', 'Normalization', '1NF', 'BCNF', 'ACID']
   },
   {
@@ -440,7 +429,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Interactive Tutorial',
     fileUrl: '/resources/dbms-w3schools-sql',
     description: 'Complete SQL syntax cheatsheet, table constraints, aggregation functions, views, and index creation.',
-    downloadCount: 1780,
     tags: ['SQL', 'Constraints', 'Aggregations', 'Indexes']
   },
   {
@@ -453,7 +441,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/dbms-lab-manual',
     description: 'Standard laboratory manual with database schema creation, integrity constraints, triggers, views, and complex join queries.',
-    downloadCount: 1150,
     tags: ['Lab Manual', 'SQL', 'PostgreSQL', 'Oracle', 'VSB Engineering College']
   },
 
@@ -467,7 +454,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/ml-foundations-gfg',
     description: 'Find-S algorithm, version spaces, specific and general boundary sets, positive and negative training instances.',
-    downloadCount: 1210,
     tags: ['Machine Learning', 'Candidate Elimination', 'Find-S']
   },
   {
@@ -480,7 +466,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/ml-decision-trees-gfg',
     description: 'Shannon Entropy, Information Gain, iterative dichotomizer 3 (ID3), recursive tree splitting, and tree pruning.',
-    downloadCount: 1390,
     tags: ['Machine Learning', 'Decision Trees', 'Entropy', 'Information Gain']
   },
   {
@@ -493,7 +478,6 @@ export const RESOURCES_DATA: ResourceItem[] = [
     format: 'Web Guide',
     fileUrl: '/resources/ml-neural-networks-gfg',
     description: 'Multi-layer perceptron (MLP), forward feed, gradient descent weight updates, sigmoid activation, and backpropagation.',
-    downloadCount: 1470,
     tags: ['Neural Networks', 'Backpropagation', 'Perceptron', 'Deep Learning']
   },
   {
