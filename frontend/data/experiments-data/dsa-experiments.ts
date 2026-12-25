@@ -16,9 +16,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Singly Linked List in Java and perform basic operations such as insertion, deletion, searching, and traversal using a menu-driven program.",
       "objective": "To implement a Singly Linked List in Java and perform basic operations such as insertion, deletion, searching, and traversal using a menu-driven program.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Singly Linked List Implementation and Operations",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0?start=7064",
+      "videoTitle": "Introduction to Data Structures & Linked Lists",
+      "videoChannel": "freeCodeCamp.org",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -93,9 +93,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Doubly Linked List in Java and perform insertion and deletion at different positions such as the beginning, end, and a specified position.",
       "objective": "To implement a Doubly Linked List in Java and perform insertion and deletion at different positions such as the beginning, end, and a specified position.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Doubly Linked List and Circular Linked List Implementation",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/JdQeNxWCguQ",
+      "videoTitle": "Data Structures: Introduction to Doubly Linked List",
+      "videoChannel": "mycodeschool",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -170,9 +170,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Singly Linked List in Java and reverse the linked list using an iterative approach.",
       "objective": "To implement a Singly Linked List in Java and reverse the linked list using an iterative approach.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Linked List Applications: Reversal, Cycle Detection & Merging",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/HMkdlu5sP4A",
+      "videoTitle": "Introduction to Circular & Advanced Linked Lists",
+      "videoChannel": "Neso Academy",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -247,9 +247,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Stack using an Array in Java and perform the operations Push, Pop, Peek, and Display.",
       "objective": "To implement a Stack using an Array in Java and perform the operations Push, Pop, Peek, and Display.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Stack Implementation using Arrays and Linked Lists (Push, Pop, Peek)",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/sFVxsglODoo",
+      "videoTitle": "Data Structures: Array Implementation of Stacks",
+      "videoChannel": "mycodeschool",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -324,9 +324,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write a Java program to convert an infix expression into its equivalent postfix expression using a stack.",
       "objective": "To write a Java program to convert an infix expression into its equivalent postfix expression using a stack.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Infix to Postfix Conversion, Evaluation and Parentheses Balancing",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/tCXNkurP1sk",
+      "videoTitle": "Algorithm to Convert Infix Expression into Postfix Expression",
+      "videoChannel": "CSE Guru",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -401,9 +401,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To write a Java program to implement a Circular Queue using an array and perform insertion, deletion, and display operations.",
       "objective": "To write a Java program to implement a Circular Queue using an array and perform insertion, deletion, and display operations.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Circular Queue, Priority Queue & Sliding Window Maximum",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/dn01XST9-bI",
+      "videoTitle": "4.4 Circular Queue in Data Structure (Array Implementation)",
+      "videoChannel": "Jenny's Lectures CS IT",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -478,9 +478,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Binary Search Tree (BST) in Java and perform Insertion, Deletion, Searching, and Tree Traversals (Inorder, Preorder, and Postorder).",
       "objective": "To implement a Binary Search Tree (BST) in Java and perform Insertion, Deletion, Searching, and Tree Traversals (Inorder, Preorder, and Postorder).",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Binary Search Tree (BST) Operations: Insert, Delete, Search, Traversal",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/cySVml6e_Fc",
+      "videoTitle": "5.10 Binary Search Trees (BST) - Insertion and Deletion",
+      "videoChannel": "Jenny's Lectures CS IT",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -555,9 +555,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement an AVL Tree in Java and perform automatic balancing using Left Rotation, Right Rotation, Left-Right Rotation, and Right-Left Rotation during insertion.",
       "objective": "To implement an AVL Tree in Java and perform automatic balancing using Left Rotation, Right Rotation, Left-Right Rotation, and Right-Left Rotation during insertion.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: AVL Tree Self-Balancing using Rotations during Insertion",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/jDM6_TnYIqE",
+      "videoTitle": "10.1 AVL Tree - Insertion and Rotations",
+      "videoChannel": "Abdul Bari",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -632,9 +632,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Binary Tree and find the Lowest Common Ancestor (LCA) of two given nodes using recursion.",
       "objective": "To implement a Binary Tree and find the Lowest Common Ancestor (LCA) of two given nodes using recursion.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Lowest Common Ancestor (LCA) in Binary Tree, Huffman Tree & Trie",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/gs2LMfuOR9k",
+      "videoTitle": "Lowest Common Ancestor of a Binary Search Tree",
+      "videoChannel": "NeetCode",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -709,9 +709,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a B-Tree and perform insertion and searching operations using Java.",
       "objective": "To implement a B-Tree and perform insertion and searching operations using Java.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: B-Tree and B+ Tree Insertion and Searching Operations",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/aZjYr87r1b8",
+      "videoTitle": "10.2 B Trees and B+ Trees (Database Indexing)",
+      "videoChannel": "Abdul Bari",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -786,9 +786,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To represent a graph using an Adjacency Matrix and perform Breadth First Search (BFS) and Depth First Search (DFS) traversals using Java.",
       "objective": "To represent a graph using an Adjacency Matrix and perform Breadth First Search (BFS) and Depth First Search (DFS) traversals using Java.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Graph Traversals: Breadth First Search (BFS) and Depth First Search (DFS)",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/oDqjPvD54Ss",
+      "videoTitle": "Breadth First Search Algorithm | Graph Theory",
+      "videoChannel": "WilliamFiset",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -863,9 +863,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement Dijkstra's Shortest Path",
       "objective": "To implement Dijkstra's Shortest Path",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Dijkstra's Shortest Path & Prim/Kruskal Minimum Spanning Tree (MST)",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/XB4MIexjvY0",
+      "videoTitle": "3.6 Dijkstra Algorithm - Single Source Shortest Path",
+      "videoChannel": "Abdul Bari",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -940,9 +940,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement Linear Search and Binary Search",
       "objective": "To implement Linear Search and Binary Search",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Linear Search and Binary Search Comparison",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/j5uXyPJ0Pew",
+      "videoTitle": "What is Binary Search (Linear vs Binary Comparison)",
+      "videoChannel": "mycodeschool",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -1017,9 +1017,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement the Bubble Sort",
       "objective": "To implement the Bubble Sort",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Sorting Algorithms: Bubble Sort, Merge Sort, and Quick Sort",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/mB5HXBb_HY8",
+      "videoTitle": "2.7.2 Merge Sort Algorithm",
+      "videoChannel": "Abdul Bari",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
@@ -1094,9 +1094,9 @@ export const DSA_EXPERIMENTS: Experiment[] = [
     "sections": {
       "introduction": "To implement a Hash Table using the Separate Chaining collision resolution technique in Java.",
       "objective": "To implement a Hash Table using the Separate Chaining collision resolution technique in Java.",
-      "videoUrl": "https://www.youtube-nocookie.com/embed/8hly31xKli0",
-      "videoTitle": "DSA: Hash Tables with Separate Chaining and Open Addressing",
-      "videoChannel": "Data Structures Visualizer",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/Av9kwXkuQFw",
+      "videoTitle": "Hash Table Separate Chaining Source Code",
+      "videoChannel": "WilliamFiset",
       "prerequisites": [
         "Object Oriented Java Basics",
         "Memory Pointer Concepts"
