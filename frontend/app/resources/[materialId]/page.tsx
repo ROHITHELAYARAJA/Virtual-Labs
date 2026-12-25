@@ -314,179 +314,107 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
                     Video Lecture
                   </a>
                 )}
-                <a
-                  href="#overview"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>1. Overview &amp; Alignment</span>
-                </a>
-                <a
-                  href="#outcomes"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>2. Learning Outcomes</span>
-                </a>
-                <a
-                  href="#theory"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>3. Theory &amp; Concepts</span>
-                </a>
-                {material.algorithmSteps && material.algorithmSteps.length > 0 && (
+                {sections.map((section, idx) => (
                   <a
-                    href="#algorithm"
-                    className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
                   >
-                    <span>4. Step-by-Step Algorithm</span>
+                    <span className="font-mono text-[11px] tabular-nums w-4 shrink-0">
+                      {idx + 1}.
+                    </span>
+                    <span>{section.label}</span>
                   </a>
-                )}
-                <a
-                  href="#complexity"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>5. Big-O Complexity</span>
-                </a>
-                <a
-                  href="#code-lab"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>6. Multi-Language Code</span>
-                </a>
-                <a
-                  href="#viva-bank"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>7. Viva Voce Q&amp;A Bank</span>
-                </a>
-                <a
-                  href="#applications"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>8. Industry Applications</span>
-                </a>
-                <a
-                  href="#scratchpad"
-                  className="flex items-center px-2.5 py-1.5 rounded-md text-muted-foreground hover:text-accent-foreground hover:bg-accent transition-colors"
-                >
-                  <span>9. My Study Scratchpad</span>
-                </a>
+                ))}
               </nav>
             </div>
-
-            {/* Quick Virtual Lab Launcher */}
-            {material.simulatorUrl && (
-              <div className="rounded-lg bg-card border border-border p-5 space-y-3">
-                <div className="space-y-1">
-                  <span className="text-[10px] font-mono uppercase font-semibold text-primary tracking-widest">
-                    Interactive Lab Studio
-                  </span>
-                  <h4 className="text-sm font-bold text-foreground font-heading">
-                    Practice in Virtual Sandbox
-                  </h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Simulate real-time node operations, step through pointers, and run testcases.
-                  </p>
-                </div>
-                <Button size="sm" className="w-full h-8 text-xs font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5" asChild>
-                  <Link href={material.simulatorUrl}>
-                    <Play className="h-3.5 w-3.5" />
-                    <span>Open Live Simulator</span>
-                  </Link>
-                </Button>
-              </div>
-            )}
           </aside>
 
-          {/* MAIN READING COLUMN */}
-          <div className="lg:col-span-9 space-y-10 text-sm sm:text-base leading-relaxed">
-            {/* 1. OVERVIEW & SYLLABUS */}
-            <section id="overview" className="space-y-4">
-              <div className="p-6 rounded-lg bg-card border border-border space-y-3">
-                <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                  1. Topic Overview &amp; Curriculum Scope
-                </h2>
-                <p className="text-foreground font-normal text-sm sm:text-base leading-relaxed">
-                  {material.overview}
-                </p>
+          {/* Main Reading Column */}
+          <div className="lg:col-span-9 space-y-9 text-sm sm:text-base leading-relaxed">
+            {/* Overview */}
+            <section id="overview" className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
+                {sectionIndex("overview")}. Overview
+              </h2>
+              <p className="text-foreground text-sm sm:text-base leading-relaxed">
+                {material.overview}
+              </p>
+            </section>
+
+            {/* Learning Outcomes */}
+            <section id="outcomes" className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
+                {sectionIndex("outcomes")}. Learning Outcomes
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {material.learningObjectives.map((obj, i) => (
+                  <div
+                    key={i}
+                    className="flex items-start gap-3 p-3.5 rounded-md bg-card border border-border"
+                  >
+                    <span className="font-mono text-xs font-semibold text-primary mt-0.5 shrink-0 tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-foreground text-xs sm:text-sm leading-relaxed">
+                      {obj}
+                    </span>
+                  </div>
+                ))}
               </div>
             </section>
 
-            {/* 2. LEARNING OUTCOMES */}
-            <section id="outcomes" className="space-y-4">
-              <Card className="rounded-lg bg-card border border-border shadow-none overflow-hidden">
-                <CardHeader className="p-6 pb-3">
-                  <CardTitle className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                    2. Core Learning Outcomes
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2 space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {material.learningObjectives.map((obj, i) => (
-                      <div
-                        key={i}
-                        className="flex items-start gap-3 p-3.5 rounded-md bg-muted/40 border border-border"
-                      >
-                        <span className="font-mono text-xs font-semibold text-primary mt-0.5 shrink-0 tabular-nums">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="text-foreground font-medium text-xs sm:text-sm leading-relaxed">{obj}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </section>
-
-            {/* 3. DETAILED THEORY & CONCEPTS */}
-            <section id="theory" className="space-y-5">
+            {/* Key Concepts */}
+            <section id="theory" className="space-y-4">
               <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                3. Theoretical Foundations &amp; Conceptual Mechanics
+                {sectionIndex("theory")}. Key Concepts
               </h2>
-
               <div className="space-y-4">
                 {material.keyConcepts.map((concept, idx) => (
-                  <Card key={idx} className="rounded-lg bg-card border border-border shadow-none p-6 space-y-3.5">
-                    <CardTitle className="text-base sm:text-lg font-bold text-foreground font-heading">
+                  <Card
+                    key={idx}
+                    className="rounded-lg bg-card border border-border shadow-none p-5 space-y-3"
+                  >
+                    <CardTitle className="text-base font-bold text-foreground font-heading">
                       {concept.title}
                     </CardTitle>
-                    <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                    <p className="text-muted-foreground leading-relaxed text-sm">
                       {concept.description}
                     </p>
                     {concept.points && concept.points.length > 0 && (
-                      <div className="bg-muted/40 rounded-md p-4 border border-border space-y-2">
+                      <ul className="bg-muted/40 rounded-md p-4 border border-border space-y-1.5">
                         {concept.points.map((pt, pIdx) => (
-                          <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
-                            <span className="text-primary font-bold font-mono shrink-0">—</span>
+                          <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
+                            <span className="text-primary font-mono shrink-0">—</span>
                             <span className="leading-relaxed">{pt}</span>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     )}
                   </Card>
                 ))}
               </div>
             </section>
 
-            {/* 4. ALGORITHM STEP-BY-STEP */}
-            {material.algorithmSteps && material.algorithmSteps.length > 0 && (
-              <section id="algorithm" className="space-y-4">
+            {/* Algorithm Steps */}
+            {hasAlgorithm && (
+              <section id="algorithm" className="space-y-3">
                 <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                  4. Step-by-Step Algorithm Execution
+                  {sectionIndex("algorithm")}. Algorithm Steps
                 </h2>
-
-                <div className="space-y-3">
-                  {material.algorithmSteps.map((alg) => (
+                <div className="space-y-2.5">
+                  {material.algorithmSteps!.map((alg) => (
                     <div
                       key={alg.step}
-                      className="flex items-start gap-4 p-5 rounded-lg bg-card border border-border"
+                      className="flex items-start gap-3.5 p-4 rounded-lg bg-card border border-border"
                     >
                       <div className="h-7 w-7 rounded-md bg-accent text-primary font-bold font-mono tabular-nums text-xs flex items-center justify-center shrink-0 border border-primary/20">
-                        0{alg.step}
+                        {String(alg.step).padStart(2, "0")}
                       </div>
-                      <div className="space-y-1 flex-1">
-                        <h4 className="text-sm sm:text-base font-bold text-foreground font-heading">
+                      <div className="space-y-0.5 flex-1">
+                        <h3 className="text-sm font-bold text-foreground font-heading">
                           {alg.title}
-                        </h4>
+                        </h3>
                         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                           {alg.description}
                         </p>
@@ -497,17 +425,20 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               </section>
             )}
 
-            {/* 5. COMPLEXITY PROFILE */}
-            <section id="complexity" className="space-y-4">
+            {/* Complexity */}
+            <section id="complexity" className="space-y-3">
               <h2 className="text-lg sm:text-xl font-bold text-foreground pb-2 border-b border-border font-heading">
-                5. Asymptotic Complexity Profile (Big-O)
+                {sectionIndex("complexity")}. Complexity
               </h2>
-
-              <div className="p-6 rounded-lg bg-card border border-border space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-mono">
-                  <div className="p-4 bg-muted/40 rounded-md border border-border space-y-1">
-                    <span className="text-muted-foreground block text-xs font-sans">Time Complexity Profile</span>
-                    <span className="font-bold text-primary text-sm sm:text-base">{material.complexityAnalysis.timeComplexity}</span>
+              <div className="p-4 rounded-lg bg-card border border-border space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono">
+                  <div className="p-3.5 bg-muted/40 rounded-md border border-border space-y-0.5">
+                    <span className="text-muted-foreground block text-xs font-sans">
+                      Time Complexity
+                    </span>
+                    <span className="font-semibold text-primary text-sm">
+                      {material.complexityAnalysis.timeComplexity}
+                    </span>
                   </div>
                   <div className="p-4 bg-muted/40 rounded-md border border-border space-y-1">
                     <span className="text-muted-foreground block text-xs font-sans">Space Complexity Profile</span>
