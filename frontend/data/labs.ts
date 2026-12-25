@@ -4411,22 +4411,40 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Python Programming Complete Tutorial Series (English)",
-        url: "https://www.youtube.com/playlist?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU",
-        language: "English",
-        channel: "Corey Schafer",
-        videoCount: "16 Chapters",
-        description: "Variables, functions, list comprehensions, OOP class design, and file context managers."
+        "title": "Python Programming Complete Tutorial Series (English)",
+        "url": "https://www.youtube.com/playlist?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU",
+        "language": "English",
+        "channel": "Corey Schafer",
+        "videoCount": "Full Playlist",
+        "description": "Comprehensive Python series covering basics, strings, lists/tuples/sets, dicts, loops, functions, comprehensions, OOP, exceptions, and file I/O."
       },
       {
-        title: "Python Programming Complete Course (Tamil)",
-        url: "https://www.youtube.com/watch?v=KCdbwcjyHvA",
-        embedUrl: "https://www.youtube-nocookie.com/embed/KCdbwcjyHvA",
-        language: "Tamil",
-        channel: "Tamil Python Track",
-        videoCount: "Full Course",
-        description: "Language syntax, data structures, list comprehensions, and OOP in Tamil."
+        "title": "Learn Python Complete Course (Tamil)",
+        "url": "https://www.youtube.com/watch?v=BiDOehqG68g",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g",
+        "language": "Tamil",
+        "channel": "Logic First Tamil",
+        "videoCount": "9h 23m Full Course",
+        "description": "Complete Python course in Tamil including slicing, collections, lambda, map/filter, comprehensions, OOP, exceptions, and file handling."
+      },
+      {
+        "title": "Master Python in 10 Hours (Tamil)",
+        "url": "https://www.youtube.com/watch?v=dHzYLjfr-uY",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/dHzYLjfr-uY",
+        "language": "Tamil",
+        "channel": "code io - Tamil",
+        "videoCount": "10h 48m Full Course",
+        "description": "Comprehensive Python bootcamp in Tamil covering syntax, data structures, functions, recursion, OOP, and file handling."
+      },
+      {
+        "title": "Python Full Course for Beginners (Tamil)",
+        "url": "https://www.youtube.com/watch?v=m67-bOpOoPU",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/m67-bOpOoPU",
+        "language": "Tamil",
+        "channel": "Error Makes Clever",
+        "videoCount": "9h 38m Full Course",
+        "description": "Beginner-friendly full Python course in Tamil with worked examples, OOP, exceptions, and file handling."
       }
     ],
     semester: "Semester 2",
