@@ -55,7 +55,6 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
   const [resource, setResource] = useState<ResourceItem | null>(initialResource);
   const [activeCodeLang, setActiveCodeLang] = useState<string>("java");
   const [copiedCode, setCopiedCode] = useState(false);
-  const [copiedAll, setCopiedAll] = useState(false);
   const [studentNotes, setStudentNotes] = useState<string>("");
   const [savedNoteMsg, setSavedNoteMsg] = useState(false);
   const [expandedVivaIdx, setExpandedVivaIdx] = useState<number | null>(0);
@@ -133,13 +132,6 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
     setTimeout(() => setCopiedCode(false), 2000);
   };
 
-  const handleCopyCompleteGuide = () => {
-    const text = `# ${material.title}\n\nSubject: ${material.subject}\n\n## Overview\n${material.overview}\n\n## Learning Objectives\n${material.learningObjectives.join("\n")}\n\n## Key Concepts\n${material.keyConcepts.map((k) => `### ${k.title}\n${k.description}\n${k.points?.join("\n") || ""}`).join("\n\n")}`;
-    navigator.clipboard.writeText(text);
-    setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
-  };
-
   if (!resource) {
     return (
       <div className="flex flex-col min-h-screen bg-background">
@@ -147,7 +139,7 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
         <div className="flex-1 flex items-center justify-center p-12">
           <div className="text-center space-y-3">
             <div className="h-7 w-7 rounded-full border-2 border-primary border-t-transparent animate-spin mx-auto" />
-            <p className="text-muted-foreground text-sm font-medium">Loading academic material...</p>
+            <p className="text-muted-foreground text-sm font-medium">Loading material...</p>
           </div>
         </div>
         <Footer />
@@ -155,112 +147,131 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
     );
   }
 
+  const hasAlgorithm = Boolean(material.algorithmSteps && material.algorithmSteps.length > 0);
   const codeLanguages = Object.keys(material.codeSnippets) as (keyof typeof material.codeSnippets)[];
   const currentLang = codeLanguages.includes(activeCodeLang as any)
     ? (activeCodeLang as keyof typeof material.codeSnippets)
     : codeLanguages[0] || "java";
 
+  const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "outcomes", label: "Learning Outcomes" },
+    { id: "theory", label: "Key Concepts" },
+    ...(hasAlgorithm ? [{ id: "algorithm", label: "Algorithm Steps" }] : []),
+    { id: "complexity", label: "Complexity" },
+    { id: "code-lab", label: "Code Examples" },
+    { id: "viva-bank", label: "Viva Q&A" },
+    { id: "scratchpad", label: "My Notes" },
+  ];
+
+  const sectionIndex = (id: string) => sections.findIndex((s) => s.id === id) + 1;
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Navbar />
 
-      {/* Top Breadcrumbs Bar */}
-      <div className="border-b border-border bg-background pt-32 sm:pt-36 pb-3">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Top Breadcrumb Bar */}
+      <div className="border-b border-border bg-background pt-20 md:pt-[116px] pb-3">
+        <div className="container max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-muted-foreground truncate">
-            <Button variant="ghost" size="sm" className="h-7 px-2.5 text-xs font-medium gap-1.5 rounded-md text-muted-foreground hover:text-foreground" asChild>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs font-medium gap-1.5 rounded-md text-muted-foreground hover:text-foreground"
+              asChild
+            >
               <Link href="/resources">
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Resource Vault</span>
               </Link>
             </Button>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50" />
-            <span className="text-muted-foreground font-mono font-medium truncate hidden sm:inline">{resource.subject}</span>
+            <span className="text-muted-foreground font-mono truncate hidden sm:inline">
+              {resource.subject}
+            </span>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-50 hidden sm:inline" />
-            <span className="text-foreground font-medium truncate max-w-xs">{resource.title}</span>
+            <span className="text-foreground font-medium truncate max-w-xs">
+              {resource.title}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => window.print()}
-              className="h-8 px-3 text-xs font-medium gap-1.5 rounded-md border-border hidden md:flex"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print</span>
-            </Button>
-          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => window.print()}
+            className="h-8 px-3 text-xs font-medium gap-1.5 rounded-md border-border hidden sm:inline-flex shrink-0"
+          >
+            <Printer className="h-3.5 w-3.5" />
+            <span>Print</span>
+          </Button>
         </div>
       </div>
 
-      {/* Main Container */}
-      <main className="flex-1 container max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        {/* Hero Title Section */}
-        <header className="mb-8 space-y-4 pb-6 border-b border-border">
+      <main className="flex-1 container max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        {/* Lesson Header */}
+        <header className="mb-8 space-y-3 pb-6 border-b border-border">
           <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-            {resource.subject} • {resource.type}
+            {resource.subject} · {resource.type}
           </p>
-          <h1 className="text-2xl sm:text-4xl font-bold text-foreground font-heading tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground font-heading tracking-tight leading-tight">
             {resource.title}
           </h1>
-
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-4xl">
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-3xl">
             {resource.description}
           </p>
-
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              {material.simulatorUrl && (
-                <Button size="sm" className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-2" asChild>
-                  <Link href={material.simulatorUrl}>
-                    <Play className="h-4 w-4" />
-                    <span>Launch {material.simulatorName || "Virtual Lab Simulator"}</span>
-                  </Link>
-                </Button>
-              )}
-              <Button size="sm" variant="outline" onClick={handleCopyCompleteGuide} className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md border-border gap-2 text-foreground hover:bg-muted">
-                {copiedAll ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
-                <span>{copiedAll ? "Study Notes Copied!" : "Copy Full Study Guide"}</span>
+          {material.simulatorUrl && (
+            <div className="pt-1">
+              <Button
+                size="sm"
+                className="h-9 px-4 text-xs sm:text-sm font-medium rounded-md bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
+                asChild
+              >
+                <Link href={material.simulatorUrl}>
+                  <Play className="h-3.5 w-3.5" />
+                  <span>Open {material.simulatorName || "Lab Simulator"}</span>
+                </Link>
               </Button>
             </div>
-          </div>
+          )}
         </header>
 
-        {/* IN-APP VIDEO TUTORIAL PLAYER */}
+        {/* Embedded Video Player (Video Tutorials only) */}
         {resource.type === "Video Tutorial" && resource.fileUrl && (
-          <div id="video-tutorial-player" className="mb-10 rounded-lg overflow-hidden border border-border bg-card">
-            <div className="p-4 sm:p-5 bg-muted/40 border-b border-border flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="p-2 rounded-md bg-accent text-primary border border-primary/20">
-                  <Video className="h-4 w-4" />
-                </span>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-sm sm:text-base font-bold text-foreground font-heading">
-                      In-App Video Tutorial &amp; Lecture Stream
-                    </h2>
-                    <span className="text-[10px] px-2 py-0.5 rounded-md border border-border text-foreground bg-background font-mono">
-                      {resource.language || "English"}
+          <div
+            id="video-tutorial-player"
+            className="mb-10 rounded-lg overflow-hidden border border-border bg-card"
+          >
+            <div className="px-4 py-3 bg-muted/40 border-b border-border flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Video className="h-4 w-4 text-primary shrink-0" />
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-foreground">Video Lecture</span>
+                  {resource.language && (
+                    <span className="px-2 py-0.5 rounded border border-border bg-background text-foreground font-mono text-[10px]">
+                      {resource.language}
                     </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Streamed live from {resource.provider} • {resource.duration || "Self-Paced Course"}
-                  </p>
+                  )}
+                  {resource.duration && (
+                    <span className="text-muted-foreground font-mono tabular-nums">
+                      {resource.duration}
+                    </span>
+                  )}
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <Button size="sm" variant="outline" className="h-8 px-3.5 text-xs font-medium gap-1.5 rounded-md border-border text-foreground hover:bg-muted" asChild>
-                  <a href={resource.fileUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    <span>Open on YouTube</span>
-                  </a>
-                </Button>
-              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 px-3 text-xs font-medium gap-1.5 rounded-md border-border text-foreground hover:bg-muted"
+                asChild
+              >
+                <a href={resource.fileUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Open on YouTube</span>
+                </a>
+              </Button>
             </div>
 
-            {/* Responsive 16:9 Video Player */}
             <div className="relative w-full aspect-video bg-[#0A0A0A]">
               <iframe
                 src={getYouTubeEmbedUrl(resource.fileUrl)}
@@ -271,36 +282,36 @@ export default function MaterialDetailPage({ params }: MaterialPageProps) {
               />
             </div>
 
-            {/* Video Footer Info */}
-            <div className="p-4 bg-muted/40 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-foreground">Video Topics:</span>
-                {resource.tags?.map((t, idx) => (
-                  <span key={idx} className="bg-background px-2 py-0.5 rounded-md border border-border text-[11px] font-mono text-foreground">
+            {resource.tags && resource.tags.length > 0 && (
+              <div className="px-4 py-2.5 bg-muted/40 border-t border-border flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                {resource.tags.map((t, idx) => (
+                  <span
+                    key={idx}
+                    className="bg-background px-2 py-0.5 rounded border border-border text-[11px] font-mono text-foreground"
+                  >
                     #{t}
                   </span>
                 ))}
               </div>
-              <span className="text-[11px] font-mono tabular-nums">{resource.downloadCount ? `${resource.downloadCount}+ students enrolled` : "In-App Video Stream"}</span>
-            </div>
+            )}
           </div>
         )}
 
-        {/* STRUCTURED IN-APP CURRICULUM HANDBOOK */}
+        {/* Study Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT SIDEBAR: Table of Contents & Navigation */}
-          <aside className="lg:col-span-3 space-y-5 lg:sticky lg:top-24 hidden lg:block">
+          {/* Sticky Table of Contents */}
+          <aside className="lg:col-span-3 lg:sticky lg:top-32 hidden lg:block">
             <div className="rounded-lg bg-card border border-border p-4">
-              <h3 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-primary mb-3 px-2">
+              <h2 className="text-[11px] font-mono font-semibold uppercase tracking-widest text-primary mb-2.5 px-2">
                 Contents
-              </h3>
-              <nav className="space-y-0.5 text-xs font-medium">
+              </h2>
+              <nav className="space-y-0.5 text-xs font-medium" aria-label="Lesson sections">
                 {resource.type === "Video Tutorial" && (
                   <a
                     href="#video-tutorial-player"
                     className="flex items-center px-2.5 py-1.5 rounded-md text-primary hover:bg-accent transition-colors font-semibold"
                   >
-                    <span>Watch Video Stream</span>
+                    Video Lecture
                   </a>
                 )}
                 <a
