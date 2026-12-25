@@ -4185,28 +4185,228 @@ export const LABS_DATA: Lab[] = [
       ]
     },
     tamilVideo: {
-      url: "https://www.youtube-nocookie.com/embed/KCdbwcjyHvA",
-      title: "Python Programming Complete Tutorial in Tamil",
-      description: "Full Python course in Tamil covering language basics, data structures, list comprehensions, OOP principles, exception handling, and file operations.",
-      duration: "8h 20m (16 Chapters)",
-      channel: "Tamil Python Track",
-      timestamps: [
-        { time: "00:00", seconds: 0, title: "Python Installation, IDE Setup & REPL", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA", category: "Language Basics" },
-        { time: "18:40", seconds: 1120, title: "Dynamic Typing, Primitive Data Types & Variables", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=1120s", category: "Language Basics" },
-        { time: "42:15", seconds: 2535, title: "Operators, Expressions & Formatted Input/Output", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=2535s", category: "Language Basics" },
-        { time: "1:08:30", seconds: 4110, title: "Conditional Statements (if, elif, else)", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=4110s", category: "Control Flow" },
-        { time: "1:35:50", seconds: 5750, title: "Loops (while, for), range() & Flow Control", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=5750s", category: "Control Flow" },
-        { time: "2:06:20", seconds: 7580, title: "Functions, Default Arguments, *args & **kwargs", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=7580s", category: "Functions & Lambdas" },
-        { time: "2:35:45", seconds: 9345, title: "Lambda Functions, map(), filter() & reduce()", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=9345s", category: "Functions & Lambdas" },
-        { time: "3:08:10", seconds: 11290, title: "Strings Manipulation, Slicing & Regex", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=11290s", category: "Data Structures" },
-        { time: "3:42:30", seconds: 13350, title: "Lists & Tuples Operations and Methods", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=13350s", category: "Data Structures" },
-        { time: "4:15:40", seconds: 15340, title: "Sets & Dictionaries: Keys, Values & Hashing", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=15340s", category: "Data Structures" },
-        { time: "4:48:25", seconds: 17305, title: "List, Set & Dictionary Comprehensions", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=17305s", category: "Data Structures" },
-        { time: "5:22:15", seconds: 19335, title: "OOP Classes, Objects & __init__ Constructor", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=19335s", category: "OOP Python" },
-        { time: "5:58:40", seconds: 21520, title: "Inheritance, super() & Polymorphism", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=21520s", category: "OOP Python" },
-        { time: "6:32:10", seconds: 23530, title: "Exception Handling: try, except, finally", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=23530s", category: "Error & File I/O" },
-        { time: "7:05:35", seconds: 25535, title: "File Operations, CSV Parsing & Context Managers", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=25535s", category: "Error & File I/O" },
-        { time: "7:40:00", seconds: 27600, title: "Python Modules, Packages & Virtual Environments", url: "https://www.youtube.com/watch?v=KCdbwcjyHvA&t=27600s", category: "Error & File I/O" }
+      "url": "https://www.youtube-nocookie.com/embed/BiDOehqG68g",
+      "title": "Python Complete Course in Tamil (9h 23m — Logic First Tamil)",
+      "description": "Full 9h 23m Python programming course in Tamil by Logic First Tamil covering dynamic variables, strings & slicing, operators, conditionals, loops, lists, tuples, dictionaries, sets, functions, *args, recursion, lambda, map/filter/reduce, comprehensions, OOP, inheritance, super(), exceptions, and file I/O.",
+      "duration": "9h 23m 25s (27 Verified Chapters)",
+      "channel": "Logic First Tamil",
+      "timestamps": [
+        {
+          "time": "0:00:00",
+          "seconds": 0,
+          "title": "Introduction & Setup",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g",
+          "category": "1. Language Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g"
+        },
+        {
+          "time": "0:16:52",
+          "seconds": 1012,
+          "title": "Variables & Dynamic Typing",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=1012s",
+          "category": "1. Language Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=1012"
+        },
+        {
+          "time": "0:25:52",
+          "seconds": 1552,
+          "title": "String Handling",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=1552s",
+          "category": "1. Language Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=1552"
+        },
+        {
+          "time": "0:44:58",
+          "seconds": 2698,
+          "title": "Type Casting & User Input",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=2698s",
+          "category": "1. Language Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=2698"
+        },
+        {
+          "time": "0:58:48",
+          "seconds": 3528,
+          "title": "Math Operations & Operators",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=3528s",
+          "category": "1. Language Basics",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=3528"
+        },
+        {
+          "time": "1:11:01",
+          "seconds": 4261,
+          "title": "If Else & Relational Operators",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=4261s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=4261"
+        },
+        {
+          "time": "2:07:32",
+          "seconds": 7652,
+          "title": "While Loop",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=7652s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=7652"
+        },
+        {
+          "time": "2:16:55",
+          "seconds": 8215,
+          "title": "For Loop",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=8215s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=8215"
+        },
+        {
+          "time": "2:38:46",
+          "seconds": 9526,
+          "title": "Break, Continue, Pass",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=9526s",
+          "category": "2. Control Flow & Loops",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=9526"
+        },
+        {
+          "time": "1:46:22",
+          "seconds": 6382,
+          "title": "String Slicing",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=6382s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=6382"
+        },
+        {
+          "time": "2:48:04",
+          "seconds": 10084,
+          "title": "Split and Join",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=10084s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=10084"
+        },
+        {
+          "time": "1:55:37",
+          "seconds": 6937,
+          "title": "Lists",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=6937s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=6937"
+        },
+        {
+          "time": "2:49:58",
+          "seconds": 10198,
+          "title": "2D Lists & Copying Lists",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=10198s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=10198"
+        },
+        {
+          "time": "2:59:42",
+          "seconds": 10782,
+          "title": "Tuples",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=10782s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=10782"
+        },
+        {
+          "time": "3:03:42",
+          "seconds": 11022,
+          "title": "Dictionary",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=11022s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=11022"
+        },
+        {
+          "time": "3:14:47",
+          "seconds": 11687,
+          "title": "Set Operations",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=11687s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=11687"
+        },
+        {
+          "time": "3:17:17",
+          "seconds": 11837,
+          "title": "String Formatting",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=11837s",
+          "category": "3. Data Structures & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=11837"
+        },
+        {
+          "time": "3:26:09",
+          "seconds": 12369,
+          "title": "Functions & Variable Length Arguments",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=12369s",
+          "category": "4. Functions, Lambdas & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=12369"
+        },
+        {
+          "time": "4:02:32",
+          "seconds": 14552,
+          "title": "Recursion",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=14552s",
+          "category": "4. Functions, Lambdas & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=14552"
+        },
+        {
+          "time": "5:59:12",
+          "seconds": 21552,
+          "title": "Lambda Functions & Sorting with Key",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=21552s",
+          "category": "4. Functions, Lambdas & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=21552"
+        },
+        {
+          "time": "6:12:59",
+          "seconds": 22379,
+          "title": "Map, Filter, Reduce",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=22379s",
+          "category": "4. Functions, Lambdas & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=22379"
+        },
+        {
+          "time": "6:25:37",
+          "seconds": 23137,
+          "title": "List Comprehension",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=23137s",
+          "category": "4. Functions, Lambdas & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=23137"
+        },
+        {
+          "time": "6:31:40",
+          "seconds": 23500,
+          "title": "Dictionary Comprehension",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=23500s",
+          "category": "4. Functions, Lambdas & Comprehensions",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=23500"
+        },
+        {
+          "time": "4:16:38",
+          "seconds": 15398,
+          "title": "Exception Handling",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=15398s",
+          "category": "5. Exceptions, Files & OOP",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=15398"
+        },
+        {
+          "time": "4:25:42",
+          "seconds": 15942,
+          "title": "Files & Context Handling",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=15942s",
+          "category": "5. Exceptions, Files & OOP",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=15942"
+        },
+        {
+          "time": "4:35:12",
+          "seconds": 16512,
+          "title": "OOP: Creating Classes and Objects",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=16512s",
+          "category": "5. Exceptions, Files & OOP",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=16512"
+        },
+        {
+          "time": "4:49:43",
+          "seconds": 17383,
+          "title": "Inheritance, Method Overriding & super()",
+          "url": "https://www.youtube.com/watch?v=BiDOehqG68g&t=17383s",
+          "category": "5. Exceptions, Files & OOP",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/BiDOehqG68g?start=17383"
+        }
       ]
     },
     playlists: [
