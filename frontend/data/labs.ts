@@ -1806,22 +1806,31 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Operating Systems Complete Gate Smashers Playlist (English)",
-        url: "https://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
-        embedUrl: "https://www.youtube-nocookie.com/embed/videoseries?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p",
-        language: "English",
-        channel: "Gate Smashers",
-        videoCount: "16 Chapters",
-        description: "Process scheduling, semaphores, Banker's deadlock algorithm, paging, and disk scheduling."
+        "title": "Operating Systems Complete Course (English)",
+        "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+        "channel": "Neso Academy",
+        "language": "English",
+        "videoCount": "Full Playlist Series",
+        "description": "Structured English OS course covering processes, CPU scheduling, synchronization, deadlocks, memory management, paging, and file systems."
       },
       {
-        title: "Operating Systems Full Course Tutorial",
-        url: "https://www.youtube.com/watch?v=bkSWJJZNgf8",
-        embedUrl: "https://www.youtube-nocookie.com/embed/bkSWJJZNgf8",
-        language: "Bilingual",
-        channel: "OS Tutorial",
-        videoCount: "Full Course",
-        description: "UNIX commands, process lifecycles, CPU scheduling, semaphores, and memory management."
+        "title": "Operating Systems Course for Beginners (24h 51m)",
+        "url": "https://www.youtube.com/watch?v=yK1uBHPdp30",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/yK1uBHPdp30",
+        "channel": "freeCodeCamp.org",
+        "language": "English",
+        "videoCount": "24h 51m Full Course",
+        "description": "Comprehensive academic OS course by Kshitij Sharma covering process management, CPU scheduling, synchronization, deadlocks, memory, and file systems."
+      },
+      {
+        "title": "Linux Full Course — Zero to Hero (Tamil)",
+        "url": "https://www.youtube.com/playlist?list=PL20nrB6KzY4Ce4Cqjy_d1EGVH3y92WJjK",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/videoseries?list=PL20nrB6KzY4Ce4Cqjy_d1EGVH3y92WJjK",
+        "channel": "SELVA Tech & ITOps",
+        "language": "Tamil",
+        "videoCount": "Full Playlist Series",
+        "description": "Complete Ubuntu Linux command-line and administration playlist in Tamil."
       }
     ],
     semester: "Semester 4",
