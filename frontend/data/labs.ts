@@ -124,7 +124,7 @@ export const LABS_DATA: Lab[] = [
     iconName: "BarChart3",
     tags: ["Descriptive Analytics", "Clustering", "Predictive Modeling", "Decision Trees", "Linear Programming", "Tableau", "Capstone"],
     bannerGradient: "from-violet-700 via-indigo-950 to-slate-950",
-    videoUrl: "https://www.youtube-nocookie.com/embed/QUT1VHiLmmI",
+    videoUrl: "https://www.youtube-nocookie.com/embed/r-uOLxNrNk8",
     englishVideo: {
       url: "https://www.youtube-nocookie.com/embed/QUT1VHiLmmI",
       title: "Data Science & Analytics Complete English Lecture Suite (12 Experiments)",
