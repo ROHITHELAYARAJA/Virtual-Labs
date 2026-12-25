@@ -726,15 +726,15 @@ export function CodingSheetsView() {
           </div>
 
           <div className="flex items-center gap-2 self-end sm:self-auto">
-            <div className="flex items-center gap-1 text-xs text-muted-foreground font-mono mr-2">
-              <span>Per page:</span>
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-mono mr-1">
+              <span>Rows:</span>
               <select
                 value={pageSize}
                 onChange={(e) => {
                   setPageSize(Number(e.target.value));
                   setCurrentPage(1);
                 }}
-                className="h-7 rounded-lg bg-muted/50 border border-border/80 px-2 text-xs text-foreground font-mono"
+                className="h-7 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 px-2 text-xs text-slate-800 dark:text-slate-200 font-mono tabular-nums"
               >
                 <option value="25">25</option>
                 <option value="50">50</option>
@@ -743,7 +743,6 @@ export function CodingSheetsView() {
               </select>
             </div>
 
-            {/* Pagination buttons */}
             {totalPages > 1 && pageSize !== -1 && (
               <div className="flex items-center gap-1">
                 <Button
@@ -751,22 +750,20 @@ export function CodingSheetsView() {
                   size="sm"
                   disabled={validPage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="h-7 w-7 p-0 rounded-lg"
+                  className="h-7 w-7 p-0 rounded-lg border-slate-200 dark:border-slate-700"
                   title="Previous Page"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </Button>
-
-                <span className="text-xs font-mono text-foreground px-2">
+                <span className="text-xs font-mono tabular-nums text-slate-700 dark:text-slate-200 px-2">
                   {validPage} / {totalPages}
                 </span>
-
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={validPage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="h-7 w-7 p-0 rounded-lg"
+                  className="h-7 w-7 p-0 rounded-lg border-slate-200 dark:border-slate-700"
                   title="Next Page"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -776,30 +773,33 @@ export function CodingSheetsView() {
           </div>
         </div>
 
-        {/* Responsive Table Container with explicit scrollbar styling */}
         <div className="overflow-x-auto max-w-full">
-          <table className="w-full text-left text-xs border-collapse min-w-[960px]">
+          <table className="w-full text-left text-xs border-collapse min-w-[980px]">
             <thead>
-              <tr className="bg-muted/50 border-b border-border/80 text-[11px] font-mono uppercase tracking-wider text-muted-foreground select-none">
-                <th className="py-3 px-2.5 text-center w-10">Done</th>
-                <th className="py-3 px-2 text-center w-10">Rev</th>
-                <th className="py-3 px-2 w-14"># No.</th>
-                <th className="py-3 px-3 min-w-[260px]">Problem Title &amp; Quick Notes</th>
-                <th className="py-3 px-3 min-w-[130px]">Topic / Process</th>
-                <th className="py-3 px-2.5 text-center w-20">Difficulty</th>
-                <th className="py-3 px-2 text-center w-20">Rating / 10</th>
-                <th className="py-3 px-3 min-w-[170px]">Product Companies (Tier-1)</th>
-                <th className="py-3 px-3 min-w-[150px]">Service Companies</th>
-                <th className="py-3 px-2 text-center w-24">Practice Hubs</th>
-                <th className="py-3 px-3 text-center w-20">Notes</th>
+              <tr className="bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200/90 dark:border-slate-800 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 select-none">
+                <th className="py-3 px-2.5 text-center w-11">Done</th>
+                <th className="py-3 px-2 text-center w-11">Star</th>
+                <th className="py-3 px-2 w-14">No.</th>
+                <th className="py-3 px-3 min-w-[270px]">Problem &amp; Quick Actions</th>
+                <th className="py-3 px-3 min-w-[140px]">Topic</th>
+                <th className="py-3 px-2.5 text-center w-24">Difficulty</th>
+                <th className="py-3 px-2 text-center w-16">Score</th>
+                <th className="py-3 px-3 min-w-[165px]">Product Companies</th>
+                <th className="py-3 px-3 min-w-[140px]">Service Companies</th>
+                <th className="py-3 px-2 text-center w-24">References</th>
+                <th className="py-3 px-3 text-center w-28">Study Guide</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/60">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
               {paginatedProblems.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-muted-foreground">
-                    <p className="text-sm font-semibold">No problems match the current filter query.</p>
-                    <p className="text-xs mt-1">Try clearing filters or changing search keywords.</p>
+                  <td colSpan={11} className="py-12 text-center text-slate-500 dark:text-slate-400">
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      No problems match your current filters.
+                    </p>
+                    <p className="text-xs mt-1">
+                      Try clearing a filter or broadening your search query.
+                    </p>
                   </td>
                 </tr>
               ) : (
@@ -811,74 +811,75 @@ export function CodingSheetsView() {
                   return (
                     <tr
                       key={problem.id}
-                      className={`hover:bg-muted/40 transition-colors ${
-                        isCompleted ? "bg-emerald-500/[0.02]" : ""
+                      className={`hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition-colors ${
+                        isCompleted ? "bg-emerald-50/40 dark:bg-emerald-950/15" : ""
                       }`}
                     >
-                      {/* Checkbox Status Column */}
                       <td className="py-2.5 px-2.5 text-center">
                         <button
                           type="button"
                           onClick={() => toggleProblemCompleted(problem.id)}
-                          className="p-1 rounded-md hover:bg-muted transition-colors cursor-pointer"
+                          className="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                           title={isCompleted ? "Mark as Incomplete" : "Mark as Solved"}
                         >
                           {isCompleted ? (
-                            <CheckCircle2 className="h-4 w-4 text-emerald-500 fill-emerald-500/20" />
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 fill-emerald-500/15" />
                           ) : (
-                            <Circle className="h-4 w-4 text-muted-foreground/50 hover:text-foreground" />
+                            <Circle className="h-4 w-4 text-slate-300 dark:text-slate-600 hover:text-indigo-500" />
                           )}
                         </button>
                       </td>
 
-                      {/* Bookmark / Revision Column */}
                       <td className="py-2.5 px-2 text-center">
                         <button
                           type="button"
                           onClick={() => toggleProblemStarred(problem.id)}
-                          className="p-1 rounded-md hover:bg-muted transition-colors cursor-pointer"
+                          className="p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                           title={isStarred ? "Remove Bookmark" : "Bookmark for Revision"}
                         >
                           <Bookmark
                             className={`h-4 w-4 transition-colors ${
                               isStarred
-                                ? "text-amber-500 fill-amber-500"
-                                : "text-muted-foreground/40 hover:text-amber-500"
+                                ? "text-amber-500 fill-amber-400"
+                                : "text-slate-300 dark:text-slate-600 hover:text-amber-500"
                             }`}
                           />
                         </button>
                       </td>
 
-                      {/* Problem Number */}
-                      <td className="py-2.5 px-2 font-mono text-muted-foreground font-semibold">
+                      <td className="py-2.5 px-2 font-mono tabular-nums text-slate-500 dark:text-slate-400 font-semibold">
                         #{problem.problemNumber}
                       </td>
 
-                      {/* Problem Title & Inline Notes Quick Trigger */}
                       <td className="py-2.5 px-3 font-medium">
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           <a
                             href={problem.leetcodeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-foreground hover:text-[#1e88e5] font-semibold transition-colors group"
+                            className="inline-flex items-center gap-1 text-slate-900 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 font-semibold transition-colors group"
                           >
-                            <span className={isCompleted ? "line-through text-muted-foreground" : ""}>
+                            <span
+                              className={
+                                isCompleted
+                                  ? "line-through text-slate-400 dark:text-slate-500"
+                                  : ""
+                              }
+                            >
                               {problem.title}
                             </span>
-                            <ExternalLink className="h-3 w-3 opacity-40 group-hover:opacity-100 text-[#1e88e5]" />
+                            <ExternalLink className="h-3 w-3 opacity-35 group-hover:opacity-100 text-indigo-500 shrink-0" />
                           </a>
 
-                          {/* Quick Inline Notes Button so notes are ALWAYS 100% reachable with 0 scroll! */}
                           <button
                             type="button"
                             onClick={() => setActiveNoteProblem(problem)}
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono border transition-all cursor-pointer ${
+                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono border transition-colors cursor-pointer ${
                               hasNotes
-                                ? "bg-primary/10 text-primary border-primary/40 font-bold"
-                                : "bg-muted/40 text-muted-foreground border-border/60 hover:text-foreground hover:border-foreground/40"
+                                ? "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 font-bold"
+                                : "bg-slate-50 text-slate-500 border-slate-200/80 dark:bg-slate-800/50 dark:text-slate-400 dark:border-slate-700/80 hover:text-indigo-600 hover:border-indigo-300"
                             }`}
-                            title="Open / Edit Revision Notes"
+                            title="Open / Edit Personal Notes"
                           >
                             <FileText className="h-2.5 w-2.5" />
                             <span>{hasNotes ? "Note" : "+Note"}</span>
@@ -887,7 +888,7 @@ export function CodingSheetsView() {
                           {problem.visualizerUrl && (
                             <Link
                               href={problem.visualizerUrl}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-bold hover:bg-emerald-500/20 transition-colors"
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors"
                               title="Launch Interactive Step Visualizer Studio"
                             >
                               <Zap className="h-2.5 w-2.5" />
