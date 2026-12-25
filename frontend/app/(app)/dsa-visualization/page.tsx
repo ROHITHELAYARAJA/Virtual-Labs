@@ -22,17 +22,86 @@ import { CodingSheetsView } from "@/components/practice/coding-sheets-view";
 import { QUIZZES_DATA, Quiz } from "@/data/quizzes";
 import { QuizEngine } from "@/components/quiz/quiz-engine";
 
+type AccentTone = "indigo" | "emerald" | "amber";
+
 const PHASE_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "phase-1", label: "Complexity" },
-  { id: "phase-2", label: "Core DS" },
-  { id: "phase-3-sorting", label: "Sorting" },
-  { id: "phase-3-patterns", label: "Patterns" },
-  { id: "phase-3-recursion", label: "Recursion" },
-  { id: "phase-4", label: "Graphs" },
-  { id: "phase-dp-greedy", label: "DP & Greedy" },
-  { id: "phase-6", label: "Systems & LLD" },
+  { id: "all", label: "All", tone: "indigo" },
+  { id: "phase-1", label: "Complexity", tone: "emerald" },
+  { id: "phase-2", label: "Core DS", tone: "indigo" },
+  { id: "phase-3-sorting", label: "Sorting", tone: "amber" },
+  { id: "phase-3-patterns", label: "Patterns", tone: "indigo" },
+  { id: "phase-3-recursion", label: "Recursion", tone: "amber" },
+  { id: "phase-4", label: "Graphs", tone: "emerald" },
+  { id: "phase-dp-greedy", label: "DP & Greedy", tone: "indigo" },
+  { id: "phase-6", label: "Systems & LLD", tone: "amber" },
 ] as const;
+
+const SECTION_TONE_CYCLE: AccentTone[] = ["emerald", "indigo", "amber"];
+
+const SECTION_TONE_MAP: Record<string, AccentTone> = {
+  "phase-1": "emerald",
+  "phase-2": "indigo",
+  "phase-3-sorting": "amber",
+  "phase-3-patterns": "indigo",
+  "phase-3-recursion": "amber",
+  "phase-4": "emerald",
+  "phase-dp-greedy": "indigo",
+  "phase-6": "amber",
+};
+
+const TONE_CLASSES: Record<
+  AccentTone,
+  {
+    bar: string;
+    badge: string;
+    iconBox: string;
+    cardHover: string;
+    titleHover: string;
+    tabActive: string;
+    dot: string;
+  }
+> = {
+  indigo: {
+    bar: "bg-[#4F46E5] dark:bg-indigo-400",
+    badge:
+      "bg-indigo-50 text-[#4F46E5] border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25",
+    iconBox:
+      "bg-indigo-50 text-[#4F46E5] border-indigo-200/70 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-400/25",
+    cardHover: "hover:border-[#4F46E5]/45 dark:hover:border-indigo-400/45",
+    titleHover: "group-hover:text-[#4F46E5] dark:group-hover:text-indigo-300",
+    tabActive:
+      "border-[#4F46E5] text-[#4F46E5] dark:border-indigo-400 dark:text-indigo-300",
+    dot: "bg-[#4F46E5] dark:bg-indigo-400",
+  },
+  emerald: {
+    bar: "bg-[#059669] dark:bg-emerald-400",
+    badge:
+      "bg-emerald-50 text-[#047857] border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25",
+    iconBox:
+      "bg-emerald-50 text-[#059669] border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/25",
+    cardHover: "hover:border-[#059669]/45 dark:hover:border-emerald-400/45",
+    titleHover: "group-hover:text-[#047857] dark:group-hover:text-emerald-300",
+    tabActive:
+      "border-[#059669] text-[#047857] dark:border-emerald-400 dark:text-emerald-300",
+    dot: "bg-[#059669] dark:bg-emerald-400",
+  },
+  amber: {
+    bar: "bg-[#D97706] dark:bg-amber-400",
+    badge:
+      "bg-amber-50 text-[#B45309] border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25",
+    iconBox:
+      "bg-amber-50 text-[#D97706] border-amber-200/70 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/25",
+    cardHover: "hover:border-[#D97706]/45 dark:hover:border-amber-400/45",
+    titleHover: "group-hover:text-[#B45309] dark:group-hover:text-amber-300",
+    tabActive:
+      "border-[#D97706] text-[#B45309] dark:border-amber-400 dark:text-amber-300",
+    dot: "bg-[#D97706] dark:bg-amber-400",
+  },
+};
+
+function getSectionTone(sectionId: string, index: number): AccentTone {
+  return SECTION_TONE_MAP[sectionId] ?? SECTION_TONE_CYCLE[index % SECTION_TONE_CYCLE.length];
+}
 
 function TabQuerySync({
   onSync,
@@ -176,67 +245,81 @@ export default function DSAVisualizationPage() {
         <TabQuerySync onSync={handleTabSync} />
       </Suspense>
 
-      {/* Clean Studio Header */}
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-border">
-        <div className="space-y-1.5 min-w-0">
-          <p className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-            Virtual Labs • Interactive Studio
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-heading text-foreground">
-            Data Structures &amp; Algorithms Studio
+      {/* Compact Studio Header */}
+      <header className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">
+            <span className="inline-flex items-center gap-1" aria-hidden="true">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+            </span>
+            <span>Interactive Lab</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight font-heading text-[#0F172A] dark:text-[#F8FAFC]">
+            DSA Studio
           </h1>
-          <p className="text-sm sm:text-[15px] text-muted-foreground max-w-2xl leading-relaxed">
-            Interactive algorithm visualizers, recursion call-stack traces, and structured interview practice sheets.
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl">
+            Step-by-step visualizers, 5-question quizzes, and interview sheets.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 shrink-0">
-          <div className="w-full sm:w-52 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-mono tabular-nums text-muted-foreground">
-                <span className="font-semibold text-foreground">{completedCount}</span> / {totalCount} completed
+          {/* Progress Meter */}
+          <div className="w-full sm:w-48 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3 py-2 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                <span className="font-bold text-[#059669] dark:text-emerald-400">
+                  {completedCount}
+                </span>
+                /{totalCount} done
               </span>
-              {completedCount > 0 && (
-                <button
-                  type="button"
-                  onClick={resetAllProgress}
-                  title="Reset completed topics"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  <span>Reset</span>
-                </button>
-              )}
+              <span className="flex items-center gap-2">
+                <span className="font-mono tabular-nums font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                  {progressPercentage}%
+                </span>
+                {completedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={resetAllProgress}
+                    title="Reset completed topics"
+                    aria-label="Reset completed topics"
+                    className="inline-flex items-center text-slate-400 hover:text-destructive transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                  </button>
+                )}
+              </span>
             </div>
-            <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+            <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
               <div
                 style={{ width: `${progressPercentage}%` }}
-                className="h-full bg-primary rounded-full transition-all duration-300 ease-out"
+                className="h-full bg-[#059669] dark:bg-emerald-400 rounded-full transition-all duration-300 ease-out"
               />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <Button
               asChild
               variant="outline"
               size="sm"
-              className="h-9 px-3.5 text-xs font-medium gap-1.5 rounded-md border-border text-foreground hover:bg-accent hover:text-primary hover:border-primary/40 shrink-0"
+              className="h-9 px-3 text-xs font-semibold gap-1.5 rounded-md border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[#0F172A] dark:text-[#F8FAFC] hover:bg-indigo-50 hover:text-[#4F46E5] hover:border-indigo-200 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300 shrink-0"
             >
               <Link href="/visualizer/custom-recursion">
-                <BrainCircuit className="h-3.5 w-3.5 text-primary" />
-                <span>Custom Recursion Studio</span>
+                <BrainCircuit className="h-3.5 w-3.5 text-[#4F46E5] dark:text-indigo-400" />
+                <span>Recursion</span>
               </Link>
             </Button>
 
             <Button
               asChild
               size="sm"
-              className="h-9 px-3.5 text-xs font-medium gap-1.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground shrink-0"
+              className="h-9 px-3.5 text-xs font-semibold gap-1.5 rounded-md bg-[#0F172A] hover:bg-slate-800 text-[#F8FAFC] dark:bg-[#4F46E5] dark:hover:bg-indigo-500 dark:text-white shrink-0"
             >
               <Link href="/compiler">
                 <Terminal className="h-3.5 w-3.5" />
-                <span>Online Compiler</span>
+                <span>Compiler</span>
               </Link>
             </Button>
           </div>
@@ -244,31 +327,46 @@ export default function DSAVisualizationPage() {
       </header>
 
       {/* Mode Underline Tabs */}
-      <div className="flex items-center gap-6 border-b border-border overflow-x-auto">
-        <button
-          type="button"
-          onClick={() => switchView("visualizers")}
-          className={`flex items-center gap-2 pb-3 pt-1 font-heading text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-            activeView === "visualizers"
-              ? "border-primary text-primary"
-              : "border-transparent text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          <BrainCircuit className="h-4 w-4" />
-          <span>Visualizers (57)</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => switchView("sheets")}
-          className={`flex items-center gap-2 pb-3 pt-1 font-heading text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-            activeView === "sheets"
-              ? "border-primary text-primary"
-              : "border-transparent text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          <FileText className="h-4 w-4" />
-          <span>Practice Sheets (Top 150 &amp; 75)</span>
-        </button>
+      <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-6">
+          <button
+            type="button"
+            onClick={() => switchView("visualizers")}
+            className={`flex items-center gap-2 pb-3 pt-1 font-heading text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeView === "visualizers"
+                ? "border-[#4F46E5] text-[#4F46E5] dark:border-indigo-400 dark:text-indigo-300"
+                : "border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
+            }`}
+          >
+            <BrainCircuit className="h-4 w-4" />
+            <span>Visualizers</span>
+            <span className="font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/15 dark:text-indigo-300">
+              {totalCount}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => switchView("sheets")}
+            className={`flex items-center gap-2 pb-3 pt-1 font-heading text-xs sm:text-sm font-semibold border-b-2 -mb-px transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeView === "sheets"
+                ? "border-[#D97706] text-[#B45309] dark:border-amber-400 dark:text-amber-300"
+                : "border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F8FAFC]"
+            }`}
+          >
+            <FileText className="h-4 w-4" />
+            <span>Practice Sheets</span>
+            <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-amber-50 text-[#B45309] dark:bg-amber-500/15 dark:text-amber-300">
+              150 · 75
+            </span>
+          </button>
+        </div>
+
+        <div className="hidden sm:flex items-center gap-3 pb-2.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 shrink-0">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
+            {DSA_SECTIONS.length} tracks
+          </span>
+        </div>
       </div>
 
       {/* VIEW 1: Practice Sheets */}
@@ -278,11 +376,11 @@ export default function DSAVisualizationPage() {
         </div>
       ) : (
         /* VIEW 2: Visualizers Studio */
-        <div className="space-y-8">
+        <div className="space-y-7">
           {/* Single-Row Filter Toolbar */}
-          <div className="flex flex-col lg:flex-row lg:items-center gap-3 pb-2 border-b border-border">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-3 pb-2.5 border-b border-slate-200 dark:border-slate-800">
             <div className="relative w-full lg:w-64 xl:w-72 shrink-0">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <Input
                 placeholder="Search algorithms or data structures..."
                 value={searchQuery}
