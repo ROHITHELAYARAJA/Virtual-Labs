@@ -1049,199 +1049,269 @@ function executeSqlStatements(db: Database, sqlScript: string): QueryResult[] {
         const elapsed = Number((performance.now() - prepStart).toFixed(2));
         const remaining = compactStatement(iterator.getRemainingSQL() || trimmed);
         const preview = remaining.includes(";") ? remaining.slice(0, remaining.indexOf(";") + 1) : remaining;
+        results.push({
+          statement: preview || trimmed,
+          type: detectStatementType(preview || remaining),
+          executionTimeMs: elapsed,
+          error: formatErrorMessage(err),
+        });
+        break;
+      }
+
+      if (stepResult.done) {
+        exhausted = true;
+        break;
+      }
+
+      const stmt = stepResult.value;
+      const rawStmtSql = stmt.getSQL();
+      const displaySql = compactStatement(rawStmtSql);
+      const stmtType = detectStatementType(rawStmtSql);
+      const execStart = performance.now();
+
+      try {
+        const columns = stmt.getColumnNames();
+        const rows: SqlValue[][] = [];
+        let truncated = false;
+
+        while (stmt.step()) {
+          if (columns.length > 0) {
+            if (rows.length < MAX_COLLECTED_ROWS) {
+              rows.push(stmt.get());
+            } else {
+              truncated = true;
+            }
+          }
+        }
+
+        const executionTimeMs = Number((performance.now() - execStart).toFixed(2));
+        const rowsModified = isDmlType(stmtType) ? db.getRowsModified() : undefined;
+
+        if (columns.length > 0) {
+          const rowLabel = `${rows.length} row${rows.length === 1 ? "" : "s"}`;
+          const note = truncated ? ` (capped at ${MAX_COLLECTED_ROWS.toLocaleString()} rows)` : "";
+          const modNote = rowsModified !== undefined ? `, ${rowsModified} modified` : "";
+          results.push({
+            statement: displaySql,
+            type: stmtType,
+            columns,
+            rows,
+            rowsModified,
+            executionTimeMs,
+            message: `Returned ${rowLabel}${note}${modNote}.`,
+          });
+        } else {
+          let message = "Statement executed successfully.";
+          if (rowsModified !== undefined) {
+            message = `Query OK — ${rowsModified} row${rowsModified === 1 ? "" : "s"} modified.`;
+          } else if (stmtType === "CREATE") {
+            message = "Object created successfully.";
+          } else if (stmtType === "ALTER") {
+            message = "Table schema altered successfully.";
+          } else if (stmtType === "DROP") {
+            message = "Object dropped successfully.";
+          } else if (stmtType === "VIEW") {
+            message = "View created successfully.";
+          } else if (stmtType === "TRIGGER") {
+            message = "Trigger created successfully.";
+          } else if (stmtType === "INDEX") {
+            message = "Index created successfully.";
+          } else if (stmtType === "TRANSACTION") {
+            message = "Transaction statement executed.";
+          } else if (stmtType === "PRAGMA") {
+            message = "PRAGMA applied.";
+          }
+
+          results.push({
+            statement: displaySql,
+            type: stmtType,
+            rowsModified,
+            executionTimeMs,
+            message,
+          });
+        }
+      } catch (err) {
+        const executionTimeMs = Number((performance.now() - execStart).toFixed(2));
+        results.push({
+          statement: displaySql,
+          type: stmtType,
+          executionTimeMs,
+          error: formatErrorMessage(err),
+        });
+        break;
+      }
+    }
+  } finally {
+    const closeable = iterator as typeof iterator & { return?: () => unknown };
+    if (!exhausted && typeof closeable.return === "function") {
+      closeable.return();
+    }
+  }
+
+  if (results.length === 0) {
+    return [
+      {
+        statement: compactStatement(trimmed),
+        type: "OTHER",
+        executionTimeMs: 0,
+        message: "No executable SQL statements found.",
+      },
+    ];
+  }
+
+  return results;
+}
+
+function seedNewDatabase(SQL: SqlJsStatic): Database {
+  const db = new SQL.Database();
+  registerMysqlCompatFunctions(db);
+  db.run("PRAGMA foreign_keys = ON;");
+  db.run(SEED_SQL);
+  return db;
+}
+
+async function resolveInitSqlJs(): Promise<InitSqlJsStatic> {
+  const mod: unknown = await import("sql.js");
+  if (typeof mod === "function") return mod as InitSqlJsStatic;
+  if (mod && typeof mod === "object" && "default" in mod) {
+    const def = (mod as { default: unknown }).default;
+    if (typeof def === "function") return def as InitSqlJsStatic;
+    if (def && typeof def === "object" && "default" in def) {
+      const inner = (def as { default: unknown }).default;
+      if (typeof inner === "function") return inner as InitSqlJsStatic;
+    }
+  }
+  throw new Error("Unable to load sql.js initializer.");
+}
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+
+export function SqlCompiler({
+  title = "Interactive SQLite 3 Studio",
+  subtitle = "Real SQLite 3 WebAssembly engine with foreign keys, joins, views, triggers & transactions",
+  initialSql,
+  presetQueries = DEFAULT_DBMS_PRESETS,
+  currentExperimentId,
+}: SqlCompilerProps) {
+  const sqlStaticRef = useRef<SqlJsStatic | null>(null);
+  const dbRef = useRef<Database | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const lineNumbersRef = useRef<HTMLDivElement>(null);
+
+  const [engineStatus, setEngineStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [engineError, setEngineError] = useState<string | null>(null);
+  const [schema, setSchema] = useState<SchemaObject[]>([]);
+  const [expandedObjects, setExpandedObjects] = useState<Record<string, boolean>>({
+    Students: true,
+    Departments: true,
+  });
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+  const [sqlCode, setSqlCode] = useState<string>(initialSql || DEFAULT_INITIAL_SQL);
+  const [queryResults, setQueryResults] = useState<QueryResult[]>([]);
+  const [activeBottomTab, setActiveBottomTab] = useState<"results" | "logs" | "presets">("results");
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(true);
+  const [isExecuting, setIsExecuting] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
+  const [totalRunMs, setTotalRunMs] = useState<number | null>(null);
+
+  const refreshSchema = useCallback((db: Database) => {
+    setSchema(readLiveSchema(db));
+  }, []);
+
+  const initializeEngine = useCallback(async () => {
+    setEngineStatus("loading");
+    setEngineError(null);
+    try {
+      const initSqlJs = await resolveInitSqlJs();
+      const SQL = await initSqlJs({
+        locateFile: () => "/sql-wasm.wasm",
+      });
+      sqlStaticRef.current = SQL;
+
+      const freshDb = seedNewDatabase(SQL);
+      if (dbRef.current) {
+        dbRef.current.close();
+      }
+      dbRef.current = freshDb;
+      refreshSchema(freshDb);
+      setEngineStatus("ready");
+      return freshDb;
+    } catch (err) {
+      setEngineError(formatErrorMessage(err));
+      setEngineStatus("error");
+      return null;
+    }
+  }, [refreshSchema]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let mountedDb: Database | null = null;
+
+    async function boot() {
+      setEngineStatus("loading");
+      setEngineError(null);
+      try {
+        const initSqlJs = await resolveInitSqlJs();
+        const SQL = await initSqlJs({
+          locateFile: () => "/sql-wasm.wasm",
+        });
+        if (cancelled) return;
+
+        sqlStaticRef.current = SQL;
+        mountedDb = seedNewDatabase(SQL);
+        if (cancelled) {
+          mountedDb.close();
+          mountedDb = null;
+          return;
+        }
+
+        if (dbRef.current && dbRef.current !== mountedDb) {
+          dbRef.current.close();
+        }
+        dbRef.current = mountedDb;
+        refreshSchema(mountedDb);
+        setEngineStatus("ready");
+      } catch (err) {
+        if (!cancelled) {
+          setEngineError(formatErrorMessage(err));
+          setEngineStatus("error");
+        }
+      }
+    }
+
+    boot();
+
+    return () => {
+      cancelled = true;
+      if (mountedDb) {
+        mountedDb.close();
+        if (dbRef.current === mountedDb) {
+          dbRef.current = null;
+        }
+      }
+    };
+  }, [refreshSchema]);
+
+  useEffect(() => {
+    if (initialSql !== undefined) {
+      setSqlCode(initialSql || DEFAULT_INITIAL_SQL);
+    }
+  }, [initialSql]);
+
+  useEffect(() => {
+    if (currentExperimentId !== undefined) {
+      setQueryResults([]);
+      setTotalRunMs(null);
+    }
+  }, [currentExperimentId]);
 
   const runSql = useCallback(
     (codeToRun: string) => {
       const db = dbRef.current;
       if (!db || engineStatus !== "ready") return;
 
-      setIsExecuting(true);
-      setIsDrawerOpen(true);
-
-      const start = performance.now();
-      const results = executeSqlStatements(db, codeToRun);
-      const elapsed = Number((performance.now() - start).toFixed(2));
-
-      setQueryResults(results);
-      setTotalRunMs(elapsed);
-      refreshSchema(db);
-      setActiveBottomTab("results");
-      setIsExecuting(false);
-    },
-    [engineStatus, refreshSchema]
-  );
-
-  const handleRunSql = useCallback(() => {
-    runSql(sqlCode);
-  }, [runSql, sqlCode]);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-      e.preventDefault();
-      handleRunSql();
-    }
-  };
-
-  const handleEditorScroll = () => {
-    if (textareaRef.current && lineNumbersRef.current) {
-      lineNumbersRef.current.scrollTop = textareaRef.current.scrollTop;
-    }
-  };
-
-  const handleResetDb = useCallback(() => {
-    const SQL = sqlStaticRef.current;
-    if (!SQL) {
-      void initializeEngine();
-      return;
-    }
-
-    const start = performance.now();
-    const freshDb = seedNewDatabase(SQL);
-    if (dbRef.current) {
-      dbRef.current.close();
-    }
-    dbRef.current = freshDb;
-    const liveObjects = readLiveSchema(freshDb);
-    setSchema(liveObjects);
-    setExpandedObjects({ Students: true, Departments: true });
-    const elapsed = Number((performance.now() - start).toFixed(2));
-    setQueryResults([
-      {
-        statement: "RESET DATABASE (PRAGMA foreign_keys = ON)",
-        type: "OTHER",
-        executionTimeMs: elapsed,
-        message: `Database reset and re-seeded with ${liveObjects.length} tables (Departments, Students, Courses, Enrollments).`,
-      },
-    ]);
-    setTotalRunMs(elapsed);
-    setIsDrawerOpen(true);
-    setActiveBottomTab("results");
-  }, [initializeEngine]);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(sqlCode);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard API unavailable in restricted contexts
-    }
-  };
-
-  const handleExportCsv = (result: QueryResult, idx: number) => {
-    if (!result.columns || !result.rows || result.rows.length === 0) return;
-    const header = result.columns.map((c) => escapeCsvCell(c)).join(",");
-    const body = result.rows.map((row) => row.map((cell) => escapeCsvCell(cell)).join(","));
-    const csv = [header, ...body].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `sqlite_result_${idx + 1}_${Date.now()}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
-  const toggleObjectExpanded = (name: string) => {
-    setExpandedObjects((prev) => ({ ...prev, [name]: !prev[name] }));
-  };
-
-  const handleQuickSelect = (objName: string) => {
-    const query = `SELECT * FROM "${escapeSqliteIdent(objName)}" LIMIT 25;`;
-    setSqlCode(query);
-    runSql(query);
-  };
-
-  const lines = useMemo(() => sqlCode.split("\n"), [sqlCode]);
-
-  const tableCount = useMemo(() => schema.filter((o) => o.type === "table").length, [schema]);
-  const viewCount = useMemo(() => schema.filter((o) => o.type === "view").length, [schema]);
-  const totalTableRows = useMemo(
-    () =>
-      schema
-        .filter((o) => o.type === "table")
-        .reduce((sum, obj) => sum + (obj.rowCount ?? 0), 0),
-    [schema]
-  );
-
-  const errorCount = useMemo(() => queryResults.filter((r) => Boolean(r.error)).length, [queryResults]);
-
-  const firstTabularResultIdx = useMemo(
-    () => queryResults.findIndex((r) => r.columns && r.rows && r.rows.length > 0),
-    [queryResults]
-  );
-
-  const getBadgeClass = (res: QueryResult): string => {
-    if (res.error) {
-      return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30";
-    }
-    if (res.type === "SELECT" || res.type === "PRAGMA" || res.type === "EXPLAIN") {
-      return "bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 border-[#2563EB]/30";
-    }
-    if (res.type === "INSERT" || res.type === "UPDATE" || res.type === "DELETE") {
-      return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30";
-    }
-    return "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30";
-  };
-
-  return (
-    <div className="w-full rounded-none border border-border bg-card shadow-sm overflow-hidden flex flex-col font-sans">
-      {/* 1. STUDIO HEADER (#0F172A + #2563EB) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#0F172A] text-white border-b border-slate-800">
-        <div className="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={() => setIsSidebarOpen((open) => !open)}
-            className="inline-flex items-center justify-center h-8 w-8 rounded-none border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 hover:text-white transition-colors shrink-0"
-            title={isSidebarOpen ? "Hide Schema Browser" : "Show Schema Browser"}
-            aria-label={isSidebarOpen ? "Hide Schema Browser" : "Show Schema Browser"}
-          >
-            {isSidebarOpen ? (
-              <PanelLeftClose className="h-4 w-4" />
-            ) : (
-              <PanelLeftOpen className="h-4 w-4" />
-            )}
-          </button>
-
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <DatabaseIcon className="h-4 w-4 text-[#60A5FA] shrink-0" />
-              <span className="text-sm font-semibold tracking-tight truncate">{title}</span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider bg-[#2563EB]/20 text-[#93C5FD] border border-[#2563EB]/40 rounded-none shrink-0">
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    engineStatus === "ready"
-                      ? "bg-emerald-400"
-                      : engineStatus === "loading"
-                        ? "bg-amber-400 animate-pulse"
-                        : "bg-rose-400"
-                  }`}
-                />
-                {engineStatus === "ready"
-                  ? "SQLite 3 · WASM"
-                  : engineStatus === "loading"
-                    ? "Loading WASM"
-                    : "Engine Error"}
-              </span>
-            </div>
-            {subtitle && (
-              <p className="text-[11px] text-slate-400 truncate mt-0.5 hidden sm:block">
-                {subtitle}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden xl:flex items-center gap-2 text-[11px] font-mono text-slate-300 pr-2 border-r border-slate-700">
-            <span>{tableCount} tables</span>
-            {viewCount > 0 && (
-              <>
-                <span className="text-slate-600">•</span>
-                <span>{viewCount} view{viewCount === 1 ? "" : "s"}</span>
-              </>
             )}
             <span className="text-slate-600">•</span>
             <span className="text-[#93C5FD]">{totalTableRows} rows</span>
