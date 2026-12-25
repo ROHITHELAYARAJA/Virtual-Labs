@@ -232,9 +232,18 @@ export const LABS_DATA: Lab[] = [
         url: "https://www.youtube.com/watch?v=PSNXoAs2FtQ",
         embedUrl: "https://www.youtube-nocookie.com/embed/PSNXoAs2FtQ",
         language: "English",
-        channel: "FreeCodeCamp",
-        videoCount: "Full Course",
-        description: "Comprehensive statistical computing with NumPy arrays, Pandas DataFrames, and Matplotlib."
+        channel: "freeCodeCamp.org",
+        videoCount: "19h 23m Full Course",
+        description: "Complete Business Analytics bootcamp covering Excel, SQL, Tableau, Power BI, Python, Pandas, and portfolio projects."
+      },
+      {
+        title: "Data Analysis with Python (NumPy, Pandas, Matplotlib, Seaborn)",
+        url: "https://www.youtube.com/watch?v=r-uOLxNrNk8",
+        embedUrl: "https://www.youtube-nocookie.com/embed/r-uOLxNrNk8",
+        language: "English",
+        channel: "freeCodeCamp.org",
+        videoCount: "4h 22m Full Course",
+        description: "Comprehensive Python statistical computing and exploratory visualization with NumPy, Pandas, Matplotlib, and Seaborn."
       }
     ],
     semester: "Semester 4",
@@ -294,22 +303,174 @@ export const LABS_DATA: Lab[] = [
     bannerGradient: "from-amber-600 via-orange-950 to-slate-950",
     videoUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
-      title: "Computer Networks Complete Laboratory Video Tutorials (10 Experiments)",
-      description: "Hands-on packet sniffing (Wireshark, tcpdump), TCP/UDP socket programming, DNS resolution, ARP/RARP simulation, routing algorithms, and CRC error correction.",
-      duration: "10 Experiment Tutorials (Full Course)",
-      channel: "Computer Networks & Protocol Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Packet Sniffing with Wireshark & tcpdump", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8", category: "1. Network Sniffing & Analysis", description: "Capturing and dissecting raw Ethernet, IP, TCP, and UDP packet headers with Wireshark." },
-        { time: "Exp 2", seconds: 900, title: "Exp 2: TCP Client-Server Socket Programming", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=900s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=900", category: "2. Socket Programming", description: "Building two-way full-duplex TCP stream sockets with server listening and client connection." },
-        { time: "Exp 3", seconds: 1800, title: "Exp 3: UDP Socket Programming & DNS Resolution", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=1800s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=1800", category: "2. Socket Programming", description: "DatagramPacket UDP communication and simulating DNS hostname-to-IP resolution." },
-        { time: "Exp 4", seconds: 2700, title: "Exp 4: Concurrent HTTP Web Server Simulation", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=2700s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=2700", category: "2. Socket Programming", description: "Multi-threaded HTTP web server handling concurrent GET and POST client requests." },
-        { time: "Exp 5", seconds: 3600, title: "Exp 5: ARP & RARP Protocol Simulation", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=3600", category: "3. Data Link & Network Protocols", description: "Simulating Address Resolution Protocol table mapping and reverse IP translations." },
-        { time: "Exp 6", seconds: 0, title: "Exp 6: CRC Error Detection & Hamming Code", url: "https://www.youtube.com/watch?v=A9g6rTMblz4", embedUrl: "https://www.youtube-nocookie.com/embed/A9g6rTMblz4", category: "3. Data Link & Network Protocols", description: "Cyclic Redundancy Check polynomial division and bit error correction simulations." },
-        { time: "Exp 7", seconds: 4500, title: "Exp 7: Sliding Window Protocol (Go-Back-N / Selective Repeat)", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=4500s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=4500", category: "3. Data Link & Network Protocols", description: "Flow control sliding window with sequence acknowledgement, timeout retransmission, and buffering." },
-        { time: "Exp 8", seconds: 5400, title: "Exp 8: Distance Vector Routing (Bellman-Ford)", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=5400s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=5400", category: "4. Routing & Switching", description: "Distributed routing table exchange and Bellman-Ford shortest distance vector convergence." },
-        { time: "Exp 9", seconds: 6300, title: "Exp 9: Link State Routing (Dijkstra Algorithm)", url: "https://www.youtube.com/watch?v=IPvYjXCsTg8&t=6300s", embedUrl: "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8?start=6300", category: "4. Routing & Switching", description: "Global topological link-state advertising and Dijkstra shortest path tree computation." },
-        { time: "Exp 10", seconds: 0, title: "Exp 10: Subnetting & CIDR IP Calculation", url: "https://www.youtube.com/watch?v=s_Ntt6eTn94", embedUrl: "https://www.youtube-nocookie.com/embed/s_Ntt6eTn94", category: "4. Routing & Switching", description: "VLSM subnets, subnet mask bitmasks, network addresses, broadcast addresses, and usable host ranges." }
+      "url": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+      "title": "Computer Networks Complete English Lecture Suite (AD8581 — 10 Experiments)",
+      "description": "Verified English Computer Networks lab suite replacing fabricated offsets inside IPvYjXCsTg8 with dedicated standalone tutorials per experiment (tcpdump, netstat, Python HTTP/TCP/UDP sockets, DNS, Wireshark, ARP/RARP, TCP congestion control, Bellman-Ford DVR, Dijkstra LSR, CRC, and subnetting).",
+      "duration": "18 Verified Modules (incl. 4h 06m course)",
+      "channel": "Kunal Kushwaha, Jim Kurose, HackerSploit, David Bombal, Neso Academy & More",
+      "timestamps": [
+        {
+          "time": "Full Course",
+          "seconds": 0,
+          "title": "Overview: Computer Networking Full Course (OSI & TCP/IP)",
+          "url": "https://www.youtube.com/watch?v=IPvYjXCsTg8",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/IPvYjXCsTg8",
+          "category": "0. Core Networking Overview",
+          "description": "Kunal Kushwaha — Computer Networking Full Course - OSI Model Deep Dive with Real Life Examples (4h 06m): OSI 7-layer model, TCP/IP, HTTP, DNS, UDP, TCP 3-way handshake, IP, NAT."
+        },
+        {
+          "time": "Exp 1a",
+          "seconds": 0,
+          "title": "Exp 1a: tcpdump — Packet Capture & Analysis",
+          "url": "https://www.youtube.com/watch?v=1lDfCRM6dWk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/1lDfCRM6dWk",
+          "category": "1. Network CLI & Packet Analysis",
+          "description": "HackerSploit — tcpdump - Traffic Capture & Analysis (23m 20s): Capturing ICMP/TCP/UDP traffic on interfaces with tcpdump filters."
+        },
+        {
+          "time": "Exp 1b",
+          "seconds": 0,
+          "title": "Exp 1b: netstat Network Administration Commands",
+          "url": "https://www.youtube.com/watch?v=bxFwpm4IobU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/bxFwpm4IobU",
+          "category": "1. Network CLI & Packet Analysis",
+          "description": "HackerSploit — Netstat Commands - Network Administration Tutorial (16m 19s): Inspecting active listening ports, sockets, and routing tables."
+        },
+        {
+          "time": "Exp 2",
+          "seconds": 0,
+          "title": "Exp 2: HTTP Web Client Using Python TCP Sockets",
+          "url": "https://www.youtube.com/watch?v=Fxgw_BxZg2I",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Fxgw_BxZg2I",
+          "category": "2. Socket Programming (TCP & UDP)",
+          "description": "Chuck Severance — DJ 02.04 Simple Python HTTP Client with Sockets (8:39) (8m 39s): Connecting on port 80, sending HTTP/1.0 GET, and parsing response bytes."
+        },
+        {
+          "time": "Exp 3a",
+          "seconds": 0,
+          "title": "Exp 3a: Multi-Client TCP Chat Room in Python",
+          "url": "https://www.youtube.com/watch?v=3UOyky9sEQY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/3UOyky9sEQY",
+          "category": "2. Socket Programming (TCP & UDP)",
+          "description": "NeuralNine — Simple TCP Chat Room in Python (25m 38s): Building a threaded TCP chat server and client with Python sockets."
+        },
+        {
+          "time": "Exp 3b",
+          "seconds": 0,
+          "title": "Exp 3b: Python Socket Programming Tutorial",
+          "url": "https://www.youtube.com/watch?v=3QiPPX-KeSc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/3QiPPX-KeSc",
+          "category": "2. Socket Programming (TCP & UDP)",
+          "description": "Tech With Tim — Python Socket Programming Tutorial (49m 43s): Multi-client socket lifecycle: bind, listen, accept, threading."
+        },
+        {
+          "time": "Exp 4a",
+          "seconds": 0,
+          "title": "Exp 4a: Implement DNS Server Using UDP Sockets in Python",
+          "url": "https://www.youtube.com/watch?v=Um_oIBPs48w",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Um_oIBPs48w",
+          "category": "2. Socket Programming (TCP & UDP)",
+          "description": "Preethi J — 6. Implement DNS server using UDP sockets in Python |Computer Networks Lab | #dns,#udp socket (7m 18s): Hands-on lab demo implementing UDP DNS hostname-to-IP resolution."
+        },
+        {
+          "time": "Exp 4b",
+          "seconds": 0,
+          "title": "Exp 4b: How DNS Works (Conceptual Deep Dive)",
+          "url": "https://www.youtube.com/watch?v=uOfonONtIuk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/uOfonONtIuk",
+          "category": "2. Socket Programming (TCP & UDP)",
+          "description": "Computerphile — How DNS Works - Computerphile (8m 04s): Recursive vs authoritative DNS resolution explained by Dr. Mike Pound."
+        },
+        {
+          "time": "Exp 4c",
+          "seconds": 0,
+          "title": "Exp 4c: UDP Client/Server Socket in Python",
+          "url": "https://www.youtube.com/watch?v=RrywtW7nn2w",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/RrywtW7nn2w",
+          "category": "2. Socket Programming (TCP & UDP)",
+          "description": "ProgrammingKnowledge — Python Socket Programming Tutorial 9 - UDP Client/Server Socket in Python with Example (11m 39s): Datagram socket sendto/recvfrom implementation in Python."
+        },
+        {
+          "time": "Exp 5",
+          "seconds": 0,
+          "title": "Exp 5: Wireshark Packet Capture & Protocol Dissection",
+          "url": "https://www.youtube.com/watch?v=9CY42I04MFw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/9CY42I04MFw",
+          "category": "1. Network CLI & Packet Analysis",
+          "description": "David Bombal — Free Wireshark and Ethical Hacking Course: Video #1 (16m 54s): Inspecting live Ethernet, IP, TCP, and HTTP frames in Wireshark."
+        },
+        {
+          "time": "Exp 6",
+          "seconds": 0,
+          "title": "Exp 6: ARP & RARP Protocol Explained",
+          "url": "https://www.youtube.com/watch?v=Yv1oznFo8RE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Yv1oznFo8RE",
+          "category": "3. Data Link, ARP & Error Control",
+          "description": "CodeLucky — ARP & RARP Explained: Address Resolution Protocol for Beginners (8m 07s): IP-to-MAC broadcast resolution, ARP cache tables, and reverse ARP."
+        },
+        {
+          "time": "Exp 7",
+          "seconds": 0,
+          "title": "Exp 7: TCP Congestion Control — Slow Start vs Avoidance",
+          "url": "https://www.youtube.com/watch?v=r9kbjAN2788",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/r9kbjAN2788",
+          "category": "4. Transport & Routing Protocols",
+          "description": "Hussein Nasser — Slow Start vs Congestion Avoidance in TCP (10m 08s): Congestion window (cwnd), ssthresh, and packet-loss backoff dynamics."
+        },
+        {
+          "time": "Exp 7b",
+          "seconds": 0,
+          "title": "Exp 7b: TCP Congestion Control — Slow Start & AIMD",
+          "url": "https://www.youtube.com/watch?v=iQ32XHqtPPk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/iQ32XHqtPPk",
+          "category": "4. Transport & Routing Protocols",
+          "description": "Dr. Joanne Skiles — TCP Congestion Control Explained: Slow Start and AIMD (5m 48s): Additive Increase / Multiplicative Decrease and sawtooth throughput."
+        },
+        {
+          "time": "Exp 8",
+          "seconds": 0,
+          "title": "Exp 8: TCP Reliable Byte Stream & Flow Control",
+          "url": "https://www.youtube.com/watch?v=4IMc3CaMhyY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/4IMc3CaMhyY",
+          "category": "4. Transport & Routing Protocols",
+          "description": "Ben Eater — TCP: Transmission control protocol | Networking tutorial (12 of 13) (8m 28s): How TCP delivers ordered, reliable byte streams compared to UDP."
+        },
+        {
+          "time": "Exp 9a",
+          "seconds": 0,
+          "title": "Exp 9a: Distance Vector Routing (Bellman-Ford)",
+          "url": "https://www.youtube.com/watch?v=jJU2AVX6gpU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/jJU2AVX6gpU",
+          "category": "4. Transport & Routing Protocols",
+          "description": "JimKurose — 5.2-2 Bellman Ford Distance Vector Routing (updated) (21m 55s): Kurose & Ross textbook lecture on Bellman-Ford DVR routing."
+        },
+        {
+          "time": "Exp 9b",
+          "seconds": 0,
+          "title": "Exp 9b: Link State Routing (Dijkstra Algorithm)",
+          "url": "https://www.youtube.com/watch?v=bdh2kfgxVuw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/bdh2kfgxVuw",
+          "category": "4. Transport & Routing Protocols",
+          "description": "JimKurose — 5.2 Routing algorithms: link state routing (20m 18s): Kurose & Ross textbook lecture on Dijkstra link-state shortest path."
+        },
+        {
+          "time": "Exp 10",
+          "seconds": 0,
+          "title": "Exp 10: Cyclic Redundancy Check (CRC) Error Detection",
+          "url": "https://www.youtube.com/watch?v=A9g6rTMblz4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/A9g6rTMblz4",
+          "category": "3. Data Link, ARP & Error Control",
+          "description": "Neso Academy — Cyclic Redundancy Check (CRC) - Part 1 (9m 07s): Modulo-2 polynomial division, generator key, and sender/receiver CRC checks."
+        },
+        {
+          "time": "Bonus",
+          "seconds": 0,
+          "title": "Bonus: Subnet Mask & CIDR Addressing Explained",
+          "url": "https://www.youtube.com/watch?v=s_Ntt6eTn94",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/s_Ntt6eTn94",
+          "category": "3. Data Link, ARP & Error Control",
+          "description": "PowerCert Animated Videos — Subnet Mask - Explained (17m 54s): IPv4 subnetting, bitmasks, network/broadcast addresses, and host ranges."
+        }
       ]
     },
     tamilVideo: {
