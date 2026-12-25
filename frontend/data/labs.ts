@@ -773,23 +773,194 @@ export const LABS_DATA: Lab[] = [
     iconName: "BrainCircuit",
     tags: ["DNN XOR", "CNN Vision", "RNN & LSTM", "NLP Seq2Seq", "Translation", "GANs"],
     bannerGradient: "from-blue-700 via-indigo-950 to-slate-950",
-    videoUrl: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ",
+    videoUrl: "https://www.youtube-nocookie.com/embed/alfdI7S6wCY",
     englishVideo: {
-      url: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ",
-      title: "Machine Learning Complete Laboratory Video Tutorials (9 Experiments)",
-      description: "Hands-on implementation of Candidate-Elimination, ID3 Decision Trees, Backpropagation ANN, Naïve Bayes text classifiers, Bayesian Networks, EM vs k-Means, k-NN, and LWR.",
-      duration: "9 Experiment Tutorials (Full Course)",
-      channel: "Machine Learning Academy",
-      timestamps: [
-        { time: "Exp 1", seconds: 0, title: "Exp 1: Find-S and Candidate-Elimination Algorithm", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ", embedUrl: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ", category: "1. Concept & Decision Tree Learning", description: "Most specific and general hypothesis boundaries with version space pruning." },
-        { time: "Exp 2", seconds: 0, title: "Exp 2: ID3 Decision Tree with Information Gain", url: "https://www.youtube.com/watch?v=coOTEc-0OGw", embedUrl: "https://www.youtube-nocookie.com/embed/coOTEc-0OGw", category: "1. Concept & Decision Tree Learning", description: "Shannon entropy calculation, Information Gain attribute splitting, and tree recursion." },
-        { time: "Exp 3", seconds: 0, title: "Exp 3: Multilayer Perceptron & Backpropagation ANN", url: "https://www.youtube.com/watch?v=Ilg3gGewQ5U", embedUrl: "https://www.youtube-nocookie.com/embed/Ilg3gGewQ5U", category: "2. Neural Networks & Probabilistic Models", description: "Feedforward activations, sigmoid derivatives, and gradient descent weight backpropagation." },
-        { time: "Exp 4", seconds: 0, title: "Exp 4: Naïve Bayes Text Classifier & Laplace Smoothing", url: "https://www.youtube.com/watch?v=O2L2Uv9pdDA", embedUrl: "https://www.youtube-nocookie.com/embed/O2L2Uv9pdDA", category: "2. Neural Networks & Probabilistic Models", description: "Prior and posterior probability estimation for text document classification." },
-        { time: "Exp 5", seconds: 3600, title: "Exp 5: Bayesian Belief Network for Medical Diagnosis", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=3600s", embedUrl: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ?start=3600", category: "2. Neural Networks & Probabilistic Models", description: "Conditional probability tables (CPTs) and probabilistic graph inference." },
-        { time: "Exp 6", seconds: 0, title: "Exp 6: EM Algorithm vs K-Means Clustering", url: "https://www.youtube.com/watch?v=iQoXFmbXRJA", embedUrl: "https://www.youtube-nocookie.com/embed/iQoXFmbXRJA", category: "3. Clustering & Instance-Based Learning", description: "Gaussian Mixture Models (GMM) expectation-maximization compared to hard K-means." },
-        { time: "Exp 7", seconds: 0, title: "Exp 7: K-Nearest Neighbors (k-NN) Classification", url: "https://www.youtube.com/watch?v=HVXime0nQeI", embedUrl: "https://www.youtube-nocookie.com/embed/HVXime0nQeI", category: "3. Clustering & Instance-Based Learning", description: "Euclidean distance metrics, majority voting, and k-value decision boundary effects." },
-        { time: "Exp 8", seconds: 7200, title: "Exp 8: Locally Weighted Regression (LWR)", url: "https://www.youtube.com/watch?v=GwIo3gDZCVQ&t=7200s", embedUrl: "https://www.youtube-nocookie.com/embed/GwIo3gDZCVQ?start=7200", category: "3. Clustering & Instance-Based Learning", description: "Non-parametric kernel weighting for non-linear localized regression fitting." },
-        { time: "Exp 9", seconds: 0, title: "Exp 9: End-to-End Model Evaluation & ROC-AUC Curves", url: "https://www.youtube.com/watch?v=4jRBRDbJemM", embedUrl: "https://www.youtube-nocookie.com/embed/4jRBRDbJemM", category: "3. Clustering & Instance-Based Learning", description: "Confusion matrix metrics, precision, recall, F1-score, and ROC curve evaluation." }
+      "url": "https://www.youtube-nocookie.com/embed/alfdI7S6wCY",
+      "title": "Deep Learning Complete English Lecture Suite (AD8481 — Foundations to GANs)",
+      "description": "Comprehensive Deep Learning English curriculum covering MIT 6.S191 (2025), 3Blue1Brown Backpropagation & Transformers, freeCodeCamp TensorFlow 2.0 (6h 52m) & PyTorch (25h 37m), XOR DNN, MNIST CNN, Face Recognition CNN, Transfer Learning, RNN/LSTM sentiment analysis, POS tagging, Seq2Seq Machine Translation, Autoencoders/VAE, and DCGANs.",
+      "duration": "20 Verified DL Modules",
+      "channel": "MIT 6.S191, freeCodeCamp.org, 3Blue1Brown, codebasics, StatQuest, Aladdin Persson & More",
+      "timestamps": [
+        {
+          "time": "MIT L1",
+          "seconds": 0,
+          "title": "MIT 6.S191 (2025): Introduction to Deep Learning",
+          "url": "https://www.youtube.com/watch?v=alfdI7S6wCY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/alfdI7S6wCY",
+          "category": "1. Deep Learning Foundations & Frameworks",
+          "description": "Alexander Amini — MIT Introduction to Deep Learning (2025) | 6.S191 (1h 09m): Perceptrons, activations, dense layers, loss optimization, and modern DL overview."
+        },
+        {
+          "time": "Backprop",
+          "seconds": 0,
+          "title": "Backpropagation, Intuitively (Deep Learning Ch. 3)",
+          "url": "https://www.youtube.com/watch?v=Ilg3gGewQ5U",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Ilg3gGewQ5U",
+          "category": "1. Deep Learning Foundations & Frameworks",
+          "description": "3Blue1Brown — Backpropagation, intuitively | Deep Learning Chapter 3 (12m 47s): Visual intuition of chain-rule gradient flow across neural network layers."
+        },
+        {
+          "time": "TF 2.0",
+          "seconds": 0,
+          "title": "TensorFlow 2.0 Complete Course (Keras & Python)",
+          "url": "https://www.youtube.com/watch?v=tPYj3fFJGjk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/tPYj3fFJGjk",
+          "category": "1. Deep Learning Foundations & Frameworks",
+          "description": "freeCodeCamp.org — TensorFlow 2.0 Complete Course - Python Neural Networks for Beginners Tutorial (6h 52m): Full 6h 52m course: tensors, dense nets, CNNs, RNNs/NLP, and Q-learning."
+        },
+        {
+          "time": "PyTorch",
+          "seconds": 0,
+          "title": "PyTorch for Deep Learning & Machine Learning (Full Course)",
+          "url": "https://www.youtube.com/watch?v=V_xro1bcAuA",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/V_xro1bcAuA",
+          "category": "1. Deep Learning Foundations & Frameworks",
+          "description": "freeCodeCamp.org — PyTorch for Deep Learning & Machine Learning – Full Course (25h 37m): Full 25h 37m course by Daniel Bourke: tensors, autograd, CV, and custom datasets."
+        },
+        {
+          "time": "Exp 1",
+          "seconds": 0,
+          "title": "Exp 1: Solving XOR Problem Using TensorFlow DNN",
+          "url": "https://www.youtube.com/watch?v=Be2yWiUq194",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/Be2yWiUq194",
+          "category": "2. DNN & Computer Vision (CNN)",
+          "description": "PythonGuides — Build an XOR Neural Network Using TensorFlow (5m 17s): Building a non-linear multi-layer neural network in TensorFlow for XOR."
+        },
+        {
+          "time": "CNN Core",
+          "seconds": 0,
+          "title": "CNN Explained: Convolution, Filters & Pooling",
+          "url": "https://www.youtube.com/watch?v=zfiSAzpy9NM",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/zfiSAzpy9NM",
+          "category": "2. DNN & Computer Vision (CNN)",
+          "description": "codebasics — Simple explanation of convolutional neural network | Deep Learning Tutorial 23 (Tensorflow & Python) (23m 54s): Intuitive breakdown of convolutional layers, feature maps, and pooling."
+        },
+        {
+          "time": "Exp 2",
+          "seconds": 0,
+          "title": "Exp 2: Character/Digit Recognition (MNIST) with CNN in Keras",
+          "url": "https://www.youtube.com/watch?v=KMPHZrsAPfw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/KMPHZrsAPfw",
+          "category": "2. DNN & Computer Vision (CNN)",
+          "description": "Idiot Developer — MNIST Classification using CNN in Keras TensorFlow | Deep Learning (15m 54s): End-to-end MNIST CNN training, dropout, and evaluation in TensorFlow/Keras."
+        },
+        {
+          "time": "Exp 3",
+          "seconds": 0,
+          "title": "Exp 3: Face Recognition Using CNN, Keras & OpenCV",
+          "url": "https://www.youtube.com/watch?v=lH01BgsIPuE",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/lH01BgsIPuE",
+          "category": "2. DNN & Computer Vision (CNN)",
+          "description": "KNOWLEDGE DOCTOR — Face Recognition Using Python, Keras, OpenCV & Tensorflow| Recognize Face in Real-time Video Streams (15m 17s): Training and running real-time face recognition with Keras/TensorFlow."
+        },
+        {
+          "time": "Transfer",
+          "seconds": 0,
+          "title": "Transfer Learning with TensorFlow & Keras (MobileNetV2)",
+          "url": "https://www.youtube.com/watch?v=LsdxvjLWkIY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/LsdxvjLWkIY",
+          "category": "2. DNN & Computer Vision (CNN)",
+          "description": "codebasics — Transfer Learning | Deep Learning Tutorial 27 (Tensorflow, Keras & Python) (25m 54s): Reusing pretrained CNN backbones and fine-tuning classification heads."
+        },
+        {
+          "time": "TL PyTorch",
+          "seconds": 0,
+          "title": "Transfer Learning with PyTorch (ResNet-18)",
+          "url": "https://www.youtube.com/watch?v=K0lWSB2QoIQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/K0lWSB2QoIQ",
+          "category": "2. DNN & Computer Vision (CNN)",
+          "description": "Patrick Loeber — PyTorch Tutorial 15 - Transfer Learning (14m 54s): Freezing weights and fine-tuning a pretrained ResNet-18 in PyTorch."
+        },
+        {
+          "time": "Exp 4",
+          "seconds": 0,
+          "title": "Exp 4: MIT 6.S191 (2025) — RNNs, Transformers & Attention",
+          "url": "https://www.youtube.com/watch?v=GvezxUdLrEk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/GvezxUdLrEk",
+          "category": "3. Sequence Modeling & NLP (RNN/LSTM/Seq2Seq)",
+          "description": "Alexander Amini — MIT 6.S191 (2025): Recurrent Neural Networks, Transformers, and Attention (1h 01m): Sequence modeling, language modeling, vanishing gradients, and attention."
+        },
+        {
+          "time": "LSTM Core",
+          "seconds": 0,
+          "title": "LSTM Recurrent Neural Networks In-Depth Intuition",
+          "url": "https://www.youtube.com/watch?v=rdkIOM78ZPk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/rdkIOM78ZPk",
+          "category": "3. Sequence Modeling & NLP (RNN/LSTM/Seq2Seq)",
+          "description": "Krish Naik — Tutorial 34- LSTM Recurrent Neural Network In Depth Intuition (23m 27s): Forget, input, and output gates solving long-range dependencies."
+        },
+        {
+          "time": "Exp 5",
+          "seconds": 0,
+          "title": "Exp 5: Sentiment Analysis Using LSTM RNN (Colab/Python)",
+          "url": "https://www.youtube.com/watch?v=kNwj0oIYBVU",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/kNwj0oIYBVU",
+          "category": "3. Sequence Modeling & NLP (RNN/LSTM/Seq2Seq)",
+          "description": "Deepesh Mhatre — Lecture 11 (Part 2) : Sentiment Analysis using LSTM RNN on Google Colab in Python (36m 15s): Tokenization, embeddings, and binary sentiment classification with Keras LSTM."
+        },
+        {
+          "time": "Exp 6",
+          "seconds": 0,
+          "title": "Exp 6: Parts-of-Speech / Sequence Tagging with LSTM",
+          "url": "https://www.youtube.com/watch?v=3SK4gaTfoyI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/3SK4gaTfoyI",
+          "category": "3. Sequence Modeling & NLP (RNN/LSTM/Seq2Seq)",
+          "description": "Gradient Group — LSTM Speech Tagging with PyTorch (22m 04s): Token-level sequence labeling using PyTorch LSTM networks."
+        },
+        {
+          "time": "Exp 7a",
+          "seconds": 0,
+          "title": "Exp 7a: Seq2Seq Encoder-Decoder Networks Clearly Explained",
+          "url": "https://www.youtube.com/watch?v=L8HKweZIOmg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/L8HKweZIOmg",
+          "category": "3. Sequence Modeling & NLP (RNN/LSTM/Seq2Seq)",
+          "description": "StatQuest with Josh Starmer — Sequence-to-Sequence (seq2seq) Encoder-Decoder Neural Networks, Clearly Explained!!! (16m 50s): Step-by-step StatQuest walkthrough of encoder-decoder translation models."
+        },
+        {
+          "time": "Exp 7b",
+          "seconds": 0,
+          "title": "Exp 7b: Machine Translation Using PyTorch Seq2Seq",
+          "url": "https://www.youtube.com/watch?v=EoGUlvhRYpk",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/EoGUlvhRYpk",
+          "category": "3. Sequence Modeling & NLP (RNN/LSTM/Seq2Seq)",
+          "description": "Aladdin Persson — Pytorch Seq2Seq Tutorial for Machine Translation (50m 55s): Coding an encoder-decoder neural machine translation pipeline in PyTorch."
+        },
+        {
+          "time": "Autoenc",
+          "seconds": 0,
+          "title": "Autoencoders: Creating & Training in PyTorch",
+          "url": "https://www.youtube.com/watch?v=mh5XT_i0N1E",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/mh5XT_i0N1E",
+          "category": "4. Autoencoders, Transformers & GANs",
+          "description": "Luke Ditria — Creating and Training Autoencoders: Pytorch Deep Learning Tutorial (44m 51s): Latent bottleneck compression and transpose-convolution reconstruction."
+        },
+        {
+          "time": "VAE",
+          "seconds": 0,
+          "title": "Variational Autoencoder (VAE) from Scratch",
+          "url": "https://www.youtube.com/watch?v=VELQT1-hILo",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/VELQT1-hILo",
+          "category": "4. Autoencoders, Transformers & GANs",
+          "description": "Aladdin Persson — Variational Autoencoder from scratch in PyTorch (39m 33s): Probabilistic latent spaces, reparameterization trick, and KL divergence."
+        },
+        {
+          "time": "Transform",
+          "seconds": 0,
+          "title": "Attention in Transformers, Step-by-Step (DL Ch. 6)",
+          "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eMlx5fFNoYc",
+          "category": "4. Autoencoders, Transformers & GANs",
+          "description": "3Blue1Brown — Attention in transformers, step-by-step | Deep Learning Chapter 6 (26m 09s): Visual Q/K/V self-attention mathematics by 3Blue1Brown."
+        },
+        {
+          "time": "Exp 8",
+          "seconds": 0,
+          "title": "Exp 8: DCGAN Image Generation in TensorFlow",
+          "url": "https://www.youtube.com/watch?v=eR5ZnFWekNQ",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eR5ZnFWekNQ",
+          "category": "4. Autoencoders, Transformers & GANs",
+          "description": "Aladdin Persson — TensorFlow DCGAN Tutorial (19m 58s): Generator & Discriminator adversarial training for synthetic image augmentation."
+        }
       ]
     },
     tamilVideo: {
