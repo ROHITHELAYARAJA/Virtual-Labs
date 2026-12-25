@@ -4830,13 +4830,13 @@ export const LABS_DATA: Lab[] = [
     },
     playlists: [
       {
-        title: "Artificial Intelligence Complete Course (Tamil)",
-        url: "https://www.youtube.com/watch?v=QGAuolgCTHE",
-        embedUrl: "https://www.youtube-nocookie.com/embed/QGAuolgCTHE",
-        language: "Tamil",
-        channel: "AI Tamil Course",
-        videoCount: "14 Chapters",
-        description: "State-space graph search, A* heuristics, Minimax algorithms, and CSP solvers in Tamil."
+        "title": "Artificial Intelligence Search, Logic & Reasoning Series (Tamil)",
+        "url": "https://www.youtube.com/watch?v=L7NikWh1dgk",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/L7NikWh1dgk",
+        "language": "Tamil",
+        "channel": "CSE TAMIL",
+        "videoCount": "18 Lectures",
+        "description": "Genuine Tamil AI lectures covering BFS, DFS, UCS, A*, Minimax/Alpha-Beta, CSP/N-Queens, Logic, Bayesian Networks, and MDPs."
       },
       {
         title: "Artificial Intelligence Full Tutorial (English)",
