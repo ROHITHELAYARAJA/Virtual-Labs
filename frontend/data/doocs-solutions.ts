@@ -2562,3 +2562,516 @@ export const DOOCS_SOLUTIONS: Record<string, DoocsSolution> = {
     "approach": "Subquery",
     "summary": "We can use a subquery to first find the first order of each user, and then calculate the proportion of instant orders.",
     "intuition": "Only each customer's first order counts. A subquery takes `MIN(order_date)` per `customer_id`; the outer query keeps those rows and averages the date-equality flag times 100.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1100-1199/1174.Immediate%20Food%20Delivery%20II/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT ROUND(AVG(order_date = customer_pref_delivery_date) * 100, 2) AS immediate_percentage\nFROM Delivery\nWHERE\n    (customer_id, order_date) IN (\n        SELECT customer_id, MIN(order_date)\n        FROM Delivery\n        GROUP BY 1\n    );"
+    }
+  },
+  "monthly-transactions-i": {
+    "approach": "Grouping and Aggregation",
+    "summary": "We can first group by month and country, and then use the `COUNT` and `SUM` functions to respectively calculate the number of transactions, the number of approved transactions, the total amount, and the total amount of approved transactions for each group.",
+    "intuition": "Aggregate counts and amounts by year-month and country. `DATE_FORMAT` yields the month; `GROUP BY` those two keys, then `COUNT` and conditional `SUM` cover all rows versus `approved` rows.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1100-1199/1193.Monthly%20Transactions%20I/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    DATE_FORMAT(trans_date, '%Y-%m') AS month,\n    country,\n    COUNT(1) AS trans_count,\n    SUM(state = 'approved') AS approved_count,\n    SUM(amount) AS trans_total_amount,\n    SUM(IF(state = 'approved', amount, 0)) AS approved_total_amount\nFROM Transactions\nGROUP BY 1, 2;"
+    }
+  },
+  "last-person-to-fit-in-the-bus": {
+    "approach": "SQL Approach",
+    "summary": "Boarding order is fixed by turn. A person fits iff the prefix sum of weights up to that person is at most 1000. A self-join pairs each person with everyone who boarded no later, HAVING keeps those still under the limit, and the largest turn is the last person who fits.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1200-1299/1204.Last%20Person%20to%20Fit%20in%20the%20Bus/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT a.person_name\nFROM\n    Queue AS a,\n    Queue AS b\nWHERE a.turn >= b.turn\nGROUP BY a.person_id\nHAVING SUM(b.weight) <= 1000\nORDER BY a.turn DESC\nLIMIT 1;"
+    }
+  },
+  "unique-number-of-occurrences": {
+    "approach": "Hash Table",
+    "summary": "We use a hash table cnt to count the frequency of each number in the array arr, and then use another hash table vis to count the types of frequencies. Finally, we check whether the sizes of cnt and vis are equal.",
+    "intuition": "With n ≤ 1000 it suffices to count each value and test that those frequencies are unique. One pass builds the counts; a set of the frequencies has the same size as the number of distinct values iff every frequency appears once.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1200-1299/1207.Unique%20Number%20of%20Occurrences/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def uniqueOccurrences(self, arr: list[int]) -> bool:\n        cnt = Counter(arr)\n        return len(set(cnt.values())) == len(cnt)",
+      "java": "class Solution {\n    public boolean uniqueOccurrences(int[] arr) {\n        Map<Integer, Integer> cnt = new HashMap<>();\n        for (int x : arr) {\n            cnt.merge(x, 1, Integer::sum);\n        }\n        return new HashSet<>(cnt.values()).size() == cnt.size();\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool uniqueOccurrences(vector<int>& arr) {\n        unordered_map<int, int> cnt;\n        for (int& x : arr) {\n            ++cnt[x];\n        }\n        unordered_set<int> vis;\n        for (auto& [_, v] : cnt) {\n            if (vis.count(v)) {\n                return false;\n            }\n            vis.insert(v);\n        }\n        return true;\n    }\n};"
+    }
+  },
+  "queries-quality-and-percentage": {
+    "approach": "Grouping and Aggregation",
+    "summary": "Group by query_name, compute `quality` with `AVG(rating / position)`, and compute the poor-query rate with `AVG(rating < 3)`. Round both values to two decimal places, and drop null query names with `WHERE query_name IS NOT NULL`.",
+    "intuition": "Quality is the average of rating/position; the poor-query rate is the fraction with rating < 3. Both are scalars per query name, so we GROUP BY\\ query_name, take AVG of the ratio and of the boolean, and ROUND to two decimals. Null query names are dropped.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1200-1299/1211.Queries%20Quality%20and%20Percentage/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    query_name,\n    ROUND(AVG(rating / position), 2) AS quality,\n    ROUND(AVG(rating < 3) * 100, 2) AS poor_query_percentage\nFROM Queries\nWHERE query_name IS NOT NULL\nGROUP BY 1;"
+    }
+  },
+  "average-selling-price": {
+    "approach": "Left Join + Grouping",
+    "summary": "We can use a left join to join the Prices table and the UnitsSold table on `product_id`, and the condition that `purchase_date` is between `start_date` and `end_date`. Then, we can use `GROUP BY` to group by `product_id` for aggregation, and use the `AVG` function to calculate the average price.",
+    "intuition": "Average price is Σ price× units / Σ units, and prices have date ranges. A left join of Prices to UnitsSold keeps purchases whose date lies in [start,end] for that product, including products with no sales. Grouping by product, IFNULL turns a null weighted mean into 0. The join enforces the date window;",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1200-1299/1251.Average%20Selling%20Price/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    p.product_id,\n    IFNULL(ROUND(SUM(price * units) / SUM(units), 2), 0) AS average_price\nFROM Prices AS p\nLEFT JOIN UnitsSold AS u\n    ON p.product_id = u.product_id AND purchase_date BETWEEN start_date AND end_date\nGROUP BY 1;"
+    }
+  },
+  "search-suggestions-system": {
+    "approach": "Sorting + Trie",
+    "summary": "The problem requires that after each letter of the input searchWord, recommend up to three products from the `products` array that have the same prefix as searchWord. If there are more than three products with the same prefix that can be recommended, return the three with the smallest lexicographic order.",
+    "intuition": "After each extra letter we want the three lexicographically smallest products with that prefix. There are 1000 products: sort, then insert into a trie, each node keeping at most three indices in insertion order — the top three for that prefix. Walking searchWord maps those index lists back to names.",
+    "timeComplexity": "O(L log n + m)",
+    "spaceComplexity": "O(L)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1200-1299/1268.Search%20Suggestions%20System/README_EN.md",
+    "code": {
+      "python": "class Trie:\n    def __init__(self):\n        self.children: list[Union[Trie, None]] = [None] * 26\n        self.v: list[int] = []\n\n    def insert(self, w, i):\n        node = self\n        for c in w:\n            idx = ord(c) - ord('a')\n            if node.children[idx] is None:\n                node.children[idx] = Trie()\n            node = node.children[idx]\n            if len(node.v) < 3:\n                node.v.append(i)\n\n    def search(self, w):\n        node = self\n        ans = [[] for _ in range(len(w))]\n        for i, c in enumerate(w):\n            idx = ord(c) - ord('a')\n            if node.children[idx] is None:\n                break\n            node = node.children[idx]\n            ans[i] = node.v\n        return ans\n\n\nclass Solution:\n    def suggestedProducts(\n        self, products: list[str], searchWord: str\n    ) -> list[list[str]]:\n        products.sort()\n        trie = Trie()\n        for i, w in enumerate(products):\n            trie.insert(w, i)\n        return [[products[i] for i in v] for v in trie.search(searchWord)]",
+      "java": "class Trie {\n    Trie[] children = new Trie[26];\n    List<Integer> v = new ArrayList<>();\n\n    public void insert(String w, int i) {\n        Trie node = this;\n        for (int j = 0; j < w.length(); ++j) {\n            int idx = w.charAt(j) - 'a';\n            if (node.children[idx] == null) {\n                node.children[idx] = new Trie();\n            }\n            node = node.children[idx];\n            if (node.v.size() < 3) {\n                node.v.add(i);\n            }\n        }\n    }\n\n    public List<Integer>[] search(String w) {\n        Trie node = this;\n        int n = w.length();\n        List<Integer>[] ans = new List[n];\n        Arrays.setAll(ans, k -> new ArrayList<>());\n        for (int i = 0; i < n; ++i) {\n            int idx = w.charAt(i) - 'a';\n            if (node.children[idx] == null) {\n                break;\n            }\n            node = node.children[idx];\n            ans[i] = node.v;\n        }\n        return ans;\n    }\n}\n\nclass Solution {\n    public List<List<String>> suggestedProducts(String[] products, String searchWord) {\n        Arrays.sort(products);\n        Trie trie = new Trie();\n        for (int i = 0; i < products.length; ++i) {\n            trie.insert(products[i], i);\n        }\n        List<List<String>> ans = new ArrayList<>();\n        for (var v : trie.search(searchWord)) {\n            List<String> t = new ArrayList<>();\n            for (int i : v) {\n                t.add(products[i]);\n            }\n            ans.add(t);\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Trie {\npublic:\n    void insert(string& w, int i) {\n        Trie* node = this;\n        for (int j = 0; j < w.size(); ++j) {\n            int idx = w[j] - 'a';\n            if (!node->children[idx]) {\n                node->children[idx] = new Trie();\n            }\n            node = node->children[idx];\n            if (node->v.size() < 3) {\n                node->v.push_back(i);\n            }\n        }\n    }\n\n    vector<vector<int>> search(string& w) {\n        Trie* node = this;\n        int n = w.size();\n        vector<vector<int>> ans(n);\n        for (int i = 0; i < w.size(); ++i) {\n            int idx = w[i] - 'a';\n            if (!node->children[idx]) {\n                break;\n            }\n            node = node->children[idx];\n            ans[i] = move(node->v);\n        }\n        return ans;\n    }\n\nprivate:\n    vector<Trie*> children = vector<Trie*>(26);\n    vector<int> v;\n};\n\nclass Solution {\npublic:\n    vector<vector<string>> suggestedProducts(vector<string>& products, string searchWord) {\n        sort(products.begin(), products.end());\n        Trie* trie = new Trie();\n        for (int i = 0; i < products.size(); ++i) {\n            trie->insert(products[i], i);\n        }\n        vector<vector<string>> ans;\n        for (auto& v : trie->search(searchWord)) {\n            vector<string> t;\n            for (int i : v) {\n                t.push_back(products[i]);\n            }\n            ans.push_back(move(t));\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "students-and-examinations": {
+    "approach": "Two Joins + Grouping",
+    "summary": "We can first join the `Students` table and the `Subjects` table to obtain all combinations of students and subjects, and then join the `Examinations` table with the condition of `student_id` and `subject_name`. This way, we can get the number of times each student has taken each subject's test.",
+    "intuition": "We count exams per student per subject, including zeros. A Cartesian product of students and subjects left-joins exam rows and groups by student and subject. The left join keeps combinations with no exam; COUNT turns a null join into zero.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1200-1299/1280.Students%20and%20Examinations/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT student_id, student_name, subject_name, COUNT(e.student_id) AS attended_exams\nFROM Students\nJOIN Subjects\nLEFT JOIN Examinations AS e USING (student_id, subject_name)\nGROUP BY 1, 3\nORDER BY 1, 3;"
+    }
+  },
+  "minimum-flips-to-make-a-or-b-equal-to-c": {
+    "approach": "Bit Manipulation",
+    "summary": "We can enumerate each bit of the binary representation of a, b, and c, denoted as x, y, and z respectively. If the bitwise OR operation result of x and y is different from z, we then check if both x and y are 1. If so, we need to flip twice, otherwise, we only need to flip once. We accumulate all the required flip times.",
+    "intuition": "We want the fewest bit flips so that a∨ b=c. Bits are independent, so we never search over integers. If c's bit is 0, every 1 in a or b must flip; if it is 1, we flip once only when both bits are 0. Summing over 32 bits is enough.",
+    "timeComplexity": "O(log M)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1300-1399/1318.Minimum%20Flips%20to%20Make%20a%20OR%20b%20Equal%20to%20c/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def minFlips(self, a: int, b: int, c: int) -> int:\n        ans = 0\n        for i in range(32):\n            x, y, z = a >> i & 1, b >> i & 1, c >> i & 1\n            ans += x + y if z == 0 else int(x == 0 and y == 0)\n        return ans",
+      "java": "class Solution {\n    public int minFlips(int a, int b, int c) {\n        int ans = 0;\n        for (int i = 0; i < 32; ++i) {\n            int x = a >> i & 1, y = b >> i & 1, z = c >> i & 1;\n            ans += z == 0 ? x + y : (x == 0 && y == 0 ? 1 : 0);\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int minFlips(int a, int b, int c) {\n        int ans = 0;\n        for (int i = 0; i < 32; ++i) {\n            int x = a >> i & 1, y = b >> i & 1, z = c >> i & 1;\n            ans += z == 0 ? x + y : (x == 0 && y == 0 ? 1 : 0);\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "restaurant-growth": {
+    "approach": "SQL Approach",
+    "summary": "Each date needs the sum and daily average over the inclusive 7-day window ending that day, and the window must be full. Aggregate amount by day, then a ROWS 6 PRECEDING window sum along the ordered dates, dropping the first six ranks, yields every valid seven-day average.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1300-1399/1321.Restaurant%20Growth/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            visited_on,\n            SUM(amount) OVER (\n                ORDER BY visited_on\n                ROWS 6 PRECEDING\n            ) AS amount,\n            RANK() OVER (ORDER BY visited_on) AS rk\n        FROM (\n            SELECT visited_on, SUM(amount) AS amount\n            FROM Customer\n            GROUP BY visited_on\n        ) AS tt\n    )\nSELECT visited_on, amount, ROUND(amount / 7, 2) AS average_amount\nFROM t\nWHERE rk > 6\nORDER BY visited_on;"
+    }
+  },
+  "list-the-products-ordered-in-a-period": {
+    "approach": "SQL Approach",
+    "summary": "We need product names whose February 2020 order units are at least 100. Join orders to products, keep that month with a date format filter, sum unit per product, and retain rows whose total meets the threshold via HAVING.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1300-1399/1327.List%20the%20Products%20Ordered%20in%20a%20Period/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT product_name, SUM(unit) AS unit\nFROM Orders AS o\nJOIN Products AS p ON o.product_id = p.product_id\nWHERE DATE_FORMAT(order_date, '%Y-%m') = '2020-02'\nGROUP BY o.product_id\nHAVING unit >= 100;"
+    }
+  },
+  "movie-rating": {
+    "approach": "SQL Approach",
+    "summary": "Two scalars stacked as one column: the user with the most ratings (lexicographically smallest on a tie) and the February 2020 movie with the highest average (same tie-break). Each side is a join, group, order, and LIMIT 1; UNION ALL concatenates them.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1300-1399/1341.Movie%20Rating/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\n(\n    SELECT name AS results\n    FROM Users\n    JOIN MovieRating USING (user_id)\n    GROUP BY user_id\n    ORDER BY COUNT(1) DESC, name\n    LIMIT 1\n)\nUNION ALL\n(\n    SELECT title\n    FROM MovieRating\n    JOIN Movies USING (movie_id)\n    WHERE DATE_FORMAT(created_at, '%Y-%m') = '2020-02'\n    GROUP BY movie_id\n    ORDER BY AVG(rating) DESC, title\n    LIMIT 1\n);"
+    }
+  },
+  "longest-zigzag-path-in-a-binary-tree": {
+    "approach": "Optimal Approach",
+    "summary": "A zigzag must alternate left and right while descending. Restarting from every node and direction repeats subtrees. DFS carries the length already obtained if the last step was left (l) or right (r). The left child continues with r+1 and resets the right length; the right child is symmetric. A global maximum is kept.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1300-1399/1372.Longest%20ZigZag%20Path%20in%20a%20Binary%20Tree/README_EN.md",
+    "code": {
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def longestZigZag(self, root: TreeNode) -> int:\n        def dfs(root, l, r):\n            if root is None:\n                return\n            nonlocal ans\n            ans = max(ans, l, r)\n            dfs(root.left, r + 1, 0)\n            dfs(root.right, 0, l + 1)\n\n        ans = 0\n        dfs(root, 0, 0)\n        return ans",
+      "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    private int ans;\n\n    public int longestZigZag(TreeNode root) {\n        dfs(root, 0, 0);\n        return ans;\n    }\n\n    private void dfs(TreeNode root, int l, int r) {\n        if (root == null) {\n            return;\n        }\n        ans = Math.max(ans, Math.max(l, r));\n        dfs(root.left, r + 1, 0);\n        dfs(root.right, 0, l + 1);\n    }\n}",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    int ans = 0;\n\n    int longestZigZag(TreeNode* root) {\n        dfs(root, 0, 0);\n        return ans;\n    }\n\n    void dfs(TreeNode* root, int l, int r) {\n        if (!root) return;\n        ans = max(ans, max(l, r));\n        dfs(root->left, r + 1, 0);\n        dfs(root->right, 0, l + 1);\n    }\n};"
+    }
+  },
+  "replace-employee-id-with-the-unique-identifier": {
+    "approach": "SQL Approach",
+    "summary": "Attach each employee's name to their unique_id, or null if none exists. A left join keeps employees without an id, leaving unique_id null.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1300-1399/1378.Replace%20Employee%20ID%20With%20The%20Unique%20Identifier/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT unique_id, name\nFROM Employees\nLEFT JOIN EmployeeUNI USING (id);"
+    }
+  },
+  "kids-with-the-greatest-number-of-candies": {
+    "approach": "Optimal Approach",
+    "summary": "n≤ 100. Compute the current maximum mx, then test whether each child plus the extra candies is at least mx. No need to simulate giving.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1400-1499/1431.Kids%20With%20the%20Greatest%20Number%20of%20Candies/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def kidsWithCandies(self, candies: list[int], extraCandies: int) -> list[bool]:\n        mx = max(candies)\n        return [candy + extraCandies >= mx for candy in candies]",
+      "java": "class Solution {\n    public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {\n        int mx = 0;\n        for (int candy : candies) {\n            mx = Math.max(mx, candy);\n        }\n        List<Boolean> res = new ArrayList<>();\n        for (int candy : candies) {\n            res.add(candy + extraCandies >= mx);\n        }\n        return res;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<bool> kidsWithCandies(vector<int>& candies, int extraCandies) {\n        int mx = *max_element(candies.begin(), candies.end());\n        vector<bool> res;\n        for (int candy : candies) {\n            res.push_back(candy + extraCandies >= mx);\n        }\n        return res;\n    }\n};"
+    }
+  },
+  "count-good-nodes-in-binary-tree": {
+    "approach": "Optimal Approach",
+    "summary": "A node is good if nothing larger appears on the path from the root. n≤ 10^5. DFS carries the path maximum mx; count the node when its value is at least mx, then update mx.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1400-1499/1448.Count%20Good%20Nodes%20in%20Binary%20Tree/README_EN.md",
+    "code": {
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def goodNodes(self, root: TreeNode) -> int:\n        def dfs(root: TreeNode, mx: int):\n            if root is None:\n                return\n            nonlocal ans\n            if mx <= root.val:\n                ans += 1\n                mx = root.val\n            dfs(root.left, mx)\n            dfs(root.right, mx)\n\n        ans = 0\n        dfs(root, -1000000)\n        return ans",
+      "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    private int ans = 0;\n\n    public int goodNodes(TreeNode root) {\n        dfs(root, -100000);\n        return ans;\n    }\n\n    private void dfs(TreeNode root, int mx) {\n        if (root == null) {\n            return;\n        }\n        if (mx <= root.val) {\n            ++ans;\n            mx = root.val;\n        }\n        dfs(root.left, mx);\n        dfs(root.right, mx);\n    }\n}",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    int goodNodes(TreeNode* root) {\n        int ans = 0;\n        function<void(TreeNode*, int)> dfs = [&](TreeNode* root, int mx) {\n            if (!root) {\n                return;\n            }\n            if (mx <= root->val) {\n                ++ans;\n                mx = root->val;\n            }\n            dfs(root->left, mx);\n            dfs(root->right, mx);\n        };\n        dfs(root, -1e6);\n        return ans;\n    }\n};"
+    }
+  },
+  "maximum-number-of-vowels-in-a-substring-of-given-length": {
+    "approach": "Sliding Window",
+    "summary": "First, we count the number of vowels in the first k characters, denoted as cnt, and initialize the answer ans as cnt. Then we start traversing the string from k. For each iteration, we add the current character to the window. If the current character is a vowel, we increment cnt. We remove the first character from the window.",
+    "intuition": "We want the most vowels in any length-k window. n≤ 10^5, so count the first k characters, then add/remove one character as the window slides.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1400-1499/1456.Maximum%20Number%20of%20Vowels%20in%20a%20Substring%20of%20Given%20Length/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def maxVowels(self, s: str, k: int) -> int:\n        vowels = set(\"aeiou\")\n        ans = cnt = sum(c in vowels for c in s[:k])\n        for i in range(k, len(s)):\n            cnt += int(s[i] in vowels) - int(s[i - k] in vowels)\n            ans = max(ans, cnt)\n        return ans",
+      "java": "class Solution {\n    public int maxVowels(String s, int k) {\n        int cnt = 0;\n        for (int i = 0; i < k; ++i) {\n            if (isVowel(s.charAt(i))) {\n                ++cnt;\n            }\n        }\n        int ans = cnt;\n        for (int i = k; i < s.length(); ++i) {\n            if (isVowel(s.charAt(i))) {\n                ++cnt;\n            }\n            if (isVowel(s.charAt(i - k))) {\n                --cnt;\n            }\n            ans = Math.max(ans, cnt);\n        }\n        return ans;\n    }\n\n    private boolean isVowel(char c) {\n        return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u';\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int maxVowels(string s, int k) {\n        auto isVowel = [](char c) {\n            return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u';\n        };\n        int cnt = count_if(s.begin(), s.begin() + k, isVowel);\n        int ans = cnt;\n        for (int i = k; i < s.size(); ++i) {\n            cnt += isVowel(s[i]) - isVowel(s[i - k]);\n            ans = max(ans, cnt);\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "reorder-routes-to-make-all-paths-lead-to-the-city-zero": {
+    "approach": "DFS",
+    "summary": "The route map given in the problem has n nodes and n-1 edges. If we ignore the direction of the edges, then these n nodes form a tree. The problem requires us to change the direction of some edges so that each node can reach node 0. We might as well consider starting from node 0 and reaching all other nodes.",
+    "intuition": "Ignoring direction, the graph is a tree; every city must reach 0. Walking outward from 0, an original forward edge must be reversed. Store cost 1 with the given direction and 0 with the reverse, then DFS the costs.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1400-1499/1466.Reorder%20Routes%20to%20Make%20All%20Paths%20Lead%20to%20the%20City%20Zero/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def minReorder(self, n: int, connections: list[list[int]]) -> int:\n        def dfs(a: int, fa: int) -> int:\n            return sum(c + dfs(b, a) for b, c in g[a] if b != fa)\n\n        g = [[] for _ in range(n)]\n        for a, b in connections:\n            g[a].append((b, 1))\n            g[b].append((a, 0))\n        return dfs(0, -1)",
+      "java": "class Solution {\n    private List<int[]>[] g;\n\n    public int minReorder(int n, int[][] connections) {\n        g = new List[n];\n        Arrays.setAll(g, k -> new ArrayList<>());\n        for (var e : connections) {\n            int a = e[0], b = e[1];\n            g[a].add(new int[] {b, 1});\n            g[b].add(new int[] {a, 0});\n        }\n        return dfs(0, -1);\n    }\n\n    private int dfs(int a, int fa) {\n        int ans = 0;\n        for (var e : g[a]) {\n            int b = e[0], c = e[1];\n            if (b != fa) {\n                ans += c + dfs(b, a);\n            }\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int minReorder(int n, vector<vector<int>>& connections) {\n        vector<pair<int, int>> g[n];\n        for (auto& e : connections) {\n            int a = e[0], b = e[1];\n            g[a].emplace_back(b, 1);\n            g[b].emplace_back(a, 0);\n        }\n        function<int(int, int)> dfs = [&](int a, int fa) {\n            int ans = 0;\n            for (auto& [b, c] : g[a]) {\n                if (b != fa) {\n                    ans += c + dfs(b, a);\n                }\n            }\n            return ans;\n        };\n        return dfs(0, -1);\n    }\n};"
+    }
+  },
+  "group-sold-products-by-the-date": {
+    "approach": "SQL Approach",
+    "summary": "Per day we need the number of distinct products and a sorted name list. `GROUP BY sell_date` with `COUNT(DISTINCT product)` and `GROUP_CONCAT(DISTINCT product)` produces both.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1400-1499/1484.Group%20Sold%20Products%20By%20The%20Date/README_EN.md",
+    "code": {
+      "sql": "SELECT\n    sell_date,\n    COUNT(DISTINCT product) AS num_sold,\n    GROUP_CONCAT(DISTINCT product) AS products\nFROM Activities\nGROUP BY sell_date\nORDER BY sell_date;"
+    }
+  },
+  "longest-subarray-of-1s-after-deleting-one-element": {
+    "approach": "Enumeration",
+    "summary": "We can enumerate each position i to be deleted, then calculate the number of consecutive 1s on the left and right, and finally take the maximum value. Specifically, we use two arrays left and right of length n+1, where left[i] represents the number of consecutive 1s ending with nums[i-1], and right[i] represents the number of consecutive…",
+    "intuition": "Exactly one element is deleted, so the answer is the ones immediately left of i plus those immediately right. n≤ 10^5. Precompute longest ones ending before i and starting after i, then maximize over the deleted index.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1400-1499/1493.Longest%20Subarray%20of%201's%20After%20Deleting%20One%20Element/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def longestSubarray(self, nums: list[int]) -> int:\n        n = len(nums)\n        left = [0] * (n + 1)\n        right = [0] * (n + 1)\n        for i, x in enumerate(nums, 1):\n            if x:\n                left[i] = left[i - 1] + 1\n        for i in range(n - 1, -1, -1):\n            if nums[i]:\n                right[i] = right[i + 1] + 1\n        return max(left[i] + right[i + 1] for i in range(n))",
+      "java": "class Solution {\n    public int longestSubarray(int[] nums) {\n        int n = nums.length;\n        int[] left = new int[n + 1];\n        int[] right = new int[n + 1];\n        for (int i = 1; i <= n; ++i) {\n            if (nums[i - 1] == 1) {\n                left[i] = left[i - 1] + 1;\n            }\n        }\n        for (int i = n - 1; i >= 0; --i) {\n            if (nums[i] == 1) {\n                right[i] = right[i + 1] + 1;\n            }\n        }\n        int ans = 0;\n        for (int i = 0; i < n; ++i) {\n            ans = Math.max(ans, left[i] + right[i + 1]);\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int longestSubarray(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> left(n + 1);\n        vector<int> right(n + 1);\n        for (int i = 1; i <= n; ++i) {\n            if (nums[i - 1]) {\n                left[i] = left[i - 1] + 1;\n            }\n        }\n        for (int i = n - 1; ~i; --i) {\n            if (nums[i]) {\n                right[i] = right[i + 1] + 1;\n            }\n        }\n        int ans = 0;\n        for (int i = 0; i < n; ++i) {\n            ans = max(ans, left[i] + right[i + 1]);\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "find-users-with-valid-e-mails": {
+    "approach": "REGEXP Pattern Matching",
+    "summary": "We can use a regular expression to match valid email formats. The expression ensures that the username part meets the required rules and that the domain is fixed as `@leetcode.com`.",
+    "intuition": "A valid address must start with a letter, continue with letters, digits, underscores, dots, or hyphens, and end with @leetcode.com. Hand-written character checks branch heavily and miss edge cases, while the rule is a regular language. The pattern `^[A-Za-z][A-Za-z0-9_.-]*@leetcode\\.com` matches the whole string.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1500-1599/1517.Find%20Users%20With%20Valid%20E-Mails/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT *\nFROM Users\nWHERE mail REGEXP '^[a-zA-Z][a-zA-Z0-9_.-]*@leetcode\\\\.com$' AND BINARY mail LIKE '%@leetcode.com';"
+    }
+  },
+  "patients-with-a-condition": {
+    "approach": "SQL Approach",
+    "summary": "We need patients whose condition list contains a code with prefix DIAB1. Codes are space-separated; a bare LIKE\\ %DIAB1% would also match DIAB10. A matching code is either at the start (DIAB1%) or after a space (%\\ DIAB1%). The disjunction of those two prefix tests keeps the intended rows without catching a longer code.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1500-1599/1527.Patients%20With%20a%20Condition/README_EN.md",
+    "code": {
+      "sql": "SELECT\n    patient_id,\n    patient_name,\n    conditions\nFROM patients\nWHERE conditions LIKE 'DIAB1%' OR conditions LIKE '% DIAB1%';"
+    }
+  },
+  "customer-who-visited-but-did-not-make-any-transactions": {
+    "approach": "Subquery + Grouping",
+    "summary": "We can use a subquery to first find all visit_ids that have not made any transactions, and then group by `customer_id` to count the number of times each customer has not made any transactions.",
+    "intuition": "Count, per customer, visits that have no transaction. Purchases live in another table, so we need visits without a matching row. A subquery lists every visit_id that appears in Transactions; the outer query keeps the complement and groups by customer.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1500-1599/1581.Customer%20Who%20Visited%20but%20Did%20Not%20Make%20Any%20Transactions/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT customer_id, COUNT(1) AS count_no_trans\nFROM Visits\nWHERE visit_id NOT IN (SELECT visit_id FROM Transactions)\nGROUP BY 1;"
+    }
+  },
+  "percentage-of-users-attended-a-contest": {
+    "approach": "Grouping and Subquery",
+    "summary": "We can group the `Register` table by `contest_id` and count the number of registrations for each contest. The registration rate of each contest is the number of registrations divided by the total number of registrations.",
+    "intuition": "The percentage is registrants of one contest over the number of users. The denominator does not depend on the group, so a scalar subquery is enough. Group Register by contest_id, divide by (SELECT COUNT(1)\\ FROM Users), round to two decimals, and order by percentage descending then id ascending.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1600-1699/1633.Percentage%20of%20Users%20Attended%20a%20Contest/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    contest_id,\n    ROUND(COUNT(1) * 100 / (SELECT COUNT(1) FROM Users), 2) AS percentage\nFROM Register\nGROUP BY 1\nORDER BY 2 DESC, 1;"
+    }
+  },
+  "determine-if-two-strings-are-close": {
+    "approach": "Counting + Sorting",
+    "summary": "According to the problem description, two strings are close if they meet the following two conditions simultaneously: 1. The strings `word1` and `word2` must contain the same types of letters. 2. The arrays obtained by sorting the counts of all characters in `word1` and `word2` must be the same.",
+    "intuition": "Swapping two characters and renaming one letter globally preserve the set of letters and the multiset of frequencies (the latter up to permuting values among those letters). Hence the strings are close iff they use the same letters and their frequency lists match after sorting.",
+    "timeComplexity": "O(m + n + C log C)",
+    "spaceComplexity": "O(C)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1600-1699/1657.Determine%20if%20Two%20Strings%20Are%20Close/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def closeStrings(self, word1: str, word2: str) -> bool:\n        cnt1, cnt2 = Counter(word1), Counter(word2)\n        return sorted(cnt1.values()) == sorted(cnt2.values()) and set(\n            cnt1.keys()\n        ) == set(cnt2.keys())",
+      "java": "class Solution {\n    public boolean closeStrings(String word1, String word2) {\n        int[] cnt1 = new int[26];\n        int[] cnt2 = new int[26];\n        for (int i = 0; i < word1.length(); ++i) {\n            ++cnt1[word1.charAt(i) - 'a'];\n        }\n        for (int i = 0; i < word2.length(); ++i) {\n            ++cnt2[word2.charAt(i) - 'a'];\n        }\n        for (int i = 0; i < 26; ++i) {\n            if ((cnt1[i] == 0) != (cnt2[i] == 0)) {\n                return false;\n            }\n        }\n        Arrays.sort(cnt1);\n        Arrays.sort(cnt2);\n        return Arrays.equals(cnt1, cnt2);\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    bool closeStrings(string word1, string word2) {\n        int cnt1[26]{};\n        int cnt2[26]{};\n        for (char& c : word1) {\n            ++cnt1[c - 'a'];\n        }\n        for (char& c : word2) {\n            ++cnt2[c - 'a'];\n        }\n        for (int i = 0; i < 26; ++i) {\n            if ((cnt1[i] == 0) != (cnt2[i] == 0)) {\n                return false;\n            }\n        }\n        sort(cnt1, cnt1 + 26);\n        sort(cnt2, cnt2 + 26);\n        return equal(cnt1, cnt1 + 26, cnt2);\n    }\n};"
+    }
+  },
+  "average-time-of-process-per-machine": {
+    "approach": "Grouping and Aggregation",
+    "summary": "We can group by `machine_id` and use the `AVG` function to calculate the average time consumption of all process tasks on each machine. Since each process task on the machine has a pair of start and end timestamps, the time consumption of each process task can be calculated by subtracting the start timestamp from the end timestamp.",
+    "intuition": "Processes come in start/end pairs per machine; the mean duration is the average of (end-start). Grouping by machine_id, negating starts and averaging, yields half the difference, so we multiply by 2. A CASE WHEN supplies the sign; AVG is then ROUNDed to three decimals.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1600-1699/1661.Average%20Time%20of%20Process%20per%20Machine/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    machine_id,\n    ROUND(\n        AVG(\n            CASE\n                WHEN activity_type = 'start' THEN -timestamp\n                ELSE timestamp\n            END\n        ) * 2,\n        3\n    ) AS processing_time\nFROM Activity\nGROUP BY 1;"
+    }
+  },
+  "fix-names-in-a-table": {
+    "approach": "SQL Approach",
+    "summary": "Names must have a capital first letter and lowercase remainder. Concatenate UPPER(LEFT(name,1)) with LOWER(SUBSTRING(name,2)), then order by user_id.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1600-1699/1667.Fix%20Names%20in%20a%20Table/README_EN.md",
+    "code": {
+      "sql": "SELECT\n    user_id,\n    CONCAT(UPPER(LEFT(name, 1)), LOWER(SUBSTRING(name, 2))) AS name\nFROM users\nORDER BY user_id;"
+    }
+  },
+  "max-number-of-k-sum-pairs": {
+    "approach": "Sorting",
+    "summary": "We sort nums. Then l and r point to the first and last elements of nums respectively, and we compare the sum s of the two integers with k. - If s = k, it means that we have found two integers whose sum is k. We increment the answer and then move l and r towards the middle; - If s > k, then we move the r pointer to the left;",
+    "intuition": "Pairs must sum to k and each value is used once. n is 10^5; after sorting, two pointers pair on sum k, move the right end when too large, and the left when too small.",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(log n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1600-1699/1679.Max%20Number%20of%20K-Sum%20Pairs/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def maxOperations(self, nums: list[int], k: int) -> int:\n        nums.sort()\n        l, r, ans = 0, len(nums) - 1, 0\n        while l < r:\n            s = nums[l] + nums[r]\n            if s == k:\n                ans += 1\n                l, r = l + 1, r - 1\n            elif s > k:\n                r -= 1\n            else:\n                l += 1\n        return ans",
+      "java": "class Solution {\n    public int maxOperations(int[] nums, int k) {\n        Arrays.sort(nums);\n        int l = 0, r = nums.length - 1;\n        int ans = 0;\n        while (l < r) {\n            int s = nums[l] + nums[r];\n            if (s == k) {\n                ++ans;\n                ++l;\n                --r;\n            } else if (s > k) {\n                --r;\n            } else {\n                ++l;\n            }\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int maxOperations(vector<int>& nums, int k) {\n        sort(nums.begin(), nums.end());\n        int cnt = 0;\n        int i = 0, j = nums.size() - 1;\n        while (i < j) {\n            if (nums[i] + nums[j] == k) {\n                i++;\n                j--;\n                cnt++;\n            } else if (nums[i] + nums[j] > k) {\n                j--;\n            } else {\n                i++;\n            }\n        }\n        return cnt;\n    }\n};"
+    }
+  },
+  "invalid-tweets": {
+    "approach": "Using `CHAR_LENGTH` Function",
+    "summary": "The `CHAR_LENGTH()` function returns the number of characters in a string. A Chinese character, a digit, and a letter each count as 1. The `LENGTH()` function returns the length of a string, where under utf8 encoding, Chinese characters are counted as 3 bytes, while numbers and letters are counted as 1 byte;",
+    "intuition": "A tweet is invalid when its content has more than 15 characters. We need a character count, not a byte length, so CHAR_LENGTH rather than LENGTH. Select tweet_id where CHAR_LENGTH(content)>15.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1600-1699/1683.Invalid%20Tweets/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT tweet_id\nFROM Tweets\nWHERE CHAR_LENGTH(content) > 15;"
+    }
+  },
+  "find-followers-count": {
+    "approach": "Grouping and Aggregation",
+    "summary": "We can directly group the Followers table by user_id, and use the COUNT function to count the number of followers for each user.",
+    "intuition": "Each row is a follow edge. We need follower counts per user, ordered by user_id. Group Followers by user_id, COUNT the rows, and order by the first column.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1700-1799/1729.Find%20Followers%20Count/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT user_id, COUNT(1) AS followers_count\nFROM Followers\nGROUP BY 1\nORDER BY 1;"
+    }
+  },
+  "the-number-of-employees-which-report-to-each-employee": {
+    "approach": "Self-Join + Grouping",
+    "summary": "We can use self-join to connect the information of each employee's superior manager to the information of each employee, and then use grouping and aggregation to count the number of subordinates and the average age of each manager.",
+    "intuition": "Employees point to a manager via reports_to. We need each manager's report count and average age. Self-join reports to managers, then COUNT and ROUND(AVG(age)) grouped by the manager.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1700-1799/1731.The%20Number%20of%20Employees%20Which%20Report%20to%20Each%20Employee/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    e2.employee_id,\n    e2.name,\n    COUNT(1) AS reports_count,\n    ROUND(AVG(e1.age)) AS average_age\nFROM Employees AS e1\nJOIN Employees AS e2 ON e1.reports_to = e2.employee_id\nGROUP BY 1\nORDER BY 1;"
+    }
+  },
+  "find-the-highest-altitude": {
+    "approach": "Prefix Sum (Difference Array)",
+    "summary": "We assume the altitude of each point is h_i. Since gain[i] represents the altitude difference between the ith point and the (i + 1)th point, we have gain[i] = h_i + 1 - h_i. Therefore: Σ_i = 0^n-1 gain[i] = h_1 - h_0 + h_2 - h_1 + ·s + h_n - h_n - 1 = h_n - h_0 = h_n which implies: h_i+1 = Σ_j = 0^i gain[j] We can see that the altitude…",
+    "intuition": "gain stores consecutive altitude differences from a start of 0. The highest point is the maximum prefix sum of that difference array. Accumulate gain from 0 and keep the running maximum.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1700-1799/1732.Find%20the%20Highest%20Altitude/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def largestAltitude(self, gain: list[int]) -> int:\n        return max(accumulate(gain, initial=0))",
+      "java": "class Solution {\n    public int largestAltitude(int[] gain) {\n        int ans = 0, h = 0;\n        for (int v : gain) {\n            h += v;\n            ans = Math.max(ans, h);\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int largestAltitude(vector<int>& gain) {\n        int ans = 0, h = 0;\n        for (int v : gain) h += v, ans = max(ans, h);\n        return ans;\n    }\n};"
+    }
+  },
+  "recyclable-and-low-fat-products": {
+    "approach": "Conditional Filtering",
+    "summary": "We can directly filter the product IDs where low_fats is `Y` and recyclable is `Y`.",
+    "intuition": "We need product ids that are both low-fat and recyclable. Filter rows where both low_fats and recyclable are Y, and project product_id.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1700-1799/1757.Recyclable%20and%20Low%20Fat%20Products/README_EN.md",
+    "code": {
+      "python": "import pandas as pd\n\n\ndef find_products(products: pd.DataFrame) -> pd.DataFrame:\n    rs = products[(products[\"low_fats\"] == \"Y\") & (products[\"recyclable\"] == \"Y\")]\n    rs = rs[[\"product_id\"]]\n    return rs",
+      "sql": "SELECT product_id\nFROM Products\nWHERE low_fats = 'Y' AND recyclable = 'Y';"
+    }
+  },
+  "merge-strings-alternately": {
+    "approach": "Direct Simulation",
+    "summary": "We traverse the two strings `word1` and `word2`, take out the characters one by one, and append them to the result string. The Python code can be simplified into one line.",
+    "intuition": "Merge by alternating characters and append the leftover of the longer string. One paired walk is enough. zip_longest yields corresponding characters (empty when missing); joining them is the merge.",
+    "timeComplexity": "O(m + n)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1700-1799/1768.Merge%20Strings%20Alternately/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        return ''.join(a + b for a, b in zip_longest(word1, word2, fillvalue=''))",
+      "java": "class Solution {\n    public String mergeAlternately(String word1, String word2) {\n        int m = word1.length(), n = word2.length();\n        StringBuilder ans = new StringBuilder();\n        for (int i = 0; i < m || i < n; ++i) {\n            if (i < m) {\n                ans.append(word1.charAt(i));\n            }\n            if (i < n) {\n                ans.append(word2.charAt(i));\n            }\n        }\n        return ans.toString();\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    string mergeAlternately(string word1, string word2) {\n        int m = word1.size(), n = word2.size();\n        string ans;\n        for (int i = 0; i < m || i < n; ++i) {\n            if (i < m) ans += word1[i];\n            if (i < n) ans += word2[i];\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "primary-department-for-each-employee": {
+    "approach": "Merging",
+    "summary": "We can first query all employees who already have a direct department, and then query all employees who belong to only one department. Finally, we can merge the two results using UNION.",
+    "intuition": "If a primary flag is set, take that row; an employee in only one department is reported even when the flag is N. Union the two sets. Select rows with primary_flag='Y', then UNION employees whose group count is 1.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1700-1799/1789.Primary%20Department%20for%20Each%20Employee/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT employee_id, department_id\nFROM Employee\nWHERE primary_flag = 'Y'\nUNION\nSELECT employee_id, department_id\nFROM Employee\nGROUP BY 1\nHAVING COUNT(1) = 1;"
+    }
+  },
+  "count-salary-categories": {
+    "approach": "Temporary Table + Grouping + Left Join",
+    "summary": "We can first create a temporary table containing all salary categories, and then count the number of bank accounts for each salary category. Finally, we use a left join to connect the temporary table with the result table to ensure that the result table contains all salary categories.",
+    "intuition": "A plain GROUP BY on the income bucket drops a category that has no accounts, but the result must always contain all three rows with zeros. We therefore build a three-row category table, aggregate Accounts with a CASE, and left-join so missing buckets become 0 via IFNULL.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1900-1999/1907.Count%20Salary%20Categories/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nWITH\n    S AS (\n        SELECT 'Low Salary' AS category\n        UNION\n        SELECT 'Average Salary'\n        UNION\n        SELECT 'High Salary'\n    ),\n    T AS (\n        SELECT\n            CASE\n                WHEN income < 20000 THEN \"Low Salary\"\n                WHEN income > 50000 THEN 'High Salary'\n                ELSE 'Average Salary'\n            END AS category,\n            COUNT(1) AS accounts_count\n        FROM Accounts\n        GROUP BY 1\n    )\nSELECT category, IFNULL(accounts_count, 0) AS accounts_count\nFROM S\nLEFT JOIN T USING (category);"
+    }
+  },
+  "nearest-exit-from-entrance-in-maze": {
+    "approach": "BFS",
+    "summary": "We can start from the entrance and perform a breadth-first search (BFS). Each time we reach a new empty cell, we mark it as visited and add it to the queue until we find an empty cell on the boundary, then return the number of steps. Specifically, we define a queue q, initially adding entrance to the queue.",
+    "intuition": "The nearest exit is an unweighted shortest path. DFS does not guarantee minimality. The entrance is not an exit even if it lies on the border. BFS from the entrance, painting visited empty cells as walls. The first time a border empty cell is reached, the current distance is the answer;",
+    "timeComplexity": "O(mn)",
+    "spaceComplexity": "O(mn)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1900-1999/1926.Nearest%20Exit%20from%20Entrance%20in%20Maze/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def nearestExit(self, maze: list[list[str]], entrance: list[int]) -> int:\n        m, n = len(maze), len(maze[0])\n        i, j = entrance\n        q = deque([(i, j)])\n        maze[i][j] = \"+\"\n        ans = 0\n        while q:\n            ans += 1\n            for _ in range(len(q)):\n                i, j = q.popleft()\n                for a, b in [[0, -1], [0, 1], [-1, 0], [1, 0]]:\n                    x, y = i + a, j + b\n                    if 0 <= x < m and 0 <= y < n and maze[x][y] == \".\":\n                        if x == 0 or x == m - 1 or y == 0 or y == n - 1:\n                            return ans\n                        q.append((x, y))\n                        maze[x][y] = \"+\"\n        return -1",
+      "java": "class Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        int m = maze.length, n = maze[0].length;\n        final int[] dirs = {-1, 0, 1, 0, -1};\n        Deque<int[]> q = new ArrayDeque<>();\n        q.offer(entrance);\n        maze[entrance[0]][entrance[1]] = '+';\n        for (int ans = 1; !q.isEmpty(); ++ans) {\n            for (int k = q.size(); k > 0; --k) {\n                var p = q.poll();\n                for (int d = 0; d < 4; ++d) {\n                    int x = p[0] + dirs[d], y = p[1] + dirs[d + 1];\n                    if (x >= 0 && x < m && y >= 0 && y < n && maze[x][y] == '.') {\n                        if (x == 0 || x == m - 1 || y == 0 || y == n - 1) {\n                            return ans;\n                        }\n                        maze[x][y] = '+';\n                        q.offer(new int[] {x, y});\n                    }\n                }\n            }\n        }\n        return -1;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int nearestExit(vector<vector<char>>& maze, vector<int>& entrance) {\n        int m = maze.size(), n = maze[0].size();\n        int dirs[5] = {-1, 0, 1, 0, -1};\n        queue<pair<int, int>> q;\n        q.emplace(entrance[0], entrance[1]);\n        maze[entrance[0]][entrance[1]] = '+';\n        for (int ans = 1; !q.empty(); ++ans) {\n            for (int k = q.size(); k; --k) {\n                auto [i, j] = q.front();\n                q.pop();\n                for (int d = 0; d < 4; ++d) {\n                    int x = i + dirs[d], y = j + dirs[d + 1];\n                    if (x >= 0 && x < m && y >= 0 && y < n && maze[x][y] == '.') {\n                        if (x == 0 || x == m - 1 || y == 0 || y == n - 1) {\n                            return ans;\n                        }\n                        maze[x][y] = '+';\n                        q.emplace(x, y);\n                    }\n                }\n            }\n        }\n        return -1;\n    }\n};"
+    }
+  },
+  "confirmation-rate": {
+    "approach": "Left Join + Grouping",
+    "summary": "We can use a left join to join the `Signups` table and the `Confirmations` table on `user_id`, and then use `GROUP BY` to group by `user_id` for aggregation.",
+    "intuition": "The rate is confirmed actions over all confirmation rows; users with no rows must show 0.00. An inner join would drop those signups. Left-join Confirmations onto Signups, group by user_id, and take a conditional sum over the count, filling nulls with IFNULL and rounding to two decimals.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1900-1999/1934.Confirmation%20Rate/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT\n    user_id,\n    ROUND(IFNULL(SUM(action = 'confirmed') / COUNT(1), 0), 2) AS confirmation_rate\nFROM SignUps\nLEFT JOIN Confirmations USING (user_id)\nGROUP BY 1;"
+    }
+  },
+  "employees-whose-manager-left-the-company": {
+    "approach": "Left Join",
+    "summary": "We can use a left join to connect the employee table with itself, and then filter out the employees whose salary is less than 30000 and have a superior manager who has left the company.",
+    "intuition": "We want employees paid under 30000 whose manager id is set but no longer in the table. A self left-join that fails to match the manager row detects a departed manager.",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/1900-1999/1978.Employees%20Whose%20Manager%20Left%20the%20Company/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT e1.employee_id\nFROM Employees AS e1\nLEFT JOIN Employees AS e2 ON e1.manager_id = e2.employee_id\nWHERE e1.salary < 30000 AND e1.manager_id IS NOT NULL AND e2.employee_id IS NULL\nORDER BY 1;"
+    }
+  },
+  "delete-the-middle-node-of-a-linked-list": {
+    "approach": "Fast and Slow Pointers",
+    "summary": "The fast and slow pointer technique is a common method used to solve problems related to linked lists. We can maintain two pointers, a slow pointer slow and a fast pointer fast. Initially, slow points to a dummy node, whose next pointer points to the head node head of the list, while fast points to the head node head.",
+    "intuition": "Delete the middle node (the later one if even length), which needs its predecessor. Slow starts at a dummy, fast at the head; two steps versus one leaves slow just before the middle. Rewire `slow.next`. Length 1 is handled because the dummy sits before the only node.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2000-2099/2095.Delete%20the%20Middle%20Node%20of%20a%20Linked%20List/README_EN.md",
+    "code": {
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = ListNode(next=head)\n        slow, fast = dummy, head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        slow.next = slow.next.next\n        return dummy.next",
+      "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode deleteMiddle(ListNode head) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode slow = dummy, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        slow.next = slow.next.next;\n        return dummy.next;\n    }\n}",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    ListNode* deleteMiddle(ListNode* head) {\n        ListNode* dummy = new ListNode(0, head);\n        ListNode* slow = dummy;\n        ListNode* fast = head;\n        while (fast && fast->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n        slow->next = slow->next->next;\n        return dummy->next;\n    }\n};"
+    }
+  },
+  "maximum-twin-sum-of-a-linked-list": {
+    "approach": "Simulation",
+    "summary": "We can store the values of the nodes in the linked list into an array, then use two pointers pointing to the beginning and end of the array to calculate the twin sum for each pair of twin nodes. The maximum twin sum is the answer.",
+    "intuition": "Twin nodes are values at symmetric indices; we need their maximum sum. A list does not support random access, and walking from the head for every pair would be quadratic. Copying values into an array makes index i pair with n-1-i. n is even and at most 10^5, so linear extra memory is acceptable.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2100-2199/2130.Maximum%20Twin%20Sum%20of%20a%20Linked%20List/README_EN.md",
+    "code": {
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\nclass Solution:\n    def pairSum(self, head: Optional[ListNode]) -> int:\n        s = []\n        while head:\n            s.append(head.val)\n            head = head.next\n        n = len(s)\n        return max(s[i] + s[-(i + 1)] for i in range(n >> 1))",
+      "java": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public int pairSum(ListNode head) {\n        List<Integer> s = new ArrayList<>();\n        for (; head != null; head = head.next) {\n            s.add(head.val);\n        }\n        int ans = 0, n = s.size();\n        for (int i = 0; i < (n >> 1); ++i) {\n            ans = Math.max(ans, s.get(i) + s.get(n - 1 - i));\n        }\n        return ans;\n    }\n}",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\nclass Solution {\npublic:\n    int pairSum(ListNode* head) {\n        vector<int> s;\n        for (; head != nullptr; head = head->next) s.push_back(head->val);\n        int ans = 0, n = s.size();\n        for (int i = 0; i < (n >> 1); ++i) ans = max(ans, s[i] + s[n - i - 1]);\n        return ans;\n    }\n};"
+    }
+  },
+  "find-the-difference-of-two-arrays": {
+    "approach": "Hash Table",
+    "summary": "We define two hash tables s1 and s2 to store the elements in arrays nums1 and nums2 respectively. Then we traverse each element in s1. If this element is not in s2, we add it to the first list in the answer. Similarly, we traverse each element in s2. If this element is not in s1, we add it to the second list in the answer.",
+    "intuition": "We need the distinct values that appear in only nums1, and those that appear in only nums2. Linear search of the other array for every value would pass for n ≤ 10^3, but duplicates would be tested repeatedly. Convert both arrays to sets and take differences: s_1 setminus s_2 and s_2 setminus s_1.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2200-2299/2215.Find%20the%20Difference%20of%20Two%20Arrays/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def findDifference(self, nums1: list[int], nums2: list[int]) -> list[list[int]]:\n        s1, s2 = set(nums1), set(nums2)\n        return [list(s1 - s2), list(s2 - s1)]",
+      "java": "class Solution {\n    public List<List<Integer>> findDifference(int[] nums1, int[] nums2) {\n        Set<Integer> s1 = convert(nums1);\n        Set<Integer> s2 = convert(nums2);\n        List<Integer> l1 = new ArrayList<>();\n        List<Integer> l2 = new ArrayList<>();\n        for (int v : s1) {\n            if (!s2.contains(v)) {\n                l1.add(v);\n            }\n        }\n        for (int v : s2) {\n            if (!s1.contains(v)) {\n                l2.add(v);\n            }\n        }\n        return List.of(l1, l2);\n    }\n\n    private Set<Integer> convert(int[] nums) {\n        Set<Integer> s = new HashSet<>();\n        for (int v : nums) {\n            s.add(v);\n        }\n        return s;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<vector<int>> findDifference(vector<int>& nums1, vector<int>& nums2) {\n        unordered_set<int> s1(nums1.begin(), nums1.end());\n        unordered_set<int> s2(nums2.begin(), nums2.end());\n        vector<vector<int>> ans(2);\n        for (int v : s1) {\n            if (!s2.contains(v)) {\n                ans[0].push_back(v);\n            }\n        }\n        for (int v : s2) {\n            if (!s1.contains(v)) {\n                ans[1].push_back(v);\n            }\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "successful-pairs-of-spells-and-potions": {
+    "approach": "Sorting + Binary Search",
+    "summary": "We can sort the potion array, then traverse the spell array. For each spell v, we use binary search to find the first potion that is greater than or equal to (success/v). We mark its index as i. The length of the potion array minus i is the number of potions that can successfully combine with this spell.",
+    "intuition": "Scanning every potion for each spell costs O(nm). With n, m ≤ 10^5, this does not pass. For a fixed spell v, success is potions[j] ≥ (success/v), a monotone cutoff on potion strength. Sort the potions, then binary-search the first valid bottle; the whole suffix pairs with v. Each spell needs one logarithmic query.",
+    "timeComplexity": "O((m + n) log m)",
+    "spaceComplexity": "O(log n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2300-2399/2300.Successful%20Pairs%20of%20Spells%20and%20Potions/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def successfulPairs(\n        self, spells: list[int], potions: list[int], success: int\n    ) -> list[int]:\n        potions.sort()\n        m = len(potions)\n        return [m - bisect_left(potions, success / v) for v in spells]",
+      "java": "class Solution {\n    public int[] successfulPairs(int[] spells, int[] potions, long success) {\n        Arrays.sort(potions);\n        int n = spells.length, m = potions.length;\n        int[] ans = new int[n];\n        for (int i = 0; i < n; ++i) {\n            int left = 0, right = m;\n            while (left < right) {\n                int mid = (left + right) >> 1;\n                if ((long) spells[i] * potions[mid] >= success) {\n                    right = mid;\n                } else {\n                    left = mid + 1;\n                }\n            }\n            ans[i] = m - left;\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    vector<int> successfulPairs(vector<int>& spells, vector<int>& potions, long long success) {\n        ranges::sort(potions);\n        const int m = potions.size();\n        vector<int> ans;\n        ans.reserve(spells.size());\n\n        for (int v : spells) {\n            auto it = ranges::lower_bound(potions, static_cast<double>(success) / v);\n            ans.push_back(m - static_cast<int>(it - potions.begin()));\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "smallest-number-in-infinite-set": {
+    "approach": "Ordered Set + Simulation",
+    "summary": "We note that the range of elements in the set given by the problem is [1, 1000], and the operations we need to support are: - `popSmallest`: Pop the smallest element from the set - `addBack`: Add an element back to the set Therefore, we can use an ordered set to simulate this.",
+    "intuition": "The set starts as all positive integers, but values and operations stay within 1000, so only [1,1000] matters. Keep present numbers in an ordered set. Pop deletes the minimum; add inserts it back. Order gives the minimum in O(log n).",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2300-2399/2336.Smallest%20Number%20in%20Infinite%20Set/README_EN.md",
+    "code": {
+      "python": "class SmallestInfiniteSet:\n    def __init__(self):\n        self.s = SortedSet(range(1, 1001))\n\n    def popSmallest(self) -> int:\n        x = self.s[0]\n        self.s.remove(x)\n        return x\n\n    def addBack(self, num: int) -> None:\n        self.s.add(num)\n\n\n# Your SmallestInfiniteSet object will be instantiated and called as such:\n# obj = SmallestInfiniteSet()\n# param_1 = obj.popSmallest()\n# obj.addBack(num)",
+      "java": "class SmallestInfiniteSet {\n    private TreeSet<Integer> s = new TreeSet<>();\n\n    public SmallestInfiniteSet() {\n        for (int i = 1; i <= 1000; ++i) {\n            s.add(i);\n        }\n    }\n\n    public int popSmallest() {\n        return s.pollFirst();\n    }\n\n    public void addBack(int num) {\n        s.add(num);\n    }\n}\n\n/**\n * Your SmallestInfiniteSet object will be instantiated and called as such:\n * SmallestInfiniteSet obj = new SmallestInfiniteSet();\n * int param_1 = obj.popSmallest();\n * obj.addBack(num);\n */",
+      "cpp": "class SmallestInfiniteSet {\npublic:\n    SmallestInfiniteSet() {\n        for (int i = 1; i <= 1000; ++i) {\n            s.insert(i);\n        }\n    }\n\n    int popSmallest() {\n        int x = *s.begin();\n        s.erase(s.begin());\n        return x;\n    }\n\n    void addBack(int num) {\n        s.insert(num);\n    }\n\nprivate:\n    set<int> s;\n};\n\n/**\n * Your SmallestInfiniteSet object will be instantiated and called as such:\n * SmallestInfiniteSet* obj = new SmallestInfiniteSet();\n * int param_1 = obj->popSmallest();\n * obj->addBack(num);\n */"
+    }
+  },
+  "equal-row-and-column-pairs": {
+    "approach": "Simulation",
+    "summary": "We directly compare each row and column of the matrix grid. If they are equal, then it is a pair of equal row-column pairs, and we increment the answer by one.",
+    "intuition": "Count pairs of a row and a column that are equal. n ≤ 200, so an O(n^3) comparison of n positions is acceptable. For each row i and column j, test grid[i][k]=grid[k][j] for all k. Hashing whole rows is unnecessary.",
+    "timeComplexity": "O(n^3)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2300-2399/2352.Equal%20Row%20and%20Column%20Pairs/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def equalPairs(self, grid: list[list[int]]) -> int:\n        n = len(grid)\n        ans = 0\n        for i in range(n):\n            for j in range(n):\n                ans += all(grid[i][k] == grid[k][j] for k in range(n))\n        return ans",
+      "java": "class Solution {\n    public int equalPairs(int[][] grid) {\n        int n = grid.length;\n        int ans = 0;\n        for (int i = 0; i < n; ++i) {\n            for (int j = 0; j < n; ++j) {\n                int ok = 1;\n                for (int k = 0; k < n; ++k) {\n                    if (grid[i][k] != grid[k][j]) {\n                        ok = 0;\n                        break;\n                    }\n                }\n                ans += ok;\n            }\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    int equalPairs(vector<vector<int>>& grid) {\n        int n = grid.size();\n        int ans = 0;\n        for (int i = 0; i < n; ++i) {\n            for (int j = 0; j < n; ++j) {\n                int ok = 1;\n                for (int k = 0; k < n; ++k) {\n                    if (grid[i][k] != grid[k][j]) {\n                        ok = 0;\n                        break;\n                    }\n                }\n                ans += ok;\n            }\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "number-of-unique-subjects-taught-by-each-teacher": {
+    "approach": "SQL Approach",
+    "summary": "Count distinct subjects per teacher. The same subject may repeat across departments and must be unique’d. Group by teacher_id and COUNT(DISTINCT subject_id).",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2300-2399/2356.Number%20of%20Unique%20Subjects%20Taught%20by%20Each%20Teacher/README_EN.md",
+    "code": {
+      "sql": "# Write your MySQL query statement below\nSELECT teacher_id, COUNT(DISTINCT subject_id) AS cnt\nFROM Teacher\nGROUP BY 1;"
+    }
+  },
+  "removing-stars-from-a-string": {
+    "approach": "Stack Simulation",
+    "summary": "We can use a stack to simulate the operation process. Traverse the string s, and if the current character is not an asterisk, push it onto the stack; if the current character is an asterisk, pop the top element from the stack. Finally, concatenate the elements in the stack into a string and return it.",
+    "intuition": "A star deletes the closest letter to its left. n ≤ 10^5, so repeated scans would reshuffle the same characters. A stack keeps letters that still survive: push a letter, pop on a star. The join of the stack is the answer.",
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2300-2399/2390.Removing%20Stars%20From%20a%20String/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def removeStars(self, s: str) -> str:\n        ans = []\n        for c in s:\n            if c == '*':\n                ans.pop()\n            else:\n                ans.append(c)\n        return ''.join(ans)",
+      "java": "class Solution {\n    public String removeStars(String s) {\n        StringBuilder ans = new StringBuilder();\n        for (int i = 0; i < s.length(); ++i) {\n            if (s.charAt(i) == '*') {\n                ans.deleteCharAt(ans.length() - 1);\n            } else {\n                ans.append(s.charAt(i));\n            }\n        }\n        return ans.toString();\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    string removeStars(string s) {\n        string ans;\n        for (char c : s) {\n            if (c == '*') {\n                ans.pop_back();\n            } else {\n                ans.push_back(c);\n            }\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "total-cost-to-hire-k-workers": {
+    "approach": "Priority Queue (Min Heap)",
+    "summary": "First, we check if candidates × 2 is greater than or equal to n. If it is, we directly return the sum of the costs of the first k smallest workers. Otherwise, we use a min heap pq to maintain the costs of the first candidates workers and the last candidates workers.",
+    "intuition": "Each of k hires picks the cheapest among the first and last candidates workers; n≤ 10^5. If those two sides cover the array, just take the k global minima. Otherwise a heap holds both sides (with indices). After popping, push the next unused worker from that side. Stop refilling when the two pointers cross.",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2400-2499/2462.Total%20Cost%20to%20Hire%20K%20Workers/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def totalCost(self, costs: list[int], k: int, candidates: int) -> int:\n        n = len(costs)\n        if candidates * 2 >= n:\n            return sum(sorted(costs)[:k])\n        pq = []\n        for i, c in enumerate(costs[:candidates]):\n            heappush(pq, (c, i))\n        for i in range(n - candidates, n):\n            heappush(pq, (costs[i], i))\n        heapify(pq)\n        l, r = candidates, n - candidates - 1\n        ans = 0\n        for _ in range(k):\n            c, i = heappop(pq)\n            ans += c\n            if l > r:\n                continue\n            if i < l:\n                heappush(pq, (costs[l], l))\n                l += 1\n            else:\n                heappush(pq, (costs[r], r))\n                r -= 1\n        return ans",
+      "java": "class Solution {\n    public long totalCost(int[] costs, int k, int candidates) {\n        int n = costs.length;\n        long ans = 0;\n        if (candidates * 2 >= n) {\n            Arrays.sort(costs);\n            for (int i = 0; i < k; ++i) {\n                ans += costs[i];\n            }\n            return ans;\n        }\n        PriorityQueue<int[]> pq\n            = new PriorityQueue<>((a, b) -> a[0] == b[0] ? a[1] - b[1] : a[0] - b[0]);\n        for (int i = 0; i < candidates; ++i) {\n            pq.offer(new int[] {costs[i], i});\n            pq.offer(new int[] {costs[n - i - 1], n - i - 1});\n        }\n        int l = candidates, r = n - candidates - 1;\n        while (k-- > 0) {\n            var p = pq.poll();\n            ans += p[0];\n            if (l > r) {\n                continue;\n            }\n            if (p[1] < l) {\n                pq.offer(new int[] {costs[l], l++});\n            } else {\n                pq.offer(new int[] {costs[r], r--});\n            }\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    long long totalCost(vector<int>& costs, int k, int candidates) {\n        int n = costs.size();\n        if (candidates * 2 > n) {\n            sort(costs.begin(), costs.end());\n            return accumulate(costs.begin(), costs.begin() + k, 0LL);\n        }\n        using pii = pair<int, int>;\n        priority_queue<pii, vector<pii>, greater<pii>> pq;\n        for (int i = 0; i < candidates; ++i) {\n            pq.emplace(costs[i], i);\n            pq.emplace(costs[n - i - 1], n - i - 1);\n        }\n        long long ans = 0;\n        int l = candidates, r = n - candidates - 1;\n        while (k--) {\n            auto [cost, i] = pq.top();\n            pq.pop();\n            ans += cost;\n            if (l > r) {\n                continue;\n            }\n            if (i < l) {\n                pq.emplace(costs[l], l++);\n            } else {\n                pq.emplace(costs[r], r--);\n            }\n        }\n        return ans;\n    }\n};"
+    }
+  },
+  "maximum-subsequence-score": {
+    "approach": "Sorting + Priority Queue (Min Heap)",
+    "summary": "Sort nums2 and nums1 in descending order according to nums2, then traverse from front to back, maintaining a min heap. The heap stores elements from nums1, and the number of elements in the heap does not exceed k.",
+    "intuition": "A score is the sum of k chosen nums1 values times the minimum of the matching nums2 values. Enumerating k-subsets is impossible. If the minimum is fixed as a, we may only pick among indices with nums2≥ a. Scanning pairs in decreasing nums2 makes the current a the minimum, and all earlier pairs remain eligible.",
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "githubUrl": "https://github.com/doocs/leetcode/blob/main/solution/2500-2599/2542.Maximum%20Subsequence%20Score/README_EN.md",
+    "code": {
+      "python": "class Solution:\n    def maxScore(self, nums1: list[int], nums2: list[int], k: int) -> int:\n        nums = sorted(zip(nums2, nums1), reverse=True)\n        q = []\n        ans = s = 0\n        for a, b in nums:\n            s += b\n            heappush(q, b)\n            if len(q) == k:\n                ans = max(ans, s * a)\n                s -= heappop(q)\n        return ans",
+      "java": "class Solution {\n    public long maxScore(int[] nums1, int[] nums2, int k) {\n        int n = nums1.length;\n        int[][] nums = new int[n][2];\n        for (int i = 0; i < n; ++i) {\n            nums[i] = new int[] {nums1[i], nums2[i]};\n        }\n        Arrays.sort(nums, (a, b) -> b[1] - a[1]);\n        long ans = 0, s = 0;\n        PriorityQueue<Integer> q = new PriorityQueue<>();\n        for (int i = 0; i < n; ++i) {\n            s += nums[i][0];\n            q.offer(nums[i][0]);\n            if (q.size() == k) {\n                ans = Math.max(ans, s * nums[i][1]);\n                s -= q.poll();\n            }\n        }\n        return ans;\n    }\n}",
+      "cpp": "class Solution {\npublic:\n    long long maxScore(vector<int>& nums1, vector<int>& nums2, int k) {\n        int n = nums1.size();\n        vector<pair<int, int>> nums(n);\n        for (int i = 0; i < n; ++i) {\n            nums[i] = {-nums2[i], nums1[i]};\n        }\n        sort(nums.begin(), nums.end());\n        priority_queue<int, vector<int>, greater<int>> q;\n        long long ans = 0, s = 0;\n        for (auto& [a, b] : nums) {\n            s += b;\n            q.push(b);\n            if (q.size() == k) {\n                ans = max(ans, s * -a);\n                s -= q.top();\n                q.pop();\n            }\n        }\n        return ans;\n    }\n};"
+    }
+  }
+};
